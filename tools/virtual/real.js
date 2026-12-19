@@ -1977,6 +1977,27 @@ const CHECKS = [
     const ok = line.gaps.length >= 2 && line.gaps.every(g => g === 32) && line.buttons.length && line.buttons.every(b => b === 2) && line.mark && Math.abs(line.mark.mid - line.nameMid) <= 0.5 && line.mark.size === line.nameSize;
     return ok || JSON.stringify(line);
   }],
+  ['derived perspectives keep the chosen bills across views', async (page, frame) => {
+    await frame().evaluate(() => PluginDoor.followed.clear());
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
+    await sleep(4200);
+    await page.locator('.lk-fx[data-fx]').first().click();
+    await page.locator('.lk-menu').getByText('Bill Occurences', { exact:true }).first().click();
+    const box = page.locator('.lk-explore').first();
+    const choose = async name => {
+      await box.locator('.lk-axis').first().click();
+      await page.locator('.lk-menu').getByText(name, {exact:true}).first().click();
+    };
+    await choose('Compare');
+    await box.locator('th button').getByText('Electricity', {exact:true}).click();
+    await choose('Timeline');
+    const timeline = await box.innerText();
+    await choose('Groups');
+    const groups = await box.innerText();
+    await box.locator('.lk-chip').first().click();
+    return timeline.includes('3 of 4') && timeline.includes('Unrecorded') && groups.includes('3 of 4') &&
+      (await box.innerText()).includes('4 results') || timeline + groups;
+  }],
   ['a list offers derived relations in its tab row: ƒ with or without a root, viewing one gives a dotted tab with a +, keeping drops the count, Remove takes it back', async (page, frame) => {
     const go = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(4200); };
     const read = () => page.evaluate(() => { const w = document.querySelector('.lk-relwrap'); const fx = w?.querySelector('.lk-fx[data-fx] .lk-n'); return { has: !!w?.querySelector('.lk-fx'), n: fx ? Number(fx.textContent) : 0, dot: !!w?.querySelector('.lk-ddot'), plus: !!w?.querySelector('.lk-dkeep'), tabs: [...(w?.querySelectorAll('.lk-dtab') || [])].map(t => t.innerText.replace(/\s+/g, ' ')) }; });
