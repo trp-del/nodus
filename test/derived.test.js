@@ -40,3 +40,21 @@ test('shared value names the property and isolates its exact display text',()=>{
     assert.equal(shared.propertySuffix,name);
   }
 });
+
+test('group by the intermediate node, keeping flat results and all their source links intact',()=>{
+  const first={uuid:'a',words:'Shared name'}, second={uuid:'b',words:'Shared name'};
+  const rows=[{uuid:'1',under:[first,first,second]},{uuid:'2',under:[second]}];
+  const groups=T.byIntermediate(rows,'r');
+  assert.deepEqual(groups.map(g=>[g.source,g.rows.map(r=>r.uuid)]),[['b',['1','2']],['a',['1']]]);
+  assert(groups.every(g=>g.rows.every(r=>!r.under.length)));
+  assert.equal(rows[0].under.length,3);
+  assert.notEqual(groups[0].key,T.byIntermediate(rows,'other')[0].key);
+  assert.deepEqual(T.byIntermediate(rows.slice(1),'r').map(g=>g.source),['b']);
+  assert.deepEqual(T.byIntermediate([],'r'),[]);
+});
+
+test('an unavailable intermediary does not hide the result',()=>{
+  const [group]=T.byIntermediate([{uuid:'one',under:[]}],'r');
+  assert.equal(group.source,null);
+  assert.equal(group.rows[0].uuid,'one');
+});

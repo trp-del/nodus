@@ -83,7 +83,26 @@ function routes({ first, outward, members, incoming, outgoing, titles, ranges, t
   return candidates({ holders, members, tagsOf, happen, ranges: constraints, titles: labels, skip,
     few: Infinity, limit: Infinity }).map(c => ({ ...c, ...roles.get(c.ident) }));
 }
-const api = { routes, candidates, restrict, settle, rowsFor, clean, kept, keep, drop };
+// Only regroup rows surviving the current filters. One destination may
+// belong to several intermediates. Never merge names that look alike.
+function byIntermediate(rows, route) {
+  const groups = new Map();
+  for (const row of rows) {
+    const seen = new Set();
+    const sources = (row.under || []).filter(s => s.uuid);
+    if (!sources.length) sources.push({ uuid: null, words: "Source unavailable" });
+    for (const step of sources) {
+      if (seen.has(step.uuid)) continue;
+      seen.add(step.uuid);
+      if (!groups.has(step.uuid)) groups.set(step.uuid, {
+        key: JSON.stringify([route, step.uuid]), derived: true, source: step.uuid, name: step.words, rows: []
+      });
+      groups.get(step.uuid).rows.push({ ...row, under: [], tagShown: !!row.tag });
+    }
+  }
+  return [...groups.values()].sort((a,b) => b.rows.length - a.rows.length || a.name.localeCompare(b.name));
+}
+const api = { byIntermediate, routes, candidates, restrict, settle, rowsFor, clean, kept, keep, drop };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else (root.PluginDoor ||= {}).through = api;
 })(typeof window !== 'undefined' ? window : globalThis);
