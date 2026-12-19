@@ -195,12 +195,12 @@ Open **ƒ** in Relations. No setup is needed. **Happenings root tag** is optiona
 routes with matching results higher in the menu. An unknown tag works like a blank setting.
 
 - **Via** followed by a property name starts from values on the current node. For example, choose
-  **Same Director** to see who else names that director, or **Employer via Director** to follow
+  **Shared value of Director** to see who else names that director, or **Employer** to follow
   the director’s own Employer property.
-- A regular list starts with nodes that link here. From a list of meetings, **Together in Attendees**
+- A regular list starts with nodes that link here. From a list of meetings, **Listed together**
   finds other attendees. A decision that links to a meeting via **Agreed At** is another available route.
 - Each route uses at most the first 300 intermediates in its list. The starting node and direct property
-  neighbours are excluded. A result reached several ways in a tab appears once, with the nodes it came through.
+  neighbours are excluded. A tab counts each distinct result once.
   A route describes links in the graph and does not assert a new fact.
 
 On a list of nodes (Employer of: the people who work at City of Hope), other nodes may contain one of those
@@ -213,8 +213,10 @@ reads, left to right: `All 3 · Doctor 2 · Clinician 1 ⟶ ƒ 11 ▸ · Ordered
 - A relation looked at stands at the row's end with a **dot** (new) and a **+**; the + keeps it as a tab, and the ƒ's count
   drops by one. A kept tab has no marks; right-click it for **Remove**. Kept tabs are for the list's property, so they stand on
   every page that list stands on.
-- A derived tab swaps the list's rows for the nodes that contain its nodes, each saying under it the node it came through
-  ("Ordered by Pashtoon Kasi, Lynda Tran and 2 more"; a press goes there).
+- Derived tabs open in **Grouped view**. Each heading names the node that connects the results to the current page.
+  Click its chevron to fold the group, or the name to open that node. A result can appear under several headings.
+- Choose **⋯ → Flat view** to see each result once with its connections underneath. **Grouped view** restores the
+  headings. This choice applies to that derived tab while the page stays open. Ordinary lists keep their own grouping.
 - The searchable menu includes routes with a single result even on crowded lists. Only opening
   a route reads the full descriptions of its results.
 
@@ -2754,3 +2756,19 @@ The owner, 19 December 2026, asked why a run downloaded the model again, then: "
 
 - **The Nemotron test keeps the model on your Mac after a run**, so the next run does not download its 5 GB again. Its last notice says the model is still on the Mac and names **Tags: Delete the Nemotron model from this Mac**, which deletes it whenever you like.
 - Checks: the real-Logseq check of a full run now checks that the model is kept and the delete command named.
+
+### Changed in 0.107.3
+
+- **Derived tabs** show the connecting property once in the heading. Property names use the property typeface. Shared value and Listed together use regular text.
+
+### Changed in 0.107.4
+
+- **Shared value and Listed together** sit after the property tabs, separated by a fine line when both are present.
+
+### Changed in 0.107.5
+
+- Shared value tabs now name the property, as in Shared value of Contributors. Only the property name uses the property font.
+
+### Added in 0.108.0
+
+- Derived relations open grouped by the connecting node. Click a heading to visit it or its chevron to collapse it. Choose **Flat view** from ⋯ for a single row per result.

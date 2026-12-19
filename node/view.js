@@ -29,9 +29,10 @@ const VIEWED = new Set(['property', 'mentions', 'due', 'through']);
 function state(uuid) {
   const last = Number(seen.get(uuid, 0)) || 0;
   seen.set(uuid, Date.now());
-  return { uuid, own: 0, since: last, kinds: new Map(), find: { words: '', upTo: 0 }, picking: new Set(), picked: new Map(), all: new Set(), spans: new Map(), lanes: new Map(), lit: new Map(), derived: new Map() };   // derived: the derived relation being looked at in each list (node/followed.js)
+  return { uuid, own: 0, since: last, kinds: new Map(), find: { words: '', upTo: 0 }, picking: new Set(), picked: new Map(), all: new Set(), spans: new Map(), lanes: new Map(), lit: new Map(), derived: new Map(), flatRoutes: new Set() };   // derived: the derived relation being looked at in each list (node/followed.js)
 }
 const order = uuid => orders.get()[uuid] || [];
+const routeKey = (key, open) => JSON.stringify([key, open]);
 function shape(state, list, names, today) {
   const view = state.view;
   if (!view || !VIEWED.has(list.kind)) return null;
@@ -44,6 +45,11 @@ function shape(state, list, names, today) {
   const own = run(list, view.kinds.get(list.key) || '');
   let made = own.made, time = own.time;
   if (dv?.rows) { const shown = run({ ...list, rows: dv.rows }, ''); time = shown.time; made = { ...made, rows: shown.made.rows, groups: shown.made.groups, since: shown.made.since, dots: shown.made.dots, from: shown.made.from, to: shown.made.to }; }
+  if (dv?.rows) {
+    const flat = view.flatRoutes.has(routeKey(list.key, dv.open));
+    made.groups = flat ? null : G.through.byIntermediate(made.rows, dv.open);
+    for (const group of made.groups || []) group.name = W.plain(W.firstLine(group.name).line, names) || 'Untitled';
+  }
   made.derived = dv;
   if (time.span || time.lane) made.said.push(`showing ${[time.lane ? `${viewOf(list.key).timeline} ${time.lanes.names[time.lane.at]}` : '', time.span ? `${D.short(time.span[0], today)} to ${D.short(time.span[1], today)}` : ''].filter(Boolean).join(', ')}`);
   made.finding ||= !!(time.span || time.lane);
@@ -56,7 +62,8 @@ function shape(state, list, names, today) {
 const icon = (name, size = 14) => G.touch.icon(name, size);
 // The second line of a list's head: its kinds, what is new, the + and the ⋯, what is set, the days.
 function head(state, list, made, plus, today) {
-  if (list.kind === 'through') return `<span class="lk-tabs">${G.followed.tabs(made.derived).slice(1).join('')}</span>`;
+  const dots = `<button type="button" class="lk-dots" title="View and more" aria-label="View and more">${icon('dots', 16)}</button>`;
+  if (list.kind === 'through') return `<span class="lk-tabs">${G.followed.tabs(made.derived).slice(1).join('')}${made.derived.open ? dots : ''}</span>`;
   const tab = (kind, word, n, on, extra = '') => `<button type="button" class="lk-tab${on ? ' on' : ''}${extra}" data-kind="${G.esc(kind)}" aria-pressed="${on}">${G.esc(word)}${n == null ? '' : ` <span class="lk-n">${n}</span>`}</button>`;
   const kinds = [];   // the head's words, one piece each, in order
   if (made.tabs.length) {
@@ -66,7 +73,7 @@ function head(state, list, made, plus, today) {
   } else kinds.push(tab(made.one || '', made.one || 'All', made.count, !!made.one && made.kind === made.one));   // one kind: the same tab every head has, its name and count (the owner's marked page, 26 Nov: "Recommended, then Recommendations")
   kinds.push(...(made.shared || []).map(title => `<span class="lk-tag">${G.esc(title)}</span>`));   // a tag every row holds, said once here (after the kinds, as a head says a tag after its name)
   if (made.fresh) kinds.push(tab('@new', `${made.fresh} new`, null, made.kind === '@new', ' lk-newtab'));
-  const dots = `<button type="button" class="lk-dots" title="View and more" aria-label="View and more">${icon('dots', 16)}</button>`;
+
   const said = made.said.length ? `<button type="button" class="lk-set" title="View">${G.esc(made.said.join(' · '))}</button>` : '';
   if (state.view.find.upTo && made.total !== made.count) kinds.push(`<span class="lk-today">${made.total} today</span>`);   // what the list holds today, beside what it held on the day typed; words alone turn nothing back, so it is not said for them (F257)
   // The + and the ⋯ are held to the head's last word, so they never stand on a line of their own: where they do not fit after
@@ -82,9 +89,9 @@ function items(state, list, made, few) {
   if (made.groups) {
     for (const group of made.groups) {
       const shut = G.node.folded.has(`${list.key}/${group.key}`);
-      const draft = G.adding.item(state, list, group), gkey = `${list.key}/${group.key}/all`, whole = made.picking || state.view.all.has(gkey) || group.rows.length <= GROUP_FEW;
+      const draft = group.derived ? null : G.adding.item(state, list, group), gkey = `${list.key}/${group.key}/all`, whole = made.picking || state.view.all.has(gkey) || group.rows.length <= GROUP_FEW;
       // + on a group: a node here, with the group's tag, or its value under the property the list is grouped by (not for a month, nor for those with none).
-      out.push({ type: 'group', key: `g:${group.key}`, group: { ...group, by, byTag: by === 'Tag' }, shut: shut && !draft, plus: list.kind === 'property' && by !== 'Month' && (by === 'Tag' || !!group.key) });
+      out.push({ type: 'group', key: `g:${group.key}`, group: { ...group, by, byTag: by === 'Tag' }, shut: shut && !draft, plus: !group.derived && list.kind === 'property' && by !== 'Month' && (by === 'Tag' || !!group.key) });
       if (draft) out.push({ type: 'draft', key: 'draft' });
       if (!shut || draft) { for (const one of whole ? group.rows : group.rows.slice(0, GROUP_FEW)) out.push(row(one, `g:${group.key}`));
         if (group.rows.length > GROUP_FEW && !made.picking) out.push({ type: 'more', key: `m:${group.key}`, gkey, n: group.rows.length - GROUP_FEW, fewer: whole }); }
@@ -100,6 +107,18 @@ function items(state, list, made, few) {
 // A group's line or the since line, drawn into its element.
 function paint(el, item, today) {
   if (item.type === 'more') { const words = item.fewer ? 'Show fewer' : `Show ${item.n} more`; el.className = 'lk-more lk-more-link lk-more-group'; el.type = 'button'; el.dataset.gkey = item.gkey; el.dataset.fewer = item.fewer ? '1' : ''; if (el.textContent !== words) el.textContent = words; return; }
+  if (item.group?.derived) {
+    const group = item.group;
+    el.className = 'lk-group-head lk-source-group';
+    el.dataset.group = group.key;
+    el.lkGroup = group;
+    const title = group.source
+      ? `<button type="button" class="lk-source-name" data-source="${G.esc(group.source)}">${G.esc(group.name)}</button>`
+      : `<span class="lk-group-name">${G.esc(group.name)}</span>`;
+    const html = `<button type="button" class="lk-fold" aria-expanded="${!item.shut}" aria-label="Toggle ${G.esc(group.name)}">${G.node.CHEV}</button>${title}<span class="lk-n">${group.rows.length}</span>`;
+    if (el.lkHtml !== html) { el.innerHTML = html; el.lkHtml = html; }
+    return;
+  }
   const html = item.type === 'group'
     ? `<span class="lk-fold">${G.node.CHEV}</span><span class="${item.group.tag ? 'lk-tag' : 'lk-group-name'}">${G.esc(item.group.name)}</span><span class="lk-n">${item.group.rows.length}</span>${item.plus ? `<button type="button" class="lk-plus" title="Add a node here" aria-label="Add a node here">${icon('plus', 12)}</button>` : ''}`
     : `<span>since ${G.esc(D.short(item.day, today))}</span><span class="lk-n">${item.n}</span>`;
@@ -112,6 +131,17 @@ const dayPlaces = (start, take) => [{ group: 'Date position' }, ...[[true, 'Begi
 // View: what a list goes by, as an ordinary menu: a line per setting, its choices in a menu beside it, the one in force ticked.
 function viewItems(state, box, at) {
   const list = box.lkList, key = list.key, now = viewOf(key), offers = V.offers(list.rows), view = state.view;
+  const active = G.followed.view(state, list)?.open;
+  const layout = routeKey(key, active);
+  const modes = active ? [
+    ...['Grouped view', 'Flat view'].map((word, i) => ({
+      word, on: view.flatRoutes.has(layout) === !!i, take: () => {
+        if (i) view.flatRoutes.add(layout); else view.flatRoutes.delete(layout);
+        state.redraw();
+      }
+    })), { gap: true }
+  ] : [];
+  if (list.kind === 'through' && active) return modes.slice(0, -1);
   const set = change => { setView(key, change); state.redraw(); };
   const choose = (title, name, choices) => choices.map(([value, word, face]) => ({ word, face, on: (now[name] || '') === value, take: () => set({ [name]: value }) }));
   const sortWord = { '': 'Day', changed: 'Last changed', name: 'Name', tag: 'Tag' };
@@ -124,7 +154,8 @@ function viewItems(state, box, at) {
     ...(now.timeline ? [{ gap: true }, { word: 'Taller', on: !!now.tall, take: () => set({ tall: now.tall ? '' : '1' }) }] : [])] };
   // The order and the words the plugin had before the rebuild: Group by, Sort by, Timeline, Date; then Pick nodes; then moving the list.
   return [
-    { word: 'Group by', sub: choose('Group by', 'group', [['', 'None'], ...offers.groups.map(name => [name, name, name === 'Tag' || name === 'Month' ? '' : 'prop'])]) },
+    ...modes,
+    ...(!active ? [{ word: 'Group by', sub: choose('Group by', 'group', [['', 'None'], ...offers.groups.map(name => [name, name, name === 'Tag' || name === 'Month' ? '' : 'prop'])]) }] : []),
     { word: 'Sort by', sub: choose('Sort by', 'sort', [['', 'Day'], ...offers.sorts.map(name => [name, sortWord[name]])]) },
     timeline,
     { word: 'Date', sub: [...choose('Date', 'date', [['', 'Date or journal'], ...offers.dates.map(name => [name, name === 'Journal' ? 'The day it is written on' : name, name === 'Journal' ? '' : 'prop']), ['none', 'No date']]),
@@ -171,6 +202,8 @@ function act(state, event) {
   }
   const dots = target.closest('.lk-dots, .lk-set');
   if (dots) { event.preventDefault(); menu(state, box, dots); return true; }
+  const source = target.closest('.lk-source-name');
+  if (source) { event.preventDefault(); G.touch.open(source.dataset.source, event.shiftKey); return true; }
   const group = target.closest('.lk-group-head');
   if (group) { event.preventDefault(); G.node.moved(state.el, () => { G.node.folded.flip(`${key}/${group.dataset.group}`); state.redraw(); }); return true; }
   return false;
@@ -232,7 +265,8 @@ G.listview.CSS = `
 .lk-ff { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.1em; }
 .lk-fx .lk-n { color: var(--lk-quiet); font-variant-numeric: tabular-nums; }
 .lk-car { font-size: .6em; margin-left: .2em; }
-.lk-tab.lk-dtab { font-family: var(--lk-prop-face); }   /* the size of the other tabs */
+.lk-comparison { display: inline-flex; align-items: baseline; padding-inline-start: 14px; border-inline-start: 1px solid var(--lk-hair); }
+.lk-dtab .lk-field { font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); }
 .lk-dtab[data-none] { opacity: .45; }
 .lk-dnew { display: inline-flex; align-items: baseline; gap: 6px; }
 .lk-ddot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 7px; vertical-align: .15em; }
@@ -253,7 +287,7 @@ G.listview.CSS = `
 .lk-head-do { flex: none; align-self: baseline; display: inline-flex; align-items: center; gap: 12px; height: 24px; margin-left: 8px; }   /* the + and the ⋯ follow the last word, on whichever line it stands */
 .lk-tab { appearance: none; position: relative; border: 0; background: none; padding: 0; margin: 0; font: inherit; line-height: 1; color: var(--lk-quiet); cursor: pointer; white-space: nowrap; }
 .lk-tab:hover, .lk-tab:focus-visible { color: var(--lk-text); outline: none; }
-.lk-tab:not([data-kind=""]):not(.lk-tabmore):not(.lk-newtab):not([data-kind="@none"]) { font-family: var(--lk-tag-face); }   /* a kind is a tag: in the tag's face */
+.lk-tab:not(.lk-dtab):not([data-kind=""]):not(.lk-tabmore):not(.lk-newtab):not([data-kind="@none"]) { font-family: var(--lk-tag-face); }   /* a kind is a tag: in the tag's face */
 .lk-tab.on { color: var(--lk-text); }
 .lk-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--lk-mark-gap)); height: 1px; background: currentColor; }   /* the chosen kind underlined across its word and count, a line under them, as before the rebuild (the owner's choice, 26 November 2026) */
 .lk-tab .lk-n { margin-left: .25em; color: var(--lk-quiet); font-variant-numeric: tabular-nums; }
@@ -279,6 +313,10 @@ G.listview.CSS = `
 .lk-set { font-size: var(--lk-small); }
 .lk-set:hover, .lk-set:focus-visible { color: var(--lk-text); outline: none; }
 .lk-group-head, .lk-since { display: flex; align-items: center; gap: var(--lk-mark-gap); min-height: var(--lk-line-h); margin: 6px 0 0 calc(var(--lk-daycol, 0px)); color: var(--lk-quiet); font-size: var(--lk-line-size); cursor: default; border-radius: var(--lk-corner); }
+.lk-source-group button { border: 0; background: none; padding: 0; cursor: pointer; color: inherit; font: inherit; }
+.lk-source-group .lk-source-name { font-weight: 550; color: var(--lk-text); text-align: left; }
+.lk-source-name:hover { text-decoration: underline; }
+.lk-group-head.lk-source-group .lk-fold[aria-expanded="false"] svg { transform: none; }
 .lk-group-head:first-child { margin-top: 0; }
 .lk-group-head:focus-visible { outline: none; background: var(--lk-wash); }
 .lk-group-head .lk-fold { opacity: 1; margin-top: 0; }
