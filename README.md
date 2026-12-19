@@ -2772,3 +2772,11 @@ The owner, 19 December 2026, asked why a run downloaded the model again, then: "
 ### Added in 0.108.0
 
 - Derived relations open grouped by the connecting node. Click a heading to visit it or its chevron to collapse it. Choose **Flat view** from ⋯ for a single row per result.
+
+### Added in 0.109.0
+
+The owner, 19 December 2026, after the fast Nemotron test's counts (fast, but wrong about as often as right): "can you just let me use it for myself".
+
+- **Suggest tags with Nemotron**, a new switch under Auto-fill in Preferences, off unless you turn it on. On, Nemotron tells a bullet's tag in place of the learned way: it reads all your tags of two tagged bullets or more, each with three of its newest bullets, once, and again when your tagged bullets change. It may say none fits, and then nothing is offered. It answers in about a quarter of a second, and its tag shows where Auto-fill's tag always does, for you to press; it is never put on by itself. "Suggest a tag" has to be on too.
+- The first time it downloads Nemotron (about 5 GB), with the progress in a message, and keeps it. **Tags: Delete the Nemotron model from this Mac** deletes it and switches this off. Where it cannot run (no graphics chip that does half-size numbers, or the download fails), it says so once.
+- Checks: a real-Logseq check with a stand-in for the model: offered as named, nothing for None, the learned way back once switched off, and switched off by deleting the model.
