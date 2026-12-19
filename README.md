@@ -195,7 +195,7 @@ Open **ƒ** in Relations. No setup is needed. **Happenings root tag** is optiona
 routes with matching results higher in the menu. An unknown tag works like a blank setting.
 
 - **Via** followed by a property name starts from values on the current node. For example, choose
-  **Shared value** to see who else names that director, or **Employer** to follow
+  **Shared value of Director** to see who else names that director, or **Employer** to follow
   the director’s own Employer property.
 - A regular list starts with nodes that link here. From a list of meetings, **Listed together**
   finds other attendees. A decision that links to a meeting via **Agreed At** is another available route.
@@ -2762,3 +2762,7 @@ The owner, 19 December 2026, asked why a run downloaded the model again, then: "
 ### Changed in 0.107.4
 
 - **Shared value and Listed together** sit after the property tabs, separated by a fine line when both are present.
+
+### Changed in 0.107.5
+
+- Shared value tabs now name the property, as in Shared value of Contributors. Only the property name uses the property font.
