@@ -668,3 +668,8 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   for the owner's counts: the speed on their chip, and how right it is when 80, 90 or 95 in 100 sure.
 - **0.107.2** (19 December 2026, "yes keep the model"): a full run no longer removes the model; its last notice names the
   delete command. Take this out with the rest of the test.
+- **The owner's counts of 0.106.0/0.107.1** (19 December 2026, 131 bullets under 14 tags, 10 of them under tags of 2 to 4):
+  fast now (0.23 s a bullet, 0.40 s the longest; tags read in 3.1 s; whole run 151 s), but Nemotron right 62, wrong 53, nothing
+  16 (today's way 61, 10, 60). Its sureness does not tell right from wrong: at 95 in 100 sure, right 53 and wrong 36. On tags of
+  2 to 4 bullets, 8 of 10 right. On tags of 5 or more it did worse than the run before (54 right, 52 wrong of 121, against 70
+  and 34): the four small tags added to its choices may draw answers away. Not good enough to offer tags.
