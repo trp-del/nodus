@@ -37,7 +37,7 @@ async function add(made, node, selection, hidden, schemaRead) {
     }
     for (const [ident,ids] of groups) lists.push({
       kind: 'through', key: 'through:' + ident, name: 'Via ' + (titles.get(ident) || ident),
-      prop: { ident }, rows: [], ids
+      prop: { ident, title: titles.get(ident) || ident }, rows: [], ids
     });
     const ids = list => (list.ids || list.rows.map(r => r.id)).slice(0,CAP);
     const mids = [...new Set(lists.flatMap(ids))];
@@ -62,7 +62,9 @@ async function add(made, node, selection, hidden, schemaRead) {
   } catch (error) { console.error('Logseq Plugin: derived relations could not be read', error); }
   return made;
 }
-const back = one => one.literal ? one.title : G.reads.back(one.title, G.listview.named());
+const label = one => one.literal ? one.title : G.reads.back(one.title, G.listview.named());
+const back = one => label(one) + (one.direction || '');
+const tabLabel = one => `<span class="${one.descriptive ? 'lk-description' : 'lk-field'}">${G.esc(label(one))}</span>${one.direction || ''}`;
 /* What the tab row shows for a list now. The kind tab in force narrows the nodes the relations are asked of; the kept ones lead;
    the one being looked at (state.view.derived) is a kept tab or, if not kept, the new one. */
 function view(state, list) {
@@ -81,20 +83,25 @@ function view(state, list) {
   if (at) {
     const links = T.rowsFor(at).map(one => {
       const row = d.nodes.get(one.id);
-      return row && { prop: { ident: `derived:${at.ident}`, title: at.title }, node: { ...row, under: one.under.map(u => ({ label: at.via || at.title, uuid: d.members.get(u.member)?.uuid, words: d.members.get(u.member)?.words || '' })).filter(u => u.uuid) } };
+      return row && { prop: { ident: `derived:${at.ident}`, title: at.title }, node: { ...row, under: one.under.map(u => ({ label: at.via || at.title, onSource: at.forward, uuid: d.members.get(u.member)?.uuid, words: d.members.get(u.member)?.words || '' })).filter(u => u.uuid) } };
     }).filter(Boolean);
     const [shaped] = G.lists.lists({ links, own: state.view.own || 0 });
     rows = (shaped?.rows || []).map(row => ({ ...row, held: {}, where: [] }));
   }
   if (!keptTabs.length && !loose.length) return null;
+  // Only qualify a field when both directions would have the same visible label.
+  const counts = new Map();
+  const choices = [...keptTabs, ...loose];
+  for (const c of choices) counts.set(label(c), (counts.get(label(c)) || 0) + 1);
+  for (const c of choices) if (!c.descriptive && counts.get(label(c)) > 1) c.direction = c.forward ? ' →' : ' ←';
   return { key, loose, kept: keptTabs, fresh, open, rows };
 }
 const arrow = '<svg viewBox="0 0 28 12" width="22" height="10" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 6h24M21 2l4 4-4 4"/></svg>';
 function tabs(dv) {
   const out = [`<span class="lk-darrow" aria-hidden="true">${arrow}</span>`];
   out.push(dv.loose.length ? `<button type="button" class="lk-fx" data-fx="1" title="Derived relations to look at" aria-label="${dv.loose.length} derived relations to look at"><span class="lk-ff">ƒ</span><span class="lk-n">${dv.loose.length}</span><span class="lk-car">▸</span></button>` : '<span class="lk-fx lk-fx-none" aria-hidden="true"><span class="lk-ff">ƒ</span></span>');
-  for (const one of dv.kept) out.push(`<button type="button" class="lk-tab lk-dtab${dv.open === one.ident ? ' on' : ''}" data-derived="${G.esc(one.ident)}" aria-pressed="${dv.open === one.ident}"${one.n ? '' : ' data-none="1"'}>${G.esc(back(one))} <span class="lk-n">${one.n}</span></button>`);
-  if (dv.fresh) out.push(`<span class="lk-dnew"><button type="button" class="lk-tab lk-dtab on" data-derived="${G.esc(dv.fresh.ident)}" aria-pressed="true"><span class="lk-ddot" title="Not kept yet"></span>${G.esc(back(dv.fresh))} <span class="lk-n">${dv.fresh.n}</span></button><button type="button" class="lk-dkeep" data-dkeep="${G.esc(dv.fresh.ident)}" title="Keep ${G.esc(back(dv.fresh))} as a tab" aria-label="Keep ${G.esc(back(dv.fresh))} as a tab">${icon('plus', 12)}</button></span>`);
+  for (const one of dv.kept) out.push(`<button type="button" class="lk-tab lk-dtab${dv.open === one.ident ? ' on' : ''}" data-derived="${G.esc(one.ident)}" aria-pressed="${dv.open === one.ident}"${one.n ? '' : ' data-none="1"'}>${tabLabel(one)} <span class="lk-n">${one.n}</span></button>`);
+  if (dv.fresh) out.push(`<span class="lk-dnew"><button type="button" class="lk-tab lk-dtab on" data-derived="${G.esc(dv.fresh.ident)}" aria-pressed="true"><span class="lk-ddot" title="Not kept yet"></span>${tabLabel(dv.fresh)} <span class="lk-n">${dv.fresh.n}</span></button><button type="button" class="lk-dkeep" data-dkeep="${G.esc(dv.fresh.ident)}" title="Keep ${G.esc(back(dv.fresh))} as a tab" aria-label="Keep ${G.esc(back(dv.fresh))} as a tab">${icon('plus', 12)}</button></span>`);
   return out;
 }
 function act(state, event, box) {
@@ -115,7 +122,7 @@ function act(state, event, box) {
   event.preventDefault();
   if (keep) { kept.set(T.keep(kept.get(), key, keep.dataset.dkeep)); state.redraw(); return true; }
   if (fx) {
-    G.menu(fx, [{ group: 'Look at a derived relation' }, ...dv.loose.map(one => ({ word: back(one), face: 'prop', value: String(one.n), on: dv.open === one.ident, take: () => { state.view.derived.set(key, one.ident); state.again(); } }))], { find: 'Find a relation' });
+    G.menu(fx, [{ group: 'Look at a derived relation' }, ...dv.loose.map(one => ({ word: back(one), face: one.descriptive ? '' : 'prop', value: String(one.n), on: dv.open === one.ident, take: () => { state.view.derived.set(key, one.ident); state.again(); } }))], { find: 'Find a relation' });
     return true;
   }
   const ident = tab.dataset.derived;

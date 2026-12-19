@@ -232,7 +232,7 @@ G.listview.CSS = `
 .lk-ff { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 1.1em; }
 .lk-fx .lk-n { color: var(--lk-quiet); font-variant-numeric: tabular-nums; }
 .lk-car { font-size: .6em; margin-left: .2em; }
-.lk-tab.lk-dtab { font-family: var(--lk-prop-face); }   /* the size of the other tabs */
+.lk-dtab .lk-field { font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); }
 .lk-dtab[data-none] { opacity: .45; }
 .lk-dnew { display: inline-flex; align-items: baseline; gap: 6px; }
 .lk-ddot { display: inline-block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; margin-right: 7px; vertical-align: .15em; }
@@ -253,7 +253,7 @@ G.listview.CSS = `
 .lk-head-do { flex: none; align-self: baseline; display: inline-flex; align-items: center; gap: 12px; height: 24px; margin-left: 8px; }   /* the + and the ⋯ follow the last word, on whichever line it stands */
 .lk-tab { appearance: none; position: relative; border: 0; background: none; padding: 0; margin: 0; font: inherit; line-height: 1; color: var(--lk-quiet); cursor: pointer; white-space: nowrap; }
 .lk-tab:hover, .lk-tab:focus-visible { color: var(--lk-text); outline: none; }
-.lk-tab:not([data-kind=""]):not(.lk-tabmore):not(.lk-newtab):not([data-kind="@none"]) { font-family: var(--lk-tag-face); }   /* a kind is a tag: in the tag's face */
+.lk-tab:not(.lk-dtab):not([data-kind=""]):not(.lk-tabmore):not(.lk-newtab):not([data-kind="@none"]) { font-family: var(--lk-tag-face); }   /* a kind is a tag: in the tag's face */
 .lk-tab.on { color: var(--lk-text); }
 .lk-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--lk-mark-gap)); height: 1px; background: currentColor; }   /* the chosen kind underlined across its word and count, a line under them, as before the rebuild (the owner's choice, 26 November 2026) */
 .lk-tab .lk-n { margin-left: .25em; color: var(--lk-quiet); font-variant-numeric: tabular-nums; }

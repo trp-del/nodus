@@ -195,9 +195,9 @@ Open **ƒ** in Relations. No setup is needed. **Happenings root tag** is optiona
 routes with matching results higher in the menu. An unknown tag works like a blank setting.
 
 - **Via** followed by a property name starts from values on the current node. For example, choose
-  **Same Director** to see who else names that director, or **Employer via Director** to follow
+  **Shared value** to see who else names that director, or **Employer** to follow
   the director’s own Employer property.
-- A regular list starts with nodes that link here. From a list of meetings, **Together in Attendees**
+- A regular list starts with nodes that link here. From a list of meetings, **Listed together**
   finds other attendees. A decision that links to a meeting via **Agreed At** is another available route.
 - Each route uses at most the first 300 intermediates in its list. The starting node and direct property
   neighbours are excluded. A result reached several ways in a tab appears once, with the nodes it came through.
@@ -2754,3 +2754,7 @@ The owner, 19 December 2026, asked why a run downloaded the model again, then: "
 
 - **The Nemotron test keeps the model on your Mac after a run**, so the next run does not download its 5 GB again. Its last notice says the model is still on the Mac and names **Tags: Delete the Nemotron model from this Mac**, which deletes it whenever you like.
 - Checks: the real-Logseq check of a full run now checks that the model is kept and the delete command named.
+
+### Changed in 0.107.3
+
+- **Derived tabs** show the connecting property once in the heading. Property names use the property typeface. Shared value and Listed together use regular text.

@@ -13,7 +13,11 @@ test('without a root, both second directions work for both starting directions',
     assert.equal(all.length,4);
     assert.deepEqual(all.map(c=>c.pairs[0][0]).sort(),[4,5,6,7]);
     assert.equal(new Set(all.map(c=>c.ident)).size,4);
-    const shared=all.find(c=>c.title===(outward?'Same Group':'Together in Group'));
+    const shared=all.find(c=>c.title===(outward?'Shared value':'Listed together'));
+    assert.equal(shared.descriptive,true);
+    assert.equal(shared.via,'Group');
+    assert.equal(shared.forward,!outward);
+    assert.equal(all.find(c=>c.pairs[0][0]===7).title,'Place');
     assert.deepEqual(shared.pairs,outward?[[4,2],[4,3]]:[[6,2]]);
     assert.deepEqual(T.rowsFor(all.find(c=>c.pairs[0][0]===4)),[{id:4,under:[{member:2},{member:3}]}]);
     if(!outward)assert.equal(all.find(c=>c.pairs[0][0]===5).ident,'q');
