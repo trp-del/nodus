@@ -40,15 +40,20 @@ const keyValue = key => key[0] === '#' ? Number(key.slice(1)) : key[0] === 'd' ?
 async function decide({ facts }) {
   if (!String(facts.text || '').trim()) return { facts, got: [] };
   const learned = studied.model; study();   // learned again in the background once it is ten minutes old
-  if (!learned) return { facts, got: [] };
+  const byNemotron = G.on('formaliseNemotronValues');
+  if (!byNemotron && (nemo.ready || nemo.failed || nemo.busy) && !nemoWanted()) nemoOff();   // switched off: the model's memory given back
+  if (!learned && !byNemotron) return { facts, got: [] };
   const { notes: [note], names } = await G.read.around(1, facts.uuid);
   if (!note) return { facts, got: [] };
-  const found = A.offers(learned, note, names).filter(one => !facts.held.has(one.prop)), pages = found.filter(one => one.kind === 'node').map(one => keyValue(one.key));
+  // with "Suggest values with Nemotron", what it was asked is its, and the way below keeps the rest (numbers and days)
+  const mine = byNemotron ? await nemoValues(note, facts) : { asked: new Set(), got: [] };
+  const found = (learned ? A.offers(learned, note, names) : []).filter(one => !facts.held.has(one.prop) && !mine.asked.has(one.prop)), pages = found.filter(one => one.kind === 'node').map(one => keyValue(one.key));
   const told = pages.length ? await G.read.describe(pages) : new Map();
   const got = found.map(one => {
     const value = keyValue(one.key), label = one.kind === 'node' ? told.get(value)?.words : one.kind === 'date' ? G.days.short(value) : String(value);
     return label ? { ident: one.prop, value, label, how: one.place, from: FROM[one.place], title: prop(facts, one.prop).title, kind: { node: 'ref', date: 'day', number: 'number' }[one.kind] } : null;
-  }).filter(Boolean);
+  }).filter(Boolean).concat(mine.got);
+  if (mine.got.length) got.sort((a, b) => note.given.indexOf(a.ident) - note.given.indexOf(b.ident));   // in the tag's order
   return { facts, got };
 }
 const valueKey = value => typeof value === 'object' ? JSON.stringify(value) : String(value);
@@ -86,7 +91,7 @@ function teach(now = false) {
 }
 // What to trust for a bullet's empty properties, learned the same way and at the same times. A value the person left (its ×)
 // counts against where it came from.
-const studied = { model: null, at: 0, busy: null, graph: 0 };
+const studied = { model: null, values: null, at: 0, busy: null, graph: 0 };
 const DISMISSED = 'lk.formalise-dismissed';
 function study(now = false) {
   if (studied.busy) return studied.busy;
@@ -95,7 +100,7 @@ function study(now = false) {
     try {
       const no = G.touch.keptParts(DISMISSED, 2000), { notes, names } = await G.read.around(MOST_LESSONS);
       const model = await A.learn(notes, names, { pause: () => new Promise(done => setTimeout(done, 0)), refused: (uuid, ident, key) => !!no.get(`${uuid}|${ident}|${keyValue(key)}`) });
-      if (graph === studied.graph) studied.model = model;
+      if (graph === studied.graph) Object.assign(studied, { model, values: G.tagTrial.valueLessons(notes) });
     } catch (error) { console.error('Logseq Plugin: Auto-fill could not learn from your filled bullets', error?.message); }
     finally { if (graph === studied.graph) studied.at = Date.now(); if (studied.busy === busy) studied.busy = null; }
     return studied.model;
@@ -118,7 +123,7 @@ async function guess(uuid) {
     const [tagIndex, pairs] = await Promise.all([G.read.tags(), G.read.tagPairs()]);
     return pairs.some(([tag, node]) => node === at.id && tagIndex.has(tag)) ? [] : nemoGuess(uuid, text, tagIndex);
   }
-  if (nemo.ready || nemo.failed || nemo.busy) nemoOff();   // switched off: the model's memory given back
+  if ((nemo.ready || nemo.failed || nemo.busy) && !nemoWanted()) nemoOff();   // switched off: the model's memory given back
   const model = taught.model; teach();   // learned again in the background once it is ten minutes old
   if (!model) return [];
   const [tagIndex, pairs] = await Promise.all([G.read.tags(), G.read.tagPairs()]);
@@ -135,8 +140,10 @@ async function guess(uuid) {
    switches this off. Where it cannot run (no graphics chip that does half-size numbers, or the download fails) it says so once
    and offers nothing until switched off and on again. Only offered, never put on unasked, as every tag. */
 const N = G.nemotron, TT = G.tagTrial, NEMO = 'nemotron-tags';
-const nemo = { ready: false, failed: false, busy: null, sign: '', names: [], ids: [], at: 0, graph: 0 };
+const nemo = { ready: false, failed: false, busy: null, sign: '', names: [], ids: [], at: 0, graph: 0, heads: new Map() };   // heads: key -> the part read and kept under it
 const nemoSay = (words, status = 'info', stays = false) => G.say(`Auto-fill: ${words}`, status, stays, NEMO);
+const nemoWanted = () => (G.on('formaliseNemotron') && G.on('formaliseTag')) || (G.on('formaliseNemotronValues') && G.on('formaliseOffer'));
+// The model downloaded (the first time) and loaded; then, where tags are asked of it, the tags read and kept.
 function nemoPrepare() {
   if (nemo.busy) return nemo.busy;
   const graph = nemo.graph;
@@ -146,45 +153,81 @@ function nemoPrepare() {
       if (!nemo.ready) {
         if (!(await N.kept())) {
           fresh = true;
-          nemoSay(`downloading Nemotron for tags, ${(N.bytes() / 1e9).toFixed(1)} GB, once…`, 'info', true);
-          await N.download((got, total) => nemoSay(`downloading Nemotron for tags, ${(total / 1e9).toFixed(1)} GB, once: ${Math.floor(100 * got / total)}%.`, 'info', true));
+          nemoSay(`downloading Nemotron, ${(N.bytes() / 1e9).toFixed(1)} GB, once…`, 'info', true);
+          await N.download((got, total) => nemoSay(`downloading Nemotron, ${(total / 1e9).toFixed(1)} GB, once: ${Math.floor(100 * got / total)}%.`, 'info', true));
         }
         await N.load();
-        nemo.sign = '';
+        Object.assign(nemo, { ready: true, sign: '' }); nemo.heads.clear();
       }
-      const got = await G.read.tagLessons(MOST_LESSONS, nemo.sign);
-      if (got.notes) {
-        const tagIndex = await G.read.tags(), plain = await G.read.plainWords(got.notes.map(n => n.text));
-        const { notes, tags } = TT.prepare(got.notes.map((n, i) => ({ ...n, text: plain[i] })), { most: MOST_LESSONS });
-        const shown = TT.examples(notes, tags), ids = tags.filter(t => tagIndex.get(t)), names = ids.map(t => tagIndex.get(t).title);
-        if (graph !== nemo.graph) return;
-        if (ids.length >= 2) await N.fix(TT.head(names, ids.map(t => shown.get(t))));
-        Object.assign(nemo, { ids: ids.length >= 2 ? ids : [], names, sign: got.sign });
+      if (G.on('formaliseNemotron') && G.on('formaliseTag')) {
+        const got = await G.read.tagLessons(MOST_LESSONS, nemo.sign);
+        if (got.notes) {
+          const tagIndex = await G.read.tags(), plain = await G.read.plainWords(got.notes.map(n => n.text));
+          const { notes, tags } = TT.prepare(got.notes.map((n, i) => ({ ...n, text: plain[i] })), { most: MOST_LESSONS });
+          const shown = TT.examples(notes, tags), ids = tags.filter(t => tagIndex.get(t)), names = ids.map(t => tagIndex.get(t).title);
+          if (graph !== nemo.graph) return;
+          if (ids.length >= 2) { const head = TT.head(names, ids.map(t => shown.get(t))); await N.fix(head, 'tags'); nemo.heads.set('tags', head); }
+          Object.assign(nemo, { ids: ids.length >= 2 ? ids : [], names, sign: got.sign });
+        }
       }
-      Object.assign(nemo, { ready: true, at: Date.now() });
-      if (fresh) nemoSay('Nemotron is ready and suggests tags from now on. It stays on this Mac; “Tags: Delete the Nemotron model from this Mac” deletes it.', 'success', true);
+      nemo.at = Date.now();
+      if (fresh) nemoSay('Nemotron is ready and suggests from now on. It stays on this Mac; “Tags: Delete the Nemotron model from this Mac” deletes it.', 'success', true);
     } catch (error) {
-      console.error('Logseq Plugin: Nemotron could not be made ready for tags', error?.message);
+      console.error('Logseq Plugin: Nemotron could not be made ready', error?.message);
       Object.assign(nemo, { ready: false, failed: true });
-      nemoSay(error?.cannot === 'gpu' ? 'Nemotron cannot suggest tags here: Logseq gives it no graphics chip on this Mac. Switch “Suggest tags with Nemotron” off.'
-        : error?.cannot === 'f16' ? 'Nemotron cannot suggest tags here: this Mac’s graphics chip cannot do the half-size numbers it needs. Switch “Suggest tags with Nemotron” off.'
-        : /checksum/.test(error?.message) ? 'a downloaded file of Nemotron did not match the one published, and was thrown away. Switch “Suggest tags with Nemotron” off and on to download it again.'
-        : 'Nemotron could not be made ready for tags. Check the connection, then switch “Suggest tags with Nemotron” off and on to try again; what came in already is kept.', 'warning', true);
+      const off = 'Switch Nemotron off in Auto-fill';
+      nemoSay(error?.cannot === 'gpu' ? `Nemotron cannot run here: Logseq gives it no graphics chip on this Mac. ${off}.`
+        : error?.cannot === 'f16' ? `Nemotron cannot run here: this Mac’s graphics chip cannot do the half-size numbers it needs. ${off}.`
+        : /checksum/.test(error?.message) ? 'a downloaded file of Nemotron did not match the one published, and was thrown away. Switch Nemotron off and on in Auto-fill to download it again.'
+        : 'Nemotron could not be made ready. Check the connection, then switch Nemotron off and on in Auto-fill to try again; what came in already is kept.', 'warning', true);
     } finally { if (nemo.busy === busy) nemo.busy = null; }
   })();
   nemo.busy = busy;
   return busy;
 }
-function nemoOff() { if ((nemo.ready || nemo.busy) && !N.testing) N.stop(); Object.assign(nemo, { ready: false, failed: false, busy: null, sign: '', names: [], ids: [], at: 0 }); }
+// One question to the part kept under `key`, read (again) where it is not the one kept or the worker let it go.
+async function nemoAsk(key, head, tail, choices) {
+  if (nemo.heads.get(key) !== head) { await N.fix(head, key); nemo.heads.set(key, head); }
+  try { return await N.ask(tail, choices, key); }
+  catch (error) { if (!/not read/.test(error?.message)) throw error; await N.fix(head, key); nemo.heads.set(key, head); return N.ask(tail, choices, key); }
+}
+/* Values by Nemotron (the owner, 19 December 2026, once it suggested their tags: "I want it for properties too"; in 0.111.0).
+   With "Suggest values with Nemotron", a tagged bullet's empty properties that take a page, a choice or words are asked of it:
+   which of the values that property holds on that tag's bullets (the thirty held most often; words only where held twice or
+   more) the bullet says or clearly means, shown up to ten of those bullets with theirs (core/tagtrial.js valueLessons), or None.
+   Numbers and days stay with the way above, which reads them from the words. Learned with what that way learns, every ten
+   minutes; each tag and property read once and kept. */
+async function nemoValues(note, facts) {
+  const out = { asked: new Set(), got: [] };
+  if (N.testing || nemo.failed) return out;
+  if (!nemo.ready || Date.now() - nemo.at > AGAIN) nemoPrepare();
+  const lessons = studied.values;
+  if (!nemo.ready || !lessons) return out;
+  const tagIndex = await G.read.tags();
+  for (const p of note.given) {
+    const lesson = !facts.held.has(p) && lessons.get(`${note.under[p]}|${p}`);
+    if (!lesson) continue;
+    out.asked.add(p);
+    const names = lesson.values.map(v => v.name), title = prop(facts, p).title, head = TT.valueHead(tagIndex.get(lesson.tag)?.title || 'a tag', title, lesson.lines);
+    try {
+      const answer = await nemoAsk(`value ${lesson.tag} ${p}`, head, TT.valueTail(note.words), TT.valueChoices(names)), i = TT.reply(answer.said, names, TT.valueChoices);
+      if (i < 0) continue;
+      const v = lesson.values[i], kind = lesson.kind === 'text' ? 'text' : 'ref';
+      out.got.push({ ident: p, value: kind === 'ref' ? keyValue(v.key) : v.name, label: v.name, how: 'nemotron', from: 'told by Nemotron', title, kind });
+    } catch (error) { if (/not ready|stopped/.test(error?.message)) nemo.ready = false; break; }
+  }
+  return out;
+}
+function nemoOff() { if ((nemo.ready || nemo.busy) && !N.testing) N.stop(); Object.assign(nemo, { ready: false, failed: false, busy: null, sign: '', names: [], ids: [], at: 0 }); nemo.heads.clear(); }
 async function nemoGuess(uuid, text, tagIndex) {
   if (N.testing || nemo.failed) return [];
   if (!nemo.ready || Date.now() - nemo.at > AGAIN) nemoPrepare();
   const { ready, names, ids } = nemo;
   if (!ready || !ids.length) return [];
   try {
-    const answer = await N.ask(TT.tail((await G.read.plainWords([text]))[0]), TT.choices(names)), i = TT.reply(answer.said, names), tag = i >= 0 && tagIndex.get(ids[i]);
+    const answer = await N.ask(TT.tail((await G.read.plainWords([text]))[0]), TT.choices(names), 'tags'), i = TT.reply(answer.said, names), tag = i >= 0 && tagIndex.get(ids[i]);
     return tag ? [{ ident: '#tag', value: String(tag.uuid), label: tag.title, how: 'nemotron', from: 'told by Nemotron', title: 'Tag', kind: 'tag' }] : [];
-  } catch (error) { if (/not ready|stopped/.test(error?.message)) nemo.ready = false; return []; }
+  } catch (error) { if (/not ready|stopped/.test(error?.message)) nemo.ready = false; else if (/not read/.test(error?.message)) Object.assign(nemo, { sign: '', at: 0 }); return []; }
 }
 const NEAR = { parent: 'the note it is under', ancestor: 'a note above it', sibling: 'the notes beside it', page: 'other notes on this page', linked: 'the page it links', 'co-linked': 'other notes about the same page', journal: 'the journal day', 'on page': 'the page it is on' };
 const from = (facts, v) => v.said ? v.said : String(v.how).startsWith('near-') ? `as ${NEAR[v.how.slice(5)] || 'the notes around it'}` : v.how === 'habit' ? `held there ${v.times === 1 ? 'once' : `${v.times} times`} before` : v.how === 'last' ? 'last time' : v.how === 'meaning' ? `by meaning: “${(v.rests || []).join(' ')}”` : v.spelled ? `spelled “${v.spelled}”` : `“${facts.text.slice(v.at, v.end)}”`;
@@ -250,8 +293,9 @@ G.part({
   key: 'formalise', title: 'Auto-fill', about: 'Suggests a tag for a bullet with none, and for a tagged bullet what its empty properties may hold. Each is only offered, for you to press.',
   settings: [
     { key: 'formaliseTagOn', type: 'boolean', default: true, title: 'Suggest a tag', description: 'A bullet with no tag is offered one of your tags after its words, learned from your own tagged bullets, only where it is sure enough to be right 9 times in 10. A tag needs five bullets first. It is only offered, never put on by itself.' },
-    { key: 'formaliseNemotronOn', type: 'boolean', default: false, title: 'Suggest tags with Nemotron', description: 'Nemotron, a language model that runs on this Mac’s graphics chip, tells the tag in place of the way above, and knows tags of two bullets or more. Downloads about 5 GB the first time and keeps it (“Tags: Delete the Nemotron model from this Mac” deletes it). On your notes it was right about half the time. It is only offered, never put on by itself.' },
+    { key: 'formaliseNemotronOn', type: 'boolean', default: false, title: 'Suggest tags with Nemotron', description: 'Replaces the way above, which is then off, with Nemotron, a language model on this Mac’s graphics chip that also knows tags of two bullets or more. Downloads about 5 GB the first time and keeps it (“Tags: Delete the Nemotron model from this Mac” deletes it). On your notes it was right about half the time. It is only offered, never put on by itself.' },
     { key: 'formaliseOfferOn', type: 'boolean', default: true, title: 'Suggest pages, numbers and dates', description: 'A tagged bullet is offered values for its empty properties after its words: what the words say, a page it links, the journal day, or what the bullet beside it or above it holds. Learned from your own filled bullets. A value is only offered, never written by itself. Text properties are left out.' },
+    { key: 'formaliseNemotronValuesOn', type: 'boolean', default: false, title: 'Suggest values with Nemotron', description: 'Replaces the way above for properties that take a page, a choice or words; numbers and dates stay with it. Nemotron tells what such an empty property holds: one of the values that property holds on that tag’s other bullets, or nothing. The same model as for tags, downloaded once and kept. A value is only offered, never written by itself.' },
   ],
   start(base) {
     const written = G.touch.keptParts('lk.formalise-written', 2000), waiting = G.touch.keptParts('lk.formalise-local-pending', 500), left = G.touch.keptParts(DISMISSED, 2000), filled = new Map(), busy = new Set(), taking = new Set(), drawn = new Set();   // drawn: bullets that show suggestions, so they are taken away once none wait
@@ -259,9 +303,9 @@ G.part({
     base.onStop(() => { stopped = true; for (const el of G.host().querySelectorAll('.lk-pending, .lk-filled, .lk-fill-undo')) el.remove(); });
     // The tags learned from the bullets a little after Auto-fill starts, so they are ready by the first bullet; another graph's
     // are let go of when another graph is opened, and that graph's learned anew.
-    const firstLesson = setTimeout(() => { if (stopped) return; if (G.on('formaliseTag')) teach(); if (G.on('formaliseOffer')) study(); if (G.on('formaliseTag') && G.on('formaliseNemotron')) nemoPrepare(); }, 8000);
+    const firstLesson = setTimeout(() => { if (stopped) return; if (G.on('formaliseTag')) teach(); if (G.on('formaliseOffer')) study(); if (nemoWanted()) nemoPrepare(); }, 8000);
     base.onStop(() => { clearTimeout(firstLesson); nemoOff(); });
-    base.onStop(G.touch.graphChanged(() => { Object.assign(taught, { model: null, sign: '', at: 0, busy: null, graph: taught.graph + 1 }); Object.assign(studied, { model: null, at: 0, busy: null, graph: studied.graph + 1 }); Object.assign(nemo, { sign: '', ids: [], names: [], at: 0, graph: nemo.graph + 1 }); setTimeout(() => { if (stopped) return; if (G.on('formaliseTag')) teach(); if (G.on('formaliseOffer')) study(); }, 8000); }));
+    base.onStop(G.touch.graphChanged(() => { Object.assign(taught, { model: null, sign: '', at: 0, busy: null, graph: taught.graph + 1 }); Object.assign(studied, { model: null, values: null, at: 0, busy: null, graph: studied.graph + 1 }); Object.assign(nemo, { sign: '', ids: [], names: [], at: 0, graph: nemo.graph + 1 }); nemo.heads.clear(); setTimeout(() => { if (stopped) return; if (G.on('formaliseTag')) teach(); if (G.on('formaliseOffer')) study(); }, 8000); }));
     base.style('formalise', CSS + G.touch.HELD_PROPERTIES);
     // A tag the rules offered before 0.87.0 and still waiting is let go of (the owner: "I don't like the old ways tag system").
     // With "Suggest a tag" off, a tag already waiting under a bullet is not shown (kept, as long as nothing else of that bullet is

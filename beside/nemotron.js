@@ -99,9 +99,9 @@ async function remove() {
   const gone = await within(N.remove(), limits.remove, 'removal').then(() => true, () => false);
   N.stop();
   // Auto-fill's tags by Nemotron switched off with it, so they do not download it again unasked
-  const wasOn = gone && G.on('formaliseNemotron');
-  if (wasOn) G.touch.keep({ formaliseNemotronOn: false });
-  say(gone ? `the model was deleted from this Mac (about 5 GB freed).${wasOn ? ' “Suggest tags with Nemotron” is switched off.' : ''}` : 'the model could not be deleted. Quit Logseq and open it again, then run this once more.', gone ? 'success' : 'error', true);
+  const wasOn = gone && (G.on('formaliseNemotron') || G.on('formaliseNemotronValues'));
+  if (wasOn) G.touch.keep({ formaliseNemotronOn: false, formaliseNemotronValuesOn: false });
+  say(gone ? `the model was deleted from this Mac (about 5 GB freed).${wasOn ? ' Nemotron is switched off in Auto-fill.' : ''}` : 'the model could not be deleted. Quit Logseq and open it again, then run this once more.', gone ? 'success' : 'error', true);
 }
 async function give(rows, lessons, tags, lines) {
   const counts = T.tally(rows), a = counts.all;

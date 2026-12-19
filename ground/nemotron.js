@@ -15,9 +15,11 @@
      nemotron.download(progress)      (a promise) the files not yet here, downloaded and checked; progress(got, total) in bytes
      nemotron.load()                  (a promise) { ms } once the model is ready on the graphics chip; throws an Error whose
                                       `cannot` says why it cannot run on this Mac ('gpu' or 'f16')
-     nemotron.fix(head)               (a promise) { ms, pieces }: the part of the question that stays the same read once and kept
-     nemotron.ask(tail, choices)      (a promise) { said, sure, ms }: its answer to the kept part and then `tail`, which can only be
-                                      one of `choices`, and how sure it was of it (0 to 1)
+     nemotron.fix(head, key)          (a promise) { ms, pieces }: the part of the question that stays the same read once and kept
+                                      under `key` ('tags' unless given; a dozen kept at most, the one asked longest ago let go)
+     nemotron.ask(tail, choices, key) (a promise) { said, sure, ms }: its answer to the part kept under `key` and then `tail`,
+                                      which can only be one of `choices`, and how sure it was of it (0 to 1); an Error 'not read'
+                                      where nothing is kept under `key` (read it again), 'not ready' where the model is not loaded
      nemotron.stop()                  the worker ended and its memory given back
      nemotron.remove()                (a promise) the downloaded files taken off this Mac
      nemotron.has()                   (a promise) whether any of them is on this Mac, checked or not
@@ -110,7 +112,8 @@ function worker(setup) {
     return { ms: Date.now() - t };
   }
   const MARK = 'ZQXNODUSMARKQZ';
-  let fixed = null;
+  // the parts read and kept, by key ('tags', or a tag and property): the oldest let go past KEEP, a few dozen MB each
+  const parts = new Map(), KEEP = 12;
   const enc = text => Array.from(tok.encode(text, { add_special_tokens: false }), Number);
   const ids = list => new self.T.Tensor('int64', BigInt64Array.from(list.map(BigInt)), [1, list.length]);
   const ones = n => new self.T.Tensor('int64', new BigInt64Array(n).fill(1n), [1, n]);
@@ -123,16 +126,19 @@ function worker(setup) {
     for (const k in out) if (k.startsWith('present')) made[k.replace('present', 'past_key_values')] = out[k]; else if (k !== 'logits' && out[k]?.location === 'gpu-buffer') out[k].dispose();
     return { logits: out.logits.slice(null, -1, null).to('float32').data, cache: new self.T.DynamicCache(made) };
   }
-  async function fix({ head }) {
-    const t = Date.now();
-    if (fixed) { drop(fixed.cache); fixed = null; }
+  async function fix({ head, key = 'tags' }) {
+    const t = Date.now(), was = parts.get(key);
+    if (was) { parts.delete(key); drop(was.cache); }
     const whole = tok.apply_chat_template([{ role: 'user', content: head + MARK }], { tokenize: false, add_generation_prompt: true, enable_thinking: false });
     const [before, after] = whole.split(MARK), list = enc(before), { cache } = await step(list, null, 0);
-    fixed = { cache, len: list.length, after, keep: new Set(Object.values(cache)) };
+    parts.set(key, { cache, len: list.length, after, keep: new Set(Object.values(cache)) });
+    while (parts.size > KEEP) { const [oldest, one] = parts.entries().next().value; parts.delete(oldest); drop(one.cache); }
     return { ms: Date.now() - t, pieces: list.length };
   }
-  async function ask({ tail, choices }) {
-    if (!model || !fixed) throw new Error('not ready');
+  async function ask({ tail, choices, key = 'tags' }) {
+    const fixed = parts.get(key);
+    if (!model || !fixed) throw new Error(model ? 'not read' : 'not ready');
+    parts.delete(key); parts.set(key, fixed);   // the newest asked, the last let go
     const t = Date.now(), ways = choices.map(enc), said = [];
     let waiting = enc(tail + fixed.after), cache = fixed.cache, len = fixed.len, logits = null, sure = 1;
     const score = k => k === 'end' ? Math.max(...eos.map(e => logits[e])) : logits[k];
@@ -188,8 +194,8 @@ G.nemotron = {
   kept: () => send('kept'),
   download: progress => send('download', {}, progress),
   load: () => send('load'),
-  fix: head => send('fix', { head }),
-  ask: (tail, choices) => send('ask', { tail, choices }),
+  fix: (head, key) => send('fix', { head, key }),
+  ask: (tail, choices, key) => send('ask', { tail, choices, key }),
   stop() { if (w) { w.terminate(); w = null; for (const job of waiting.values()) job.no(new Error('stopped')); waiting.clear(); } },
   async remove() { await send('remove'); G.nemotron.stop(); },
   has: () => caches.has(STORE),

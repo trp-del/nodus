@@ -2790,3 +2790,12 @@ The owner, 19 December 2026, after the fast Nemotron test's counts (fast, but wr
 ### Fixed in 0.110.1
 
 - Opening a row keeps its linked parent or relation path under the title. Notes under bullets also appear in list previews and perspective results, with formatting and links intact.
+
+### Added in 0.111.0
+
+The owner, 19 December 2026, once Nemotron suggested their tags: "I want it for properties too".
+
+- **Suggest values with Nemotron**, a new switch under Auto-fill, off unless you turn it on. On, a tagged bullet's empty properties that take a page, a choice or words are asked of Nemotron: which of the values that property already holds on that tag's other bullets the bullet says or clearly means, or none. It is shown up to ten of those bullets with their values, read once for each tag and property and kept. Its value shows where Auto-fill's always do, for you to press; nothing is written by itself. Numbers and dates stay with the usual way, which reads them from the words.
+- The same model as for tags: downloaded once if it is not there, and kept. Deleting it switches both off.
+- The two Nemotron switches now say plainly that they replace the usual way.
+- Checks: a real-Logseq check with a stand-in for the model (the value it names offered, none for None, the usual way back once off); the questions' tests; on this computer's processor the real model named the right payee for three made-up bills and none for a fourth.
