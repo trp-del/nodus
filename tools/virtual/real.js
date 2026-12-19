@@ -772,6 +772,32 @@ const CHECKS = [
         && behind.copies === 1 && behind.saved && /choose a folder/.test(behind.beforeSave) && /counts are saved in \/made\/up\//.test(behind.last)) || JSON.stringify(got);
     } finally { await taught.done(); }
   }],
+  ['"Suggest tags with Nemotron" (the owner, 19 December 2026: "can you just let me use it for myself"): switched on, a bullet with no tag is offered the tag Nemotron names, read from the tags and their examples once, nothing where it says None; switched off, its memory is let go and the learned way is back; deleting the model switches it off', async (page, frame) => {
+    // The model itself cannot run here: a stand-in names the second tag, or None.
+    const stamp = Date.now().toString(36), names = ['Zline ' + stamp, 'Zlinetwo ' + stamp], taught = await teachTags(page, frame, stamp, names, [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
+    const bare = await page.evaluate(async ([u, w]) => (await window.logseq.api.insert_block(u, w, { sibling: true })).uuid, [taught.anchorUuid, `Plain note about the weather ${stamp}`]); await sleep(800);
+    try {
+      const got = await frame().evaluate(async ([uuid, names]) => {
+        const G = PluginDoor, N = G.nemotron, kept = { ...N }, heads = [], tails = [], out = {};
+        let answer = names[1], stops = 0;
+        Object.assign(N, { kept: async () => true, load: async () => ({ ms: 5 }), fix: async head => { heads.push(head); return { ms: 5, pieces: 50 }; }, ask: async (tail, choices) => { tails.push(tail); return { said: choices.find(c => c.includes(JSON.stringify(answer))) || choices.at(-1), sure: .9, ms: 5 }; }, stop() { stops++; }, has: async () => true, remove: async () => {} });
+        const guessed = async () => { for (let i = 0; i < 30; i++) { G.read.forget(); const g = await G.formalise.guess(uuid); if (g.length) return g; await new Promise(done => setTimeout(done, 200)); } return []; };
+        try {
+          await logseq.updateSettings({ formaliseNemotronOn: true }); await new Promise(done => setTimeout(done, 400));
+          const on = await guessed(); out.on = on.map(v => `${v.label}|${v.how}|${v.from}`);
+          answer = 'None'; G.read.forget(); out.none = (await G.formalise.guess(uuid)).length;
+          await logseq.updateSettings({ formaliseNemotronOn: false }); await new Promise(done => setTimeout(done, 400));
+          G.read.forget(); out.off = (await G.formalise.guess(uuid)).map(v => v.how); out.stops = stops;
+          await logseq.updateSettings({ formaliseNemotronOn: true }); await new Promise(done => setTimeout(done, 400));
+          await G.touch.commands().find(c => c.name === 'lk-nemotron-delete').run(); await new Promise(done => setTimeout(done, 400));
+          out.afterDelete = G.on('formaliseNemotron');
+        } finally { Object.assign(N, kept); await logseq.updateSettings({ formaliseNemotronOn: false }); G.read.forget(); await G.formalise.guess(uuid).catch(() => {}); }
+        return { ...out, heads: heads.length, head: heads[0] || '', tail: tails[0] || '' };
+      }, [bare, names]);
+      return (got.on.length === 1 && got.on[0] === `${names[1]}|nemotron|told by Nemotron` && got.none === 0 && !got.off.includes('nemotron') && got.stops >= 1 && got.afterDelete === false
+        && got.heads >= 1 && got.head.includes(names[0]) && got.head.includes(names[1]) && /weather/.test(got.tail) && !got.tail.includes('Zline')) || JSON.stringify(got).slice(0, 1500);
+    } finally { await page.evaluate(u => window.logseq.api.remove_block(u), bare).catch(() => {}); await taught.done(); }
+  }],
   ['a tag is offered to a bullet with none only by what was learned from the tagged bullets (the owner, 16 December 2026, "I don\'t like the old ways tag system"): a bullet that calls a tag by its name, or whose words fit a tag\'s properties, is offered no tag while that tag has too few bullets to learn', async (page, frame) => {
     const stamp = Date.now().toString(36);
     await frame().evaluate(() => logseq.updateSettings({ formaliseAutoOn: true })); await sleep(400);
