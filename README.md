@@ -2791,7 +2791,7 @@ The owner, 19 December 2026, after the fast Nemotron test's counts (fast, but wr
 
 - Opening a row keeps its linked parent or relation path under the title. Notes under bullets also appear in list previews and perspective results, with formatting and links intact.
 
-### Added in 0.110.0
+### Added in 0.111.0
 
 The owner, 19 December 2026, once Nemotron suggested their tags: "I want it for properties too".
 

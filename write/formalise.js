@@ -191,7 +191,7 @@ async function nemoAsk(key, head, tail, choices) {
   try { return await N.ask(tail, choices, key); }
   catch (error) { if (!/not read/.test(error?.message)) throw error; await N.fix(head, key); nemo.heads.set(key, head); return N.ask(tail, choices, key); }
 }
-/* Values by Nemotron (the owner, 19 December 2026, once it suggested their tags: "I want it for properties too"; in 0.110.0).
+/* Values by Nemotron (the owner, 19 December 2026, once it suggested their tags: "I want it for properties too"; in 0.111.0).
    With "Suggest values with Nemotron", a tagged bullet's empty properties that take a page, a choice or words are asked of it:
    which of the values that property holds on that tag's bullets (the thirty held most often; words only where held twice or
    more) the bullet says or clearly means, shown up to ten of those bullets with theirs (core/tagtrial.js valueLessons), or None.
