@@ -473,3 +473,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   "Suggest values", both Nemotron's and saying so, off until switched on (nothing downloads 5 GB unasked); after the update each
   stays on only where Nemotron was on for it. The Nemotron test command went with the old way. Do not bring back a learned or
   rule-based suggester alongside without asking.
+- **A review of the ontology by Nemotron, in focused passes, not a bigger model yet** (19 December 2026, offered Nemotron or
+  Gemma 4 26B through another app: "lets wait. maybe you could design nemotron to be more focused, so you have it look at
+  ontology, then you can have it look at properties of tags, then the name of properties and what they are connected to,
+  etc"). Run on command; one narrow question at a time with fixed answers, pass by pass. Design proposed, not built yet.
