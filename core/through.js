@@ -72,10 +72,10 @@ function routes({ first, outward, members, incoming, outgoing, titles, ranges, t
     const name = titles.get(prop) || prop;
     const ident = !outward && !forward ? prop : JSON.stringify([outward, first, forward, prop]);
     const same = first === prop && outward !== forward;
-    const label = same ? (outward ? 'Shared value' : 'Listed together') : name;
+    const label = same ? (outward ? 'Shared value of ' + name : 'Listed together') : name;
     labels.set(ident, label);
     constraints.set(ident, ranges.get(prop));
-    roles.set(ident, { via: name, forward, descriptive: same, literal: outward || forward });
+    roles.set(ident, { via: name, propertySuffix: same && outward ? name : '', forward, descriptive: same, literal: outward || forward });
     holders.push([id, ident, mid]);
   }
   for (const [id, prop, mid] of incoming) add(id, prop, mid, false);

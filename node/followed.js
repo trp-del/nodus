@@ -64,7 +64,9 @@ async function add(made, node, selection, hidden, schemaRead) {
 }
 const label = one => one.literal ? one.title : G.reads.back(one.title, G.listview.named());
 const back = one => label(one) + (one.direction || '');
-const tabLabel = one => `<span class="${one.descriptive ? 'lk-description' : 'lk-field'}">${G.esc(label(one))}</span>${one.direction || ''}`;
+const tabLabel = one => one.propertySuffix
+  ? `<span class="lk-description">${G.esc(one.title.slice(0, -one.propertySuffix.length))}</span><span class="lk-field">${G.esc(one.propertySuffix)}</span>`
+  : `<span class="${one.descriptive ? 'lk-description' : 'lk-field'}">${G.esc(label(one))}</span>${one.direction || ''}`;
 /* What the tab row shows for a list now. The kind tab in force narrows the nodes the relations are asked of; the kept ones lead;
    the one being looked at (state.view.derived) is a kept tab or, if not kept, the new one. */
 function view(state, list) {
@@ -127,7 +129,7 @@ function act(state, event, box) {
   event.preventDefault();
   if (keep) { kept.set(T.keep(kept.get(), key, keep.dataset.dkeep)); state.redraw(); return true; }
   if (fx) {
-    G.menu(fx, [{ group: 'Look at a derived relation' }, ...dv.loose.map(one => ({ word: back(one), face: one.descriptive ? '' : 'prop', value: String(one.n), on: dv.open === one.ident, take: () => { state.view.derived.set(key, one.ident); state.again(); } }))], { find: 'Find a relation' });
+    G.menu(fx, [{ group: 'Look at a derived relation' }, ...dv.loose.map(one => ({ word: back(one), propertySuffix: one.propertySuffix, face: one.descriptive ? '' : 'prop', value: String(one.n), on: dv.open === one.ident, take: () => { state.view.derived.set(key, one.ident); state.again(); } }))], { find: 'Find a relation' });
     return true;
   }
   const ident = tab.dataset.derived;

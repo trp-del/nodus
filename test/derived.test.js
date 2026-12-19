@@ -13,7 +13,7 @@ test('without a root, both second directions work for both starting directions',
     assert.equal(all.length,4);
     assert.deepEqual(all.map(c=>c.pairs[0][0]).sort(),[4,5,6,7]);
     assert.equal(new Set(all.map(c=>c.ident)).size,4);
-    const shared=all.find(c=>c.title===(outward?'Shared value':'Listed together'));
+    const shared=all.find(c=>c.title===(outward?'Shared value of Group':'Listed together'));
     assert.equal(shared.descriptive,true);
     assert.equal(shared.via,'Group');
     assert.equal(shared.forward,!outward);
@@ -30,4 +30,13 @@ test('a root changes priority only, and crowded rootless lists retain singleton 
   const ranked=T.routes({...args,happen:new Set([8]),tagsOf:new Map([[39,[8]]])});
   assert.equal(ranked.length,20);
   assert.equal(ranked[0].pairs[0][0],39);
+});
+
+test('shared value names the property and isolates its exact display text',()=>{
+  for(const name of ['Contributors','Part of','A & B']){
+    const titles=new Map([['p',name]]);
+    const shared=T.routes({...options,titles,outward:true}).find(r=>r.descriptive);
+    assert.equal(shared.title,'Shared value of '+name);
+    assert.equal(shared.propertySuffix,name);
+  }
 });
