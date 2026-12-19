@@ -66,3 +66,21 @@ test('the counts go by length, by the size of the tag and by how sure, side by s
   assert.match(text, /0\.95 s a bullet/);
   assert.doesNotMatch(text, /zorbic|Call/);
 });
+
+test('values for properties: per tag and property, the values held most often, an example of each, and the question held to them', () => {
+  const note = (words, at, held, kind = 'node') => ({ words, at, given: ['shop'], kinds: { shop: kind }, under: { shop: 7 }, held: { shop: held } });
+  const zorb = { key: '#1', name: 'Zorbic Mart' }, vant = { key: '#2', name: 'Vantly' };
+  const out = T.valueLessons([note('bought bread', 1, [zorb]), note('bought milk', 2, [zorb]), note('new shoes', 3, [vant]), note('nothing held', 4, [])]);
+  const one = out.get('7|shop');
+  assert.deepStrictEqual(one.values.map(v => v.name), ['Zorbic Mart', 'Vantly'], 'the most held first');
+  assert.deepStrictEqual(one.lines.map(l => l.words), ['bought milk', 'new shoes', 'bought bread'], 'the newest bullet of each value, then the others');
+  const text = T.valueLessons([note('a', 1, [{ key: 'text:once', name: 'once' }], 'text'), note('b', 2, [{ key: 'text:twice', name: 'twice' }], 'text'), note('c', 3, [{ key: 'text:twice', name: 'twice' }], 'text')]).get('7|shop');
+  assert.deepStrictEqual(text.values.map(v => v.name), ['twice'], 'a text only where held twice or more');
+  assert.strictEqual(T.valueLessons([note('only one', 1, [zorb])]).size, 0, 'two bullets at least');
+  assert.strictEqual(T.valueLessons([note('n', 1, [{ key: 'number:4', name: '4' }], 'number'), note('m', 2, [{ key: 'number:5', name: '5' }], 'number')]).size, 0, 'numbers and days are read from the words, not asked');
+  const head = T.valueHead('Shopping', 'Shop', one.lines);
+  assert.match(head, /notes tagged Shopping, each with its Shop:\n- bought milk -> Zorbic Mart/);
+  assert.ok((head + T.valueTail('got eggs')).endsWith('Note: got eggs\nAnswer with the value only. Reply as JSON {"value": ...}.'));
+  assert.strictEqual(T.reply('{"value": "Vantly"}', ['Zorbic Mart', 'Vantly'], T.valueChoices), 1);
+  assert.strictEqual(T.reply('{"value": "None"}', ['Zorbic Mart', 'Vantly'], T.valueChoices), -1);
+});

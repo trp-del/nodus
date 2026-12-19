@@ -18,7 +18,15 @@
        question(names, shown, text) -> the two together. names: [tag name], shown: [[texts]] in that order
    choices(names) -> what the model may answer, one for each tag, then NONE; reply(said, names) -> the tag's index, or -1 for none
    tally(rows) -> counts; a row: { words, today: 'right' | 'wrong' | 'none', model: the same, sure (0 to 1), small, ms }
-   report(counts, meta) -> Markdown, counts only: no words of the notes, no names of tags */
+   report(counts, meta) -> Markdown, counts only: no words of the notes, no names of tags
+   For a tagged bullet's properties, asked of Nemotron the same way by Auto-fill (the owner, 19 December 2026, once Nemotron
+   suggested their tags: "I want it for properties too"):
+   valueLessons(notes) -> Map 'tag|prop' -> { tag, prop, kind, lines: [{ words, name }], values: [{ key, name }] }: from the tagged
+       bullets as ground/read.js around gives them, for each tag and property of a page, a choice or text, what it was set to: the
+       values held most often (VALUES at most; a text only where held twice or more), and for the examples the newest bullet of each
+       of them, then the newest others (LINES in all). Only where two bullets or more hold a value.
+   valueHead(tag, prop, lines) -> the kept part of the question; valueTail(text) -> the bullet's own part;
+   valueChoices(names) -> one for each value, then NONE; reply(said, names, valueChoices) -> the value's index, or -1 */
 (function (root) {
 const node = typeof module !== 'undefined' && module.exports;
 
@@ -61,10 +69,36 @@ function head(names, shown) {
 const tail = text => ` ${short(text)}\nAnswer with the tag only. Reply as JSON {"tag": ...}.`;
 const question = (names, shown, text) => head(names, shown) + tail(text);
 const choices = names => [...names, NONE].map(name => `{"tag": ${JSON.stringify(String(name))}}`);
-function reply(said, names) {
-  const at = choices(names).indexOf(String(said || '').trim());
+function reply(said, names, ways = choices) {
+  const at = ways(names).indexOf(String(said || '').trim());
   return at < 0 || at === names.length ? -1 : at;
 }
+const VALUES = 30, LINES = 10, ASKED = new Set(['node', 'choice', 'text']);
+function valueLessons(notes) {
+  const out = new Map();
+  for (const n of notes) for (const prop of n.given || []) {
+    const kind = n.kinds?.[prop], held = n.held?.[prop] || [], tag = n.under?.[prop];
+    if (!ASKED.has(kind) || !held.length || tag == null || !String(n.words || '').trim()) continue;
+    const at = `${tag}|${prop}`, one = out.get(at) || out.set(at, { tag, prop, kind, notes: [], count: new Map(), name: new Map() }).get(at);
+    one.notes.push({ words: short(n.words), held, at: n.at || 0 });
+    for (const v of held) { one.count.set(v.key, (one.count.get(v.key) || 0) + 1); if (!one.name.has(v.key)) one.name.set(v.key, String(v.name)); }
+  }
+  for (const [at, one] of [...out]) {
+    one.notes.sort((a, b) => b.at - a.at);
+    const keys = [...one.count.keys()].filter(k => one.kind !== 'text' || one.count.get(k) >= 2).sort((a, b) => one.count.get(b) - one.count.get(a) || one.notes.findIndex(n => n.held.some(v => v.key === a)) - one.notes.findIndex(n => n.held.some(v => v.key === b))).slice(0, VALUES);
+    const names = new Set(), values = [];
+    for (const k of keys) { const name = one.name.get(k).trim(); if (name && !names.has(name.toLowerCase())) { names.add(name.toLowerCase()); values.push({ key: k, name }); } }
+    const lines = [], used = new Set();
+    for (const v of values) { const n = one.notes.find(n => n.held.some(h => h.key === v.key)); if (n && lines.length < LINES) { lines.push({ words: n.words, name: v.name }); used.add(n); } }
+    for (const n of one.notes) { if (lines.length >= LINES) break; const h = n.held.find(h => values.some(v => v.key === h.key)); if (!used.has(n) && h) { lines.push({ words: n.words, name: values.find(v => v.key === h.key).name }); used.add(n); } }
+    if (one.notes.length < 2 || !values.length) out.delete(at);
+    else out.set(at, { tag: one.tag, prop: one.prop, kind: one.kind, lines, values });
+  }
+  return out;
+}
+const valueHead = (tag, prop, lines) => `Here are notes tagged ${tag}, each with its ${prop}:\n${lines.map(l => `- ${l.words} -> ${l.name}`).join('\n')}\n\nWhich ${prop} does this new note say or clearly mean? If it does not say, answer ${NONE}.\nNote:`;
+const valueTail = text => ` ${short(text)}\nAnswer with the value only. Reply as JSON {"value": ...}.`;
+const valueChoices = names => [...names, NONE].map(name => `{"value": ${JSON.stringify(String(name))}}`);
 const length = words => words <= 8 ? 'short' : words <= 40 ? 'medium' : 'long';
 function tally(rows) {
   const blank = () => ({ notes: 0, today: { right: 0, wrong: 0, none: 0 }, model: { right: 0, wrong: 0, none: 0 } });
@@ -109,7 +143,7 @@ function report(c, meta = {}) {
     ...(meta.lines || []).map(line => `- ${line}`),
   ].join('\n');
 }
-const api = { prepare, folds, examples, head, tail, question, choices, reply, tally, report, short, LEAST, BIG, MOST, PER, NONE, SURE };
+const api = { prepare, folds, examples, head, tail, question, choices, reply, tally, report, short, valueLessons, valueHead, valueTail, valueChoices, LEAST, BIG, MOST, PER, NONE, SURE };
 if (node) module.exports = api;
 else (root.PluginDoor ||= {}).tagTrial = api;
 })(typeof window !== 'undefined' ? window : globalThis);
