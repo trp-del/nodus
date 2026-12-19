@@ -465,3 +465,6 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   property already holds on that tag's bullets, or none; numbers and dates stay with the usual way. This sets aside, at their
   word, the 16 December "proposals that don't use LLM" for these properties. Asked whether the usual way still runs, told:
   for tags not while Nemotron's switch is on; for properties, only numbers and dates while the values switch is on.
+- **Nemotron's values replace the usual way entirely** (19 December 2026: "turn off the old way for properties too"; in 0.111.1).
+  With "Suggest values with Nemotron" on, core/around.js offers nothing; numbers and dates are asked of Nemotron too, chosen
+  among those written in the bullet (and its journal day). Off, the usual way is back.

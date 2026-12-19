@@ -2799,3 +2799,10 @@ The owner, 19 December 2026, once Nemotron suggested their tags: "I want it for 
 - The same model as for tags: downloaded once if it is not there, and kept. Deleting it switches both off.
 - The two Nemotron switches now say plainly that they replace the usual way.
 - Checks: a real-Logseq check with a stand-in for the model (the value it names offered, none for None, the usual way back once off); the questions' tests; on this computer's processor the real model named the right payee for three made-up bills and none for a fourth.
+
+### Changed in 0.111.1
+
+The owner, 19 December 2026: "turn off the old way for properties too".
+
+- **With "Suggest values with Nemotron" on, the usual way of suggesting values is off**, as it is for tags. Nemotron now also does numbers and dates: it chooses among the amounts, or the dates, written in the bullet (for a date, also the day of its journal page), or says none. Pages, choices and words are chosen among the values that property already holds, as in 0.111.0. Switch it off and the usual way is back.
+- Checks: the real-Logseq check now also asks a number property, and checks that nothing of the usual way is offered while it is on.
