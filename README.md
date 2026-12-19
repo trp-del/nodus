@@ -2747,3 +2747,10 @@ The owner, 19 December 2026, after the Nemotron counts: today's tag suggestions 
 ### Changed in 0.107.1
 
 - **Explore connections** shows where each fact is recorded and lets you check the starting node’s notes before rating a suggestion.
+
+### Changed in 0.107.2
+
+The owner, 19 December 2026, asked why a run downloaded the model again, then: "yes keep the model".
+
+- **The Nemotron test keeps the model on your Mac after a run**, so the next run does not download its 5 GB again. Its last notice says the model is still on the Mac and names **Tags: Delete the Nemotron model from this Mac**, which deletes it whenever you like.
+- Checks: the real-Logseq check of a full run now checks that the model is kept and the delete command named.
