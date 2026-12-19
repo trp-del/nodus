@@ -591,16 +591,19 @@ next leave it.
 
 ### Auto-fill (`write/formalise.js`, read in `ground/read.js`)
 
-**What a tagged bullet's empty properties may hold is offered** (`core/around.js`, asked in `write/formalise.js` `decide`, read by
-`ground/read.js` `around`; since 0.99.0; the owner, 16 December 2026: "Yes, build it"). Pages, numbers and dates only: text
-properties were right for 2 in 49 on the owner's notes. A value comes from the bullet's words (a day, an amount, a name one letter
-off at most; a name inside a longer name the words say does not count), a page it links of a kind the property takes, the bullet
-beside it, the journal day, the bullet it is under, or a page that one links. Each place is trusted by how often it was right on
-the person's own filled bullets, for that tag and property, learned in the background as the tags are; a value left with its ×
-counts against its place. A guess less than 1 in 3 sure is not offered, and one page, amount or day in the words goes to one
-property only. Nothing is written until it is pressed, or accepted with Option-Return while writing. The tooltip says where a
-value came from; one filled by hand meanwhile goes. Its switch: **Suggest pages, numbers and dates**, on. On the owner's notes
-such a first guess was right for 71 of 142 values (Three ideas for filling, below).
+**Nemotron suggests, and nothing else does** (since 0.112.0; the owner, 19 December 2026: "the old system of auto suggesstion
+should be totally removed"). Nemotron 3.5 Bolt E4B, a language model, runs on this Mac's graphics chip (`ground/nemotron.js`),
+asked by `write/formalise.js` (`guess` for a tag, `decide` and `nemoValues` for values) with the questions of `core/tagtrial.js`.
+Two switches in Preferences, both off until switched on: **Suggest a tag** (a bullet with no tag is offered one of the person's
+tags of two tagged bullets or more, told from three of each tag's newest bullets read once and kept) and **Suggest values** (each
+empty property of a tagged bullet: a page, a choice or words among the values that property holds on that tag's bullets, and for
+a page also one the bullet links; a number or a date among those written in the bullet, or its journal day; up to ten of the
+tag's bullets shown with theirs). It may say None, and then nothing is offered. The model (about 5 GB) is downloaded the first
+time either is switched on and kept; **Auto-fill: Delete the Nemotron model from this Mac** deletes it and switches both off.
+Both off, its memory is given back. Where it cannot run, it says so once. The switches that were the old ways up to 0.111.1 stay
+on after the update only where Nemotron was on for them. Gone: the learned weights for tags (moved to `tools/tagweights.js` for
+the comparisons of ways), the places around a bullet for values (`core/around.js` keeps only its readers), the Nemotron test
+command and its counting.
 
 **The old filling of a bullet's properties from its words was taken out in 0.89.0** (the owner, 16 December 2026, of the filling: "It is
 not that very good at filling in the properties. create proposals that don't use LLM", then "get rid of the current system of
@@ -614,25 +617,6 @@ day and slip readers Search and Ontology use. What writes, offers and takes back
 (`decide`): the new ways, none of them a language model, were to be compared each on its own
 first ("Compare all seprately first to see, then, if needed, we can combine them to complement each other"). Certain values
 (`write/sure.js`) is a feature of its own and stays.
-
-**The tag of a bullet with none** (`core/tagweights.js`, asked in `write/formalise.js` `guess`, its bullets read by `ground/read.js`
-`tagLessons`; the owner, 16 December 2026: "yes build it"): learned from the person's own tagged bullets, *Learned weights* of the
-comparison of ways (the README's "Tag ways test"): each word and each piece of three to five letters of a word gets a weight for
-each tag, learned by going through the newest 3,000 tagged bullets fifteen times (softmax regression), each bullet's words as they
-read, a link by its name, its own tags taken out. A tag with fewer than five bullets is not learned. How sure it must be is
-learned from the same bullets: each fifth told by weights learned on the other four, the line is the least sureness at which 9 in
-10 of what was at least that sure were right. Learned in the background, giving Logseq the screen every 12 ms (in the cloud test,
-3,000 bullets under 52 tags took about 9 s, the longest piece 33 ms; the owner's 138 a fraction of a second): 8 s after Auto-fill
-starts, then when asked once ten minutes have passed, and only where which bullets hold which tags changed; let go of when
-another graph is opened. Offered (never put on unasked) only where it reaches the line; nothing else tells a tag (the owner, 16
-December 2026: "I don't like the old ways tag system"). The rules that told it before, through 0.86.0 (`core/extract.js` `kind`:
-the tag's name in the words, the nodes it links and the amount it names fitting the tag's properties, words that keep coming with
-the tag), are gone, and so are suggestions they had left waiting. Before anything is learned, or for a tag with fewer than five
-bullets, no tag is offered. On the owner's notes the learned weights reached the line for 59 bullets in 100, 6 of them wrong.
-The suggestion says the words that pointed to the tag most ("your earlier Call notes say “called”, “dentist” too"). It has
-a switch of its own in Preferences, **Suggest a tag** (the owner, 16 December 2026: "yes give tags their own switch"). Off,
-nothing is learned, and a tag already waiting under a bullet is not shown. A tag pressed is put on; what its
-properties may hold is then offered.
 
 **As a bullet is left, or written in:** the tag, or the values, wait after the bullet's words as a temporary suggestion, dashed, or stands under
 the words a second after the typing stops (Option-Return accepts it there). A press puts it on, its × leaves it for good.
@@ -2806,3 +2790,15 @@ The owner, 19 December 2026: "turn off the old way for properties too".
 
 - **With "Suggest values with Nemotron" on, the usual way of suggesting values is off**, as it is for tags. Nemotron now also does numbers and dates: it chooses among the amounts, or the dates, written in the bullet (for a date, also the day of its journal page), or says none. Pages, choices and words are chosen among the values that property already holds, as in 0.111.0. Switch it off and the usual way is back.
 - Checks: the real-Logseq check now also asks a number property, and checks that nothing of the usual way is offered while it is on.
+
+### Changed in 0.112.0
+
+The owner, 19 December 2026: "is settings clear about this?. the old system of auto suggesstion should be totally removed".
+
+- **Nemotron is now the only way Auto-fill suggests.** The old way (learned from your bullets, no language model) is gone, for tags and for values. Preferences has two switches under Auto-fill: **Suggest a tag** and **Suggest values**, each saying that Nemotron does it, on this Mac, about 5 GB downloaded once and kept.
+- Both are off until you switch them on. After the update, each stays on only if you had Nemotron on for it, so nothing downloads unasked.
+- Switching one on gets Nemotron ready straight away (downloaded the first time, with the progress in a message). Both off gives its memory back.
+- The delete command is now **Auto-fill: Delete the Nemotron model from this Mac**, and switches both off.
+- Taken out with the old way: the Nemotron test command and its counting.
+- A page the bullet links can now be suggested for a page property, though no bullet of that tag holds it yet; Nemotron reads a link in the bullet by its name.
+- Checks: the real-Logseq checks of suggestions now use a stand-in for the model (the real one needs a graphics chip): offered, None, switched off, keys, pressing, the delete command.

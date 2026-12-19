@@ -361,7 +361,7 @@ const shapeWay = {
 // Words and word pieces each get a weight for each tag, learned by going through the notes a few times and nudging the weights
 // toward the right tag every time a note is read (softmax regression).
 // The plugin's own (core/tagweights.js, in Auto-fill since 0.85.0): every feature its own weights, rather than hashed places.
-const Weights = () => node ? require('../core/tagweights.js') : root.PluginDoor.tagWeights;
+const Weights = () => node ? require('./tagweights.js') : root.PluginDoor.tagWeights;
 const learned = {
   key: 'learned', name: 'Learned weights',
   train(notes, tags, opts = {}) { return Weights().learn(notes, tags.map(t => t.key), { seed: opts.seed || 13 }); },

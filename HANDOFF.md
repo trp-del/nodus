@@ -30,8 +30,8 @@ developed, not listed.
 | Way | File | What it does |
 |---|---|---|
 | Certain rules | `core/sure.js` | A linked page that fits exactly one empty property; the page the bullet is on; the journal day, where earlier bullets were always dated that way. |
-| Filling a tagged bullet's properties | `write/formalise.js` `decide` | Nothing since 0.89.0 (the owner: "get rid of the current system of filling properties first"). The grammar reader, days and sums, plain names, look-alike, meaning and history were taken out; six new ways, none a language model, are to be compared each on its own first. |
-| Tag for an untagged bullet | `core/tagweights.js` `tell` | Learned from the tagged bullets (since 0.85.0): offered where 9 in 10 as sure were right, and nothing else (0.87.0: the rules of `core/extract.js` `kind()` and `nameSaid` taken out, "I don't like the old ways tag system"). A tag with fewer than five bullets is not offered. Offered, never put on unasked. |
+| Filling a tagged bullet's properties | `write/formalise.js` `decide` → `nemoValues` | Nemotron alone since 0.112.0 ("the old system of auto suggesstion should be totally removed"): offered, never written; switch **Suggest values**, off by default. `core/around.js` keeps only `reads`/`clean`/`tokens`. |
+| Tag for an untagged bullet | `write/formalise.js` `guess` → `nemoGuess` | Nemotron alone since 0.112.0; switch **Suggest a tag**, off by default. The learned weights moved to `tools/tagweights.js` (for `tools/tagways.js`, `tools/fillways.js`). |
 | Tag for a new page | `core/tags.js` `suggester` | From the names of pages that already have tags. |
 
 `write/formalise.js` still writes what a way calls sure (`auto`) and offers the rest as a suggestion; `decide` is where a new
@@ -685,3 +685,12 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
 - **0.111.1** (19 December 2026, "turn off the old way for properties too"): with the values switch on, `decide` skips
   core/around.js altogether; `nemoValues` asks number and date properties too, choosing among `A.reads` of the bullet (and its
   journal day), days shown as ISO (`TT.iso`).
+- **0.112.0** (19 December 2026, "the old system of auto suggesstion should be totally removed"): Nemotron is Auto-fill's only
+  way. Settings: `formaliseTagOn` ("Suggest a tag") and `formaliseOfferOn` ("Suggest values"), both Nemotron's, default false;
+  `formaliseNemotronOn`/`formaliseNemotronValuesOn` are gone, migrated once in `start()` (each stays on only where Nemotron was
+  on for it; the old keys set to null). `G.touch.settingsChanged` gets Nemotron ready the moment a switch goes on and lets it go
+  when both are off. The delete command (`lk-nemotron-delete`, now "Auto-fill: Delete the Nemotron model from this Mac") lives
+  in formalise and switches both off. Removed: `beside/nemotron.js` (the test), `core/tagtrial.js` folds/tally/report/question,
+  `core/around.js` learn/offers, `G.touch.front`, `G.nemotron.testing`; `core/tagweights.js` moved to `tools/`. `nemoValues`
+  also offers pages the bullet links (`linkedToo`) and reads the bullet with links by name. Real checks use `nemoStandIn` /
+  `nemoStandOut` in tools/virtual/real.js.

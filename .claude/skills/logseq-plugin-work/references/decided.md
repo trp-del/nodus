@@ -468,3 +468,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **Nemotron's values replace the usual way entirely** (19 December 2026: "turn off the old way for properties too"; in 0.111.1).
   With "Suggest values with Nemotron" on, core/around.js offers nothing; numbers and dates are asked of Nemotron too, chosen
   among those written in the bullet (and its journal day). Off, the usual way is back.
+- **The old (non-language-model) suggestions are gone; Nemotron is Auto-fill's only way** (19 December 2026: "is settings clear
+  about this?. the old system of auto suggesstion should be totally removed"; in 0.112.0). Two switches, "Suggest a tag" and
+  "Suggest values", both Nemotron's and saying so, off until switched on (nothing downloads 5 GB unasked); after the update each
+  stays on only where Nemotron was on for it. The Nemotron test command went with the old way. Do not bring back a learned or
+  rule-based suggester alongside without asking.
