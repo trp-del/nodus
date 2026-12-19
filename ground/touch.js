@@ -725,6 +725,37 @@ const editor = (() => {
   }
   return {
     start,
+    // The heading inside the embedded editor replaces the list preview.
+    context(row, holder) {
+      const words = row.querySelector(':scope > .lk-line > .lk-words');
+      if (!words?.querySelector(':scope > .lk-sits')) return () => {};
+      const paint = () => {
+        const block = holder.querySelector(':scope > .lk-editor .ls-block[blockid]');
+        if (block?.getAttribute('blockid')?.toLowerCase() !== row.dataset.uuid) return;
+        const main = block.querySelector(':scope > .block-main-container .block-main-content');
+        if (!main) return;
+        const old = main.parentElement.querySelector(':scope > .lk-open-context');
+        const lines = row.querySelectorAll(':scope > .lk-line > .lk-words > .lk-sits');
+        if (!lines.length) { old?.remove(); return; }
+        if (old && old.children.length === lines.length && [...lines].every((line,i)=>line.isEqualNode(old.children[i]))) return;
+        const box = holder.ownerDocument.createElement('div');
+        box.className = 'lk-open-context';
+        for (const line of lines) box.append(line.cloneNode(true));
+        box.addEventListener('click', event => {
+          const link = event.target.closest('.lk-step[data-to]');
+          if (!link) return;
+          event.preventDefault(); event.stopPropagation();
+          G.touch.open(link.dataset.to, event.shiftKey);
+        });
+        old?.remove();
+        main.after(box);
+      };
+      const observer = new (holder.ownerDocument.defaultView.MutationObserver)(paint);
+      observer.observe(holder.querySelector('.lk-editor'), {childList:true, subtree:true});
+      observer.observe(row.querySelector(':scope > .lk-line'), {childList:true, subtree:true});
+      paint();
+      return () => observer.disconnect();
+    },
     can: () => !!kit() && !!bump,
     show(el, uuid) {
       if (!el || !kit() || !G.read.UUID.test(String(uuid || ''))) return () => {};
@@ -1264,6 +1295,7 @@ ${NOTE_ROW} .property-block-container .block-control-wrap { display: none !impor
 ${NOTE_ROW} .property-block-container .block-row { gap: 0 !important; }
 ${NOTE_ROW} .property-block-container :is(.block-content, .block-title-wrap, textarea), .lk-note-line { font-family: inherit !important; font-size: var(--lk-note-size) !important; line-height: var(--lk-note-lead) !important; color: var(--lk-off) !important; }   /* the face of the bullet's own words, not a property's (the owner: "a san-serif") */
 .lk-note-line { display: block; min-height: var(--lk-note-lead); white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; margin: 4px 0 4px; }   /* where Logseq's own row stands under an open bullet (measured in Logseq 2.0.4) */
+.lk-note-line[data-preview] { cursor: default; }
 .lk-note-line :is(b, i) { color: var(--lk-text); }   /* what is marked stands out of the grey (the owner, 16 December 2026: "maybe bolded items or italisized items should be darker too") */
 .lk-note-line b { font-weight: inherit; }   /* darker only: bold under a bullet that is not looked less like a subtitle (the owner, 16 December 2026) */
 .lk-note-line i { font-style: italic; }
@@ -1281,11 +1313,19 @@ const note = {
   },
   spots() {
     const own = (block, selector) => [...block.querySelectorAll(selector)].find(el => el.closest('.ls-block[blockid]') === block);
-    return [...host().querySelectorAll('.ls-block[blockid]')].filter(block => !block.closest(NOTE_ROW)).map(block => {
+    const blocks = [...host().querySelectorAll('.ls-block[blockid]')].filter(block => !block.closest(NOTE_ROW)).map(block => {
       const main = own(block, '.block-main-content');
       if (!main) return null;
-      return { uuid: block.getAttribute('blockid').toLowerCase(), at: own(block, '.lk-note-line'), put: el => main.after(el) };
+      return { uuid: block.getAttribute('blockid').toLowerCase(), at: own(block, '.lk-note-line:not([data-preview])'), put: el => main.after(el) };
     }).filter(Boolean);
+    for (const words of host().querySelectorAll('.lk-row[data-uuid] > .lk-line > .lk-words, .lk-explore [data-lk-result]')) {
+      const uuid = words.dataset.lkResult || words.closest('.lk-row').dataset.uuid;
+      blocks.push({uuid, at: words.querySelector(':scope > .lk-note-line'), put: el => {
+        el.dataset.preview = uuid;
+        words.insertBefore(el, words.querySelector(':scope > .lk-sits'));
+      }});
+    }
+    return blocks;
   },
   // The first bullet a bullet shows under it, before which Return makes the next one; '' where it has none or is folded.
   firstUnder(uuid) {
@@ -1296,7 +1336,7 @@ const note = {
   // A bullet marked as its note is opened, so that Logseq's row is there to take the caret; unmarked once it has it.
   opening(uuid, on) { for (const block of host().querySelectorAll(`.ls-block[blockid="${String(uuid).toLowerCase()}"]`)) block.toggleAttribute(NOTE_OPEN, !!on); },
   bullet: el => el?.closest?.('.ls-block[blockid]')?.getAttribute('blockid')?.toLowerCase() || null,   // the bullet an element stands in
-  lineOf: el => { const line = el?.closest?.('.lk-note-line'); return line ? line.closest('.ls-block[blockid]')?.getAttribute('blockid')?.toLowerCase() || null : null; },   // the bullet whose drawn note was pressed
+  lineOf: el => { const line = el?.closest?.('.lk-note-line'); return line?.dataset.preview || (line ? line.closest('.ls-block[blockid]')?.getAttribute('blockid')?.toLowerCase() || null : null); },   // the bullet whose drawn note was pressed
   letterAt(line, x, y) {
     const spot = host().caretRangeFromPoint(x, y);
     if (!spot || !line.contains(spot.startContainer)) return line.textContent.length;

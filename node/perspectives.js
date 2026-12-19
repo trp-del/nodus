@@ -86,7 +86,8 @@ function build(state, route, made, facts, plain, today) {
     if (!s.filters.some(t=>t.key===f.key && t.value===value))
       s.filters.push({key:f.key,value,label:f.title+' · '+(b && x.dates.includes(f) ? day(b.value) : b?.label ?? 'Missing')});
   });
-  const open = (r,label=r.plain || plain(r.words))=>button(label||'Untitled',(_,e)=>G.touch.open(r.uuid,e.shiftKey),'lk-result');
+  const open = (r,label=r.plain || plain(r.words))=>'<span data-lk-result="'+esc(r.uuid)+'">'+
+    button(label||'Untitled',(_,e)=>G.touch.open(r.uuid,e.shiftKey),'lk-result')+'</span>';
   const options=x.views.map(title=>({title}));
   let html='<div class="lk-scope">'+selected.length+(s.filters.length?' of '+rows.length:'')+' results';
   if (x.overlap.length && !s.filters.length) {
