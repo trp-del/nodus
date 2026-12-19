@@ -460,3 +460,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   "can you just let me use it for myself"; in 0.109.0). "Suggest tags with Nemotron" under Auto-fill, off by default: in place of
   the learned way, every tag of two bullets or more, offered whatever Nemotron names (no sureness line: its sureness did not
   tell right from wrong), never put on by itself. The model is kept; deleting it switches this off. Their use decides, not a test.
+- **Nemotron can suggest property values too** (19 December 2026: "I want it for properties too"; in 0.110.0). "Suggest values
+  with Nemotron" under Auto-fill, off by default: for properties that take a page, a choice or words, one of the values the
+  property already holds on that tag's bullets, or none; numbers and dates stay with the usual way. This sets aside, at their
+  word, the 16 December "proposals that don't use LLM" for these properties. Asked whether the usual way still runs, told:
+  for tags not while Nemotron's switch is on; for properties, only numbers and dates while the values switch is on.

@@ -678,3 +678,7 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   again when `tagLessons`' sign changes (looked at every 10 minutes); `nemoGuess` asks per bullet and offers the named tag
   (`how: 'nemotron'`). The worker now runs one job at a time. The test sets `G.nemotron.testing` and starts a fresh worker; the
   delete command switches the setting off. If the owner keeps it, the test command can go.
+- **0.110.0** (19 December 2026, "I want it for properties too"): "Suggest values with Nemotron" (`formaliseNemotronValuesOn`):
+  `nemoValues` in write/formalise.js asks per empty node/choice/text property, from `core/tagtrial.js valueLessons` (built in
+  `study`), keyed `value <tag> <prop>`; the worker now keeps up to 12 read parts by key (`fix(head, key)`, `ask(tail, choices,
+  key)`, 'not read' when let go). Numbers and dates stay with core/around.js.
