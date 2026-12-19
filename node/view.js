@@ -29,7 +29,7 @@ const VIEWED = new Set(['property', 'mentions', 'due', 'through']);
 function state(uuid) {
   const last = Number(seen.get(uuid, 0)) || 0;
   seen.set(uuid, Date.now());
-  return { uuid, own: 0, since: last, kinds: new Map(), find: { words: '', upTo: 0 }, picking: new Set(), picked: new Map(), all: new Set(), spans: new Map(), lanes: new Map(), lit: new Map(), derived: new Map(), flatRoutes: new Set() };   // derived: the derived relation being looked at in each list (node/followed.js)
+  return { uuid, own: 0, since: last, kinds: new Map(), find: { words: '', upTo: 0 }, picking: new Set(), picked: new Map(), all: new Set(), spans: new Map(), lanes: new Map(), lit: new Map(), derived: new Map(), exploring: new Map() };   // derived: the derived relation being looked at in each list (node/followed.js)
 }
 const order = uuid => orders.get()[uuid] || [];
 const routeKey = (key, open) => JSON.stringify([key, open]);
@@ -46,7 +46,11 @@ function shape(state, list, names, today) {
   let made = own.made, time = own.time;
   if (dv?.rows) { const shown = run({ ...list, rows: dv.rows }, ''); time = shown.time; made = { ...made, rows: shown.made.rows, groups: shown.made.groups, since: shown.made.since, dots: shown.made.dots, from: shown.made.from, to: shown.made.to }; }
   if (dv?.rows) {
-    const flat = view.flatRoutes.has(routeKey(list.key, dv.open));
+    const exp = made.explore = G.perspectives.build(state, routeKey(list.key, dv.open), made,
+      list.derived.facts, words => W.plain(W.firstLine(words).line, names) || 'Untitled', today);
+    made.rows = exp.selected;
+    if (exp.filtered) made.since = [];
+    const flat = exp.mode !== 'Groups';
     made.groups = flat ? null : G.through.byIntermediate(made.rows, dv.open);
     for (const group of made.groups || []) group.name = W.plain(W.firstLine(group.name).line, names) || 'Untitled';
   }
@@ -86,6 +90,10 @@ function head(state, list, made, plus, today) {
 const GROUP_FEW = 12;   // a group's nodes before its own "Show more", as before the rebuild
 function items(state, list, made, few) {
   const by = viewOf(list.key).group || '', out = [], row = (one, under = '', faint = false) => ({ type: 'row', key: under ? `${one.uuid}@${under}` : one.uuid, row: one, faint, picking: made.picking, picked: made.picked.has(one.uuid) });
+  if (made.explore) {
+    out.push({type:'explore', key:'explore', ...made.explore});
+    if (!['Groups','Flat list'].includes(made.explore.mode)) return out;
+  }
   if (made.groups) {
     for (const group of made.groups) {
       const shut = G.node.folded.has(`${list.key}/${group.key}`);
@@ -106,6 +114,12 @@ function items(state, list, made, few) {
 }
 // A group's line or the since line, drawn into its element.
 function paint(el, item, today) {
+  if (item.type === 'explore') {
+    el.className = 'lk-explore';
+    el.lkActions = item.actions;
+    if (el.lkHtml !== item.html) { el.innerHTML = item.html; el.lkHtml = item.html; }
+    return;
+  }
   if (item.type === 'more') { const words = item.fewer ? 'Show fewer' : `Show ${item.n} more`; el.className = 'lk-more lk-more-link lk-more-group'; el.type = 'button'; el.dataset.gkey = item.gkey; el.dataset.fewer = item.fewer ? '1' : ''; if (el.textContent !== words) el.textContent = words; return; }
   if (item.group?.derived) {
     const group = item.group;
@@ -135,8 +149,9 @@ function viewItems(state, box, at) {
   const layout = routeKey(key, active);
   const modes = active ? [
     ...['Grouped view', 'Flat view'].map((word, i) => ({
-      word, on: view.flatRoutes.has(layout) === !!i, take: () => {
-        if (i) view.flatRoutes.add(layout); else view.flatRoutes.delete(layout);
+      word, on: (view.exploring.get(layout)?.mode || 'Groups') === (i ? 'Flat list' : 'Groups'), take: () => {
+        const current = view.exploring.get(layout);
+        if (current) current.mode = i ? 'Flat list' : 'Groups';
         state.redraw();
       }
     })), { gap: true }
@@ -190,6 +205,12 @@ function act(state, event) {
   const target = event.target, box = target.closest('.lk-list');
   if (!box || box.parentElement !== state.el || !box.lkList || !VIEWED.has(box.lkList.kind)) return false;
   const key = box.lkList.key, view = state.view, press = event.type === 'click' || (event.type === 'keydown' && (event.key === 'Enter' || event.key === ' '));
+  const action = target.closest('.lk-explore button[data-action]');
+  if (action && press) {
+    event.preventDefault();
+    action.closest('.lk-explore').lkActions[Number(action.dataset.action)](action,event);
+    return true;
+  }
   if (G.followed.act(state, event, box)) return true;   // the ƒ, a derived relation's tab and its +
   if (event.type === 'contextmenu' && target.closest('.lk-list-head')) { event.preventDefault(); menu(state, box, { x: event.clientX, y: event.clientY, from: target.closest('.lk-list-head') }); return true; }
   if (!press) return false;
@@ -313,6 +334,18 @@ G.listview.CSS = `
 .lk-set { font-size: var(--lk-small); }
 .lk-set:hover, .lk-set:focus-visible { color: var(--lk-text); outline: none; }
 .lk-group-head, .lk-since { display: flex; align-items: center; gap: var(--lk-mark-gap); min-height: var(--lk-line-h); margin: 6px 0 0 calc(var(--lk-daycol, 0px)); color: var(--lk-quiet); font-size: var(--lk-line-size); cursor: default; border-radius: var(--lk-corner); }
+.lk-explore { font-size: .9em; overflow-x: auto; padding: 5px 0 9px; color: var(--lk-quiet); }
+.lk-explore button { font: inherit; text-align: left; padding: 2px 4px; border: none; color: inherit; background: none; cursor: pointer; }
+.lk-explore button:hover { text-decoration: underline; }
+.lk-explore .lk-result { color: var(--lk-text); }
+.lk-explore .lk-scope { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin: 3px 0 6px; }
+.lk-explore .lk-axis, .lk-explore .lk-chip { border-radius: 6px; background: color-mix(in srgb, currentColor 8%, transparent); padding: 3px 8px; color: var(--lk-text); }
+.lk-scope .lk-axis { margin-left: auto; }
+.lk-explore .lk-segment { margin: 9px 0; }
+.lk-segment > div { padding-left: 14px; }
+.lk-explore progress { margin-left: 10px; height: 9px; width: 35%; accent-color: var(--lk-quiet); }
+.lk-explore table { width: 100%; border-collapse: collapse; }
+.lk-explore :is(th,td) { padding: 5px; text-align: left; min-width: 8em; border-bottom: 1px solid color-mix(in srgb,currentColor 16%,transparent); }
 .lk-source-group button { border: 0; background: none; padding: 0; cursor: pointer; color: inherit; font: inherit; }
 .lk-source-group .lk-source-name { font-weight: 550; color: var(--lk-text); text-align: left; }
 .lk-source-name:hover { text-decoration: underline; }

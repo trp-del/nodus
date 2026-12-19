@@ -44,19 +44,34 @@ async function add(made, node, selection, hidden, schemaRead) {
     if (!mids.length) return made;
     const [incoming,outgoing] = await Promise.all([true,false].map(async reverse =>
       (await G.read.derivedEdges(mids,reverse)).filter(([,key]) => !hidden?.has(key))));
-    const needed = new Set(), pending = [];
+    const results = new Set(), needed = new Set(), pending = [];
     for (const list of lists) {
       const outward = list.kind === 'through', members = ids(list);
       const cands = T.routes({ first:list.prop.ident, outward, members, incoming, outgoing, tagsOf, happen, ranges, titles, skip });
       if (!cands.length) continue;
       const active = cands.find(c => c.ident === selection?.get(list.key));
-      if (active) for (const [id,mid] of active.pairs) { needed.add(id); needed.add(mid); }
+      if (active) for (const [id,mid] of active.pairs) { results.add(id); needed.add(id); needed.add(mid); }
       pending.push({list,cands,outward});
     }
     const nodes = needed.size ? await G.read.describe([...needed]) : new Map();
+    // One batch for active routes only. Failure must leave the original groups usable.
+    let facts;
+    if (results.size) {
+      try {
+        const ids = [...results], props = [...schema.props.values()].filter(p => !p.hidden && !hidden?.has(p.ident));
+        const [held, incoming] = await Promise.all([
+          G.read.choices().then(picks => G.read.heldMany(ids, props, picks)),
+          G.read.derivedEdges(ids, true).catch(() => [])
+        ]);
+        const fields = new Map(props.map(p => [p.ident, p]));
+        const edges = incoming.filter(([id, key]) => id !== node.id && fields.has(key));
+        const sources = await G.read.describe([...new Set(edges.map(e => e[0]))]).catch(() => new Map());
+        facts = { held, fields, edges, sources };
+      } catch { facts = { unavailable: true }; }
+    }
     for (const {list,cands,outward} of pending) {
       const members = outward ? nodes : new Map(list.rows.map(r => [r.id,r]));
-      list.derived = { cands, nodes, members };
+      list.derived = { cands, nodes, members, facts };
       if (outward) made.push(list);
     }
   } catch (error) { console.error('Logseq Plugin: derived relations could not be read', error); }
@@ -85,7 +100,7 @@ function view(state, list) {
   if (at) {
     const links = T.rowsFor(at).map(one => {
       const row = d.nodes.get(one.id);
-      return row && { prop: { ident: `derived:${at.ident}`, title: at.title }, node: { ...row, under: one.under.map(u => ({ label: at.via || at.title, onSource: at.forward, uuid: d.members.get(u.member)?.uuid, words: d.members.get(u.member)?.words || '' })).filter(u => u.uuid) } };
+      return row && { prop: { ident: `derived:${at.ident}`, title: at.title }, node: { ...row, under: one.under.map(u => ({ member: u.member, label: at.via || at.title, onSource: at.forward, uuid: d.members.get(u.member)?.uuid, words: d.members.get(u.member)?.words || '' })).filter(u => u.uuid) } };
     }).filter(Boolean);
     const [shaped] = G.lists.lists({ links, own: state.view.own || 0 });
     rows = (shaped?.rows || []).map(row => ({ ...row, held: {}, where: [] }));

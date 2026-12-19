@@ -646,7 +646,7 @@ function draw(state, made, names, statuses) {
         if (found.lkHtml !== said) { found.innerHTML = said; found.lkHtml = said; for (const words of found.querySelectorAll('.lk-words')) hit(words, want); }
       } else found?.remove();
     });
-    box.hidden = !!made?.finding && !made.rows.length && !made.since.length;   // while finding, a list with nothing found is left out
+    box.hidden = !made?.explore && !!made?.finding && !made.rows.length && !made.since.length;   // while finding, a list with nothing found is left out
     G.pick.bar(state, box, made);
     G.timeline.keep(state, box, made, today);
     let more = box.querySelector(':scope > .lk-more');

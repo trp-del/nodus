@@ -752,6 +752,7 @@ async function heldMany(ids, props, picks) {
     if (!prop || !out.has(b)) continue;
     const one = picks.has(ident) ? (ref ? { value: v, name: String(title.get(v) || value.get(v) || '') } : null)
       : prop.type === 'checkbox' ? (typeof v === 'boolean' ? { value: v } : null)
+      : prop.type === 'datetime' && typeof v === 'number' && v > STAMP ? { value: dayOfTime(v) }
       : prop.type === 'date' ? (day.has(v) ? { value: Number(day.get(v)) } : null)
       : prop.type === 'number' ? (typeof value.get(v) === 'number' ? { value: value.get(v) } : null)
       : prop.type === 'node' ? (ref ? { value: v, name: W.firstLine(String(title.get(v) ?? '')).line } : null)
