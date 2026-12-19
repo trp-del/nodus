@@ -487,3 +487,9 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   alarm in 14); two names for one property (10 of 12, 9 false alarms in 32, many arguably doubles); the tag a property's pages
   should have, ignored where it names a tag that gives the property (the trial's every false alarm was that). A yes or no for
   each, worked examples, a definition first, or reasons first did no better.
+- **The review does not know continuants from occurrents; a bigger model is to be tried for it, Inkling 2 Mini, on their Mac**
+  (19 December 2026: "is it aware of ontology and the difference between occurent and continuant?", told no, then "perhaps we
+  need a bigger model for this", "I only have 32gb", and "yes build the test for my mac but try Inkling 2 Mini"; in 0.114.0).
+  Auto-fill keeps Nemotron (fast); only the review would move. A trial command on made-up notes compares Nemotron and Inkling 2
+  Mini (Thinking Machines, 26B mixture of experts, through Ollama, about 20 GB, made for 32 GB Macs), each with and without a
+  line saying what Continuant and Occurent hold. The two models never run at once. Which model the review uses waits on its counts.

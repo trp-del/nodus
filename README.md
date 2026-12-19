@@ -2801,6 +2801,15 @@ The owner, 19 December 2026: "turn off the old way for properties too".
 - **With "Suggest values with Nemotron" on, the usual way of suggesting values is off**, as it is for tags. Nemotron now also does numbers and dates: it chooses among the amounts, or the dates, written in the bullet (for a date, also the day of its journal page), or says none. Pages, choices and words are chosen among the values that property already holds, as in 0.111.0. Switch it off and the usual way is back.
 - Checks: the real-Logseq check now also asks a number property, and checks that nothing of the usual way is offered while it is on.
 
+### Changed in 0.114.0
+
+The owner, 19 December 2026: "is it aware of ontology and the difference between occurent and continuant?", then "perhaps we need a bigger model for this", "I only have 32gb", and "yes build the test for my mac but try Inkling 2 Mini".
+
+- **A test of a bigger model for the review, on made-up notes.** The command **Ontology: Compare Nemotron and Inkling 2 Mini on made-up notes** asks both models every question of the review on two made-up tag trees shaped like yours (Continuant and Occurent at the top), with mistakes planted, some of them across the line between what lasts and what happens. Each question is asked twice: as the review asks it, and with a line first that says what Continuant and Occurent hold.
+- Inkling 2 Mini runs in Ollama, a free app (ollama.com), which must be installed and open; the test has Ollama download it once (about 20 GB). Nemotron is let go before Inkling 2 Mini is asked, and Inkling 2 Mini let go at the end, so the two never share the memory. About half an hour; your notes are not read and nothing is written.
+- The counts, with each miss and false alarm, go to the clipboard to paste back. Running the command again while it runs stops it and gives the counts so far.
+- Checks: 3 new checks of the made-up notes and how an answer is counted (`test/reviewtrial.test.js`); a new real-Logseq check runs the trial with stand-ins for both models.
+
 ### Changed in 0.113.0
 
 The owner, 19 December 2026: "is this ready to be used, or you still have to write code. I would prefer to test myself day to day", then "I also need it for properties too".

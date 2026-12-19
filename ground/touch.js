@@ -110,6 +110,7 @@
      touch.keep(settings)     settings of the plugin's own, kept by Logseq
      touch.settingsChanged(fn)   fn() whenever a setting of the plugin's own changes; answers the way to stop listening
      touch.copy(text)         words put on the clipboard; answers whether they are there
+     touch.front(ms)          true once Logseq's window is the one in front (the clipboard takes words only then), false after ms
      touch.ednOut(options), touch.ednIn(transit)   an export out of the graph, and one into it, by Logseq's own two calls
      touch.workerLog()        what Logseq's desktop app wrote today into the open graph's own log
      touch.copyFile(from, to) a file copied, never over one that is there: 'copied', 'there' or 'missing'
@@ -2166,6 +2167,16 @@ const keep = settings => {
   return done;
 };
 const settingsChanged = fn => { const off = logseq.onSettingsChanged?.(() => fn()); return typeof off === 'function' ? off : () => {}; };
+// true once Logseq's window is the one in front (the clipboard takes words only then), false after ms (back for the review trial)
+function front(ms) {
+  const doc = host(), view = doc.defaultView;
+  if (doc.hasFocus()) return Promise.resolve(true);
+  return new Promise(done => {
+    const end = got => { clearTimeout(timer); view.removeEventListener('focus', back); done(got); };
+    const back = () => end(true), timer = setTimeout(() => end(false), ms);
+    view.addEventListener('focus', back);
+  });
+}
 async function copy(text) {
   try { await host().defaultView.navigator.clipboard.writeText(text); return true; } catch (error) { console.warn('Logseq Plugin: the clipboard could not be reached', error); return false; }
 }
@@ -3075,5 +3086,5 @@ async function mainPage() {
 // Logseq's right sidebar: whether it is open, and opening or shutting it (Search puts it back as it was).
 const sidebar = { isOpen: sideOpen, setOpen };
 const ownVersion = () => logseq.baseInfo?.version || '';
-G.touch = { note, paused, ownVersion, writingLine, progress, ready, finished, menuDress, emptyValue, gone, scrolled, hyperLink, linkShortcut, ednOut, ednIn, workerLog, copyFile, graphBackup, graphRepair, hiddenToggles, quotePages, TAGGING, openPage: mainPage, file, pdfText, fileInto, kept, keptParts, search, makeProperty, makeTag, addresses, sideKinds, sideNav, notices, destroying, goes, menuLines, topMenu, menuItem, menuLineWords, valueButtons, ownLineCss, ownLines, holdProperties, actingBlocks, actingNode, tagFirstProperties, keep, settingsChanged, copy, save, print, settled, pictures, queryShown, dragBand, graphChanged, graphs, sidebar, glide, sidePages, here, emptySlots, fillEmpty, busy, floating, titleEnd, tagCells, hushTags, watch, changed, writing, writingIn, edit, digs, once, seat, names, plugins, tableBar, pages, hold, HELD, starting, pageFoot, pageUnder, pageHead, editor, open, openUrl, left, tagList, key, command, commands, logseqCommands, keysRead, keepPlace, setDown, section, page, toolbar, icon, statusIcon, HIDES, HIDES_TAGS, PAGE, foldedSpots, bulletSpots, bulletBox, singleDollar, nativeSideSearch, nativeSearchGroups, unbare, FOLDED, handOver, leave, mayShow, joined, endPresses, unshown, at: { WORDLESS, NO_VALUE, BULLET, ROWS_OF, PRESSED, AREA, OUT, TOASTS, TOAST, PILLS, SIDE_PAGE, WRITING_IN, COMING, NOTE_ROW } };
+G.touch = { note, paused, ownVersion, writingLine, progress, ready, finished, menuDress, emptyValue, gone, scrolled, hyperLink, linkShortcut, ednOut, ednIn, workerLog, copyFile, graphBackup, graphRepair, hiddenToggles, quotePages, TAGGING, openPage: mainPage, file, pdfText, fileInto, kept, keptParts, search, makeProperty, makeTag, addresses, sideKinds, sideNav, notices, destroying, goes, menuLines, topMenu, menuItem, menuLineWords, valueButtons, ownLineCss, ownLines, holdProperties, actingBlocks, actingNode, tagFirstProperties, keep, settingsChanged, copy, front, save, print, settled, pictures, queryShown, dragBand, graphChanged, graphs, sidebar, glide, sidePages, here, emptySlots, fillEmpty, busy, floating, titleEnd, tagCells, hushTags, watch, changed, writing, writingIn, edit, digs, once, seat, names, plugins, tableBar, pages, hold, HELD, starting, pageFoot, pageUnder, pageHead, editor, open, openUrl, left, tagList, key, command, commands, logseqCommands, keysRead, keepPlace, setDown, section, page, toolbar, icon, statusIcon, HIDES, HIDES_TAGS, PAGE, foldedSpots, bulletSpots, bulletBox, singleDollar, nativeSideSearch, nativeSearchGroups, unbare, FOLDED, handOver, leave, mayShow, joined, endPresses, unshown, at: { WORDLESS, NO_VALUE, BULLET, ROWS_OF, PRESSED, AREA, OUT, TOASTS, TOAST, PILLS, SIDE_PAGE, WRITING_IN, COMING, NOTE_ROW } };
 })();
