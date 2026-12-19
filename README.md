@@ -2780,3 +2780,13 @@ The owner, 19 December 2026, after the fast Nemotron test's counts (fast, but wr
 - **Suggest tags with Nemotron**, a new switch under Auto-fill in Preferences, off unless you turn it on. On, Nemotron tells a bullet's tag in place of the learned way: it reads all your tags of two tagged bullets or more, each with three of its newest bullets, once, and again when your tagged bullets change. It may say none fits, and then nothing is offered. It answers in about a quarter of a second, and its tag shows where Auto-fill's tag always does, for you to press; it is never put on by itself. "Suggest a tag" has to be on too.
 - The first time it downloads Nemotron (about 5 GB), with the progress in a message, and keeps it. **Tags: Delete the Nemotron model from this Mac** deletes it and switches this off. Where it cannot run (no graphics chip that does half-size numbers, or the download fails), it says so once.
 - Checks: a real-Logseq check with a stand-in for the model: offered as named, nothing for None, the learned way back once switched off, and switched off by deleting the model.
+
+### Added in 0.110.0
+
+- Open a derived relation with **ƒ**. Use **Groups ▾** to change how you see the same results. The graph supplies the properties, values and available views. A count beside the results lets you narrow to nodes in both groups (or multiple groups when there are more than two). Use **Overlap** to select individual groups.
+- Choose a value in **Compare**, **Distribution**, **Timeline** or **Connections** to narrow further. Each selection must match. Remove a constraint with **×**. Selections belong to that relation while the page stays open.
+- **Activity** shows dated nodes pointing to the results through visible node properties, including entries on journal pages. **Missing information** shows gaps in properties recorded on other results. A gap doesn't mean a property is required.
+
+### Fixed in 0.110.1
+
+- Opening a row keeps its linked parent or relation path under the title. Notes under bullets also appear in list previews and perspective results, with formatting and links intact.

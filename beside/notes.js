@@ -150,6 +150,8 @@ G.part({
     base.listen(G.host(), 'mousedown', event => {
       const uuid = event.button ? null : T().lineOf(event.target);
       if (!uuid) return;
+      // A preview has no editor. Let the row handle plain text, while links stay live.
+      if (event.target.closest('.lk-note-line[data-preview]') && !linkAt(event)) return;
       event.preventDefault(); event.stopPropagation();
       if (linkAt(event)) return;
       // the caret at the letter pressed (the owner, 16 December 2026: it stood "at the end each time")

@@ -271,6 +271,8 @@ function open(row, keys = false, byKey = false) {   // byKey: opened from the ke
   const doc = row.ownerDocument, holder = doc.createElement('div'); holder.className = 'lk-open';
   row.appendChild(holder); row.dataset.open = 'soon';
   mount(holder, row.dataset.uuid, '', !!row.closest('[data-lk-brief]'));   // a list marked brief (Search's) opens a node without its Relations
+  const releaseContext = G.touch.editor.context(row, holder), dispose = holder.lkOff;
+  holder.lkOff = () => { releaseContext(); dispose(); };
   hush(row);
   // Logseq fills the node in over a few frames (a link's name, a property's value): it is shown once it has come to rest.
   const shown = new (row.ownerDocument.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (row.dataset.open === 'soon') { const line = row.querySelector(':scope > .lk-line'), from = line?.offsetHeight || 28, had = keys && (doc.activeElement === line || doc.activeElement === doc.body || !doc.activeElement); row.dataset.open = '1'; holder.lkFrom = from; const full = holder.offsetHeight; roll(holder, from); if (byKey) reveal(row, full); if (had) rest(holder); } } });
@@ -646,7 +648,7 @@ function draw(state, made, names, statuses) {
         if (found.lkHtml !== said) { found.innerHTML = said; found.lkHtml = said; for (const words of found.querySelectorAll('.lk-words')) hit(words, want); }
       } else found?.remove();
     });
-    box.hidden = !!made?.finding && !made.rows.length && !made.since.length;   // while finding, a list with nothing found is left out
+    box.hidden = !made?.explore && !!made?.finding && !made.rows.length && !made.since.length;   // while finding, a list with nothing found is left out
     G.pick.bar(state, box, made);
     G.timeline.keep(state, box, made, today);
     let more = box.querySelector(':scope > .lk-more');

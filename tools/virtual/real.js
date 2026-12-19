@@ -2045,6 +2045,52 @@ const CHECKS = [
     const ok = line.gaps.length >= 2 && line.gaps.every(g => g === 32) && line.buttons.length && line.buttons.every(b => b === 2) && line.mark && Math.abs(line.mark.mid - line.nameMid) <= 0.5 && line.mark.size === line.nameSize;
     return ok || JSON.stringify(line);
   }],
+  ['Subtitle stays under a mention when its row opens and closes', async (page, frame) => {
+    const name = 'Subtitle check ' + Date.now();
+    const id = await frame().evaluate(async name => {
+      const target = await logseq.Editor.createPage(name, {}, {redirect:false});
+      const parent = await logseq.Editor.createPage(name+' origin', {}, {redirect:false});
+      const a = await logseq.Editor.appendBlockInPage(parent.uuid, 'Follow up [['+target.uuid+']]');
+      await logseq.Editor.updateBlock(await PluginDoor.write.note(a.uuid), 'Remember **this**');
+      return a.uuid;
+    }, name);
+    await page.evaluate(n=>window.logseq.api.push_state('page',{name:n}),name);
+    await sleep(3500);
+    const row = page.locator('.lk-row[data-uuid="'+id+'"]').first();
+    const check = async () => {
+      const visible = row.locator('.lk-sits .lk-step:visible');
+      await visible.first().waitFor({timeout:4000});
+      return await visible.count()===1 && await visible.first().innerText()===name+' origin' &&
+        await row.locator('.lk-note-line:visible').count()===1 && (await row.locator('.lk-note-line:visible').innerText()).includes('Remember');
+    };
+    for (const step of ['closed','open','reclosed']) {
+      if (step!=='closed') { await row.locator(':scope > .lk-fold').click({timeout:4000}); await sleep(1500); }
+      if (step==='open' && await row.getAttribute('data-open')!=='1') return 'did not open';
+      if (!await check()) return step+' '+await row.innerText();
+    }
+    return true;
+  }],
+  ['derived perspectives keep the chosen bills across views', async (page, frame) => {
+    await frame().evaluate(() => PluginDoor.followed.clear());
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
+    await sleep(4200);
+    await page.locator('.lk-fx[data-fx]').first().click();
+    await page.locator('.lk-menu').getByText('Bill Occurences', { exact:true }).first().click();
+    const box = page.locator('.lk-explore').first();
+    const choose = async name => {
+      await box.locator('.lk-axis').first().click();
+      await page.locator('.lk-menu').getByText(name, {exact:true}).first().click();
+    };
+    await choose('Compare');
+    await box.locator('th button').getByText('Electricity', {exact:true}).click();
+    await choose('Timeline');
+    const timeline = await box.innerText();
+    await choose('Groups');
+    const groups = await box.innerText();
+    await box.locator('.lk-chip').first().click();
+    return timeline.includes('3 of 4') && timeline.includes('Unrecorded') && groups.includes('3 of 4') &&
+      (await box.innerText()).includes('4 results') || timeline + groups;
+  }],
   ['a list offers derived relations in its tab row: ƒ with or without a root, viewing one gives a dotted tab with a +, keeping drops the count, Remove takes it back', async (page, frame) => {
     const go = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(4200); };
     const read = () => page.evaluate(() => { const w = document.querySelector('.lk-relwrap'); const fx = w?.querySelector('.lk-fx[data-fx] .lk-n'); return { has: !!w?.querySelector('.lk-fx'), n: fx ? Number(fx.textContent) : 0, dot: !!w?.querySelector('.lk-ddot'), plus: !!w?.querySelector('.lk-dkeep'), tabs: [...(w?.querySelectorAll('.lk-dtab') || [])].map(t => t.innerText.replace(/\s+/g, ' ')) }; });
