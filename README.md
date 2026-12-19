@@ -902,6 +902,16 @@ at the line's left unfolds them under it; every line shows its press and **Not t
 changes something (Merge…, Move…, Add…, Tag…, Take off…, Delete…) first opens a box under its line that says what will
 change, and the message at the bottom says what was done and that History takes it back. A press on a name opens its page. A tag's properties at the right of the page say "seldom" after
 the count of one seldom filled there, its name faint.
+**Review with Nemotron** (since 0.113.0, `core/tagreview.js`, run from `tend/ontology.js`) stands at the top of To tidy. At a
+press Nemotron, on this Mac (the model Auto-fill uses, downloaded once), is asked one narrow question at a time: for each tag,
+which broad tag it should be filed under and whether it is another name for another tag; for each tag with two properties or
+more, which of them does not belong on it; for each property, whether it is another name for another; for each property that
+holds pages of a tag, which tag those pages should have. What it finds joins the lines of the same kind, said as Nemotron's,
+with their presses (Move…, Merge…, Take off…, and Change… for what a property's pages are to be tagged, under **Properties
+that may hold the wrong pages**; a property off its tag under **Properties that may not belong on their tag**) and Not this,
+and is kept until the next review. The line over the lists says how far it is (Stop ends it), then when it was made and how
+many of its lines are left. Nothing changes until a line is pressed; the model is let go after, unless Auto-fill's switches
+keep it.
 It works there as on the page; Logseq's own page
 for a tag or a property says what it keeps (the tag it extends, its properties, a property's kind and what it takes).
 
@@ -2790,6 +2800,15 @@ The owner, 19 December 2026: "turn off the old way for properties too".
 
 - **With "Suggest values with Nemotron" on, the usual way of suggesting values is off**, as it is for tags. Nemotron now also does numbers and dates: it chooses among the amounts, or the dates, written in the bullet (for a date, also the day of its journal page), or says none. Pages, choices and words are chosen among the values that property already holds, as in 0.111.0. Switch it off and the usual way is back.
 - Checks: the real-Logseq check now also asks a number property, and checks that nothing of the usual way is offered while it is on.
+
+### Changed in 0.113.0
+
+The owner, 19 December 2026: "is this ready to be used, or you still have to write code. I would prefer to test myself day to day", then "I also need it for properties too".
+
+- **Review with Nemotron, in Ontology's To tidy.** One press and Nemotron reads your tags and properties, on this Mac, and lists what may be wrong among To tidy's lines: a tag that may belong under another, two tags or two properties that may be one, a property that may not belong on its tag, and a property whose pages may need another tag. Each comes with its usual press (Move…, Merge…, Take off…, or the new Change…) and Not this; nothing changes until you press one. What it found is kept until you review again.
+- It asks one small question at a time, as the trials on made-up notes found best. The line at the top shows how far it is, with Stop.
+- It uses the Nemotron that Auto-fill uses (downloaded once, about 5 GB), and gives the memory back afterwards unless Auto-fill's switches are on.
+- Checks: 6 new checks of the questions and what is made of the answers (`test/tagreview.test.js`); a new real-Logseq check runs the review with a stand-in for the model and finds each kind of line, and Change… setting what the property holds.
 
 ### Changed in 0.112.0
 
