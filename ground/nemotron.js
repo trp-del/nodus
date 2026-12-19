@@ -1,6 +1,6 @@
-/* GROUND: Nemotron 3.5 Bolt E4B on this Mac, for the Nemotron test (beside/nemotron.js; the owner, 19 December 2026: "yes make
-   the Nemotron test command", then "Go the route when I used qwen": downloaded once and run inside Logseq on the graphics chip,
-   as the writing model was up to 0.80.0, not through another app).
+/* GROUND: Nemotron 3.5 Bolt E4B on this Mac, by which Auto-fill suggests tags and values (write/formalise.js; first for the
+   Nemotron test of 19 December 2026, the owner: "Go the route when I used qwen": downloaded once and run inside Logseq on the
+   graphics chip, as the writing model was up to 0.80.0, not through another app; the test was taken out in 0.112.0).
    The copy made for browsers by RASMUS on Hugging Face (text only, 4-bit weights and half-size numbers, checked by its maker
    against NVIDIA's own weights: references/decided.md), at a fixed revision. Its files are downloaded once into this Mac's
    storage for the plugin (the browser's Cache Storage), each checked against the SHA-256 Hugging Face publishes for it as it
@@ -23,7 +23,6 @@
      nemotron.stop()                  the worker ended and its memory given back
      nemotron.remove()                (a promise) the downloaded files taken off this Mac
      nemotron.has()                   (a promise) whether any of them is on this Mac, checked or not
-     nemotron.testing                 true while the Nemotron test runs (beside/nemotron.js), so Auto-fill leaves the model to it
    Faster than in 0.104.2, where each answer took 3.5 s on the owner's Mac (the owner, 19 December 2026: "I need something fast",
    then "yes build the test"): the tags and their examples, the same for every bullet, are read once and what the model made of
    them kept; each bullet then costs only its own words. And the model is asked for its scores of the last word-piece only
@@ -199,6 +198,5 @@ G.nemotron = {
   stop() { if (w) { w.terminate(); w = null; for (const job of waiting.values()) job.no(new Error('stopped')); waiting.clear(); } },
   async remove() { await send('remove'); G.nemotron.stop(); },
   has: () => caches.has(STORE),
-  testing: false,
 };
 })();

@@ -1,7 +1,9 @@
 /* The tag an untagged bullet's words read like, learned from the person's own tagged bullets ("Learned weights": of eleven ways
    compared on their notes it named the right tag first for 74 in 100 and was sure enough of 59 in 100 to say it alone, keeping
    to 9 right in 10; the way Auto-fill had, 27 and 12. The owner, 16 December 2026, asked whether Auto-fill should suggest tags
-   this way, only where it is right 9 times in 10: "yes build it").
+   this way, only where it is right 9 times in 10: "yes build it"). Auto-fill's way from 0.87.0 to 0.111.1; taken out of the plugin
+   in 0.112.0, Nemotron alone suggesting since ("the old system of auto suggesstion should be totally removed"), and kept here for
+   tools/tagways.js and tools/fillways.js to measure.
    Each word, and each piece of three to five letters of a word, gets a weight for each tag, learned by going through the
    bullets fifteen times and nudging the weights toward the bullet's own tag each time (softmax regression). How sure it may be
    before it speaks is learned from the same bullets: each fifth is told by weights learned on the other four, and the line is

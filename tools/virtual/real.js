@@ -28,28 +28,66 @@ const madeDocx = text => {
   end.writeUInt32LE(0x06054b50, 0); end.writeUInt16LE(2, 8); end.writeUInt16LE(2, 10); end.writeUInt32LE(cd.length, 12); end.writeUInt32LE(at, 16);
   return Buffer.concat([...parts, cd, end]);
 };
-// Tags the learned weights can tell apart, for the checks of a tag offered to a bullet with none: Auto-fill tells that tag only
-// by what it learned from the tagged bullets (the owner, 16 December 2026, "I don't like the old ways tag system"), and the test
-// graph's own tags have too few bullets to be learned. Twelve made-up bullets for each tag, each worded by its own four words and
-// one shared, then learned at once. A name that is a tag already is used as it is (its properties come with it); the others are
-// made, and taken away again by the cleanup returned.
+// Tags Nemotron's stand-in (nemoStandIn) can tell apart, for the checks of a tag offered to a bullet with none. Twelve made-up
+// bullets for each tag, each worded by its own four words and one shared. A name that is a tag already is used as it is (its
+// properties come with it); the others are made, and taken away again by the cleanup returned.
 async function teachTags(page, frame, stamp, names, own) {
   const shared = ['today', 'later', 'again', 'with Sam', 'after work'], lessons = names.map(() => []);
   const anchorUuid = await page.evaluate(async () => { const [[u]] = await window.logseq.api.datascript_query('[:find ?u :where [?b :block/title ?t] [(clojure.string/includes? ?t "nothing under it")] [?b :block/uuid ?u]]'); return u; });
   const cleanup = async made => {
     for (const u of lessons.flat()) await page.evaluate(u => window.logseq.api.remove_block(u), u).catch(() => {});
     for (const name of made || []) await page.evaluate(n => window.logseq.api.delete_page(n).catch(() => {}), name).catch(() => {});
-    await frame().evaluate(() => PluginDoor.formalise.teach(true)).catch(() => {});
   };
   try {
     for (const k of names.keys()) for (let i = 0; i < 12; i++) lessons[k].push(await page.evaluate(async ([u, w]) => (await window.logseq.api.insert_block(u, w, { sibling: true })).uuid, [anchorUuid, `${own[k][i % 4]} ${own[k][(i + 1) % 4]} ${shared[(i + k) % 5]} ${stamp}`]));
     const learnt = await frame().evaluate(async ([names, lessons]) => { const G = PluginDoor; G.read.forget(); const had = [...(await G.read.tags()).values()], tags = [], made = [];
       for (const name of names) { const old = had.find(t => t.title === name); if (old) tags.push(String(old.uuid)); else { tags.push(await G.write.newTag(name)); made.push(name); } }
       G.read.forget(); for (const k of names.keys()) for (const uuid of lessons[k]) await G.write.tag(uuid, tags[k]);
-      G.read.forget(); const model = await G.formalise.teach(true), index = await G.read.tags(), ids = tags.map(u => [...index.values()].find(t => String(t.uuid) === String(u))?.id);
-      return { made, knows: ids.map(id => G.tagWeights.knows(model, id)), line: model && model.line }; }, [names, lessons]);
+      G.read.forget(); return { made }; }, [names, lessons]);
     return { anchorUuid, learnt, done: () => cleanup(learnt.made) };
   } catch (error) { await cleanup(names.filter(n => n.includes(stamp))); throw error; }
+}
+/* Nemotron itself (about 5 GB, a graphics chip with half-size numbers) cannot run in the test Logseq: a stand-in takes its place
+   while Auto-fill's suggestions are switched on, and nemoStandOut switches them off and gives the model back. Its answer: a
+   choice the bullet's words name; else, for a tag, the one whose examples share the most of the bullet's words (more than any
+   other); for a value, the same by the examples shown with it; where every choice is a day, the first; else None. With
+   window.__nemo.answer set, the choice that holds those words first ('None': None). window.__nemo holds what was read (fixes)
+   and asked. */
+async function nemoStandIn(frame, settings = {}) {
+  await frame().evaluate(async settings => {
+    const G = PluginDoor, N = G.nemotron, S = window.__nemo = { kept: { ...N }, heads: new Map(), fixes: [], asks: [], stops: 0, answer: null };
+    const words = text => new Set(String(text).toLowerCase().match(/[\p{L}\p{N}]{4,}/gu) || []);
+    Object.assign(N, {
+      kept: async () => true, has: async () => true, download: async () => {}, load: async () => ({ ms: 5 }), remove: async () => {}, stop() { S.stops++; },
+      fix: async (head, key) => { S.heads.set(key, head); S.fixes.push({ head, key }); return { ms: 5, pieces: 50 }; },
+      ask: async (tail, choices, key) => {
+        if (!S.heads.has(key)) throw new Error('not read');
+        S.asks.push({ tail, choices, key });
+        const names = choices.map(c => Object.values(JSON.parse(c))[0]), last = names.length - 1, low = tail.toLowerCase();
+        if (S.answer === 'None') return { said: choices[last], sure: .9, ms: 5 };
+        let i = S.answer != null ? choices.findIndex((c, k) => k < last && c.includes(S.answer)) : -1;
+        if (i < 0) i = names.findIndex((n, k) => k < last && low.includes(String(n).toLowerCase()));
+        if (i < 0) {
+          const head = S.heads.get(key).split('\n'), own = words(tail);
+          const score = names.slice(0, last).map(n => { const lines = head.filter(l => key === 'tags' ? l.startsWith(`- ${n}: `) : l.endsWith(` -> ${n}`)); let k = 0; for (const w of words(lines.join(' '))) if (own.has(w)) k++; return k; });
+          const best = Math.max(0, ...score);
+          if (best > 0 && score.filter(k => k === best).length === 1) i = score.indexOf(best);
+          else if (last > 0 && names.slice(0, last).every(n => /^\d{4}-\d\d-\d\d$/.test(n))) i = 0;
+        }
+        return { said: choices[i < 0 ? last : i], sure: .9, ms: 5 };
+      },
+    });
+    await logseq.updateSettings(settings); await new Promise(done => setTimeout(done, 500));
+  }, settings);
+}
+async function nemoStandOut(frame) {
+  await frame().evaluate(async () => {
+    const G = PluginDoor, S = window.__nemo;
+    await logseq.updateSettings({ formaliseTagOn: false, formaliseOfferOn: false }); await new Promise(done => setTimeout(done, 400));
+    G.formalise.nemoOff();
+    if (S) Object.assign(G.nemotron, S.kept);
+    delete window.__nemo;
+  }).catch(() => {});
 }
 // The pointer brought to the end of a bullet's words and left there: where the mark of empty properties comes (only near its own
 // place, since the owner's recording of 4 December 2026).
@@ -666,11 +704,19 @@ const CHECKS = [
     return (!got.commands.length && !got.parts.length && !got.self && got.update
       && upkeep.includes('Plugin updates') && moving.includes('Search') && ![...upkeep, ...moving].some(line => gone.includes(line))) || JSON.stringify({ got, upkeep, moving });
   }],
+  ['the old way of suggesting is gone (the owner, 19 December 2026: "the old system of auto suggesstion should be totally removed"): Auto-fill has two switches, both Nemotron\'s and saying so, off until switched on; no Nemotron test, no learned weights, no places around a bullet', async (page, frame) => {
+    const got = await frame().evaluate(() => {
+      const G = window.PluginDoor, part = G.parts.find(p => p.key === 'formalise'), names = G.touch.commands().map(c => c.name);
+      return { settings: part.settings.map(one => `${one.key}|${one.title}|${one.default}|${/Nemotron/.test(one.description)}`), test: names.includes('lk-nemotron') || G.parts.some(p => p.key === 'nemotron'),
+        remove: names.includes('lk-nemotron-delete'), weights: !!G.tagWeights, around: Object.keys(G.around).sort().join(), teach: 'teach' in G.formalise };
+    });
+    return (got.settings.join(';') === 'formaliseTagOn|Suggest a tag|false|true;formaliseOfferOn|Suggest values|false|true' && !got.test && got.remove && !got.weights && got.around === 'clean,reads,tokens' && !got.teach) || JSON.stringify(got);
+  }],
   ['what stands under the words of a bullet being written goes with them: when the words are all deleted, at Escape, and at Return into the next bullet (the owner, 10 December 2026: "Esc does not clear")', async (page, frame) => {
-    // Since 0.89.0 only a tag stands there: two tags are learned first (teachTags), and the bullets are left untagged.
-    await frame().evaluate(() => logseq.updateSettings({ formaliseTagOn: true })); await sleep(400);
+    // Since 0.89.0 only a tag stands there: two tags are made first (teachTags), told by Nemotron's stand-in, and the bullets are left untagged.
     await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), 'Plugin test: folded'); await sleep(2000);
     const stamp = Date.now().toString(36), taught = await teachTags(page, frame, stamp, ['Zline ' + stamp, 'Zlinetwo ' + stamp], [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
+    await nemoStandIn(frame, { formaliseTagOn: true });   // after the tags are made: they are read as it is switched on
     const lines = () => page.evaluate(() => document.querySelectorAll('.lk-typing').length);
     const until = async n => { for (let t = 0; t < 40; t++) { if (await lines() === n) return true; await sleep(200); } return false; };
     const got = {}, made = [];
@@ -691,115 +737,34 @@ const CHECKS = [
     return Object.values(got).every(one => one.shown && one.gone && one.writing) || JSON.stringify(got);
     } finally {
       for (const uuid of made) await page.evaluate(u => window.logseq.api.remove_block(u), uuid).catch(() => {}); await sleep(500);
-      await taught.done();
+      await taught.done(); await nemoStandOut(frame);
     }
   }],
-  ['the Nemotron test (the owner, 19 December 2026: "yes make the Nemotron test command", then "I need something fast" and "yes build the test"): run with a stand-in for the model, the tags and examples are read once a round, each tagged bullet is asked once by its own words, both ways are counted and Nemotron also by how sure, and the counts are copied with no words or names of tags', async (page, frame) => {
-    // The model itself (4.9 GB, a graphics chip with half-size numbers) cannot run here: a stand-in answers the first tag it is offered.
-    const stamp = Date.now().toString(36), taught = await teachTags(page, frame, stamp, ['Zline ' + stamp, 'Zlinetwo ' + stamp], [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
-    try {
-      const got = await frame().evaluate(async () => {
-        const G = PluginDoor, N = G.nemotron, kept = { ...N }, copy = G.touch.copy, asked = [], heads = [];
-        let copied = null;
-        // the tags and examples read once a round; then each bullet's own words, answered as sure as 0.6 and 0.97 in turn
-        Object.assign(N, { kept: async () => true, load: async () => ({ ms: 5 }), fix: async head => { heads.push(head); return { ms: 7, pieces: 321 }; }, ask: async (tail, choices) => { asked.push({ tail, choices }); return { said: choices[0], sure: asked.length % 2 ? .6 : .97, ms: 10 }; }, stop() {}, remove: async () => {} });
-        G.touch.copy = async text => { copied = text; return true; };
-        try {
-          await G.touch.commands().find(c => c.name === 'lk-nemotron').run();
-          for (let i = 0; i < 100 && copied == null; i++) await new Promise(done => setTimeout(done, 200));
-        } finally { Object.assign(N, kept); G.touch.copy = copy; }
-        return { copied, asked: asked.length, heads: heads.length, choices: asked[0]?.choices, head: heads[0] || '', tail: asked[0]?.tail || '' };
-      });
-      const all = (got.copied || '').match(/\| All \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|/);
-      const any = (got.copied || '').match(/\| Any \| (\d+) \| (\d+) \| (\d+) \|/), sure = (got.copied || '').match(/\| 90 in 100 \| (\d+) \| (\d+) \| (\d+) \|/);
-      const held = !!any && !!sure && Number(sure[1]) + Number(sure[2]) < Number(any[1]) + Number(any[2]) && Number(sure[1]) + Number(sure[2]) > 0 && Number(sure[3]) > Number(any[3]);
-      const sums = all && Number(all[2]) + Number(all[3]) + Number(all[4]) === Number(all[1]) && Number(all[5]) + Number(all[6]) + Number(all[7]) === Number(all[1]);
-      return (!!all && Number(all[1]) >= 24 && got.asked === Number(all[1]) && sums && Number(all[5]) > 0 && Number(all[6]) > 0 && held && got.heads === 5
-        && got.choices?.at(-1) === '{"tag": "None"}' && got.head.includes('Zline ' + stamp) && !got.tail.includes('Zline') && /^ \S/.test(got.tail) && /321 word-pieces/.test(got.copied)
-        && !/Zline|zorbic|vantly/.test(got.copied)) || JSON.stringify({ ...got, copied: (got.copied || '').slice(0, 1400) });
-    } finally { await taught.done(); }
-  }],
-  ['the Nemotron test stands still no more (the owner, 19 December 2026, a run on their Mac stood at "bullet 121 of 121"): an answer that never comes stops the run with the counts of the bullets before it; a full run keeps the model ("yes keep the model"); whenever the model stays, the notice names the command that deletes it ("make sure I get option to delete after"), and that command deletes it', async (page, frame) => {
-    const stamp = Date.now().toString(36), taught = await teachTags(page, frame, stamp, ['Zline ' + stamp, 'Zlinetwo ' + stamp], [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
-    try {
-      const got = await frame().evaluate(async () => {
-        const G = PluginDoor, N = G.nemotron, kept = { ...N }, copy = G.touch.copy, say = G.say, limits = { ...G.nemotronTest.limits }, runs = [];
-        Object.assign(G.nemotronTest.limits, { answer: 300, remove: 300 });
-        G.say = Object.assign((words, ...rest) => { if (runs.length) runs.at(-1).said.push(words); return say(words, ...rest); }, { count: say.count, kept: say.kept });
-        const never = () => new Promise(() => {});
-        try {
-          for (const stall of [5, null]) {   // first an answer that never comes at the 6th bullet, then a full run
-            const run = { copied: null, said: [], asked: 0, removed: 0 }; runs.push(run);
-            Object.assign(N, { kept: async () => true, load: async () => ({ ms: 5 }), fix: async () => ({ ms: 5, pieces: 100 }), ask: async (tail, choices) => (++run.asked > stall && stall != null ? never() : { said: choices[0], ms: 10 }), stop() {}, has: async () => true, remove: async () => { run.removed++; } });
-            G.touch.copy = async text => { run.copied = text; return true; };
-            await G.touch.commands().find(c => c.name === 'lk-nemotron').run();
-          }
-          // then the command that deletes the model: once with some of it here, once with none
-          for (const here of [true, false]) {
-            const run = { said: [], removed: 0 }; runs.push(run);
-            Object.assign(N, { has: async () => here, remove: async () => { run.removed++; }, stop() {} });
-            await G.touch.commands().find(c => c.name === 'lk-nemotron-delete').run();
-          }
-        } finally { Object.assign(N, kept); G.touch.copy = copy; G.say = say; Object.assign(G.nemotronTest.limits, limits); }
-        return runs.map(r => ({ tested: Number((r.copied || '').match(/\| All \| (\d+) \|/)?.[1]), asked: r.asked, last: r.said.at(-1) || '', stopped: /stopped after 5 of/.test(r.copied || ''), removed: r.removed }));
-      });
-      const [late, stuck, here, none] = got, named = /run "Tags: Delete the Nemotron model from this Mac"/;
-      return (late.tested === 5 && late.stopped && /stopped after 5 of \d+ bullets/.test(late.last) && /on the clipboard/.test(late.last) && named.test(late.last)
-        && stuck.tested >= 24 && stuck.tested === stuck.asked && stuck.removed === 0 && /still on this Mac/.test(stuck.last) && /on the clipboard/.test(stuck.last) && named.test(stuck.last)
-        && here.removed === 1 && /was deleted/.test(here.last) && none.removed === 0 && /nothing of the model/.test(none.last)) || JSON.stringify(got);
-    } finally { await taught.done(); }
-  }],
-  ['the Nemotron test waits for Logseq to be in front to copy its counts (the owner, 19 December 2026, a run on their Mac stood at "counting…": the clipboard was refused while another app was in front, and the folder window opened unseen): it says to click into Logseq and copies then, and only where Logseq stays behind is the folder window opened, said first', async (page, frame) => {
-    const stamp = Date.now().toString(36), taught = await teachTags(page, frame, stamp, ['Zline ' + stamp, 'Zlinetwo ' + stamp], [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
-    try {
-      const got = await frame().evaluate(async () => {
-        const G = PluginDoor, N = G.nemotron, kept = { ...N }, touch = { copy: G.touch.copy, front: G.touch.front, save: G.touch.save }, say = G.say, runs = [];
-        G.say = Object.assign((words, ...rest) => { if (runs.length) runs.at(-1).said.push(words); return say(words, ...rest); }, { count: say.count, kept: say.kept });
-        try {
-          for (const comes of [true, false]) {   // Logseq brought to the front after a while, then never
-            const run = { said: [], copies: 0, copied: null, saved: null, fronted: false }; runs.push(run);
-            Object.assign(N, { kept: async () => true, load: async () => ({ ms: 5 }), fix: async () => ({ ms: 5, pieces: 100 }), ask: async (tail, choices) => ({ said: choices[0], sure: .9, ms: 10 }), stop() {}, has: async () => false, remove: async () => {} });
-            G.touch.copy = async text => { run.copies++; if (!run.fronted) return false; run.copied = text; return true; };
-            G.touch.front = async () => { run.saidBefore = run.said.at(-1); await new Promise(done => setTimeout(done, 200)); run.fronted = comes; return comes; };
-            G.touch.save = async (name, text) => { run.saidBeforeSave = run.said.at(-1); run.saved = text; return { path: '/made/up/' + name }; };
-            await G.touch.commands().find(c => c.name === 'lk-nemotron').run();
-          }
-        } finally { Object.assign(N, kept); Object.assign(G.touch, touch); G.say = say; }
-        return runs.map(r => ({ copies: r.copies, copied: !!r.copied, saved: !!r.saved, before: r.saidBefore || '', beforeSave: r.saidBeforeSave || '', last: r.said.at(-1) || '' }));
-      });
-      const [back, behind] = got;
-      return (back.copies === 2 && back.copied && !back.saved && /Click anywhere in Logseq/.test(back.before) && /on the clipboard/.test(back.last)
-        && behind.copies === 1 && behind.saved && /choose a folder/.test(behind.beforeSave) && /counts are saved in \/made\/up\//.test(behind.last)) || JSON.stringify(got);
-    } finally { await taught.done(); }
-  }],
-  ['"Suggest tags with Nemotron" (the owner, 19 December 2026: "can you just let me use it for myself"): switched on, a bullet with no tag is offered the tag Nemotron names, read from the tags and their examples once, nothing where it says None; switched off, its memory is let go and the learned way is back; deleting the model switches it off', async (page, frame) => {
-    // The model itself cannot run here: a stand-in names the second tag, or None.
+  ['"Suggest a tag" is Nemotron\'s (the owner, 19 December 2026: "can you just let me use it for myself", then "the old system of auto suggesstion should be totally removed"): switched on, a bullet with no tag is offered the tag Nemotron names, read from the tags and their examples once, nothing where it says None; switched off, nothing is offered and its memory is let go; deleting the model switches both suggestions off', async (page, frame) => {
     const stamp = Date.now().toString(36), names = ['Zline ' + stamp, 'Zlinetwo ' + stamp], taught = await teachTags(page, frame, stamp, names, [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
     const bare = await page.evaluate(async ([u, w]) => (await window.logseq.api.insert_block(u, w, { sibling: true })).uuid, [taught.anchorUuid, `Plain note about the weather ${stamp}`]); await sleep(800);
     try {
+      await nemoStandIn(frame, { formaliseTagOn: true });
       const got = await frame().evaluate(async ([uuid, names]) => {
-        const G = PluginDoor, N = G.nemotron, kept = { ...N }, heads = [], tails = [], out = {};
-        let answer = names[1], stops = 0;
-        Object.assign(N, { kept: async () => true, load: async () => ({ ms: 5 }), fix: async head => { heads.push(head); return { ms: 5, pieces: 50 }; }, ask: async (tail, choices) => { tails.push(tail); return { said: choices.find(c => c.includes(JSON.stringify(answer))) || choices.at(-1), sure: .9, ms: 5 }; }, stop() { stops++; }, has: async () => true, remove: async () => {} });
+        const G = PluginDoor, S = window.__nemo, out = {}, wait = () => new Promise(done => setTimeout(done, 400));
         const guessed = async () => { for (let i = 0; i < 30; i++) { G.read.forget(); const g = await G.formalise.guess(uuid); if (g.length) return g; await new Promise(done => setTimeout(done, 200)); } return []; };
-        try {
-          await logseq.updateSettings({ formaliseNemotronOn: true }); await new Promise(done => setTimeout(done, 400));
-          const on = await guessed(); out.on = on.map(v => `${v.label}|${v.how}|${v.from}`);
-          answer = 'None'; G.read.forget(); out.none = (await G.formalise.guess(uuid)).length;
-          await logseq.updateSettings({ formaliseNemotronOn: false }); await new Promise(done => setTimeout(done, 400));
-          G.read.forget(); out.off = (await G.formalise.guess(uuid)).map(v => v.how); out.stops = stops;
-          await logseq.updateSettings({ formaliseNemotronOn: true }); await new Promise(done => setTimeout(done, 400));
-          await G.touch.commands().find(c => c.name === 'lk-nemotron-delete').run(); await new Promise(done => setTimeout(done, 400));
-          out.afterDelete = G.on('formaliseNemotron');
-        } finally { Object.assign(N, kept); await logseq.updateSettings({ formaliseNemotronOn: false }); G.read.forget(); await G.formalise.guess(uuid).catch(() => {}); }
-        return { ...out, heads: heads.length, head: heads[0] || '', tail: tails[0] || '' };
+        S.answer = names[1];
+        out.on = (await guessed()).map(v => `${v.label}|${v.how}|${v.from}`);
+        S.answer = 'None'; G.read.forget(); out.none = (await G.formalise.guess(uuid)).length;
+        const stops = S.stops; await logseq.updateSettings({ formaliseTagOn: false }); await wait();
+        S.answer = names[1]; G.read.forget(); out.off = (await G.formalise.guess(uuid)).length; out.stopped = S.stops > stops;
+        await logseq.updateSettings({ formaliseTagOn: true, formaliseOfferOn: true }); await wait();
+        await G.touch.commands().find(c => c.name === 'lk-nemotron-delete').run(); await wait();
+        out.afterDelete = [G.on('formaliseTag'), G.on('formaliseOffer')];
+        const tags = S.fixes.filter(f => f.key === 'tags');
+        return { ...out, heads: tags.length, head: tags[0]?.head || '', tail: S.asks.find(a => a.key === 'tags')?.tail || '' };
       }, [bare, names]);
-      return (got.on.length === 1 && got.on[0] === `${names[1]}|nemotron|told by Nemotron` && got.none === 0 && !got.off.includes('nemotron') && got.stops >= 1 && got.afterDelete === false
+      return (got.on.length === 1 && got.on[0] === `${names[1]}|nemotron|told by Nemotron` && got.none === 0 && got.off === 0 && got.stopped && got.afterDelete.join() === 'false,false'
         && got.heads >= 1 && got.head.includes(names[0]) && got.head.includes(names[1]) && /weather/.test(got.tail) && !got.tail.includes('Zline')) || JSON.stringify(got).slice(0, 1500);
-    } finally { await page.evaluate(u => window.logseq.api.remove_block(u), bare).catch(() => {}); await taught.done(); }
+    } finally { await nemoStandOut(frame); await page.evaluate(u => window.logseq.api.remove_block(u), bare).catch(() => {}); await taught.done(); }
   }],
-  ['"Suggest values with Nemotron" (the owner, 19 December 2026: "I want it for properties too"): switched on, a tagged bullet\'s empty page property is offered the value Nemotron names, from the values that property holds on the tag\'s bullets, shown with those bullets, and a number property one of the amounts written in the bullet; nothing where it says None; the usual way is off while it is on ("turn off the old way for properties too")', async (page, frame) => {
-    // The model itself cannot run here: a stand-in names a value with "Vantly" in it, or None.
+  ['"Suggest values" is Nemotron\'s (the owner, 19 December 2026: "I want it for properties too", then "the old system of auto suggesstion should be totally removed"): switched on, a tagged bullet\'s empty page property is offered the value Nemotron names, from the values that property holds on the tag\'s bullets, shown with those bullets, and a number property one of the amounts written in the bullet; nothing where it says None; switched off, nothing', async (page, frame) => {
+    // The stand-in is told to name a value with "Vantly" in it, or None.
     const stamp = Date.now().toString(36), N = w => `${w} ${stamp}`;
     const set = await frame().evaluate(async N => { const G = PluginDoor, E = logseq.Editor, made = { tags: [], props: [], pages: [] };
       const tag = async name => { const t = await G.write.newTag(name), uuid = String(typeof t === 'object' ? t.uuid : t); made.tags.push(uuid); return uuid; };
@@ -818,38 +783,26 @@ const CHECKS = [
     }, { shopTag: N('Zshopping'), storeTag: N('Zstorekind'), store: N('Zstore'), cost: N('Zcost'), host: N('Zvalues host'), zorbic: N('Zorbic Mart'), vantly: N('Vantly Store'), x: stamp });
     await sleep(1500);
     try {
+      await nemoStandIn(frame, { formaliseOfferOn: true });
       const got = await frame().evaluate(async ({ uuid, names }) => {
-        const G = PluginDoor, Nm = G.nemotron, kept = { ...Nm }, fixes = [], out = {};
-        let answer = 'Vantly';   // the store named; the amount, the one written
-        Object.assign(Nm, { kept: async () => true, load: async () => ({ ms: 5 }), fix: async (head, key) => { fixes.push({ head, key }); return { ms: 5, pieces: 50 }; }, ask: async (tail, choices, key) => ({ said: !(key || '').startsWith('value') || answer === 'None' ? choices.at(-1) : choices.find(c => c.includes(answer)) || choices[0], sure: .9, ms: 5 }), stop() {}, has: async () => true, remove: async () => {} });
+        const G = PluginDoor, S = window.__nemo, out = {};
+        S.answer = 'Vantly';   // the store named; the amount, the one written (the stand-in's choices hold no other)
         const offered = async () => { for (let i = 0; i < 30; i++) { G.read.forget(); const got = (await G.formalise.proposals(uuid))?.got || []; if (got.filter(v => v.how === 'nemotron').length >= 2) return got; await new Promise(done => setTimeout(done, 300)); } return (await G.formalise.proposals(uuid))?.got || []; };
-        try {
-          await logseq.updateSettings({ formaliseNemotronValuesOn: true }); await new Promise(done => setTimeout(done, 400));
-          await G.formalise.study(true);
-          out.on = (await offered()).map(v => `${v.label}|${v.how}|${v.kind}|${v.value}`);
-          answer = 'None'; G.read.forget(); out.none = ((await G.formalise.proposals(uuid))?.got || []).map(v => v.how);
-          await logseq.updateSettings({ formaliseNemotronValuesOn: false }); await new Promise(done => setTimeout(done, 400));
-          G.read.forget(); out.off = ((await G.formalise.proposals(uuid))?.got || []).map(v => v.how);
-        } finally { Object.assign(Nm, kept); await logseq.updateSettings({ formaliseNemotronValuesOn: false }); }
-        const head = fixes.find(f => (f.key || '').startsWith('value') && f.head.includes(names.store))?.head || '';
-        return { ...out, fixes: fixes.length, head };
+        await G.formalise.study(true);
+        out.on = (await offered()).map(v => `${v.label}|${v.how}|${v.kind}|${v.value}`);
+        S.answer = 'None'; G.read.forget(); out.none = ((await G.formalise.proposals(uuid))?.got || []).map(v => v.how);
+        await logseq.updateSettings({ formaliseOfferOn: false }); await new Promise(done => setTimeout(done, 400));
+        S.answer = 'Vantly'; G.read.forget(); out.off = ((await G.formalise.proposals(uuid))?.got || []).map(v => v.how);
+        const head = S.fixes.find(f => (f.key || '').startsWith('value') && f.head.includes(names.store))?.head || '';
+        return { ...out, fixes: S.fixes.length, head };
       }, { uuid: set.bare, names: { store: N('Zstore') } });
-      const ok = got.on.includes(`${N('Vantly Store')}|nemotron|ref|${set.vantly}`) && got.on.includes('45|nemotron|number|45') && got.on.length === 2 && got.none.length === 0 && !got.off.includes('nemotron') && got.off.length > 0
+      const ok = got.on.includes(`${N('Vantly Store')}|nemotron|ref|${set.vantly}`) && got.on.includes('45|nemotron|number|45') && got.on.length === 2 && got.none.length === 0 && got.off.length === 0
         && got.head.includes(`notes tagged ${N('Zshopping')}, each with its ${N('Zstore')}`) && got.head.includes(`Zrunning shoes $80 ${stamp} -> ${N('Vantly Store')}`) && !got.head.includes('Zgym');
       return ok || JSON.stringify(got).slice(0, 1500);
     } finally {
+      await nemoStandOut(frame);
       await frame().evaluate(async made => { const G = PluginDoor; for (const p of made.pages) { const one = await logseq.Editor.getPage(p); if (one?.name) await logseq.Editor.deletePage(one.name).catch(() => {}); } for (const u of [...made.props, ...made.tags]) { try { await G.write.remove(u, true); } catch (error) { /* left in the test graph */ } } G.read.forget(); }, set);
     }
-  }],
-  ['a tag is offered to a bullet with none only by what was learned from the tagged bullets (the owner, 16 December 2026, "I don\'t like the old ways tag system"): a bullet that calls a tag by its name, or whose words fit a tag\'s properties, is offered no tag while that tag has too few bullets to learn', async (page, frame) => {
-    const stamp = Date.now().toString(36);
-    await frame().evaluate(() => logseq.updateSettings({ formaliseAutoOn: true })); await sleep(400);
-    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), 'Plugin test: folded'); await sleep(2000);
-    const made = await page.evaluate(async list => { const [[u]] = await window.logseq.api.datascript_query('[:find ?u :where [?b :block/title ?t] [(clojure.string/includes? ?t "nothing under it")] [?b :block/uuid ?u]]'); const out = []; for (const words of list) out.push((await window.logseq.api.insert_block(u, words, { sibling: true })).uuid); return out; }, [`Called the plumber ${stamp} about the leak`, `Rules check ${stamp} paid $45.10 to Streamly`]); await sleep(1200);
-    try {
-      const got = await frame().evaluate(async made => { const G = PluginDoor; G.read.forget(); await G.formalise.teach(true); const out = []; for (const uuid of made) out.push((await G.formalise.guess(uuid)).map(v => `${v.label} ${v.how}`)); return out; }, made);
-      return got.every(one => !one.length) || JSON.stringify(got);
-    } finally { for (const u of made) await page.evaluate(u => window.logseq.api.remove_block(u), u); }
   }],
   ['a suggestion is reached by the keys: Escape goes back to the bullet, selected, and Enter fills it', async (page, frame) => {
     const stamp = Date.now().toString(36), words = 'Keys check ' + stamp, errors = [], names = ['Zkeyone ' + stamp, 'Zkeytwo ' + stamp];
@@ -859,6 +812,7 @@ const CHECKS = [
     const taught = await teachTags(page, frame, stamp, names, [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
     let made;
     try {
+      await nemoStandIn(frame, { formaliseTagOn: true });
       made = await page.evaluate(async ([u, words]) => (await window.logseq.api.insert_block(u, words, { sibling: true })).uuid, [taught.anchorUuid, words]); await sleep(800);
       await page.click(`text=${words}`); await sleep(500); await page.keyboard.press('End'); await page.keyboard.type(' the pomble and the yarrish again', { delay: 10 }); await page.keyboard.press('Escape'); await sleep(6000);
       const chip = `.ls-block[blockid="${made}"] .lk-pending .lk-pend`, count = () => page.evaluate(sel => document.querySelectorAll(sel).length, chip);
@@ -867,11 +821,11 @@ const CHECKS = [
       const selected = await page.evaluate(uuid => !!document.querySelector(`.ls-block.selected[blockid="${uuid}"]`), made);
       await page.focus(chip).catch(() => {}); await sleep(200); await page.keyboard.press('Enter'); await sleep(7000);
       const tags = await frame().evaluate(async uuid => { const G = PluginDoor; G.read.forget(); const n = await G.read.node(uuid), tags = await G.read.tags(); return (await G.read.tagPairs()).filter(([, node]) => node === n.id).map(([t]) => tags.get(t)?.title).filter(Boolean); }, made);
-      return (taught.learnt.knows.every(Boolean) && had === 1 && selected && tags.join() === names[1] && !errors.length) || JSON.stringify({ learnt: taught.learnt, had, selected, tags, errors });
+      return (had === 1 && selected && tags.join() === names[1] && !errors.length) || JSON.stringify({ had, selected, tags, errors });
     } finally {
       page.off('pageerror', heard);
       await page.keyboard.press('Escape'); if (made) await page.evaluate(u => window.logseq.api.remove_block(u), made);
-      await taught.done();
+      await nemoStandOut(frame); await taught.done();
     }
   }],
   ['the name of a bullet that has a tag, written as plain words in another bullet, becomes a link to that bullet', async (page, frame) => {
@@ -918,33 +872,10 @@ const CHECKS = [
     await page.evaluate(u => window.logseq.api.remove_block(u), made);
     return (/A node for Charged by/.test(opened.mine) && !opened.theirs && rows.length >= 1 && /^Streamly/.test(rows[0]) && held.join() === 'Streamly') || JSON.stringify({ opened, rows, held });
   }],
-  ['Auto-fill learns a bullet’s tag from the tagged bullets (the owner, 16 December 2026, "yes build it"): a bullet with no tag worded like many bullets of one tag is offered that tag by what was learned, and the tag’s words are said; pressed, the bullet is tagged (nothing filled since 0.89.0)', async (page, frame, shots) => {
-    const stamp = Date.now().toString(36), names = ['Zlearnt ' + stamp, 'Bill payment'], words = 'Weights check ' + stamp;
-    await frame().evaluate(() => logseq.updateSettings({ formaliseAutoOn: true })); await sleep(400);
-    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), 'Plugin test: folded'); await sleep(2000);
-    const taught = await teachTags(page, frame, stamp, names, [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
-    let made;
-    try {
-      made = await page.evaluate(async ([u, w]) => (await window.logseq.api.insert_block(u, w, { sibling: true })).uuid, [taught.anchorUuid, words]); await sleep(800);
-      await page.click(`text=${words}`); await sleep(500); await page.keyboard.press('End'); await page.keyboard.type(' the pomble and the yarrish again, paid $45.10 to Streamly', { delay: 10 }); await page.keyboard.press('Escape'); await sleep(7000);
-      const told = await frame().evaluate(async uuid => (await PluginDoor.formalise.guess(uuid)).map(v => `${v.label} ${v.how} ${(v.rests || []).join(',')}`), made);
-      const chip = await page.evaluate(uuid => [...document.querySelectorAll(`.ls-block[blockid="${uuid}"] .lk-pending .lk-pend`)].map(el => el.innerText.replace(/\s+/g, ' ').trim() + ' / ' + el.title), made);
-      if (shots) await page.screenshot({ path: path.join(shots, 'learned-weights.png') });
-      if (chip.length) { await page.click(`.ls-block[blockid="${made}"] .lk-pending .lk-pend`); await sleep(7000); }
-      const after = await frame().evaluate(async uuid => { const G = PluginDoor; G.read.forget(); const n = await G.read.node(uuid), tags = await G.read.tags(); return { tags: (await G.read.tagPairs()).filter(([, node]) => node === n.id).map(([t]) => tags.get(t)?.title).filter(Boolean), held: Object.keys((await G.read.held([n.id])).get(n.id) || {}) }; }, made);
-      const ok = taught.learnt.knows.every(Boolean) && Number.isFinite(taught.learnt.line) && told.length === 1 && told[0].startsWith(`${names[1]} learned `) && /pomble|yarrish/.test(told[0])
-        && chip.length === 1 && chip[0].startsWith(`Tag: ${names[1]}`) && new RegExp(`your earlier ${names[1]} notes say “[^/]*(pomble|yarrish)`).test(chip[0])
-        && after.tags.join() === names[1] && !after.held.includes('Dollar Amount');
-      return ok || JSON.stringify({ learnt: taught.learnt, told, chip, after });
-    } finally {
-      if (made) await page.evaluate(u => window.logseq.api.remove_block(u), made);
-      await taught.done();
-    }
-  }],
-  ['"Suggest a tag" is a switch of its own (the owner, 16 December 2026, "yes give tags their own switch"): off, a bullet worded like a learned tag is offered none; on with "Fill as I leave a bullet" off, the tag is still offered, and pressed it is put on with nothing filled', async (page, frame) => {
+  ['"Suggest a tag" is a switch of its own (the owner, 16 December 2026, "yes give tags their own switch"): off, a bullet worded like a tag\'s bullets is offered none; on with "Fill as I leave a bullet" off, the tag is still offered, and pressed it is put on with nothing filled', async (page, frame) => {
     const stamp = Date.now().toString(36), names = ['Zlearnt ' + stamp, 'Bill payment'], words = ['Switch off check ' + stamp, 'Switch on check ' + stamp];
     const settings = values => frame().evaluate(values => logseq.updateSettings(values), values).then(() => sleep(500));
-    await settings({ formaliseAutoOn: true, formaliseTagOn: false });
+    await nemoStandIn(frame, { formaliseAutoOn: true, formaliseTagOn: false });
     await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), 'Plugin test: folded'); await sleep(2000);
     const taught = await teachTags(page, frame, stamp, names, [['zorbic', 'flanner', 'quossel', 'mirtlow'], ['vantly', 'brisket', 'pomble', 'yarrish']]);
     const made = [];
@@ -957,10 +888,10 @@ const CHECKS = [
       const on = await write(words[1]), onChips = await chips(on);
       if (onChips.length) { await page.click(`.ls-block[blockid="${on}"] .lk-pending .lk-pend`); await sleep(7000); }
       const after = await frame().evaluate(async uuid => { const G = PluginDoor; G.read.forget(); const n = await G.read.node(uuid), tags = await G.read.tags(); return { tags: (await G.read.tagPairs()).filter(([, node]) => node === n.id).map(([t]) => tags.get(t)?.title).filter(Boolean), held: Object.keys((await G.read.held([n.id])).get(n.id) || {}) }; }, on);
-      const ok = taught.learnt.knows.every(Boolean) && !offChips.length && !offGuess && onChips.length === 1 && /^Tag: Bill payment/.test(onChips[0]) && after.tags.join() === 'Bill payment' && !after.held.includes('Dollar Amount') && !after.held.includes('Charged by');
-      return ok || JSON.stringify({ learnt: taught.learnt, offChips, offGuess, onChips, after });
+      const ok = !offChips.length && !offGuess && onChips.length === 1 && /^Tag: Bill payment/.test(onChips[0]) && after.tags.join() === 'Bill payment' && !after.held.includes('Dollar Amount') && !after.held.includes('Charged by');
+      return ok || JSON.stringify({ offChips, offGuess, onChips, after });
     } finally {
-      await settings({ formaliseAutoOn: true, formaliseTagOn: true });
+      await settings({ formaliseAutoOn: true }); await nemoStandOut(frame);
       for (const u of made) await page.evaluate(u => window.logseq.api.remove_block(u), u);
       await taught.done();
     }
@@ -1613,20 +1544,27 @@ const CHECKS = [
     const chips = uuid => page.evaluate(uuid => [...document.querySelectorAll(`.ls-block[blockid="${uuid}"] .lk-pending .lk-pend`)].map(el => `${el.querySelector('.lk-pend-name').textContent} ${el.querySelector('.lk-pend-value').textContent}`), uuid);
     const press = (uuid, name, x = false) => page.evaluate(([uuid, name, x]) => { const el = [...document.querySelectorAll(`.ls-block[blockid="${uuid}"] .lk-pending .lk-pend`)].find(el => el.textContent.startsWith(name)); (x ? el.querySelector('[data-x]') : el).click(); }, [uuid, name, x]);
     try {
+      // Told by Nemotron's stand-in since 0.112.0: two bullets of the tag filled first, for it to be shown, and the page the bullet links among the choices.
+      await nemoStandIn(frame, { formaliseOfferOn: true });
       const made = await frame().evaluate(async stamp => {
         const G = PluginDoor, E = logseq.Editor, q = x => logseq.DB.datascriptQuery(x);
-        await logseq.updateSettings({ formaliseOfferOn: true });
-        const z = await E.createPage(`Zorbic${stamp}`, {}, { redirect: false, createFirstBlock: false }), known = await G.read.schema();
-        await G.write.tag(z.uuid, (await G.read.tags()).get([...known.props.values()].find(x => x.title === 'Charged by').range[0]).uuid);
+        const z = await E.createPage(`Zorbic${stamp}`, {}, { redirect: false, createFirstBlock: false }), w = await E.createPage(`Zwendle${stamp}`, {}, { redirect: false, createFirstBlock: false }), known = await G.read.schema();
+        const ident = title => [...known.props.entries()].find(([, x]) => x.title === title)[0], payee = (await G.read.tags()).get(known.props.get(ident('Charged by')).range[0]).uuid;
+        await G.write.tag(z.uuid, payee); await G.write.tag(w.uuid, payee);
         const now = new Date(), number = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
         const today = (await q(`[:find ?u ?t :where [?p :block/journal-day ${number}] [?p :block/uuid ?u] [?p :block/title ?t]]`))[0], bill = [...(await G.read.tags()).values()].find(t => t.title === 'Bill payment').uuid;
         const one = async words => { const top = await E.appendBlockInPage(today[0], `offer ${words} ${stamp}`), b = await E.insertBlock(top.uuid, `bill ${words} ${stamp} to [[${z.uuid}]]`, { sibling: false }); await G.write.tag(b.uuid, bill); return [top.uuid, b.uuid]; };
+        const lessons = await E.appendBlockInPage(today[0], `offer lessons ${stamp}`), wendle = (await G.read.node(w.uuid)).id;
+        for (const [words, paid, day] of [['settled the wendle bill', 30, 20261201], ['paid the wendle bill again', 32, 20261202]]) {
+          const l = await E.insertBlock(lessons.uuid, `${words} ${stamp}`, { sibling: false }); await G.write.tag(l.uuid, bill);
+          await G.write.setText(l.uuid, ident('Dollar Amount'), paid); await G.write.setNode(l.uuid, ident('Charged by'), wendle); await G.write.setDay(l.uuid, ident('Completed'), day);
+        }
         const a = await one('first'), b = await one('second');
         window.__offerSaid = []; const say = G.say; window.__offerBack = () => { G.say = say; }; G.say = Object.assign((...x) => { window.__offerSaid.push(x[0]); return say(...x); }, say);
         G.read.forget(); await G.formalise.study(true);
-        return { page: today[1], a, b };
+        return { page: today[1], a, b, lessons: lessons.uuid };
       }, stamp);
-      tops.push(made.a[0], made.b[0]);
+      tops.push(made.a[0], made.b[0], made.lessons);
       await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), made.page.toLowerCase()); await sleep(2500);
       const write = async (uuid, words) => { await page.evaluate(u => window.logseq.api.edit_block(u), uuid); await sleep(700); await page.keyboard.press('End'); await page.keyboard.type(words, { delay: 15 }); await sleep(3000); };
       const was = await held(made.a[1]);
@@ -1652,9 +1590,9 @@ const CHECKS = [
       const off = (await chips(made.b[1])).length; said.push(...await frame().evaluate(() => window.__offerSaid));
       return (on > 0 && !off && !said.length) || fail('the switch', { on, off, said });
     } finally {
-      await page.keyboard.press('Escape'); await frame().evaluate(() => { window.__offerBack?.(); return logseq.updateSettings({ formaliseOfferOn: true }); }).catch(() => {});
+      await page.keyboard.press('Escape'); await frame().evaluate(() => { window.__offerBack?.(); }).catch(() => {}); await nemoStandOut(frame);
       for (const u of tops) await page.evaluate(u => window.logseq.api.remove_block(u), u).catch(() => {});
-      await page.evaluate(n => window.logseq.api.delete_page(n), `Zorbic${stamp}`).catch(() => {});
+      for (const n of [`Zorbic${stamp}`, `Zwendle${stamp}`]) await page.evaluate(n => window.logseq.api.delete_page(n), n).catch(() => {});
     }
   }],
   ['the test of three ideas for filling, run once on the owner\'s notes in 0.96.0, is taken out again now that its counts are in: its command is not in the palette and no part of the plugin answers to it', async (page, frame) => {

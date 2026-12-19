@@ -1,7 +1,8 @@
-/* WRITING: Auto-fill. A bullet with no tag is offered one of the person's tags, learned from their tagged bullets (guess,
-   core/tagweights.js). A tagged bullet is offered what its empty properties may hold: a page, a number or a day, from its
-   words and from what stands around it (decide, core/around.js; the owner, 16 December 2026: "Yes, build it"). The old filling,
-   which also wrote by itself, was taken out in 0.89.0; its way of writing unasked (auto) stays below, and nothing uses it.
+/* WRITING: Auto-fill. Nemotron, a language model on this Mac (ground/nemotron.js), suggests a tag for a bullet with none (guess)
+   and, for a tagged bullet, what its empty properties hold (decide). It is the only way since 0.112.0 (the owner, 19 December
+   2026: "the old system of auto suggesstion should be totally removed"): the learned weights for tags (now tools/tagweights.js)
+   and the places around a bullet for values (core/around.js learn and offers) were taken out. The old filling, which also wrote
+   by itself, was taken out in 0.89.0; its way of writing unasked (auto) stays below, and nothing uses it.
    As a bullet is left: what is sure (auto) is written into its empty properties, with an arrow after each for a quarter of a
    minute that takes it back; what is less sure waits after the bullet's words as a temporary suggestion, dashed, kept on this
    Mac and not in the graph, until a press fills it, its × leaves it, or 30 days pass.
@@ -30,32 +31,16 @@ async function gather(uuid) {
   const ids = linked.length ? new Map((await Promise.all(linked.map(async one => [String(one).toLowerCase(), (await G.read.node(one))?.id]))).filter(([, id]) => id)) : new Map();
   return { facts, ids };
 }
-/* What a bullet's empty properties may hold (core/around.js; the owner, 16 December 2026: "Yes, build it"): a page, a number or a
-   day read from its words, or copied from around it (a page it links, the bullet beside it, the journal day, the bullet it is
-   under). Only offered, never written unasked: none is marked auto. Which of these to trust is learned from the person's own
-   bullets in the background, as the tags are (study, below); until it is, nothing is offered. Not for text properties: right for
-   4 in 100 on the owner's notes. */
-const A = G.around, FROM = { read: 'written in the bullet', link: 'a page the bullet links', side: 'as in the bullet beside it', day: 'the journal day', up: 'as in the bullet it is under', upLink: 'a page linked by the bullet it is under' };
+/* What a tagged bullet's empty properties hold, as Nemotron tells it (nemoValues, below). Only offered, never written unasked:
+   none is marked auto. */
+const A = G.around, N = G.nemotron, TT = G.tagTrial;
 const keyValue = key => key[0] === '#' ? Number(key.slice(1)) : key[0] === 'd' ? Number(key.slice(1)) : Number(key.slice('number:'.length));
 async function decide({ facts }) {
-  if (!String(facts.text || '').trim()) return { facts, got: [] };
-  const learned = studied.model; study();   // learned again in the background once it is ten minutes old
-  const byNemotron = G.on('formaliseNemotronValues');
-  if (!byNemotron && (nemo.ready || nemo.failed || nemo.busy) && !nemoWanted()) nemoOff();   // switched off: the model's memory given back
-  if (!learned && !byNemotron) return { facts, got: [] };
-  const { notes: [note], names } = await G.read.around(1, facts.uuid);
+  if (!G.on('formaliseOffer') || !String(facts.text || '').trim()) return { facts, got: [] };
+  study();   // learned again in the background once it is ten minutes old
+  const { notes: [note] } = await G.read.around(1, facts.uuid);
   if (!note) return { facts, got: [] };
-  // with "Suggest values with Nemotron" every value is its, and the way below is off (the owner, 19 December 2026: "turn off the
-  // old way for properties too")
-  const mine = byNemotron ? await nemoValues(note, facts) : { got: [] };
-  const found = (learned && !byNemotron ? A.offers(learned, note, names) : []).filter(one => !facts.held.has(one.prop)), pages = found.filter(one => one.kind === 'node').map(one => keyValue(one.key));
-  const told = pages.length ? await G.read.describe(pages) : new Map();
-  const got = found.map(one => {
-    const value = keyValue(one.key), label = one.kind === 'node' ? told.get(value)?.words : one.kind === 'date' ? G.days.short(value) : String(value);
-    return label ? { ident: one.prop, value, label, how: one.place, from: FROM[one.place], title: prop(facts, one.prop).title, kind: { node: 'ref', date: 'day', number: 'number' }[one.kind] } : null;
-  }).filter(Boolean).concat(mine.got);
-  if (mine.got.length) got.sort((a, b) => note.given.indexOf(a.ident) - note.given.indexOf(b.ident));   // in the tag's order
-  return { facts, got };
+  return { facts, got: await nemoValues(note, facts) };
 }
 const valueKey = value => typeof value === 'object' ? JSON.stringify(value) : String(value);
 /* What the person did with a value given (1: took it; 0: left it, or took back one written unasked, which weighs 2), kept on
@@ -68,82 +53,47 @@ function pressed(uuid, v, y, weight = 1) {
 async function proposals(uuid) { const gathered = await gather(uuid); return gathered && decide(gathered); }
 const prop = (facts, ident) => facts.props.find(p => p.ident === ident) || { ident, title: ident, type: 'default' };
 const shown = v => v.how === 'money' ? (Number.isInteger(v.value) ? String(v.value) : v.value.toFixed(2)) : v.label;
-/* The tag a bullet's words read like, learned from the person's own tagged bullets (core/tagweights.js, "Learned weights": on
-   the owner's notes it named the right tag first for 74 in 100 and was sure enough of 59 in 100 keeping to 9 right in 10, where
-   the rules below did 27 and 12; the owner, 16 December 2026: "yes build it"). Learned in the background, in pieces so the
-   screen stays free: a little after Auto-fill starts, then again when asked once ten minutes have passed, and only where which
-   bullets hold which tags has changed. A tag with fewer than five bullets is not learned. Until it is learned, or where the
-   graph has too few tagged bullets to learn from, no tag is offered. */
-const TW = G.tagWeights, AGAIN = 600000, MOST_LESSONS = 3000;
-const taught = { model: null, sign: '', at: 0, busy: null, graph: 0 };   // graph: counts the graphs opened, so a lesson begun in one is not kept in another
-function teach(now = false) {
-  if (taught.busy) return taught.busy;
-  if (!now && Date.now() - taught.at < AGAIN) return Promise.resolve(taught.model);
-  const graph = taught.graph, busy = (async () => {
-    try {
-      const got = await G.read.tagLessons(MOST_LESSONS, taught.sign), model = got.notes ? await TW.build(got.notes, { pause: () => new Promise(done => setTimeout(done, 0)) }) : taught.model;
-      if (graph === taught.graph) Object.assign(taught, { model, sign: got.sign });
-    } catch (error) { console.error('Logseq Plugin: Auto-fill could not learn the tags from your bullets', error?.message); }
-    finally { if (graph === taught.graph) taught.at = Date.now(); if (taught.busy === busy) taught.busy = null; }
-    return taught.model;
-  })();
-  taught.busy = busy;
-  return busy;
-}
-// What to trust for a bullet's empty properties, learned the same way and at the same times. A value the person left (its ×)
-// counts against where it came from.
-const studied = { model: null, values: null, at: 0, busy: null, graph: 0 };
+/* What each tag's properties held on its bullets, read from the person's own tagged bullets for Nemotron's questions
+   (core/tagtrial.js valueLessons): a little after Auto-fill starts, then again when asked once ten minutes have passed. */
+const AGAIN = 600000, MOST_LESSONS = 3000;
+const studied = { values: null, at: 0, busy: null, graph: 0 };   // graph: counts the graphs opened, so a lesson begun in one is not kept in another
 const DISMISSED = 'lk.formalise-dismissed';
 function study(now = false) {
   if (studied.busy) return studied.busy;
-  if (!now && Date.now() - studied.at < AGAIN) return Promise.resolve(studied.model);
+  if (!now && Date.now() - studied.at < AGAIN) return Promise.resolve(studied.values);
   const graph = studied.graph, busy = (async () => {
     try {
-      const no = G.touch.keptParts(DISMISSED, 2000), { notes, names } = await G.read.around(MOST_LESSONS);
-      const model = await A.learn(notes, names, { pause: () => new Promise(done => setTimeout(done, 0)), refused: (uuid, ident, key) => !!no.get(`${uuid}|${ident}|${keyValue(key)}`) });
-      if (graph === studied.graph) Object.assign(studied, { model, values: G.tagTrial.valueLessons(notes) });
-    } catch (error) { console.error('Logseq Plugin: Auto-fill could not learn from your filled bullets', error?.message); }
+      const { notes } = await G.read.around(MOST_LESSONS);
+      if (graph === studied.graph) studied.values = TT.valueLessons(notes);
+    } catch (error) { console.error('Logseq Plugin: Auto-fill could not read your filled bullets', error?.message); }
     finally { if (graph === studied.graph) studied.at = Date.now(); if (studied.busy === busy) studied.busy = null; }
-    return studied.model;
+    return studied.values;
   })();
   studied.busy = busy;
   return busy;
 }
-/* A bullet with none of the person's tags has no properties to fill. The tag its words read like is offered after its words as
-   a suggestion, dashed, as a less sure value is, where the learned weights are sure enough of it to be right 9 times in 10;
-   pressed, the bullet gets the tag (its properties were filled from the same words up to 0.88.0). A tag is only offered, never written
-   unasked. The rules that told the tag before 0.87.0 (the tag's name in the words, linked nodes fitting a tag's properties,
-   words that keep coming with a tag; core/extract.js kind) were taken out: "I don't like the old ways tag system" (the owner,
-   16 December 2026, told that 0.85.0 still offered their tag where the learned weights agreed). It has a switch of its own,
-   "Suggest a tag". */
+/* A bullet with none of the person's tags has no properties to fill. The tag Nemotron tells for its words is offered after them
+   as a suggestion, dashed; pressed, the bullet gets the tag. Only offered, never written unasked. The switch "Suggest a tag"
+   (the owner, 16 December 2026: "yes give tags their own switch"). */
 async function guess(uuid) {
-  if (!G.on('formaliseTag')) return [];   // a switch of its own (the owner, 16 December 2026: "yes give tags their own switch")
+  if (!G.on('formaliseTag')) return [];
   const at = await G.read.node(uuid), text = at ? await G.read.typed(uuid) : null;
   if (!at || text == null || String(text).trim().length < 6) return [];
-  if (G.on('formaliseNemotron')) {
-    const [tagIndex, pairs] = await Promise.all([G.read.tags(), G.read.tagPairs()]);
-    return pairs.some(([tag, node]) => node === at.id && tagIndex.has(tag)) ? [] : nemoGuess(uuid, text, tagIndex);
-  }
-  if ((nemo.ready || nemo.failed || nemo.busy) && !nemoWanted()) nemoOff();   // switched off: the model's memory given back
-  const model = taught.model; teach();   // learned again in the background once it is ten minutes old
-  if (!model) return [];
   const [tagIndex, pairs] = await Promise.all([G.read.tags(), G.read.tagPairs()]);
-  if (pairs.some(([tag, node]) => node === at.id && tagIndex.has(tag))) return [];
-  const told = TW.tell(model, (await G.read.plainWords([text]))[0]), tag = told?.sureEnough && tagIndex.get(told.tag);
-  return tag ? [{ ident: '#tag', value: String(tag.uuid), label: tag.title, how: 'learned', title: 'Tag', kind: 'tag', ...(told.words.length ? { rests: told.words } : {}) }] : [];
+  return pairs.some(([tag, node]) => node === at.id && tagIndex.has(tag)) ? [] : nemoGuess(text, tagIndex);
 }
-/* Tags told by Nemotron, for the owner to try on their own notes (19 December 2026: after the counts of the Nemotron test, fast but
-   wrong about as often as right, "can you just let me use it for myself"). Off unless "Suggest tags with Nemotron" is switched
-   on; then Nemotron (ground/nemotron.js) tells a bullet's tag in place of the learned weights, from every tag of two tagged
-   bullets or more with three of its newest bullets as examples, read once and kept (core/tagtrial.js head), and again when
-   which bullets hold which tags has changed, looked at every ten minutes. It may answer None, and then nothing is offered.
-   The model is downloaded the first time (about 5 GB) and kept; "Tags: Delete the Nemotron model from this Mac" deletes it and
-   switches this off. Where it cannot run (no graphics chip that does half-size numbers, or the download fails) it says so once
-   and offers nothing until switched off and on again. Only offered, never put on unasked, as every tag. */
-const N = G.nemotron, TT = G.tagTrial, NEMO = 'nemotron-tags';
+/* Nemotron (the owner, 19 December 2026: after the counts of the Nemotron test, fast but wrong about as often as right, "can you
+   just let me use it for myself", then "I want it for properties too", then "the old system of auto suggesstion should be totally
+   removed"). A bullet's tag: from every tag of two tagged bullets or more with three of its newest bullets as examples, read once
+   and kept (core/tagtrial.js head), and again when which bullets hold which tags has changed, looked at every ten minutes. It may
+   answer None, and then nothing is offered.
+   The model is downloaded the first time either switch is on (about 5 GB) and kept; "Auto-fill: Delete the Nemotron model from
+   this Mac" deletes it and switches both off. Where it cannot run (no graphics chip that does half-size numbers, or the download
+   fails) it says so once and offers nothing until switched off and on again. Switched off, its memory is given back. */
+const NEMO = 'nemotron-tags', DELETE = 'Auto-fill: Delete the Nemotron model from this Mac';
 const nemo = { ready: false, failed: false, busy: null, sign: '', names: [], ids: [], at: 0, graph: 0, heads: new Map() };   // heads: key -> the part read and kept under it
 const nemoSay = (words, status = 'info', stays = false) => G.say(`Auto-fill: ${words}`, status, stays, NEMO);
-const nemoWanted = () => (G.on('formaliseNemotron') && G.on('formaliseTag')) || (G.on('formaliseNemotronValues') && G.on('formaliseOffer'));
+const nemoWanted = () => G.on('formaliseTag') || G.on('formaliseOffer');
 // The model downloaded (the first time) and loaded; then, where tags are asked of it, the tags read and kept.
 function nemoPrepare() {
   if (nemo.busy) return nemo.busy;
@@ -160,7 +110,7 @@ function nemoPrepare() {
         await N.load();
         Object.assign(nemo, { ready: true, sign: '' }); nemo.heads.clear();
       }
-      if (G.on('formaliseNemotron') && G.on('formaliseTag')) {
+      if (G.on('formaliseTag')) {
         const got = await G.read.tagLessons(MOST_LESSONS, nemo.sign);
         if (got.notes) {
           const tagIndex = await G.read.tags(), plain = await G.read.plainWords(got.notes.map(n => n.text));
@@ -172,15 +122,15 @@ function nemoPrepare() {
         }
       }
       nemo.at = Date.now();
-      if (fresh) nemoSay('Nemotron is ready and suggests from now on. It stays on this Mac; “Tags: Delete the Nemotron model from this Mac” deletes it.', 'success', true);
+      if (fresh) nemoSay(`Nemotron is ready and suggests from now on. It stays on this Mac; “${DELETE}” deletes it.`, 'success', true);
     } catch (error) {
       console.error('Logseq Plugin: Nemotron could not be made ready', error?.message);
       Object.assign(nemo, { ready: false, failed: true });
-      const off = 'Switch Nemotron off in Auto-fill';
+      const off = 'Switch off “Suggest a tag” and “Suggest values” in Auto-fill';
       nemoSay(error?.cannot === 'gpu' ? `Nemotron cannot run here: Logseq gives it no graphics chip on this Mac. ${off}.`
         : error?.cannot === 'f16' ? `Nemotron cannot run here: this Mac’s graphics chip cannot do the half-size numbers it needs. ${off}.`
-        : /checksum/.test(error?.message) ? 'a downloaded file of Nemotron did not match the one published, and was thrown away. Switch Nemotron off and on in Auto-fill to download it again.'
-        : 'Nemotron could not be made ready. Check the connection, then switch Nemotron off and on in Auto-fill to try again; what came in already is kept.', 'warning', true);
+        : /checksum/.test(error?.message) ? 'a downloaded file of Nemotron did not match the one published, and was thrown away. Switch a suggestion off and on in Auto-fill to download it again.'
+        : 'Nemotron could not be made ready. Check the connection, then switch a suggestion off and on in Auto-fill to try again; what came in already is kept.', 'warning', true);
     } finally { if (nemo.busy === busy) nemo.busy = null; }
   })();
   nemo.busy = busy;
@@ -192,42 +142,64 @@ async function nemoAsk(key, head, tail, choices) {
   try { return await N.ask(tail, choices, key); }
   catch (error) { if (!/not read/.test(error?.message)) throw error; await N.fix(head, key); nemo.heads.set(key, head); return N.ask(tail, choices, key); }
 }
-/* Values by Nemotron (the owner, 19 December 2026, once it suggested their tags: "I want it for properties too"; in 0.111.0; then
-   "turn off the old way for properties too", in 0.111.1). With "Suggest values with Nemotron" every empty property of a tagged
-   bullet is asked of it, and the way of core/around.js is off. A page, a choice or words: which of the values that property holds
-   on that tag's bullets (the thirty held most often; words only where held twice or more) the bullet says or clearly means. A
-   number or a date: which of those written in the bullet (for a date, also its journal page's day), as read by core/around.js
-   reads; nothing is asked where none is written. Shown up to ten of that tag's bullets with theirs (core/tagtrial.js
-   valueLessons), and None may be said. Learned every ten minutes with what the old way learned; each tag and property read once
+/* Values by Nemotron (the owner, 19 December 2026, once it suggested their tags: "I want it for properties too"; in 0.111.0).
+   Every empty property of a tagged bullet is asked of it. A page, a choice or words: which of the values that property holds on
+   that tag's bullets (the thirty held most often; words only where held twice or more), and for a page also those the bullet
+   links that the property may take, the bullet says or clearly means. A number or a date: which of those written in the bullet
+   (for a date, also its journal page's day), as core/around.js reads them; nothing is asked where none is written. Shown up to
+   ten of that tag's bullets with theirs (core/tagtrial.js valueLessons), and None may be said. Each tag and property read once
    and kept. */
 async function nemoValues(note, facts) {
-  const out = { got: [] };
-  if (N.testing || nemo.failed) return out;
+  const out = [];
+  if (nemo.failed) return out;
   if (!nemo.ready || Date.now() - nemo.at > AGAIN) nemoPrepare();
   const lessons = studied.values;
   if (!nemo.ready || !lessons) return out;
-  const tagIndex = await G.read.tags();
+  // the bullet's words with a page it links read by its name, so that a page linked may be told
+  const tagIndex = await G.read.tags(), words = (await G.read.plainWords([facts.kept ?? facts.text]))[0] || note.words;
   for (const p of note.given) {
     const lesson = !facts.held.has(p) && lessons.get(`${note.under[p]}|${p}`);
     if (!lesson) continue;
     // a number or a day: those written in the bullet; a page, a choice or words: the values the property holds
     const values = lesson.kind === 'number' ? A.reads(note, 'number', []).map(key => ({ key, name: key.slice('number:'.length) }))
       : lesson.kind === 'date' ? [...new Set([...A.reads(note, 'date', []), ...(note.day ? [`d${note.day}`] : [])])].map(key => ({ key, name: TT.iso(key) }))
+      : lesson.kind === 'node' ? await linkedToo(lesson.values, note.links?.[p] || [])
       : lesson.values;
     if (!values.length) continue;
     const names = values.map(v => v.name), title = prop(facts, p).title, head = TT.valueHead(tagIndex.get(lesson.tag)?.title || 'a tag', title, lesson.lines);
     try {
-      const answer = await nemoAsk(`value ${lesson.tag} ${p}`, head, TT.valueTail(note.words), TT.valueChoices(names)), i = TT.reply(answer.said, names, TT.valueChoices);
+      const answer = await nemoAsk(`value ${lesson.tag} ${p}`, head, TT.valueTail(words), TT.valueChoices(names)), i = TT.reply(answer.said, names, TT.valueChoices);
       if (i < 0) continue;
       const v = values[i], kind = { text: 'text', number: 'number', date: 'day' }[lesson.kind] || 'ref', value = kind === 'ref' || kind === 'day' ? keyValue(v.key) : kind === 'number' ? Number(v.name) : v.name;
-      out.got.push({ ident: p, value, label: kind === 'day' ? G.days.short(value) : v.name, how: 'nemotron', from: 'told by Nemotron', title, kind });
+      out.push({ ident: p, value, label: kind === 'day' ? G.days.short(value) : v.name, how: 'nemotron', from: 'told by Nemotron', title, kind });
     } catch (error) { if (/not ready|stopped/.test(error?.message)) nemo.ready = false; break; }
   }
   return out;
 }
-function nemoOff() { if ((nemo.ready || nemo.busy) && !N.testing) N.stop(); Object.assign(nemo, { ready: false, failed: false, busy: null, sign: '', names: [], ids: [], at: 0 }); nemo.heads.clear(); }
-async function nemoGuess(uuid, text, tagIndex) {
-  if (N.testing || nemo.failed) return [];
+// A page the bullet links, of the kind the property takes, is a value it may hold though no bullet of the tag holds it yet.
+async function linkedToo(values, links) {
+  const known = new Set(values.map(v => v.key)), fresh = links.filter(key => !known.has(key));
+  if (!fresh.length) return values;
+  const told = await G.read.describe(fresh.map(keyValue)), names = new Set(values.map(v => v.name.toLowerCase())), more = [];
+  for (const key of fresh) { const name = String(told.get(keyValue(key))?.words || '').trim(); if (name && !names.has(name.toLowerCase())) { names.add(name.toLowerCase()); more.push({ key, name }); } }
+  return [...values, ...more];
+}
+function nemoOff() { if (nemo.ready || nemo.busy) N.stop(); Object.assign(nemo, { ready: false, failed: false, busy: null, sign: '', names: [], ids: [], at: 0 }); nemo.heads.clear(); }
+// The command that deletes the model: both switches off first, so it is not downloaded again unasked; the files taken off, or told why not.
+const within = (promise, ms) => Promise.race([promise, new Promise((_, no) => setTimeout(() => no(new Error('late')), ms))]);
+async function removeModel() {
+  const wasOn = nemoWanted();
+  if (wasOn) await G.touch.keep({ formaliseTagOn: false, formaliseOfferOn: false });
+  nemoOff();
+  const off = wasOn ? ' “Suggest a tag” and “Suggest values” are switched off.' : '';
+  if (!(await N.has().catch(() => false))) { nemoSay(`nothing of Nemotron is on this Mac.${off}`, 'success'); return; }
+  nemoSay('deleting Nemotron from this Mac…', 'info', true);
+  const gone = await within(N.remove(), 60000).then(() => true, () => false);
+  N.stop();
+  nemoSay(gone ? `Nemotron was deleted from this Mac (about 5 GB freed).${off}` : `Nemotron could not be deleted. Quit Logseq and open it again, then run this once more.${off}`, gone ? 'success' : 'error', true);
+}
+async function nemoGuess(text, tagIndex) {
+  if (nemo.failed) return [];
   if (!nemo.ready || Date.now() - nemo.at > AGAIN) nemoPrepare();
   const { ready, names, ids } = nemo;
   if (!ready || !ids.length) return [];
@@ -297,22 +269,37 @@ const CSS = `
 .lk-typing-key { font-size: var(--lk-small); color: var(--lk-off, var(--lk-quiet)); }
 @keyframes lk-typing-in { from { opacity: 0; } }`;
 G.part({
-  key: 'formalise', title: 'Auto-fill', about: 'Suggests a tag for a bullet with none, and for a tagged bullet what its empty properties may hold. Each is only offered, for you to press.',
+  key: 'formalise', title: 'Auto-fill', about: 'Nemotron, a language model on this Mac, suggests a tag for a bullet with none, and for a tagged bullet what its empty properties hold. Each is only offered, for you to press.',
   settings: [
-    { key: 'formaliseTagOn', type: 'boolean', default: true, title: 'Suggest a tag', description: 'A bullet with no tag is offered one of your tags after its words, learned from your own tagged bullets, only where it is sure enough to be right 9 times in 10. A tag needs five bullets first. It is only offered, never put on by itself.' },
-    { key: 'formaliseNemotronOn', type: 'boolean', default: false, title: 'Suggest tags with Nemotron', description: 'Replaces the way above, which is then off, with Nemotron, a language model on this Mac’s graphics chip that also knows tags of two bullets or more. Downloads about 5 GB the first time and keeps it (“Tags: Delete the Nemotron model from this Mac” deletes it). On your notes it was right about half the time. It is only offered, never put on by itself.' },
-    { key: 'formaliseOfferOn', type: 'boolean', default: true, title: 'Suggest pages, numbers and dates', description: 'A tagged bullet is offered values for its empty properties after its words: what the words say, a page it links, the journal day, or what the bullet beside it or above it holds. Learned from your own filled bullets. A value is only offered, never written by itself. Text properties are left out.' },
-    { key: 'formaliseNemotronValuesOn', type: 'boolean', default: false, title: 'Suggest values with Nemotron', description: 'Replaces the way above, which is then off. Nemotron tells what a tagged bullet’s empty properties hold: for a page, a choice or words, one of the values that property holds on that tag’s other bullets; for a number or a date, one of those written in the bullet (or its journal day); or nothing. The same model as for tags, downloaded once and kept. A value is only offered, never written by itself.' },
+    { key: 'formaliseTagOn', type: 'boolean', default: false, title: 'Suggest a tag', description: 'Nemotron suggests one of your tags for a bullet with none. It runs on this Mac: about 5 GB, downloaded once and kept. “Auto-fill: Delete the Nemotron model from this Mac” deletes it. It learns from your tags of two bullets or more, and may suggest nothing. Only offered, never put on by itself.' },
+    { key: 'formaliseOfferOn', type: 'boolean', default: false, title: 'Suggest values', description: 'Nemotron suggests what a tagged bullet’s empty properties hold. The same model as for tags, downloaded once. A page, a choice or words the property holds on that tag’s other bullets (or a page the bullet links), or a number or a date written in the bullet (or its journal day). Only offered, never written by itself.' },
   ],
   start(base) {
     const written = G.touch.keptParts('lk.formalise-written', 2000), waiting = G.touch.keptParts('lk.formalise-local-pending', 500), left = G.touch.keptParts(DISMISSED, 2000), filled = new Map(), busy = new Set(), taking = new Set(), drawn = new Set();   // drawn: bullets that show suggestions, so they are taken away once none wait
     let stopped = false;
     base.onStop(() => { stopped = true; for (const el of G.host().querySelectorAll('.lk-pending, .lk-filled, .lk-fill-undo')) el.remove(); });
-    // The tags learned from the bullets a little after Auto-fill starts, so they are ready by the first bullet; another graph's
-    // are let go of when another graph is opened, and that graph's learned anew.
-    const firstLesson = setTimeout(() => { if (stopped) return; if (G.on('formaliseTag')) teach(); if (G.on('formaliseOffer')) study(); if (nemoWanted()) nemoPrepare(); }, 8000);
+    /* Up to 0.111.1 "Suggest a tag" and "Suggest pages, numbers and dates" were the old ways, on unless switched off, and Nemotron
+       had two switches of its own that replaced them. Since 0.112.0 the two are Nemotron's and off unless switched on: each stays
+       on only where Nemotron was on for it, so nothing downloads 5 GB that was not asked to. Once; the old keys are emptied. */
+    const was = G.setting;
+    if (typeof was('formaliseNemotronOn') === 'boolean' || typeof was('formaliseNemotronValuesOn') === 'boolean')
+      G.touch.keep({ formaliseTagOn: was('formaliseTagOn') !== false && was('formaliseNemotronOn') === true, formaliseOfferOn: was('formaliseOfferOn') !== false && was('formaliseNemotronValuesOn') === true, formaliseNemotronOn: null, formaliseNemotronValuesOn: null });
+    // What Nemotron is asked read a little after Auto-fill starts, so it is ready by the first bullet; another graph's let go of
+    // when another graph is opened, and that graph's read anew.
+    const readSoon = () => setTimeout(() => { if (stopped) return; if (G.on('formaliseOffer')) study(); if (nemoWanted()) nemoPrepare(); }, 8000);
+    const firstLesson = readSoon();
     base.onStop(() => { clearTimeout(firstLesson); nemoOff(); });
-    base.onStop(G.touch.graphChanged(() => { Object.assign(taught, { model: null, sign: '', at: 0, busy: null, graph: taught.graph + 1 }); Object.assign(studied, { model: null, values: null, at: 0, busy: null, graph: studied.graph + 1 }); Object.assign(nemo, { sign: '', ids: [], names: [], at: 0, graph: nemo.graph + 1 }); nemo.heads.clear(); setTimeout(() => { if (stopped) return; if (G.on('formaliseTag')) teach(); if (G.on('formaliseOffer')) study(); }, 8000); }));
+    base.onStop(G.touch.graphChanged(() => { Object.assign(studied, { values: null, at: 0, busy: null, graph: studied.graph + 1 }); Object.assign(nemo, { sign: '', ids: [], names: [], at: 0, graph: nemo.graph + 1 }); nemo.heads.clear(); readSoon(); }));
+    // A switch turned on gets Nemotron ready there and then (downloaded, the first time); both off, its memory is given back.
+    base.onStop(G.touch.settingsChanged(() => {
+      if (stopped) return;
+      if (!nemoWanted()) { if (nemo.ready || nemo.busy || nemo.failed) nemoOff(); return; }
+      if (G.on('formaliseOffer')) study();
+      if (nemo.busy) return;
+      if (!nemo.ready) { nemo.failed = false; nemoPrepare(); }
+      else if (G.on('formaliseTag') && !nemo.ids.length) { nemo.sign = ''; nemoPrepare(); }   // tags asked for now: read now
+    }));
+    G.touch.command('lk-nemotron-delete', DELETE, removeModel);
     base.style('formalise', CSS + G.touch.HELD_PROPERTIES);
     // A tag the rules offered before 0.87.0 and still waiting is let go of (the owner: "I don't like the old ways tag system").
     // With "Suggest a tag" off, a tag already waiting under a bullet is not shown (kept, as long as nothing else of that bullet is
@@ -584,5 +571,5 @@ G.part({
     G.formalise.pending = () => Object.fromEntries(pending);   // the suggestions waiting, for tools/virtual/formalise-auto.js
   },
 });
-G.formalise = { guess, teach, taught, study, studied, proposals, said, fill, PRESSES };
+G.formalise = { guess, study, studied, proposals, said, fill, nemoOff, PRESSES };
 })();

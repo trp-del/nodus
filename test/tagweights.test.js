@@ -1,7 +1,7 @@
 // node --test test/     Telling an untagged bullet's tag from the person's tagged bullets (core/tagweights.js; the owner, 16 December 2026).
 // Made-up words only.
 const test = require('node:test'), assert = require('node:assert');
-const TW = require('../core/tagweights.js');
+const TW = require('../tools/tagweights.js');
 
 // Three made-up tags, each with its own words, and the words every tag shares.
 const pick = (list, i) => list[i % list.length];
