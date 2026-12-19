@@ -7,7 +7,7 @@
    Reads only: nothing is written to the graph and nothing is suggested. The report holds counts only (no words, no names of tags
    or pages); it goes to the clipboard, or to a file where the clipboard cannot be reached. The model's files stay on the Mac
    after a run, so the next does not download them again (the owner, 19 December 2026, asked why a run downloaded it again:
-   "yes keep the model"; until 0.107.1 a full run took them off). On the owner's Mac (0.103.0) a run of 121 bullets stood still after the last: an answer or the removal that never
+   "yes keep the model"; before 0.107.2 a full run took them off). On the owner's Mac (0.103.0) a run of 121 bullets stood still after the last: an answer or the removal that never
    came back. So each answer has 3 minutes, and the removal one; a run that stops half way still gives the counts of the bullets
    answered by then. Whenever the model is left on the Mac, the last notice says so and names the command that deletes it,
    "Tags: Delete the Nemotron model from this Mac" (the owner, 19 December 2026: "make sure I get option to delete after").

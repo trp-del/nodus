@@ -452,5 +452,5 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   offering a tag only when very sure, and knowing small tags too, at the cost of the 5 GB staying on the Mac, first as one more
   test run: "yes build the test"; in 0.106.0). Whether it goes into Auto-fill waits on those counts.
 - **The Nemotron model stays on the Mac after a test run** (19 December 2026: asked "why is it download the model again", told a
-  full run deleted it as they had chosen, then "yes keep the model"; in 0.107.1). This replaces the "no" to keeping it above.
+  full run deleted it as they had chosen, then "yes keep the model"; in 0.107.2). This replaces the "no" to keeping it above.
   "Tags: Delete the Nemotron model from this Mac" deletes it whenever, and the run's last notice names it.
