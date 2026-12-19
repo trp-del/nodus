@@ -702,3 +702,10 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   (Change…, `G.write.range`, undone through `puts.range`)). The model comes from `G.formalise.nemoReady()` and is let go by
   `nemoOff()` unless `nemoWanted()`; the worker's `load()` now returns at once when loaded, so the two share one copy. The trials
   (Node, CPU, the real model on two made-up sets of notes) are in references/decided.md.
+- **0.114.0** (19 December 2026, "yes build the test for my mac but try Inkling 2 Mini"): the review trial. `core/reviewtrial.js`
+  holds two made-up BFO-shaped trees with plants (cross-line placements, doubles, misfits, wrong ranges), the questions (built with
+  core/tagreview.js), `score` (as the review would show an answer) and `report`. `tend/reviewtrial.js` runs it from the command
+  "Ontology: Compare Nemotron and Inkling 2 Mini on made-up notes" (registered in tend/ontology.js): Nemotron in Logseq both ways
+  (`T.LEAD` first or not), `nemoOff()`, then `inkling-2-mini` through `ground/ollama.js`, which goes by `logseq.Net` (Logseq's host
+  request: Ollama refuses the plugin page's origin `lsp://logseq.com`), with Ollama's `format` held to the names and `think: false`;
+  then `/api/generate keep_alive 0`. Counts to the clipboard (`G.touch.front` is back for it) or a file.

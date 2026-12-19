@@ -1003,6 +1003,32 @@ const CHECKS = [
       await frame().evaluate(async made => { const G = PluginDoor; for (const p of made.pages) { const one = await logseq.Editor.getPage(p); if (one?.name) await logseq.Editor.deletePage(one.name).catch(() => {}); } for (const u of [...made.props, ...made.tags]) { try { await G.write.remove(u, true); } catch (error) { /* left in the test graph */ } } G.read.forget(); }, set).catch(() => {});
     }
   }],
+  ['the review trial (the owner, 19 December 2026: "yes build the test for my mac but try Inkling 2 Mini"): with Ollama shut it says so and asks nothing; open, it downloads the model once, asks Nemotron every question both ways, lets it go, then asks Inkling 2 Mini through Ollama and lets it go, and copies the counts', async (page, frame) => {
+    await nemoStandIn(frame);
+    const run = () => frame().evaluate(async () => { const G = PluginDoor; window.__said = []; const say = G.say; G.say = Object.assign((words, ...rest) => { window.__said.push(String(words)); return say(words, ...rest); }, { kept: say.kept, count: say.count });
+      try { await G.reviewRun.run(); } finally { G.say = say; } return window.__said; });
+    await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo; S.trial = { kept: { ...G.ollama }, copy: G.touch.copy, log: [] }; const L = S.trial.log;
+      G.touch.copy = async text => { S.trial.copied = text; return true; };
+      Object.assign(G.ollama, { models: async () => { throw Object.assign(new Error('no'), { cannot: 'ollama' }); } }); });
+    try {
+      const shut = await run(), shutAsked = await frame().evaluate(() => window.__nemo.asks.length);
+      await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo, L = S.trial.log, Nm = G.nemotron, ask = Nm.ask;
+        Nm.ask = async (...a) => { L.push('nemotron'); return ask(...a); }; Nm.stop = () => { L.push('nemotron let go'); };
+        Object.assign(G.ollama, { models: async () => ['gemma3:270m'], pull: async model => { L.push(`pull ${model}`); return { status: 'success' }; },
+          ask: async (model, text, names) => { L.push(`ask ${model}`); return { said: names[0], ms: 3 }; }, unload: async model => { L.push(`unload ${model}`); } }); });
+      const said = await run();
+      const { log, copied } = await frame().evaluate(() => ({ log: window.__nemo.trial.log, copied: window.__nemo.trial.copied || '' }));
+      const order = log.filter((x, i) => x !== log[i - 1]), n = log.filter(x => x === 'nemotron').length, k = log.filter(x => x === 'ask inkling-2-mini').length;
+      const ok = shut.some(w => /Ollama is not open\. Install it from ollama\.com/.test(w)) && shutAsked === 0
+        && JSON.stringify(order) === JSON.stringify(['pull inkling-2-mini', 'nemotron', 'nemotron let go', 'ask inkling-2-mini', 'unload inkling-2-mini']) && n === k && n > 200
+        && /^Review trial, .* Made-up notes only\./.test(copied) && /Nemotron, told what Continuant and Occurent hold: caught \d+ of \d+/.test(copied) && /Inkling 2 Mini, plain: caught \d+ of \d+/.test(copied)
+        && said.some(w => /answers\. The counts are on the clipboard: paste them to me\./.test(w));
+      return ok || JSON.stringify({ shut, shutAsked, order, n, k, copied: copied.slice(0, 300), said: said.slice(-3) });
+    } finally {
+      await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo; if (S?.trial) { Object.assign(G.ollama, S.trial.kept); G.touch.copy = S.trial.copy; } }).catch(() => {});
+      await nemoStandOut(frame);
+    }
+  }],
   ['To tidy says what does not hang together: two tags or properties that may be one, a property every tag under a tag gives, one only one tag under it fills, pages without the tag a property asks for, a text property holding amounts; each press opens a box under its line with what it changes (Merge… the bullet, Move… the tags that give the property, Tag… the page) and writes nothing until its answer, which mends it; Not this and each line’s press stand on show at rest, on the page a press at a line’s right end, with how many bullets, shows them in a panel at the right of the list and puts them away, in the sidebar under the line, and Delete… on an unused property opens the red question under its line', async (page, frame) => {
     const stamp = Date.now().toString(36), N = w => `${w} ${stamp}`;
     const set = await frame().evaluate(async N => { const G = PluginDoor, E = logseq.Editor, made = { tags: [], props: [], pages: [] };

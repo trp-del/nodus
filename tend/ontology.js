@@ -1916,6 +1916,8 @@ ${!refused && rows.length ? `<div class="lk-ask-rows">${rows.slice(0, 4).map(({ 
     base.onStop(section.off); base.onStop(page.off); base.onStop(() => { delete G.tending; });
     G.touch.command('lk-ontology', 'Ontology', page.open, 'g o');
     G.touch.command('lk-ontology-side', 'Ontology in the sidebar', section.open);
+    // the trial of a bigger model for the review, on made-up notes (tend/reviewtrial.js; the owner, 19 December 2026: "yes build the test for my mac but try Inkling 2 Mini")
+    G.touch.command('lk-review-trial', 'Ontology: Compare Nemotron and Inkling 2 Mini on made-up notes', () => G.reviewRun.run());
   },
 });
 })();
