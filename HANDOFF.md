@@ -673,3 +673,8 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   16 (today's way 61, 10, 60). Its sureness does not tell right from wrong: at 95 in 100 sure, right 53 and wrong 36. On tags of
   2 to 4 bullets, 8 of 10 right. On tags of 5 or more it did worse than the run before (54 right, 52 wrong of 121, against 70
   and 34): the four small tags added to its choices may draw answers away. Not good enough to offer tags.
+- **0.109.0** (19 December 2026, "can you just let me use it for myself"): "Suggest tags with Nemotron" (`formaliseNemotronOn`,
+  off by default) in write/formalise.js: `nemoPrepare` downloads, loads and `fix`es the tags of 2+ bullets with 3 examples each,
+  again when `tagLessons`' sign changes (looked at every 10 minutes); `nemoGuess` asks per bullet and offers the named tag
+  (`how: 'nemotron'`). The worker now runs one job at a time. The test sets `G.nemotron.testing` and starts a fresh worker; the
+  delete command switches the setting off. If the owner keeps it, the test command can go.

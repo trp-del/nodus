@@ -456,3 +456,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   "Tags: Delete the Nemotron model from this Mac" deletes it whenever, and the run's last notice names it.
 - **Nemotron, fast, is still not good enough to offer tags** (19 December 2026, their counts of 0.107.1): 0.23 s a bullet,
   but wrong 53 against 62 right, and wrong 36 against 53 right even when 95 in 100 sure; told so.
+- **Nemotron can suggest tags, for the owner to judge in use** (19 December 2026, after its counts and my "not good enough":
+  "can you just let me use it for myself"; in 0.109.0). "Suggest tags with Nemotron" under Auto-fill, off by default: in place of
+  the learned way, every tag of two bullets or more, offered whatever Nemotron names (no sureness line: its sureness did not
+  tell right from wrong), never put on by itself. The model is kept; deleting it switches this off. Their use decides, not a test.
