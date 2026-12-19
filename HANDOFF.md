@@ -682,3 +682,6 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   `nemoValues` in write/formalise.js asks per empty node/choice/text property, from `core/tagtrial.js valueLessons` (built in
   `study`), keyed `value <tag> <prop>`; the worker now keeps up to 12 read parts by key (`fix(head, key)`, `ask(tail, choices,
   key)`, 'not read' when let go). Numbers and dates stay with core/around.js.
+- **0.111.1** (19 December 2026, "turn off the old way for properties too"): with the values switch on, `decide` skips
+  core/around.js altogether; `nemoValues` asks number and date properties too, choosing among `A.reads` of the bullet (and its
+  journal day), days shown as ISO (`TT.iso`).

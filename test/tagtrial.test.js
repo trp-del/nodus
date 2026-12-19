@@ -77,7 +77,10 @@ test('values for properties: per tag and property, the values held most often, a
   const text = T.valueLessons([note('a', 1, [{ key: 'text:once', name: 'once' }], 'text'), note('b', 2, [{ key: 'text:twice', name: 'twice' }], 'text'), note('c', 3, [{ key: 'text:twice', name: 'twice' }], 'text')]).get('7|shop');
   assert.deepStrictEqual(text.values.map(v => v.name), ['twice'], 'a text only where held twice or more');
   assert.strictEqual(T.valueLessons([note('only one', 1, [zorb])]).size, 0, 'two bullets at least');
-  assert.strictEqual(T.valueLessons([note('n', 1, [{ key: 'number:4', name: '4' }], 'number'), note('m', 2, [{ key: 'number:5', name: '5' }], 'number')]).size, 0, 'numbers and days are read from the words, not asked');
+  const amounts = T.valueLessons([note('paid 4', 1, [{ key: 'number:4', name: '4' }], 'number'), note('paid 5', 2, [{ key: 'number:5', name: '5' }], 'number')]).get('7|shop');
+  assert.deepStrictEqual([amounts.values, amounts.lines.map(l => `${l.words} -> ${l.name}`)], [[], ['paid 5 -> 5', 'paid 4 -> 4']], 'a number: chosen among those written, so no values; the newest examples');
+  const days = T.valueLessons([note('due fri', 1, [{ key: 'd20261204', name: 'Dec 4th, 2026' }], 'date'), note('due mon', 2, [{ key: 'd20261207', name: 'Dec 7th, 2026' }], 'date')]).get('7|shop');
+  assert.deepStrictEqual(days.lines.map(l => l.name), ['2026-12-07', '2026-12-04'], 'a day shown the one way, whatever the journal page is called');
   const head = T.valueHead('Shopping', 'Shop', one.lines);
   assert.match(head, /notes tagged Shopping, each with its Shop:\n- bought milk -> Zorbic Mart/);
   assert.ok((head + T.valueTail('got eggs')).endsWith('Note: got eggs\nAnswer with the value only. Reply as JSON {"value": ...}.'));

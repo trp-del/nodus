@@ -45,9 +45,10 @@ async function decide({ facts }) {
   if (!learned && !byNemotron) return { facts, got: [] };
   const { notes: [note], names } = await G.read.around(1, facts.uuid);
   if (!note) return { facts, got: [] };
-  // with "Suggest values with Nemotron", what it was asked is its, and the way below keeps the rest (numbers and days)
-  const mine = byNemotron ? await nemoValues(note, facts) : { asked: new Set(), got: [] };
-  const found = (learned ? A.offers(learned, note, names) : []).filter(one => !facts.held.has(one.prop) && !mine.asked.has(one.prop)), pages = found.filter(one => one.kind === 'node').map(one => keyValue(one.key));
+  // with "Suggest values with Nemotron" every value is its, and the way below is off (the owner, 19 December 2026: "turn off the
+  // old way for properties too")
+  const mine = byNemotron ? await nemoValues(note, facts) : { got: [] };
+  const found = (learned && !byNemotron ? A.offers(learned, note, names) : []).filter(one => !facts.held.has(one.prop)), pages = found.filter(one => one.kind === 'node').map(one => keyValue(one.key));
   const told = pages.length ? await G.read.describe(pages) : new Map();
   const got = found.map(one => {
     const value = keyValue(one.key), label = one.kind === 'node' ? told.get(value)?.words : one.kind === 'date' ? G.days.short(value) : String(value);
@@ -191,14 +192,16 @@ async function nemoAsk(key, head, tail, choices) {
   try { return await N.ask(tail, choices, key); }
   catch (error) { if (!/not read/.test(error?.message)) throw error; await N.fix(head, key); nemo.heads.set(key, head); return N.ask(tail, choices, key); }
 }
-/* Values by Nemotron (the owner, 19 December 2026, once it suggested their tags: "I want it for properties too"; in 0.111.0).
-   With "Suggest values with Nemotron", a tagged bullet's empty properties that take a page, a choice or words are asked of it:
-   which of the values that property holds on that tag's bullets (the thirty held most often; words only where held twice or
-   more) the bullet says or clearly means, shown up to ten of those bullets with theirs (core/tagtrial.js valueLessons), or None.
-   Numbers and days stay with the way above, which reads them from the words. Learned with what that way learns, every ten
-   minutes; each tag and property read once and kept. */
+/* Values by Nemotron (the owner, 19 December 2026, once it suggested their tags: "I want it for properties too"; in 0.111.0; then
+   "turn off the old way for properties too", in 0.111.1). With "Suggest values with Nemotron" every empty property of a tagged
+   bullet is asked of it, and the way of core/around.js is off. A page, a choice or words: which of the values that property holds
+   on that tag's bullets (the thirty held most often; words only where held twice or more) the bullet says or clearly means. A
+   number or a date: which of those written in the bullet (for a date, also its journal page's day), as read by core/around.js
+   reads; nothing is asked where none is written. Shown up to ten of that tag's bullets with theirs (core/tagtrial.js
+   valueLessons), and None may be said. Learned every ten minutes with what the old way learned; each tag and property read once
+   and kept. */
 async function nemoValues(note, facts) {
-  const out = { asked: new Set(), got: [] };
+  const out = { got: [] };
   if (N.testing || nemo.failed) return out;
   if (!nemo.ready || Date.now() - nemo.at > AGAIN) nemoPrepare();
   const lessons = studied.values;
@@ -207,13 +210,17 @@ async function nemoValues(note, facts) {
   for (const p of note.given) {
     const lesson = !facts.held.has(p) && lessons.get(`${note.under[p]}|${p}`);
     if (!lesson) continue;
-    out.asked.add(p);
-    const names = lesson.values.map(v => v.name), title = prop(facts, p).title, head = TT.valueHead(tagIndex.get(lesson.tag)?.title || 'a tag', title, lesson.lines);
+    // a number or a day: those written in the bullet; a page, a choice or words: the values the property holds
+    const values = lesson.kind === 'number' ? A.reads(note, 'number', []).map(key => ({ key, name: key.slice('number:'.length) }))
+      : lesson.kind === 'date' ? [...new Set([...A.reads(note, 'date', []), ...(note.day ? [`d${note.day}`] : [])])].map(key => ({ key, name: TT.iso(key) }))
+      : lesson.values;
+    if (!values.length) continue;
+    const names = values.map(v => v.name), title = prop(facts, p).title, head = TT.valueHead(tagIndex.get(lesson.tag)?.title || 'a tag', title, lesson.lines);
     try {
       const answer = await nemoAsk(`value ${lesson.tag} ${p}`, head, TT.valueTail(note.words), TT.valueChoices(names)), i = TT.reply(answer.said, names, TT.valueChoices);
       if (i < 0) continue;
-      const v = lesson.values[i], kind = lesson.kind === 'text' ? 'text' : 'ref';
-      out.got.push({ ident: p, value: kind === 'ref' ? keyValue(v.key) : v.name, label: v.name, how: 'nemotron', from: 'told by Nemotron', title, kind });
+      const v = values[i], kind = { text: 'text', number: 'number', date: 'day' }[lesson.kind] || 'ref', value = kind === 'ref' || kind === 'day' ? keyValue(v.key) : kind === 'number' ? Number(v.name) : v.name;
+      out.got.push({ ident: p, value, label: kind === 'day' ? G.days.short(value) : v.name, how: 'nemotron', from: 'told by Nemotron', title, kind });
     } catch (error) { if (/not ready|stopped/.test(error?.message)) nemo.ready = false; break; }
   }
   return out;
@@ -295,7 +302,7 @@ G.part({
     { key: 'formaliseTagOn', type: 'boolean', default: true, title: 'Suggest a tag', description: 'A bullet with no tag is offered one of your tags after its words, learned from your own tagged bullets, only where it is sure enough to be right 9 times in 10. A tag needs five bullets first. It is only offered, never put on by itself.' },
     { key: 'formaliseNemotronOn', type: 'boolean', default: false, title: 'Suggest tags with Nemotron', description: 'Replaces the way above, which is then off, with Nemotron, a language model on this Mac’s graphics chip that also knows tags of two bullets or more. Downloads about 5 GB the first time and keeps it (“Tags: Delete the Nemotron model from this Mac” deletes it). On your notes it was right about half the time. It is only offered, never put on by itself.' },
     { key: 'formaliseOfferOn', type: 'boolean', default: true, title: 'Suggest pages, numbers and dates', description: 'A tagged bullet is offered values for its empty properties after its words: what the words say, a page it links, the journal day, or what the bullet beside it or above it holds. Learned from your own filled bullets. A value is only offered, never written by itself. Text properties are left out.' },
-    { key: 'formaliseNemotronValuesOn', type: 'boolean', default: false, title: 'Suggest values with Nemotron', description: 'Replaces the way above for properties that take a page, a choice or words; numbers and dates stay with it. Nemotron tells what such an empty property holds: one of the values that property holds on that tag’s other bullets, or nothing. The same model as for tags, downloaded once and kept. A value is only offered, never written by itself.' },
+    { key: 'formaliseNemotronValuesOn', type: 'boolean', default: false, title: 'Suggest values with Nemotron', description: 'Replaces the way above, which is then off. Nemotron tells what a tagged bullet’s empty properties hold: for a page, a choice or words, one of the values that property holds on that tag’s other bullets; for a number or a date, one of those written in the bullet (or its journal day); or nothing. The same model as for tags, downloaded once and kept. A value is only offered, never written by itself.' },
   ],
   start(base) {
     const written = G.touch.keptParts('lk.formalise-written', 2000), waiting = G.touch.keptParts('lk.formalise-local-pending', 500), left = G.touch.keptParts(DISMISSED, 2000), filled = new Map(), busy = new Set(), taking = new Set(), drawn = new Set();   // drawn: bullets that show suggestions, so they are taken away once none wait

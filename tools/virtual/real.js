@@ -798,7 +798,7 @@ const CHECKS = [
         && got.heads >= 1 && got.head.includes(names[0]) && got.head.includes(names[1]) && /weather/.test(got.tail) && !got.tail.includes('Zline')) || JSON.stringify(got).slice(0, 1500);
     } finally { await page.evaluate(u => window.logseq.api.remove_block(u), bare).catch(() => {}); await taught.done(); }
   }],
-  ['"Suggest values with Nemotron" (the owner, 19 December 2026: "I want it for properties too"): switched on, a tagged bullet\'s empty page property is offered the value Nemotron names, from the values that property holds on the tag\'s bullets, shown with those bullets; nothing where it says None; off, the usual way is back', async (page, frame) => {
+  ['"Suggest values with Nemotron" (the owner, 19 December 2026: "I want it for properties too"): switched on, a tagged bullet\'s empty page property is offered the value Nemotron names, from the values that property holds on the tag\'s bullets, shown with those bullets, and a number property one of the amounts written in the bullet; nothing where it says None; the usual way is off while it is on ("turn off the old way for properties too")', async (page, frame) => {
     // The model itself cannot run here: a stand-in names a value with "Vantly" in it, or None.
     const stamp = Date.now().toString(36), N = w => `${w} ${stamp}`;
     const set = await frame().evaluate(async N => { const G = PluginDoor, E = logseq.Editor, made = { tags: [], props: [], pages: [] };
@@ -806,35 +806,36 @@ const CHECKS = [
       const idOf = async uuid => (await G.read.node(uuid)).id;
       const shopTag = await tag(N.shopTag), storeTag = await tag(N.storeTag);
       const store = await G.write.newProperty(N.store, 'node', false, [await idOf(storeTag)]); made.props.push(store.uuid);
-      const pid = (await G.read.q(`[:find ?p :where [?p :db/ident :${store.ident}]]`))[0][0];
-      await G.write.tagProperties(shopTag, [pid]);
+      const cost = await G.write.newProperty(N.cost, 'number', false); made.props.push(cost.uuid);
+      const pid = async p => (await G.read.q(`[:find ?p :where [?p :db/ident :${p.ident}]]`))[0][0];
+      await G.write.tagProperties(shopTag, [await pid(store), await pid(cost)]);
       const host = await E.createPage(N.host, {}, { redirect: false }); made.pages.push(host.uuid);
       const stores = [];
       for (const name of [N.zorbic, N.vantly]) { const pg = await E.createPage(name, {}, { redirect: false }); made.pages.push(pg.uuid); await G.write.tag(pg.uuid, storeTag); stores.push(await idOf(pg.uuid)); }
-      for (const [words, at] of [['Zbread and milk', 0], ['Zeggs again', 0], ['Zrunning shoes', 1], ['Zsocks', 1]]) { const b = await E.appendBlockInPage(host.uuid, `${words} ${N.x}`); await G.write.tag(b.uuid, shopTag); await G.write.setNode(b.uuid, store.ident, stores[at]); }
-      const bare = await E.appendBlockInPage(host.uuid, `Zgym shorts ${N.x}`); await G.write.tag(bare.uuid, shopTag);
+      for (const [words, at, paid] of [['Zbread and milk $6', 0, 6], ['Zeggs again $3', 0, 3], ['Zrunning shoes $80', 1, 80], ['Zsocks $9', 1, 9]]) { const b = await E.appendBlockInPage(host.uuid, `${words} ${N.x}`); await G.write.tag(b.uuid, shopTag); await G.write.setNode(b.uuid, store.ident, stores[at]); await G.write.setText(b.uuid, cost.ident, paid); }
+      const bare = await E.appendBlockInPage(host.uuid, `Zgym shorts $45 ${N.x}`); await G.write.tag(bare.uuid, shopTag);
       G.read.forget(); return { ...made, bare: bare.uuid, ident: store.ident, vantly: stores[1] };
-    }, { shopTag: N('Zshopping'), storeTag: N('Zstorekind'), store: N('Zstore'), host: N('Zvalues host'), zorbic: N('Zorbic Mart'), vantly: N('Vantly Store'), x: stamp });
+    }, { shopTag: N('Zshopping'), storeTag: N('Zstorekind'), store: N('Zstore'), cost: N('Zcost'), host: N('Zvalues host'), zorbic: N('Zorbic Mart'), vantly: N('Vantly Store'), x: stamp });
     await sleep(1500);
     try {
       const got = await frame().evaluate(async ({ uuid, names }) => {
         const G = PluginDoor, Nm = G.nemotron, kept = { ...Nm }, fixes = [], out = {};
-        let answer = 'Vantly';
-        Object.assign(Nm, { kept: async () => true, load: async () => ({ ms: 5 }), fix: async (head, key) => { fixes.push({ head, key }); return { ms: 5, pieces: 50 }; }, ask: async (tail, choices, key) => ({ said: (key || '').startsWith('value') ? choices.find(c => c.includes(answer)) || choices.at(-1) : choices.at(-1), sure: .9, ms: 5 }), stop() {}, has: async () => true, remove: async () => {} });
-        const offered = async () => { for (let i = 0; i < 30; i++) { G.read.forget(); const got = (await G.formalise.proposals(uuid))?.got || []; if (got.some(v => v.how === 'nemotron')) return got; await new Promise(done => setTimeout(done, 300)); } return (await G.formalise.proposals(uuid))?.got || []; };
+        let answer = 'Vantly';   // the store named; the amount, the one written
+        Object.assign(Nm, { kept: async () => true, load: async () => ({ ms: 5 }), fix: async (head, key) => { fixes.push({ head, key }); return { ms: 5, pieces: 50 }; }, ask: async (tail, choices, key) => ({ said: !(key || '').startsWith('value') || answer === 'None' ? choices.at(-1) : choices.find(c => c.includes(answer)) || choices[0], sure: .9, ms: 5 }), stop() {}, has: async () => true, remove: async () => {} });
+        const offered = async () => { for (let i = 0; i < 30; i++) { G.read.forget(); const got = (await G.formalise.proposals(uuid))?.got || []; if (got.filter(v => v.how === 'nemotron').length >= 2) return got; await new Promise(done => setTimeout(done, 300)); } return (await G.formalise.proposals(uuid))?.got || []; };
         try {
           await logseq.updateSettings({ formaliseNemotronValuesOn: true }); await new Promise(done => setTimeout(done, 400));
           await G.formalise.study(true);
           out.on = (await offered()).map(v => `${v.label}|${v.how}|${v.kind}|${v.value}`);
-          answer = 'Nothing such'; G.read.forget(); out.none = ((await G.formalise.proposals(uuid))?.got || []).filter(v => v.how === 'nemotron').length;
+          answer = 'None'; G.read.forget(); out.none = ((await G.formalise.proposals(uuid))?.got || []).map(v => v.how);
           await logseq.updateSettings({ formaliseNemotronValuesOn: false }); await new Promise(done => setTimeout(done, 400));
           G.read.forget(); out.off = ((await G.formalise.proposals(uuid))?.got || []).map(v => v.how);
         } finally { Object.assign(Nm, kept); await logseq.updateSettings({ formaliseNemotronValuesOn: false }); }
-        const head = fixes.find(f => (f.key || '').startsWith('value'))?.head || '';
+        const head = fixes.find(f => (f.key || '').startsWith('value') && f.head.includes(names.store))?.head || '';
         return { ...out, fixes: fixes.length, head };
-      }, { uuid: set.bare });
-      const ok = got.on.includes(`${N('Vantly Store')}|nemotron|ref|${set.vantly}`) && got.none === 0 && !got.off.includes('nemotron')
-        && got.head.includes(`notes tagged ${N('Zshopping')}, each with its ${N('Zstore')}`) && got.head.includes(`Zrunning shoes ${stamp} -> ${N('Vantly Store')}`) && !got.head.includes('Zgym');
+      }, { uuid: set.bare, names: { store: N('Zstore') } });
+      const ok = got.on.includes(`${N('Vantly Store')}|nemotron|ref|${set.vantly}`) && got.on.includes('45|nemotron|number|45') && got.on.length === 2 && got.none.length === 0 && !got.off.includes('nemotron') && got.off.length > 0
+        && got.head.includes(`notes tagged ${N('Zshopping')}, each with its ${N('Zstore')}`) && got.head.includes(`Zrunning shoes $80 ${stamp} -> ${N('Vantly Store')}`) && !got.head.includes('Zgym');
       return ok || JSON.stringify(got).slice(0, 1500);
     } finally {
       await frame().evaluate(async made => { const G = PluginDoor; for (const p of made.pages) { const one = await logseq.Editor.getPage(p); if (one?.name) await logseq.Editor.deletePage(one.name).catch(() => {}); } for (const u of [...made.props, ...made.tags]) { try { await G.write.remove(u, true); } catch (error) { /* left in the test graph */ } } G.read.forget(); }, set);
