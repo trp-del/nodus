@@ -2758,3 +2758,7 @@ The owner, 19 December 2026, asked why a run downloaded the model again, then: "
 ### Changed in 0.107.3
 
 - **Derived tabs** show the connecting property once in the heading. Property names use the property typeface. Shared value and Listed together use regular text.
+
+### Changed in 0.107.4
+
+- **Shared value and Listed together** sit after the property tabs, separated by a fine line when both are present.
