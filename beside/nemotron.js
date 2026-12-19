@@ -34,7 +34,8 @@ const CANNOT = {
 };
 async function run() {
   if (running) { say('it is running already.'); return; }
-  running = true;
+  running = true; N.testing = true;
+  N.stop();   // a fresh worker: Auto-fill's Nemotron, if on, is let go and made ready again after
   const began = Date.now(), lines = [], rows = [], fixed = [];
   let lessons = [], tags = [], notes = [];
   try {
@@ -87,7 +88,7 @@ async function run() {
     else if (/checksum/.test(error?.message)) say(`a downloaded file did not match the one published, and was thrown away. Run the test again to download it again. Nothing was written.${stays}`, 'error', true);
     else if (/download/i.test(error?.message) || error instanceof TypeError) say(`the model could not be downloaded: check the connection, then run the test again; what came in already is kept. Nothing was written.${stays}`, 'error', true);
     else say(`it stopped: ${String(error?.message || error).slice(0, 160)}. Nothing was written.${stays}`, 'error', true);
-  } finally { running = false; }
+  } finally { running = false; N.testing = false; }
 }
 // The counts, to the clipboard or else to a file: { words (the counts in short), where (where they went), status }.
 // The command that deletes the model, whenever: the files taken off, or told why not.
@@ -97,7 +98,10 @@ async function remove() {
   say('deleting the model from this Mac…', 'info', true);
   const gone = await within(N.remove(), limits.remove, 'removal').then(() => true, () => false);
   N.stop();
-  say(gone ? 'the model was deleted from this Mac (about 5 GB freed).' : 'the model could not be deleted. Quit Logseq and open it again, then run this once more.', gone ? 'success' : 'error', true);
+  // Auto-fill's tags by Nemotron switched off with it, so they do not download it again unasked
+  const wasOn = gone && G.on('formaliseNemotron');
+  if (wasOn) G.touch.keep({ formaliseNemotronOn: false });
+  say(gone ? `the model was deleted from this Mac (about 5 GB freed).${wasOn ? ' “Suggest tags with Nemotron” is switched off.' : ''}` : 'the model could not be deleted. Quit Logseq and open it again, then run this once more.', gone ? 'success' : 'error', true);
 }
 async function give(rows, lessons, tags, lines) {
   const counts = T.tally(rows), a = counts.all;
