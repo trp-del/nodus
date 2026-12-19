@@ -944,6 +944,65 @@ const CHECKS = [
       && group('Properties rarely filled in').some(t => t === `${rare} on ${tagName} | Take off… | filled in on 1 of its 11 bullets`) && group('Unused properties').some(t => t.startsWith(`${none} |`)) && !group('Tags used only once').some(t => t.startsWith(`${tagName} |`)) && hidOthers && tookOff;
     return ok || JSON.stringify({ counts, listed, props, note, tookOff, offBox, stillOn, off, saidDone, tidy: tidy.map(g => ({ head: g.head, lines: g.lines.filter(l => l.includes(stamp)) })), hidOthers });
   }],
+  ['Nemotron reviews the tags and properties at a press in To tidy (the owner, 19 December 2026: "I would prefer to test myself day to day", "I also need it for properties too"): a tag to file elsewhere, two tags or properties that may be one, a property not of its tag, pages a property holds that should have another tag, each a line with its press and Not this; Change… sets what the property holds; the model is let go after, Auto-fill being off', async (page, frame) => {
+    const stamp = Date.now().toString(36), N = w => `${w} ${stamp}`;
+    const set = await frame().evaluate(async N => { const G = PluginDoor, E = logseq.Editor, made = { tags: [], props: [], pages: [] };
+      const tag = async (name, under) => { const t = await G.write.newTag(name), uuid = String(typeof t === 'object' ? t.uuid : t); made.tags.push(uuid); if (under) await G.write.moveTag(uuid, under, []); return uuid; };
+      const prop = async (name, type, range = []) => { const p = await G.write.newProperty(name, type, false, range); made.props.push(p.uuid); return p; };
+      const idOf = async uuid => (await G.read.node(uuid)).id, pid = async p => (await G.read.q(`[:find ?p :where [?p :db/ident :${p.ident}]]`))[0][0];
+      const errand = await tag(N.errand), payment = await tag(N.payment), refund = await tag(N.refund, errand), chore = await tag(N.chore);
+      const amount = await prop(N.amount, 'number'), place = await prop(N.place, 'default'), due = await prop(N.due, 'date'), dueDate = await prop(N.dueDate, 'date'), from = await prop(N.from, 'node', [await idOf(errand)]);
+      await G.write.tagProperties(errand, [await pid(amount), await pid(place)]); await G.write.tagProperties(payment, [await pid(due)]); await G.write.tagProperties(chore, [await pid(dueDate), await pid(from)]);
+      const host = await E.createPage(N.host, {}, { redirect: false }); made.pages.push(host.uuid);
+      for (const [words, t] of [['Zpick up the parcel', errand], ['Zrefund of $18', refund], ['Zpaid the plumber', payment], ['Zwash the car', chore]]) { const b = await E.appendBlockInPage(host.uuid, `${words} ${N.x}`); await G.write.tag(b.uuid, t); }
+      G.read.forget(); return { ...made, from: from.uuid, payment };
+    }, { errand: N('Zerrand'), payment: N('Zpayment'), refund: N('Zrefund'), chore: N('Zchore'), amount: N('Zamount'), place: N('Zplace'), due: N('Zdue'), dueDate: N('Zdue date'), from: N('Zfrom'), host: N('Zreview'), x: stamp });
+    await nemoStandIn(frame);   // Auto-fill off: the review alone wants the model
+    // the stand-in's answers, by the question: the mistakes planted above found, None to every other question
+    await frame().evaluate(stamp => { const N = PluginDoor.nemotron, S = window.__nemo, Z = w => `${w} ${stamp}`;
+      N.ask = async (tail, choices, key) => {
+        if (!S.heads.has(key)) throw new Error('not read');
+        const q = S.heads.get(key), names = choices.map(c => JSON.parse(c).answer); S.asks.push({ key, q });
+        const want = q.includes(`The tag "${Z('Zrefund')}"`) ? Z('Zpayment') : q.includes(`And this one: "${Z('Zchore')}"`) ? Z('Zerrand')
+          : q.includes(`notes tagged "${Z('Zerrand')}"`) ? Z('Zamount') : q.includes(`And this one: "${Z('Zdue')}"`) ? Z('Zdue date')
+          : q.includes(`the property "${Z('Zfrom')}"`) ? Z('Zpayment') : (q.match(/those pages are tagged "([^"]+)"/) || [])[1] || 'None';
+        const i = names.indexOf(want); return { said: choices[i < 0 ? names.length - 1 : i], sure: .9, ms: 5 };
+      }; }, stamp);
+    const kept = () => frame().evaluate(async () => { const G = PluginDoor; return (await G.touch.kept(`lk.tidy-nemotron/${await G.read.graph()}`, null)).get(); });
+    const forgetReview = () => frame().evaluate(async () => { const G = PluginDoor; (await G.touch.kept(`lk.tidy-nemotron/${await G.read.graph()}`, null)).set(null); });
+    try {
+      await forgetReview();
+      await frame().evaluate(() => PluginDoor.touch.commands().find(c => c.name === 'lk-ontology').run()); await sleep(4500);
+      await page.click('.lk-ontology .lk-onto-tabs [data-tab="tidy"]'); await sleep(5000);
+      const bar = () => page.evaluate(() => { const b = document.querySelector('.lk-map > .lk-tidy-review'); return b ? { say: b.querySelector('.lk-tidy-say')?.textContent || '', press: b.querySelector('[data-review]')?.textContent || '', shown: getComputedStyle(b).display !== 'none' } : null; });
+      const before = await bar();
+      await page.click('.lk-map > .lk-tidy-review [data-review="run"]');
+      let after = null; for (let t = 0; t < 100; t++) { await sleep(300); after = await bar(); if (/reviewed/.test(after?.say || '')) break; }
+      await sleep(2500);
+      const read = () => page.evaluate(stamp => [...document.querySelectorAll('.lk-map .lk-tidy-group')].map(g => ({ head: g.querySelector('.lk-tidy-head').innerText.replace(/\s+/g, ' '), lines: [...g.querySelectorAll('.lk-tidy-row')].map(r => { const say = r.querySelector('.lk-tidy-say').cloneNode(true); say.querySelector('.lk-tidy-on')?.remove(); return [say, r.querySelector('.lk-tidy-make'), r.querySelector('.lk-tidy-not'), r.querySelector('.lk-tidy-on')].map(c => c ? c.textContent.replace(/\s+/g, ' ').trim() : '').filter(Boolean).join(' | '); }) })).map(g => ({ ...g, lines: g.lines.filter(t => t.includes(stamp)) })).filter(g => g.lines.length), stamp);
+      const lines = await read(), afterBar = await bar();
+      const asked = await frame().evaluate(() => ({ asks: window.__nemo.asks.length, stops: window.__nemo.stops }));
+      const stored = await kept();
+      // Change… on the property: its box, then its yes sets what the property holds
+      const changeLine = await page.evaluate(stamp => { for (const g of document.querySelectorAll('.lk-map .lk-tidy-group[data-kind="ranges"]')) for (const r of g.querySelectorAll('.lk-tidy-row')) if (r.innerText.includes(`Zfrom ${stamp}`)) { r.querySelector('.lk-tidy-make')?.click(); return true; } return false; }, stamp);
+      await sleep(2500);
+      const box = await page.evaluate(() => { const a = document.querySelector('.lk-tidy-list > .lk-ask[data-asking]'); return a ? a.querySelector('.lk-ask-head')?.textContent.replace(/\s+/g, ' ').trim() || '' : ''; });
+      await page.evaluate(() => document.querySelector('.lk-tidy-list > .lk-ask [data-do="yes"]')?.click()); await sleep(2500);
+      const range = await frame().evaluate(async ({ from, payment }) => { const G = PluginDoor; G.read.forget(); const [{ props }, node] = await Promise.all([G.read.schema(), G.read.node(payment)]); return [...props.values()].find(p => String(p.uuid).toLowerCase() === from)?.range.includes(node.id); }, set);
+      const has = (head, re) => (lines.find(g => g.head.startsWith(head))?.lines || []).some(t => re.test(t));
+      const ok = before?.shown && before.press === 'Review with Nemotron' && /^Nemotron reviewed your tags and properties today at .+: 4 lines below\.$/.test(afterBar?.say || '') && afterBar.press === 'Review again'
+        && has('Tags that may belong under another tag', new RegExp(`^Zrefund ${stamp} → under Zpayment ${stamp} \\| Move… \\| Not this \\| Nemotron would file it there · it stands under Zerrand ${stamp} now$`))
+        && has('Possible duplicate tags', new RegExp(`^Z(chore|errand) ${stamp} → Z(chore|errand) ${stamp} \\| Merge… \\| Not this \\| Nemotron reads them as one kind of note`))
+        && has('Properties that may not belong on their tag', new RegExp(`^Zamount ${stamp} on Zerrand ${stamp} \\| Take off… \\| Not this \\| Nemotron reads it as not of Zerrand ${stamp}`))
+        && has('Possible duplicate properties', new RegExp(`^Zdue( date)? ${stamp} → Zdue( date)? ${stamp} \\| Merge… \\| Not this \\| nearly the same spelling`)) && stored?.propTwins?.length === 1   // found by its spelling too: one line
+        && has('Properties that may hold the wrong pages', new RegExp(`^Zfrom ${stamp} → pages tagged Zpayment ${stamp} \\| Change… \\| Not this \\| Nemotron would have them tagged so · now Zerrand ${stamp}$`))
+        && stored?.moves?.length === 1 && stored.ranges?.length === 1 && asked.stops >= 1 && changeLine && /^Let Zfrom .+ hold pages tagged Zpayment /.test(box) && range === true;
+      return ok || JSON.stringify({ before, after, afterBar, lines, asked, stored: stored && Object.fromEntries(Object.entries(stored).map(([k, v]) => [k, Array.isArray(v) ? v.length : v])), changeLine, box, range });
+    } finally {
+      await forgetReview().catch(() => {}); await nemoStandOut(frame);
+      await frame().evaluate(async made => { const G = PluginDoor; for (const p of made.pages) { const one = await logseq.Editor.getPage(p); if (one?.name) await logseq.Editor.deletePage(one.name).catch(() => {}); } for (const u of [...made.props, ...made.tags]) { try { await G.write.remove(u, true); } catch (error) { /* left in the test graph */ } } G.read.forget(); }, set).catch(() => {});
+    }
+  }],
   ['To tidy says what does not hang together: two tags or properties that may be one, a property every tag under a tag gives, one only one tag under it fills, pages without the tag a property asks for, a text property holding amounts; each press opens a box under its line with what it changes (Merge… the bullet, Move… the tags that give the property, Tag… the page) and writes nothing until its answer, which mends it; Not this and each line’s press stand on show at rest, on the page a press at a line’s right end, with how many bullets, shows them in a panel at the right of the list and puts them away, in the sidebar under the line, and Delete… on an unused property opens the red question under its line', async (page, frame) => {
     const stamp = Date.now().toString(36), N = w => `${w} ${stamp}`;
     const set = await frame().evaluate(async N => { const G = PluginDoor, E = logseq.Editor, made = { tags: [], props: [], pages: [] };

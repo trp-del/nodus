@@ -694,3 +694,11 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   `core/around.js` learn/offers, `G.touch.front`, `G.nemotron.testing`; `core/tagweights.js` moved to `tools/`. `nemoValues`
   also offers pages the bullet links (`linkedToo`) and reads the bullet with links by name. Real checks use `nemoStandIn` /
   `nemoStandOut` in tools/virtual/real.js.
+- **0.113.0** (19 December 2026, "I would prefer to test myself day to day", "I also need it for properties too"): Review with
+  Nemotron in To tidy. `core/tagreview.js` holds the questions (`place`, `twin`, `fit`, `propTwin`, `range`) and what is made of
+  the answers (`findings`, `propFindings`); `tend/ontology.js` `reviewRun` asks them one at a time (`G.nemotron.fix(text,
+  'review')` then `ask(REPLY, choices, 'review')`), keeps uuids under `lk.tidy-nemotron/<graph>`, and `nemoFinds` adds them to
+  `hangs` (places `by: 'nemotron'`, tagTwins/propTwins `why: 'nemotron'`, new kinds `offs` (as `seldom`'s Take off…) and `ranges`
+  (Change…, `G.write.range`, undone through `puts.range`)). The model comes from `G.formalise.nemoReady()` and is let go by
+  `nemoOff()` unless `nemoWanted()`; the worker's `load()` now returns at once when loaded, so the two share one copy. The trials
+  (Node, CPU, the real model on two made-up sets of notes) are in references/decided.md.

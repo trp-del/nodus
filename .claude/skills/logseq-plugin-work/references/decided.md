@@ -476,4 +476,14 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **A review of the ontology by Nemotron, in focused passes, not a bigger model yet** (19 December 2026, offered Nemotron or
   Gemma 4 26B through another app: "lets wait. maybe you could design nemotron to be more focused, so you have it look at
   ontology, then you can have it look at properties of tags, then the name of properties and what they are connected to,
-  etc"). Run on command; one narrow question at a time with fixed answers, pass by pass. Design proposed, not built yet.
+  etc"). Run on command; one narrow question at a time with fixed answers, pass by pass.
+- **The review is built into To tidy, tags and properties together, for the owner to try day to day** (19 December 2026: "test
+  different ways of propmting", then "is this ready to be used, or you still have to write code. I would prefer to test myself
+  day to day", then "I also need it for properties too"; in 0.113.0). "Review with Nemotron" at the top of Ontology's To tidy;
+  what it finds joins the lines of the same kind (Move…, Merge…, Take off…, Change…, Not this) and is kept until the next review.
+  Asked as the trials found best, on two made-up sets of notes with mistakes planted: a tag's place by "which broad tag should
+  it be filed under", the tag and two of its bullets first (7 of 8 caught); doubles by names only, never against the tags above
+  or below it (4 of 4); a property on the wrong tag, the tag and its bullets with what each property holds (5 of 5, 1 false
+  alarm in 14); two names for one property (10 of 12, 9 false alarms in 32, many arguably doubles); the tag a property's pages
+  should have, ignored where it names a tag that gives the property (the trial's every false alarm was that). A yes or no for
+  each, worked examples, a definition first, or reasons first did no better.

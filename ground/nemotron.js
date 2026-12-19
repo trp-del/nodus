@@ -87,6 +87,7 @@ function worker(setup) {
     postMessage({ id, progress: [total, total] });
   }
   async function load() {
+    if (model) return { ms: 0 };   // loaded already: Auto-fill and Ontology's review share the one copy
     const t = Date.now(), store = await caches.open(setup.store);
     const local = async (f, type) => URL.createObjectURL(new Blob([await (await store.match(f.url)).arrayBuffer()], { type }));
     const T = await import(await local(setup.engine.library, 'text/javascript')), env = T.env;

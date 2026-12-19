@@ -122,11 +122,11 @@ function nemoPrepare() {
         }
       }
       nemo.at = Date.now();
-      if (fresh) nemoSay(`Nemotron is ready and suggests from now on. It stays on this Mac; “${DELETE}” deletes it.`, 'success', true);
+      if (fresh) nemoSay(`Nemotron is ready${nemoWanted() ? ' and suggests from now on' : ''}. It stays on this Mac; “${DELETE}” deletes it.`, 'success', true);
     } catch (error) {
       console.error('Logseq Plugin: Nemotron could not be made ready', error?.message);
       Object.assign(nemo, { ready: false, failed: true });
-      const off = 'Switch off “Suggest a tag” and “Suggest values” in Auto-fill';
+      const off = nemoWanted() ? 'Switch off “Suggest a tag” and “Suggest values” in Auto-fill' : 'Nothing was changed';
       nemoSay(error?.cannot === 'gpu' ? `Nemotron cannot run here: Logseq gives it no graphics chip on this Mac. ${off}.`
         : error?.cannot === 'f16' ? `Nemotron cannot run here: this Mac’s graphics chip cannot do the half-size numbers it needs. ${off}.`
         : /checksum/.test(error?.message) ? 'a downloaded file of Nemotron did not match the one published, and was thrown away. Switch a suggestion off and on in Auto-fill to download it again.'
@@ -571,5 +571,8 @@ G.part({
     G.formalise.pending = () => Object.fromEntries(pending);   // the suggestions waiting, for tools/virtual/formalise-auto.js
   },
 });
-G.formalise = { guess, study, studied, proposals, said, fill, nemoOff, PRESSES };
+/* Nemotron made ready for another part that asks it (Ontology's review, tend/ontology.js): the one copy, downloaded the first
+   time; true once it is loaded. Let go again by nemoOff where no suggestion wants it. */
+const nemoReady = async () => { if (!nemo.ready) { nemo.failed = false; await nemoPrepare(); } return nemo.ready; };
+G.formalise = { guess, study, studied, proposals, said, fill, nemoOff, nemoReady, nemoWanted, PRESSES };
 })();
