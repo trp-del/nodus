@@ -100,8 +100,13 @@ const arrow = '<svg viewBox="0 0 28 12" width="22" height="10" fill="none" strok
 function tabs(dv) {
   const out = [`<span class="lk-darrow" aria-hidden="true">${arrow}</span>`];
   out.push(dv.loose.length ? `<button type="button" class="lk-fx" data-fx="1" title="Derived relations to look at" aria-label="${dv.loose.length} derived relations to look at"><span class="lk-ff">ƒ</span><span class="lk-n">${dv.loose.length}</span><span class="lk-car">▸</span></button>` : '<span class="lk-fx lk-fx-none" aria-hidden="true"><span class="lk-ff">ƒ</span></span>');
-  for (const one of dv.kept) out.push(`<button type="button" class="lk-tab lk-dtab${dv.open === one.ident ? ' on' : ''}" data-derived="${G.esc(one.ident)}" aria-pressed="${dv.open === one.ident}"${one.n ? '' : ' data-none="1"'}>${tabLabel(one)} <span class="lk-n">${one.n}</span></button>`);
-  if (dv.fresh) out.push(`<span class="lk-dnew"><button type="button" class="lk-tab lk-dtab on" data-derived="${G.esc(dv.fresh.ident)}" aria-pressed="true"><span class="lk-ddot" title="Not kept yet"></span>${tabLabel(dv.fresh)} <span class="lk-n">${dv.fresh.n}</span></button><button type="button" class="lk-dkeep" data-dkeep="${G.esc(dv.fresh.ident)}" title="Keep ${G.esc(back(dv.fresh))} as a tab" aria-label="Keep ${G.esc(back(dv.fresh))} as a tab">${icon('plus', 12)}</button></span>`);
+  const saved = one => `<button type="button" class="lk-tab lk-dtab${dv.open === one.ident ? ' on' : ''}" data-derived="${G.esc(one.ident)}" aria-pressed="${dv.open === one.ident}"${one.n ? '' : ' data-none="1"'}>${tabLabel(one)} <span class="lk-n">${one.n}</span></button>`;
+  const preview = () => `<span class="lk-dnew"><button type="button" class="lk-tab lk-dtab on" data-derived="${G.esc(dv.fresh.ident)}" aria-pressed="true"><span class="lk-ddot" title="Not kept yet"></span>${tabLabel(dv.fresh)} <span class="lk-n">${dv.fresh.n}</span></button><button type="button" class="lk-dkeep" data-dkeep="${G.esc(dv.fresh.ident)}" title="Keep ${G.esc(back(dv.fresh))} as a tab" aria-label="Keep ${G.esc(back(dv.fresh))} as a tab">${icon('plus', 12)}</button></span>`;
+  const fields = [], comparisons = [];
+  for (const one of dv.kept) (one.descriptive ? comparisons : fields).push(saved(one));
+  if (dv.fresh) (dv.fresh.descriptive ? comparisons : fields).push(preview());
+  out.push(...fields);
+  for (const tab of comparisons) out.push(fields.length ? `<span class="lk-comparison">${tab}</span>` : tab);
   return out;
 }
 function act(state, event, box) {
