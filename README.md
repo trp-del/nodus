@@ -2830,3 +2830,13 @@ The owner, 19 December 2026: "is settings clear about this?. the old system of a
 - Taken out with the old way: the Nemotron test command and its counting.
 - A page the bullet links can now be suggested for a page property, though no bullet of that tag holds it yet; Nemotron reads a link in the bullet by its name.
 - Checks: the real-Logseq checks of suggestions now use a stand-in for the model (the real one needs a graphics chip): offered, None, switched off, keys, pressing, the delete command.
+
+### Changed in 0.115.0
+
+The owner, 19 December 2026, of the test's two made-up trees: "what does it test? these could be too simple", then showed their own tree and properties.
+
+- **The test of a bigger model now starts with a harder made-up tree, the size and shape of yours.** 65 tags four levels deep and 75 properties, eleven of them on no tag, every name made up. Its planted mistakes are the ones a careful reader of an ontology would see: a role filed as a kind of person, a part filed as a kind of the whole, a paper filed under the happening it is about, a happening filed under the thing it happens to, a lasting condition filed among events, and a tag one step too deep. Beside them stand look-alikes that are not doubles (a hotel and a stay in it, a tax return and the filing of it), doubles that share no spelling, a property of the stay put on the hotel, and properties whose pages have a tag beside the right one.
+- On the harder tree each model is asked three ways: plain, with the line that says what Continuant and Occurrent hold, and, where a tag is placed or a property fitted, with the rules of a tag tree said first (a tag under another is a kind of it; a part, a role, a paper about an event are not). That shows whether better wording would do in place of a bigger model.
+- The harder tree is asked first, then the two simple ones as before, so stopping early (run the command again) still gives the counts that matter most. The counts are given apart for the harder and the simple notes. The whole test now takes an hour or more.
+- The trees are spelled Occurrent, as yours is.
+- Checks: a new check of the harder tree, the order of asking and its counting (`test/reviewtrial.test.js`); the real-Logseq check of the test now counts every question of the new order.

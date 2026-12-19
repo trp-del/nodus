@@ -26,22 +26,48 @@ test('the questions: every tag asked where it belongs and whether it is another,
     const right = q.kind === 'place' || q.kind === 'range' ? q.truth || [] : q.kind === 'fit' ? [q.truth].filter(Boolean) : q.truth;
     if (right.length) assert.ok(right.some(to => q.q.names.includes(to)), `${set}: ${q.kind} ${q.about} may be answered ${right.join(' or ')}`);
   }
-  assert.ok(T.LEAD.includes('"Continuant"') && T.LEAD.includes('"Occurent"'));
+  assert.ok(T.LEAD.includes('"Continuant"') && T.LEAD.includes('"Occurrent"'));
 });
 
 test('an answer counted as the review would show it', () => {
   const qs = T.questions('money'), find = (kind, about) => qs.find(q => q.kind === kind && q.about === about);
-  assert.equal(T.score(find('place', 'Bill payment'), 'Occurent'), 'caught');
+  assert.equal(T.score(find('place', 'Bill payment'), 'Occurrent'), 'caught');
   assert.equal(T.score(find('place', 'Bill payment'), 'None'), 'missed');
   assert.equal(T.score(find('place', 'Company'), 'Organization'), 'quiet', 'where it is now');
-  assert.equal(T.score(find('place', 'Company'), 'Occurent'), 'alarm');
+  assert.equal(T.score(find('place', 'Company'), 'Occurrent'), 'alarm');
   assert.equal(T.score(find('twin', 'Firm'), 'Company'), 'caught');
   assert.equal(T.score(find('twin', 'Bank'), 'Company'), 'alarm');
   assert.equal(T.score(find('fit', 'Bill payment'), 'Birthday'), 'caught');
   assert.equal(T.score(find('range', 'Bank backed by'), 'Bank'), 'caught');
   assert.equal(T.score(find('range', 'Topic'), 'Call'), 'quiet', 'a tag that gives it says nothing');
-  const rows = [{ model: 'A', way: 'plain', kind: 'place', score: 'caught', ms: 1000, about: 'Bill payment', said: 'Occurent' }, { model: 'A', way: 'plain', kind: 'twin', score: 'alarm', ms: 3000, about: 'Bank', said: 'Company' }];
+  const rows = [{ model: 'A', way: 'plain', kind: 'place', score: 'caught', ms: 1000, about: 'Bill payment', said: 'Occurrent' }, { model: 'A', way: 'plain', kind: 'twin', score: 'alarm', ms: 3000, about: 'Bank', said: 'Company' }];
   const text = T.report(rows, { when: '2026-12-19', version: '0.114.0' });
-  assert.match(text, /A, plain: caught 1 of 1, false alarms 1 of 1, 2\.0 s a question/);
+  assert.match(text, /A, simple notes, plain: caught 1 of 1, false alarms 1 of 1, 2\.0 s a question/);
+  assert.doesNotMatch(text, /a property on the wrong tag/, 'a kind not asked has no line');
   assert.match(text, /wrong: alarm twin Bank said Company/);
+});
+
+test('the harder tree is asked first, three ways, the rules only where a tag is placed or a property fitted; the simple ones after, two ways', () => {
+  const plan = T.plan(), hard = T.questions('life'), simple = [...T.questions('money'), ...T.questions('home')];
+  assert.ok(hard.every(q => q.hard) && simple.every(q => !q.hard));
+  const ruled = hard.filter(q => q.kind === 'place' || q.kind === 'fit').length;
+  assert.equal(plan.length, 2 * hard.length + ruled + 2 * simple.length);
+  assert.ok(plan.slice(0, 2 * hard.length + ruled).every(p => p.one.hard), 'the harder tree first');
+  assert.ok(plan.filter(p => p.way === 'rules').every(p => p.one.hard && (p.one.kind === 'place' || p.one.kind === 'fit')));
+  assert.equal(T.lead('plain'), ''); assert.equal(T.lead('kinds'), T.LEAD); assert.ok(T.lead('rules').startsWith(T.LEAD) && /is a kind of it/.test(T.RULES));
+  const S = T.SETS.life;
+  assert.equal(Object.keys(S.tags).length, 65); assert.equal(Object.values(S.props).filter(p => !p[1].length).length, 11);
+  const find = (kind, about) => hard.find(q => q.kind === kind && q.about === about);
+  assert.equal(T.score(find('place', 'Landlord'), 'Role'), 'caught', 'a role is not a kind of person');
+  assert.equal(T.score(find('place', 'Landlord'), 'Person'), 'missed');
+  assert.equal(T.score(find('place', 'Loan'), 'Debt'), 'quiet');
+  assert.equal(T.score(find('place', 'Loan'), 'Money matter'), 'alarm', 'one step up is a move the review would show');
+  assert.equal(T.score(find('twin', 'Hotel'), 'Hotel stay'), 'alarm', 'look-alikes are not doubles');
+  assert.equal(T.score(find('twin', 'Journey'), 'Trip'), 'caught');
+  assert.equal(T.score(find('fit', 'Hotel'), 'Check-out'), 'caught');
+  assert.equal(T.score(find('range', 'Paid with'), 'Bank card'), 'caught');
+  assert.equal(T.score(find('range', 'Paid with'), 'Asset'), 'missed');
+  assert.equal(find('range', 'Works at'), undefined, 'a property on no tag is not asked what it holds');
+  const text = T.report([{ model: 'A', way: 'rules', hard: true, kind: 'place', score: 'caught', ms: 500, about: 'life/Landlord', said: 'Role' }], {});
+  assert.match(text, /A, harder notes, told the rules of a tag tree too: caught 1 of 1, false alarms 0 of 0/);
 });

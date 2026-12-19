@@ -493,3 +493,10 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   Auto-fill keeps Nemotron (fast); only the review would move. A trial command on made-up notes compares Nemotron and Inkling 2
   Mini (Thinking Machines, 26B mixture of experts, through Ollama, about 20 GB, made for 32 GB Macs), each with and without a
   line saying what Continuant and Occurent hold. The two models never run at once. Which model the review uses waits on its counts.
+- **The trial's made-up notes were too simple; it now starts with a tree the size and shape of theirs** (19 December 2026: "what
+  does it test? these could be too simple", then showed their own tree and properties; in 0.115.0). The harder tree's mistakes are
+  those a careful reader of an ontology sees (a role as a kind of person, a part as a kind of the whole, a paper under the
+  happening it is about, a happening under the thing it happens to), with look-alikes that are not doubles. Every name in it is
+  made up: their own tree is never copied into the repository, only its size. The test runs on their main computer (32 GB), by the
+  command in Logseq; their development computer has too little memory for the bigger model.
+

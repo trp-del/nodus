@@ -1003,7 +1003,7 @@ const CHECKS = [
       await frame().evaluate(async made => { const G = PluginDoor; for (const p of made.pages) { const one = await logseq.Editor.getPage(p); if (one?.name) await logseq.Editor.deletePage(one.name).catch(() => {}); } for (const u of [...made.props, ...made.tags]) { try { await G.write.remove(u, true); } catch (error) { /* left in the test graph */ } } G.read.forget(); }, set).catch(() => {});
     }
   }],
-  ['the review trial (the owner, 19 December 2026: "yes build the test for my mac but try Inkling 2 Mini"): with Ollama shut it says so and asks nothing; open, it downloads the model once, asks Nemotron every question both ways, lets it go, then asks Inkling 2 Mini through Ollama and lets it go, and copies the counts', async (page, frame) => {
+  ['the review trial (the owner, 19 December 2026: "yes build the test for my mac but try Inkling 2 Mini"): with Ollama shut it says so and asks nothing; open, it downloads the model once, asks Nemotron every question, the harder tree first and three ways, lets it go, then asks Inkling 2 Mini through Ollama and lets it go, and copies the counts', async (page, frame) => {
     await nemoStandIn(frame);
     const run = () => frame().evaluate(async () => { const G = PluginDoor; window.__said = []; const say = G.say; G.say = Object.assign((words, ...rest) => { window.__said.push(String(words)); return say(words, ...rest); }, { kept: say.kept, count: say.count });
       try { await G.reviewRun.run(); } finally { G.say = say; } return window.__said; });
@@ -1020,8 +1020,8 @@ const CHECKS = [
       const { log, copied } = await frame().evaluate(() => ({ log: window.__nemo.trial.log, copied: window.__nemo.trial.copied || '' }));
       const order = log.filter((x, i) => x !== log[i - 1]), n = log.filter(x => x === 'nemotron').length, k = log.filter(x => x === 'ask inkling-2-mini').length;
       const ok = shut.some(w => /Ollama is not open\. Install it from ollama\.com/.test(w)) && shutAsked === 0
-        && JSON.stringify(order) === JSON.stringify(['pull inkling-2-mini', 'nemotron', 'nemotron let go', 'ask inkling-2-mini', 'unload inkling-2-mini']) && n === k && n > 200
-        && /^Review trial, .* Made-up notes only\./.test(copied) && /Nemotron, told what Continuant and Occurent hold: caught \d+ of \d+/.test(copied) && /Inkling 2 Mini, plain: caught \d+ of \d+/.test(copied)
+        && JSON.stringify(order) === JSON.stringify(['pull inkling-2-mini', 'nemotron', 'nemotron let go', 'ask inkling-2-mini', 'unload inkling-2-mini']) && n === k && n === 887
+        && /^Review trial, .* Made-up notes only\./.test(copied) && /^Nemotron, harder notes, plain: caught \d+ of 31/m.test(copied) && /Nemotron, simple notes, told what Continuant and Occurrent hold: caught \d+ of \d+/.test(copied) && /Inkling 2 Mini, harder notes, told the rules of a tag tree too: caught \d+ of 11/.test(copied)
         && said.some(w => /answers\. The counts are on the clipboard: paste them to me\./.test(w));
       return ok || JSON.stringify({ shut, shutAsked, order, n, k, copied: copied.slice(0, 300), said: said.slice(-3) });
     } finally {
