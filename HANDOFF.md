@@ -709,3 +709,17 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   (`T.LEAD` first or not), `nemoOff()`, then `inkling-2-mini` through `ground/ollama.js`, which goes by `logseq.Net` (Logseq's host
   request: Ollama refuses the plugin page's origin `lsp://logseq.com`), with Ollama's `format` held to the names and `think: false`;
   then `/api/generate keep_alive 0`. Counts to the clipboard (`G.touch.front` is back for it) or a file.
+- **0.115.0** (19 December 2026, "what does it test? these could be too simple", then screenshots of their own tree and properties):
+  a harder set in the review trial, `SETS.life` (`hard: true`) in `core/reviewtrial.js`: 65 tags four deep, 75 properties, eleven on
+  no tag, as theirs is in size (theirs: about 57 tags, about 70 properties, about 30 on no tag), every name made up. Plants: a role
+  under Person, a part under the whole, a paper under a happening and a happening under a paper, a happening under the thing it
+  happens to, a condition among events, a tag one step too deep; three doubles and five property doubles that share no spelling;
+  two misfits (the stay's property on the hotel); four ranges. A third way `rules` (`T.RULES`: a tag under another is a kind of it;
+  a part, a role, a paper about an event are not), asked on the harder tree where a tag is placed or a property fitted. `T.plan()`
+  gives the order (harder first: 250 x 2 + 91, then 148 x 2 = 887 a model); rows carry `hard`; the report gives harder and simple
+  apart. The trees say Occurrent now (theirs does). The key was read blind by a second reader told only what Continuant and
+  Occurrent hold: 30 of 31 caught (missed: a property held to Asset whose pages are cards, filed beside Asset), 2 false alarms in
+  219 (two link properties, one since renamed). **Next:** the owner runs it on their main computer (32 GB; their development
+  computer has too little memory) and pastes the counts; then which model, and which wording, the review uses. What a reader sees
+  in their real tree is in this session only (their notes are private): nothing of it is in the repository but its size.
+

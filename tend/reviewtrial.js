@@ -1,10 +1,12 @@
 /* TEND: the review trial, run once from the command palette on the owner's Mac (the owner, 19 December 2026: "perhaps we need a
    bigger model for this", then "yes build the test for my mac but try Inkling 2 Mini"). "Ontology: Compare Nemotron and Inkling 2
-   Mini on made-up notes" asks both models every question of the review (core/tagreview.js) on two made-up trees with mistakes
-   planted (core/reviewtrial.js), each question twice: as the review asks it, and with a line first that says what Continuant and
-   Occurent hold. Nemotron runs inside Logseq (ground/nemotron.js, the model Auto-fill uses); Inkling 2 Mini runs in Ollama, the
-   free app (ground/ollama.js), downloaded by it once, about 20 GB. One model at a time: Nemotron is let go before Inkling is
-   asked, and Inkling let go at the end, so the two never share the Mac's 32 GB.
+   Mini on made-up notes" asks both models the questions of the review (core/tagreview.js) on made-up trees with mistakes
+   planted (core/reviewtrial.js `plan`): a harder tree of the size of the owner's first ("these could be too simple"), then two
+   simple ones; each question as the review asks it, again with a line first that says what Continuant and Occurrent hold, and
+   on the harder tree, where a tag is placed or a property fitted, a third time with the rules of a tag tree said too. Nemotron
+   runs inside Logseq (ground/nemotron.js, the model Auto-fill uses); Inkling 2 Mini runs in Ollama, the free app
+   (ground/ollama.js), downloaded by it once, about 20 GB. One model at a time: Nemotron is let go before Inkling is asked, and
+   Inkling let go at the end, so the two never share the Mac's 32 GB.
    Reads nothing of the person's notes and writes nothing. The counts, with each miss and false alarm (made-up names only), go to
    the clipboard once Logseq is in front, or else to a file the person picks. Run again while it runs, it stops after the question
    being asked and gives the counts so far.
@@ -20,7 +22,7 @@ const run_ = { on: false, stop: false };
 async function run() {
   if (run_.on) { run_.stop = true; say('stopping after this question; the counts so far follow.', 'info', true); return; }
   Object.assign(run_, { on: true, stop: false });
-  const MODEL = limits.model, began = Date.now(), rows = [], lines = [], all = Object.keys(T.SETS).flatMap(T.questions), n = all.length * T.WAYS.length;
+  const MODEL = limits.model, began = Date.now(), rows = [], lines = [], plan = T.plan(), n = plan.length;
   try {
     say('checking Ollama… Your notes are not read, and nothing is written.', 'info', true);
     let have;
@@ -39,35 +41,35 @@ async function run() {
       lines.push(`Inkling 2 Mini was downloaded in ${Math.round((Date.now() - t) / 60000)} min.`);
     }
     // Nemotron first, inside Logseq; then let go, so that Inkling has the memory
-    say('getting Nemotron ready… Leave Logseq be while this runs: about half an hour.', 'info', true);
+    say('getting Nemotron ready… Leave Logseq be while this runs: an hour or more. The harder questions come first; run this command again to stop early and keep the counts so far.', 'info', true);
     let t = Date.now();
     const ready = await G.formalise.nemoReady().catch(() => false);
     if (ready) {
       lines.push(`Nemotron was ready in ${Math.round((Date.now() - t) / 1000)} s.`);
       let i = 0;
-      outer: for (const way of T.WAYS) for (const one of all) {
-        if (run_.stop) break outer;
+      for (const { way, one } of plan) {
+        if (run_.stop) break;
         say(`Nemotron: question ${++i} of ${n}…`, 'info', true);
         t = Date.now();
         try {
           const choices = R.choices(one.q.names);
-          await within(N.fix((way === 'kinds' ? T.LEAD : '') + one.q.text, 'trial'), limits.answer, 'Nemotron gave no answer');
+          await within(N.fix(T.lead(way) + one.q.text, 'trial'), limits.answer, 'Nemotron gave no answer');
           const got = await within(N.ask(R.REPLY, choices, 'trial'), limits.answer, 'Nemotron gave no answer'), said = one.q.names[choices.indexOf(got.said)] ?? null;
-          rows.push({ model: 'Nemotron', way, kind: one.kind, about: `${one.set}/${one.about}`, said, score: T.score(one, said), ms: Date.now() - t });
-        } catch (error) { lines.push(`Nemotron stopped at question ${i}: ${error?.message || error}.`); break outer; }
+          rows.push({ model: 'Nemotron', way, hard: one.hard, kind: one.kind, about: `${one.set}/${one.about}`, said, score: T.score(one, said), ms: Date.now() - t });
+        } catch (error) { lines.push(`Nemotron stopped at question ${i}: ${error?.message || error}.`); break; }
       }
     } else lines.push('Nemotron could not be made ready; only Inkling 2 Mini was asked.');
     G.formalise.nemoOff();
     // Inkling 2 Mini, in Ollama
     let i = 0;
-    outer: for (const way of T.WAYS) for (const one of all) {
-      if (run_.stop) break outer;
+    for (const { way, one } of plan) {
+      if (run_.stop) break;
       say(`Inkling 2 Mini: question ${++i} of ${n}${i === 1 ? ' (getting it ready takes a minute)' : ''}…`, 'info', true);
       try {
-        const got = await O.ask(MODEL, (way === 'kinds' ? T.LEAD : '') + one.q.text + R.REPLY, one.q.names);
+        const got = await O.ask(MODEL, T.lead(way) + one.q.text + R.REPLY, one.q.names);
         if (i === 1) { lines.push(`Inkling 2 Mini's first answer, with getting it ready, took ${Math.round(got.ms / 1000)} s.`); got.ms = 0; }
-        rows.push({ model: 'Inkling 2 Mini', way, kind: one.kind, about: `${one.set}/${one.about}`, said: got.said, score: T.score(one, got.said), ms: got.ms });
-      } catch (error) { lines.push(`Inkling 2 Mini stopped at question ${i}: ${error?.message || error}.`); break outer; }
+        rows.push({ model: 'Inkling 2 Mini', way, hard: one.hard, kind: one.kind, about: `${one.set}/${one.about}`, said: got.said, score: T.score(one, got.said), ms: got.ms });
+      } catch (error) { lines.push(`Inkling 2 Mini stopped at question ${i}: ${error?.message || error}.`); break; }
     }
     await O.unload(MODEL);
     lines.push(`${rows.length} answers in ${Math.round((Date.now() - began) / 60000)} min.`);
