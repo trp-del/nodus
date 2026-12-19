@@ -2786,3 +2786,7 @@ The owner, 19 December 2026, after the fast Nemotron test's counts (fast, but wr
 - Open a derived relation with **ƒ**. Use **Groups ▾** to change how you see the same results. The graph supplies the properties, values and available views. A count beside the results lets you narrow to nodes in both groups (or multiple groups when there are more than two). Use **Overlap** to select individual groups.
 - Choose a value in **Compare**, **Distribution**, **Timeline** or **Connections** to narrow further. Each selection must match. Remove a constraint with **×**. Selections belong to that relation while the page stays open.
 - **Activity** shows dated nodes pointing to the results through visible node properties, including entries on journal pages. **Missing information** shows gaps in properties recorded on other results. A gap doesn't mean a property is required.
+
+### Fixed in 0.110.1
+
+- Opening a row keeps its linked parent or relation path under the title. Notes under bullets also appear in list previews and perspective results, with formatting and links intact.
