@@ -454,5 +454,5 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **The Nemotron model stays on the Mac after a test run** (19 December 2026: asked "why is it download the model again", told a
   full run deleted it as they had chosen, then "yes keep the model"; in 0.107.2). This replaces the "no" to keeping it above.
   "Tags: Delete the Nemotron model from this Mac" deletes it whenever, and the run's last notice names it.
-  Their counts (0.107.1): fast, 0.23 s a bullet, but wrong 53 against 62 right, and as often wrong when 95 in 100 sure; told it
-  is not good enough to offer tags.
+- **Nemotron, fast, is still not good enough to offer tags** (19 December 2026, their counts of 0.107.1): 0.23 s a bullet,
+  but wrong 53 against 62 right, and wrong 36 against 53 right even when 95 in 100 sure; told so.
