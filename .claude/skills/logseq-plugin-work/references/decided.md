@@ -644,3 +644,10 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   "remove the feature of changing prepositional or grammar of how it is read"). A property's list is named by the property's
   own name, word for word, everywhere (derived tabs too); every list hidden before is shown again. Do not reword a
   property's name by grammar again.
+- **Tags are written in Charis SIL (Charter), upper and lower case** (20 December 2026, in 0.124.0). Small capitals in
+  Relations alone would break "one meaning, one look": a tag looks the same everywhere ("they have to be consistent
+  everywhere"). Source Serif 4 and Literata were "not distinct enough while still being readable"; italics, slabs and
+  Fraunces were drawn too; then "try charter like fonts", and of those "try J charis sil". Same size (.92em, its small
+  letters as tall as Commissioner's were) and grey. Small capitals for tags are set aside.
+- **A property's list in Relations is headed "With [Property: ◇]"** (20 December 2026, in 0.124.0: "change on main and add
+  the diamond"): the With pill from the design, built. The diamond is the page's own mark (the kind mark of a page).

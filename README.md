@@ -65,7 +65,7 @@ Each layer uses only the layers under it. `node tools/layers.js` fails if a file
 
 | Layer | Folder | What it gives |
 |---|---|---|
-| 0 Ground | `core/`, `ground/` | One way to read the graph, one way to write, Logseq's own Undo, one fenced file for everything that touches Logseq's own screen, and the look's ground: the greys, the sizes and the faces (a tag in Commissioner, a property's name in Fragment Mono, both carried in `fonts/`). |
+| 0 Ground | `core/`, `ground/` | One way to read the graph, one way to write, Logseq's own Undo, one fenced file for everything that touches Logseq's own screen, and the look's ground: the greys, the sizes and the faces (a tag in Charis SIL, a property's name in Fragment Mono, both carried in `fonts/`). |
 | 1 The node | `node/` | One line for any node. A press opens the node in place as Logseq's own editor, with the lists of what points at it underneath, each row a line that opens in turn. What the plugin changes carries a small faint Undo arrow right after its words. One table, its rows sorted by a press on a column's name and held in groups that fold (Ontology's properties). |
 | 2 The node's page | `page/` | Relations: under a page, one list for each property that points at it, then where it is mentioned. At the right end of a page's title, its tags and the tags above them; on a tag's page, its parent above the title. |
 | 3 Arriving | `arrive/` | Search: a section of the right sidebar to reach any node by its words, a kind or a value, opening in the main view. Todo: your open tasks by day, on a page of its own and in the right sidebar. |
@@ -225,7 +225,7 @@ Nothing is written to the graph.
 - A node's bullet is Logseq's own, with Logseq's ring round it where the node holds lines that are folded away. A tick box
   is a small rounded square with a short check, in black on white in light and the reverse in dark; every box Logseq
   draws (in tables, among a page's properties, in its menus and settings) is drawn the same.
-- A tag is written in Commissioner, quiet grey, with no # and no box. A property's name is written in Fragment Mono, quiet grey,
+- A tag is written in Charis SIL (Charter, freely licensed), quiet grey, with no # and no box. A property's name is written in Fragment Mono, quiet grey,
   with no small picture before it. A link to a node is the ink with a faint underline, never blue, never in brackets. A web
   link is the same with a small grey arrow ↗ after it, wherever it stands. This
   holds on Logseq's own pages, in the sidebar and inside an opened node, as in the plugin's lists. On Logseq's own pages a
@@ -2750,3 +2750,11 @@ The owner, 20 December 2026: a list hidden by pressing "Hide on the pages it poi
 - **Every list in Relations is shown again.** "Hide on the pages it points to" is gone from a list's ⋯ menu, and a list hidden with it before is back on its pages. Right-clicking the word Relations no longer opens the list of hidden ones.
 - **A list is named by its property, as you wrote it.** "Name from the other side…" is gone; "Ordered by" reads "Ordered by", "Symptom of" reads "Symptom of", and a name typed there before is let go. The same for the derived relations' tabs.
 - Checks: the check of a list's ⋯ menu now looks that both words are gone; the tests of the reworded names are taken out with them.
+
+### Changed in 0.124.0
+
+The owner, 20 December 2026, after seeing tag faces drawn side by side ("try J charis sil. change on main and add the diamond").
+
+- **Tags are written in Charis SIL.** Charis SIL is Charter under a free licence: a serif drawn to stay clear when small, so a tag reads as a different kind of word from your own without being louder. It takes the place of Commissioner everywhere a tag is written (after a bullet, in Relations, in menus, in search, in the ontology, on a printed page) at the same size and grey.
+- **A list in Relations says which line its nodes hold.** Its heading reads "With [Payment Source: ◇]": With in plain grey, then the property, a colon and the page's diamond in a faint pill, so the nodes below are the ones with "Payment Source: this page", and the property no longer looks like a group of its own.
+- Checks: a new check in the test Logseq looks for With, the pill, the colon and the diamond on one middle line, and the tag in Charis SIL; the printed page's check looks for the tag in Charis.

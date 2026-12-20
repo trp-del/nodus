@@ -31,14 +31,14 @@ G.look = {
      each face the look uses comes with the plugin, in fonts/, and is said from there by the address Logseq's own call gives for
      a file of the plugin's (resolveResourceFullUrl, known at the start, not at load; tried in Logseq 2.0.2, 27 November 2026: it
      answers the address the plugin used to build from a line marked for Logseq's inner use; root, that line's address, is taken
-     only where the call is not there). A tag is written in Commissioner with its stroke ends widened, a property's name in
-     Fragment Mono (the owner, 26 November 2026); the words are in Logseq's own text face. Both are free under the SIL Open
-     Font License, the licences beside the files. Commissioner is one file for all its weights; the widened ends are
-     its FLAR setting at 100. Where a file is not
-     there the next face in the token stands in. */
+     only where the call is not there). A tag is written in Charis SIL, which is Charter under a free licence: a serif drawn to stay clear when small, apart
+     from the words without being loud (the owner, 20 December 2026, picked from faces drawn side by side: "try J charis
+     sil"; it was Commissioner from 26 November); a property's name in Fragment Mono (the owner, 26 November 2026); the words
+     are in Logseq's own text face. Both are free under the SIL Open Font License, the licences beside the files. Both are
+     static faces, so a printed page can carry them too. Where a file is not there the next face in the token stands in. */
   faces(root = '') {
     const at = file => { try { if (typeof logseq.resolveResourceFullUrl === 'function') return String(logseq.resolveResourceFullUrl(`fonts/${file}`) || ''); } catch (error) { /* then the address given */ } return root ? `${root}fonts/${file}` : ''; };
-    return ['Commissioner.ttf|LK Commissioner|100 900|normal|"FLAR" 100', 'FragmentMono-Regular.ttf|LK Fragment|400|normal'].map(one => { const [file, name, weight, style, set] = one.split('|'), address = at(file); return address ? `@font-face { font-family: "${name}"; font-weight: ${weight}; font-style: ${style}; ${set ? `font-variation-settings: ${set}; ` : ''}src: url("${address}") format("truetype"); }` : ''; }).filter(Boolean).join('\n');
+    return ['CharisSIL-Regular.woff2|LK Charis|400|normal', 'FragmentMono-Regular.ttf|LK Fragment|400|normal'].map(one => { const [file, name, weight, style, set] = one.split('|'), address = at(file); return address ? `@font-face { font-family: "${name}"; font-weight: ${weight}; font-style: ${style}; ${set ? `font-variation-settings: ${set}; ` : ''}src: url("${address}") format("${/\.woff2$/.test(file) ? 'woff2' : 'truetype'}"); }` : ''; }).filter(Boolean).join('\n');
   },
   TOKENS: `
 :root { --lk-text: var(--ls-primary-text-color, hsl(var(--foreground))); --lk-paper: var(--ls-primary-background-color, hsl(var(--background)));
@@ -49,7 +49,7 @@ G.look = {
   --lk-chosen: var(--ls-link-text-color, #2563c9);   /* what the person chose stays chosen: a task in Todo's Now (the owner, 16 December 2026: the word Now in blue) */
   --lk-wash: color-mix(in srgb, var(--lk-text) 7%, transparent); --lk-lit: color-mix(in srgb, var(--lk-text) 16%, transparent);
   --lk-glass: color-mix(in srgb, var(--lk-paper) 72%, transparent); --lk-glass-blur: blur(22px) saturate(1.6); --lk-float-shadow: 0 12px 34px rgba(0,0,0,.22);
-  --lk-tag-face: "LK Commissioner", system-ui, sans-serif; --lk-tag-size: .92em;
+  --lk-tag-face: "LK Charis", Charter, Georgia, serif; --lk-tag-size: .92em;
   --lk-prop-face: "LK Fragment", Menlo, Monaco, monospace; --lk-prop-weight: 400;
   --lk-words-size: 16px; --lk-small: 13px; --lk-prop-size: .87em;   /* the sizes: a page's words (a window's and a menu's are --lk-line-size), small (a label too: the 12px label was merged into it, 3 December 2026, at the 13px the owner set for group names); a property's name a touch under the words beside it */
   --lk-corner: 6px; --lk-corner-float: 10px; --lk-corner-round: 999px; --lk-corner-tick: 4px;   /* the corners: a lit line, a field and a small box; what floats; a press; a tick box, Logseq's own box's */

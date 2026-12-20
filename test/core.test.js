@@ -584,14 +584,13 @@ test('the paper: properties on one line, a tag, a heading, task circles, numbere
   assert.ok(!/-apple-system|system-ui|Literata/.test(paper.css({})));   // a variable face prints as outlines
   assert.deepEqual([paper.sizes({ paper: 'A4' }).width, paper.sizes({ paper: 'Letter' }).width], [794, 816]);
 });
-test('the paper: a property\'s name in the mono, a tag in a sans, as everywhere (F211); only static faces', () => {
+test('the paper: a property\'s name in the mono, a tag in its serif, as everywhere (F211); only static faces', () => {
   const sheet = sheetOf(), got = paper.html(sheet, X.options(sheet, chosen({ kicker: '' }), 20261126, 'en-GB')), css = paper.css({});
   assert.ok(got.includes('<span class="x-prop"><span class="x-key">Provider</span>: Dr. Mei Chen</span>'), got);
   const rule = name => (css.match(new RegExp(`\\.${name} \\{[^}]*\\}`)) || [''])[0];
   assert.ok(/font-family: "LK Fragment", Menlo/.test(rule('x-key')), rule('x-key'));
   assert.ok(!/LK Fragment/.test(rule('x-name')), rule('x-name'));   // a table's column of nodes' names stays in the words' face (F267)
-  assert.ok(/font-family: "Helvetica Neue"/.test(rule('x-tag')) && !/Menlo/.test(rule('x-tag')), rule('x-tag'));
-  assert.ok(!/Commissioner/.test(css));   // a variable face prints as outlines: the tag's own face is not on the paper
+  assert.ok(/font-family: "LK Charis", Charter/.test(rule('x-tag')) && !/Menlo/.test(rule('x-tag')), rule('x-tag'));
   assert.ok(paper.page('<p>x</p>', { faces: '@font-face { font-family: "LK Fragment"; }' }, 'T').includes('<style>@font-face { font-family: "LK Fragment"; }'));
 });
 test('the export\'s choices come back only as the window offers them, and lines are kept for each page', () => {

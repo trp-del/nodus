@@ -139,7 +139,7 @@ function html(held, given = {}) {
    words can then be neither selected nor searched (seen in Logseq 2.0.2, 29 October 2026). */
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', SERIF = 'Charter, "Iowan Old Style", Palatino, Georgia, serif', MONO = 'Menlo, Consolas, "Courier New", monospace';
 /* A property's name in the plugin's mono, Fragment Mono (a static face), where the page is handed its address (look.faces);
-   Menlo where not. A tag in a sans, as the tag's face is: that face (Commissioner) is a variable one, so on paper the sans. */
+   Menlo where not. A tag in its own face, Charis SIL (static too), or Charter and the serifs after it where not. */
 const NAME = `"LK Fragment", ${MONO}`;
 const SIZES = { small: 9.5, normal: 10.5, large: 12 }, MARGINS = { narrow: [14, 15, 16], normal: [20, 20, 22], wide: [26, 30, 28] };   // points; mm at the top, the sides, the foot
 const PAPERS = { A4: [210, 297], Letter: [215.9, 279.4] };   // mm
@@ -183,7 +183,7 @@ body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 .x-note-n { display: inline-block; width: ${k(20)}; text-indent: 0; color: ${quiet}; font-variant-numeric: tabular-nums; }
 .x-meta { font-size: ${k(8.5)}; color: ${soft}; }
 .x-key { font-family: ${NAME}; font-size: .92em; }   /* a property's name; x-name is a table's column of nodes' names, in the words' face */
-.x-tag { font-family: ${SANS}; font-size: .9em; color: #999; }
+.x-tag { font-family: "LK Charis", ${SERIF}; font-size: .9em; color: #999; }
 .x-code { font-family: ${MONO}; font-size: .88em; background: ${wash}; padding: 0 .2em; }
 .x-mark { background: #eee; color: inherit; }
 .x-math { font-family: ${SERIF}; font-style: italic; }

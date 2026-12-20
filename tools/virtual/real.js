@@ -1659,6 +1659,26 @@ const CHECKS = [
     }
     return true;
   }],
+  ['a property\'s list in Relations is headed "With [Payment Source: ◇]": With plain, the property with a colon and the page\'s diamond in a faint pill, all on one middle line; a tag is written in Charis SIL (the owner, 20 December 2026)', async (page) => {
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
+    await sleep(3500);
+    return await page.evaluate(() => {
+      const head = [...document.querySelectorAll('.lk-list-via')].find(one => one.querySelector('.lk-pill'));
+      if (!head) return 'no pill';
+      const pill = head.querySelector('.lk-pill'), mid = el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; };
+      if (head.querySelector('.lk-with')?.textContent !== 'With') return 'no With: ' + head.textContent;
+      if (pill.textContent !== 'Payment Source:') return 'pill says ' + pill.textContent;
+      const diamond = pill.querySelector('.lk-pill-page');
+      if (!diamond || getComputedStyle(diamond).maskImage === 'none' && getComputedStyle(diamond).webkitMaskImage === 'none') return 'no diamond';
+      if (getComputedStyle(pill).backgroundColor === 'rgba(0, 0, 0, 0)') return 'pill has no ground';
+      const marks = [head.querySelector('.lk-with'), pill, diamond, head.querySelector('.lk-plus')].filter(Boolean).map(mid);
+      if (Math.max(...marks) - Math.min(...marks) > 1) return 'not on one middle line: ' + marks.join(' ');
+      if (getComputedStyle(head.querySelector('.lk-with')).fontWeight > 500) return 'With is bold';
+      const tag = document.querySelector('.lk-tag');
+      if (!tag || !/^"?LK Charis/.test(getComputedStyle(tag).fontFamily) || !document.fonts.check('14px "LK Charis"')) return 'tag face: ' + (tag && getComputedStyle(tag).fontFamily);
+      return true;
+    });
+  }],
   ['derived perspectives keep the chosen bills across views', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
