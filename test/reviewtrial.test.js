@@ -132,3 +132,9 @@ test('the name Ollama is asked by, for a model named with its size: that name, o
   assert.equal(T.held(['gemma4:latest', 'gemma4:12b-nvfp4'], 'gemma4:12b'), 'gemma4:12b-nvfp4');
   assert.equal(T.held(['gemma4:latest', 'gemma4:26b', 'inkling-2-mini:26b-a5b-nvfp4'], 'gemma4:12b'), null);
 });
+
+test('the name Ollama is asked by, for a model fetched from Hugging Face: found whatever the case Ollama lists it in', () => {
+  const m = 'hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0';
+  assert.equal(T.held(['hf.co/prism-ml/ternary-bonsai-2.5-27b-gguf:q2_0'], m), m);
+  assert.equal(T.held(['bonsai-2:27b', 'gemma4:12b'], m), null);
+});

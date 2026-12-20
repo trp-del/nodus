@@ -760,3 +760,10 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   Qwen3 14B (9 GB and more, older). Not run here on the real model (the container has no graphics chip); the request path was
   checked against a real Ollama with a tiny model in 0.115.1. **Next:** Gemma 4 12B's counts from the owner; if poor, Qwen3.5 9B
   is the other mid-size one to try.
+- **0.118.0** (20 December 2026, "how about Ternary Bonsai 2.5 27B"): the trial asks `limits.models` in turn, each pulled if
+  missing, asked, unloaded: `hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0` first (Prism ML, Apache 2.0, on Qwen3.8-27B; the
+  Hugging Face manifest Ollama reads answers: 7.25 GB and a 0.63 GB picture part), then `gemma4:12b`. Ollama's own library has
+  only `bonsai-2:27b` (8.3 GB), the version before. The card: Q2_0 runs on stock llama.cpp from b11556; older builds "load Q2_0
+  without any warning and produce garbage", so counts near chance from Bonsai mean an old Ollama, not a poor model. The maker's
+  own numbers put it near the full model; nothing independent found. Command: "Ontology: Test bigger models on made-up notes".
+  Neither real model was run here. **Next:** the owner's counts for both.

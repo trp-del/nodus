@@ -2880,3 +2880,14 @@ The owner, 20 December 2026, of Inkling 2 Mini taking 21 of the Mac's 32 GB: "th
 - Everything else is as before: only this model is asked, Nemotron is let go first, and running the command again stops it and copies the counts so far.
 - Inkling 2 Mini is no longer used by the plugin. Its 20 GB stay on the disk until it is removed in Ollama.
 - Checks: a new check of the name asked for (`test/reviewtrial.test.js`); the real-Logseq check of the test asks for the new model.
+
+### Changed in 0.118.0
+
+The owner, 20 December 2026: "how about Ternary Bonsai 2.5 27B".
+
+- **The test now tries Ternary Bonsai 2.5 27B first, then Gemma 4 12B.** Bonsai is a 27B model squeezed to about 8 GB, so it may give a big model's judgement in a mid-size model's memory. The command is now **Ontology: Test bigger models on made-up notes**.
+- One model at a time: each is let go before the next loads, so the memory never holds more than about 8 GB of model. Ollama downloads each once, about 8 GB each.
+- A model that cannot be downloaded, or does not answer its first question, is passed over and the counts say so; the other is still asked.
+- Running the command again stops it and copies the counts so far.
+- Ollama must be up to date for Bonsai: its makers say older versions load it without complaint and answer nonsense.
+- Checks: a new check of the name asked for (`test/reviewtrial.test.js`); the real-Logseq check of the test asks both models in turn, each let go before the next.

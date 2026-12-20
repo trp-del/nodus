@@ -1,49 +1,38 @@
 /* TEND: the review trial, run once from the command palette on the owner's Mac (the owner, 19 December 2026: "perhaps we need a
-   bigger model for this"). "Ontology: Test Gemma 4 12B on made-up notes" asks one bigger model the questions of the review on
+   bigger model for this"). "Ontology: Test bigger models on made-up notes" asks bigger models, one after another, the questions of the review on
    made-up trees with mistakes planted (core/reviewtrial.js): first in small steps (core/stagedreview.js; the owner, 20 December
    2026, after the research: "yes build those changes into the test") on every tree, the harder one first; then the plain way of
    the review as it is (core/tagreview.js) on the harder tree, to hold against it and against the run before.
-   The model is Gemma 4 12B, about 8 GB in memory: Inkling 2 Mini, tried first ("try Inkling 2 Mini"), took 21 of the Mac's
-   32 GB, and the owner, 20 December 2026: "that is too mich", then chose a mid-size model. It runs in Ollama, the free app
-   (ground/ollama.js), downloaded by it once. Nemotron is not asked ("yes release it but only test inkling"); where Auto-fill
-   holds it in Logseq (ground/nemotron.js) it is let go before the model is asked, so that only one is in memory ("my ram goes
+   The models are Ternary Bonsai 2.5 27B (the owner, 20 December 2026: "how about Ternary Bonsai 2.5 27B"; 27B in three-valued
+   weights, about 8 GB, from Hugging Face by Ollama: its own library holds only Bonsai 2) and Gemma 4 12B, about 8 GB: Inkling 2 Mini, tried first ("try Inkling 2 Mini"), took 21 of the Mac's
+   32 GB, and the owner, 20 December 2026: "that is too mich", then chose a mid-size model. They run in Ollama, the free app
+   (ground/ollama.js), each downloaded by it once. Nemotron is not asked ("yes release it but only test inkling"); where Auto-fill
+   holds it in Logseq (ground/nemotron.js) it is let go before a model is asked, so that only one is in memory ("my ram goes
    into red with inkling when it started"), and made ready again afterwards.
    Reads nothing of the person's notes and writes nothing. The counts, with each miss and false alarm (made-up names only), go to
    the clipboard once Logseq is in front, or else to a file the person picks. Run again while it runs, it stops after the question
    being asked and gives the counts so far.
      reviewRun.run()    the trial
-     reviewRun.limits   { front, model, name }: the wait for Logseq to be in front; the model Ollama is asked for, and what the
-                        person is told it is called */
+     reviewRun.limits   { front, models }: the wait for Logseq to be in front; the models Ollama is asked for, in order, each
+                        { model, name }: its name in Ollama and what the person is told it is called */
 (function () {
 const G = window.PluginDoor, T = G.reviewTrial, R = G.tagReview, S = G.stagedReview, O = G.ollama;
-const KEY = 'review-trial', limits = { front: 600000, model: 'gemma4:12b', name: 'Gemma 4 12B' };
+const KEY = 'review-trial', limits = { front: 600000, models: [
+  { model: 'hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', name: 'Ternary Bonsai 2.5 27B' },   // the owner's pick, first
+  { model: 'gemma4:12b', name: 'Gemma 4 12B' }] };
 const say = (words, status = 'info', stays = false) => G.say(`Review trial: ${words}`, status, stays, KEY);
 const within = (promise, ms, what) => Promise.race([promise, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error(what), { late: what })), ms))]);
 const run_ = { on: false, stop: false };
 async function run() {
   if (run_.on) { run_.stop = true; say('stopping after this question; the counts so far follow.', 'info', true); return; }
   Object.assign(run_, { on: true, stop: false });
-  const MODEL = limits.model, NAME = limits.name, began = Date.now(), rows = [], lines = [], plan = T.plan(), n = plan.length;
+  const began = Date.now(), rows = [], lines = [], plan = T.plan(), n = plan.length;
   try {
     say('checking Ollama… Your notes are not read, and nothing is written.', 'info', true);
     let have;
     try { have = await O.models(); } catch (error) {
       say(error?.cannot === 'net' ? 'this Logseq cannot reach Ollama. Nothing was changed.' : 'Ollama is not open. Install it from ollama.com (free), open it, then run this again. Nothing was changed.', 'warning', true);
       return;
-    }
-    // the name Ollama holds it under: a copy fetched by hand may carry another ending than Ollama's usual one, and asked for by
-    // the bare name Ollama then says it has no such model (the owner's run of 0.115.0: "status 404 Not Found" at question 1)
-    let model = T.held(have, MODEL);
-    if (!model) {
-      say(`Ollama is downloading ${NAME}, about 8 GB, once. This can take a while; leave Logseq and Ollama open.`, 'info', true);
-      const t = Date.now();
-      try { await O.pull(MODEL); } catch (error) {
-        console.error('Logseq Plugin: Ollama could not download the model', error?.message);
-        say(`Ollama could not download ${NAME}. Check the connection and run this again; what came in is kept.`, 'warning', true);
-        return;
-      }
-      model = MODEL;
-      lines.push(`${NAME} was downloaded in ${Math.round((Date.now() - t) / 60000)} min.`);
     }
     // one model: in small steps on every tree, the harder first, then the plain way on the harder tree. -> true where its
     // first question got no answer
@@ -73,14 +62,33 @@ async function run() {
     // Nemotron let go first where Auto-fill holds it (about 5 GB), so that only one model is in memory (the owner, 20 December
     // 2026, of 0.115.1, which had dropped this: "my ram goes into red with inkling when it started")
     G.formalise.nemoOff();
-    let first = true;
-    const failed = await all(NAME, async (text, names) => {
-      const got = await O.ask(model, text + R.REPLY, names);
-      if (first) { first = false; lines.push(`${NAME} (${model}): its first answer, with getting it ready, took ${Math.round(got.ms / 1000)} s.`); }
-      return got.said;
-    });
-    if (failed) lines[lines.length - 1] += ` Ollama has: ${have.join(', ') || 'no model'}.`;
-    await O.unload(model);
+    // one model after another, each let go before the next, so that only one is ever in memory. One that cannot be
+    // downloaded, or does not answer its first question, is passed over and said so
+    for (const { model: MODEL, name: NAME } of limits.models) {
+      if (run_.stop) break;
+      // the name Ollama holds it under: a copy fetched by hand may carry another ending than Ollama's usual one, and asked for
+      // by the bare name Ollama then says it has no such model (the owner's run of 0.115.0: "status 404 Not Found" at question 1)
+      let model = T.held(have, MODEL);
+      if (!model) {
+        say(`Ollama is downloading ${NAME}, about 8 GB, once. This can take a while; leave Logseq and Ollama open.`, 'info', true);
+        const t = Date.now();
+        try { await O.pull(MODEL); } catch (error) {
+          console.error('Logseq Plugin: Ollama could not download a model', error?.message);
+          lines.push(`${NAME} could not be downloaded by Ollama: ${error?.message || error}.`);
+          continue;
+        }
+        model = MODEL;
+        lines.push(`${NAME} was downloaded in ${Math.round((Date.now() - t) / 60000)} min.`);
+      }
+      let first = true;
+      const failed = await all(NAME, async (text, names) => {
+        const got = await O.ask(model, text + R.REPLY, names);
+        if (first) { first = false; lines.push(`${NAME} (${model}): its first answer, with getting it ready, took ${Math.round(got.ms / 1000)} s.`); }
+        return got.said;
+      });
+      if (failed) lines[lines.length - 1] += ` Ollama has: ${have.join(', ') || 'no model'}.`;
+      await O.unload(model);
+    }
     // Nemotron is not asked (the owner, 20 December 2026: "yes release it but only test inkling"; its counts the plain way are
     // in hand from 0.115.0). Where Auto-fill wants it, it is made ready again, not waited for
     if (G.formalise.nemoWanted()) G.formalise.nemoReady().catch(() => false);
