@@ -623,6 +623,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **A property's name in Relations ends with a colon** (20 December 2026, design only: "put `:` after each property"):
   "Ordered:", "Recommended:", so it reads as the line each bullet below holds ("Ordered: <this page>").
 - **A derived row reads: the thing, an arrow, where it came from** (20 December 2026, design only: "a makes sense but the
-  other way. since we would be scanning for reports"). "○ Pathology report ← Second liver biopsy": the derived thing first,
-  hollow bullet, then a grey arrow back to the direct bullet it came through; no date column. Turned down for this: grouping
+  other way. since we would be scanning for reports"). "○ Pathology report → Second liver biopsy": the derived thing first,
+  hollow bullet, then a grey arrow to the direct bullet it points at (the arrow follows the tie: the report points at the
+  biopsy; corrected the same day after "is arrow in one direct make sense though?"); no date column. Turned down for this: grouping
   under each source, and counts on the direct bullets.
