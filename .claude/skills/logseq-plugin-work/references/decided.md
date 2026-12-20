@@ -591,3 +591,10 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   you have a vision", after a drawing moved its 3 undated items to a list of names and its 6 dated ones to a shared timeline,
   and put the property name at the right). What points at a page stays grouped by the property, the owner's own word for the
   tie. Sorting by kind of thing (lasting / happened) is not a reason to break a property apart.
+- **One step further (derived relations): ten ways reviewed** (20 December 2026, design only, in comments on the page "One step
+  further: ten ways to show it"). Turned down: a grid of what she ordered × kinds ("won't apply to most things, confusing
+  visually"), full sentences ("complicated"), curves on the time line joining a thing to its cause ("just no"), a map of rings
+  ("no"), and routes drawn with arrows and property names ("way too much going on"). Liked: a rule set once on the tag ("decent
+  idea") and margin notes ("Decent. How will you decide what to show?" - answered: by counting, rare kinds named, common ones
+  as counts). Asked of folds under each row: you must be able to see all reports at once. A row of kinds over the list was
+  questioned as no different from today's ƒ menu.
