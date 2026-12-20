@@ -14,7 +14,7 @@ const kept = { get() { if (rules == null) rules = T.clean(store.get()); return r
 const rootName = () => String(G.setting('throughRoot') || '').trim().toLowerCase();
 const on = () => G.on('through');
 const icon = (name, size = 14) => G.touch.icon(name, size);
-async function add(made, node, selection, hidden, schemaRead) {
+async function add(made, node, selection, schemaRead) {
   if (!on()) return made;
   try {
     const root = rootName();
@@ -31,7 +31,6 @@ async function add(made, node, selection, hidden, schemaRead) {
     const skip = new Set([node.id, ...lists.flatMap(l => l.rows.map(r => r.id)), ...own.map(e => e[2])]);
     const groups = new Map();
     for (const [,ident,id] of own) {
-      if (hidden?.has(ident)) continue;
       if (!groups.has(ident)) groups.set(ident, []);
       groups.get(ident).push(id);
     }
@@ -43,7 +42,7 @@ async function add(made, node, selection, hidden, schemaRead) {
     const mids = [...new Set(lists.flatMap(ids))];
     if (!mids.length) return made;
     const [incoming,outgoing] = await Promise.all([true,false].map(async reverse =>
-      (await G.read.derivedEdges(mids,reverse)).filter(([,key]) => !hidden?.has(key))));
+      (await G.read.derivedEdges(mids,reverse))));
     const results = new Set(), needed = new Set(), pending = [];
     for (const list of lists) {
       const outward = list.kind === 'through', members = ids(list);
@@ -58,7 +57,7 @@ async function add(made, node, selection, hidden, schemaRead) {
     let facts;
     if (results.size) {
       try {
-        const ids = [...results], props = [...schema.props.values()].filter(p => !p.hidden && !hidden?.has(p.ident));
+        const ids = [...results], props = [...schema.props.values()].filter(p => !p.hidden);
         const [held, incoming] = await Promise.all([
           G.read.choices().then(picks => G.read.heldMany(ids, props, picks)),
           G.read.derivedEdges(ids, true).catch(() => [])
@@ -77,7 +76,7 @@ async function add(made, node, selection, hidden, schemaRead) {
   } catch (error) { console.error('Logseq Plugin: derived relations could not be read', error); }
   return made;
 }
-const label = one => one.literal ? one.title : G.reads.back(one.title, G.listview.named());
+const label = one => one.title;
 const back = one => label(one) + (one.direction || '');
 const tabLabel = one => one.propertySuffix
   ? `<span class="lk-description">${G.esc(one.title.slice(0, -one.propertySuffix.length))}</span><span class="lk-field">${G.esc(one.propertySuffix)}</span>`

@@ -21,7 +21,9 @@ const views = store('lk.views', {}), orders = store('lk.lists-order', {});
 const seen = G.touch.keptParts('lk.seen');
 { const was = G.touch.kept('lk.seen'), old = was.get();
   if (old && typeof old === 'object') { for (const [uuid, at] of Object.entries(old).filter(([, at]) => Number(at) > 0).sort((a, b) => a[1] - b[1]).slice(-270)) seen.set(uuid, Number(at)); was.drop(); } }
-const reads = store('lk.reads', {}), oneEnd = store('lk.one-end', []);   // how a property reads on the pages it points to, by the person; the properties not listed there at all
+// "Name from the other side…" and "Hide on the pages it points to" were taken out (the owner, 20 December 2026: a list hidden by
+// mistake could not be found again, and "Ordered by" read back as "Ordered" made its nodes seem ordered). What they kept is let go once.
+G.touch.kept('lk.reads').drop(); G.touch.kept('lk.one-end').drop();
 const viewOf = key => views.get()[key] || {};
 const setView = (key, change) => { const next = { ...viewOf(key), ...change }; for (const name of Object.keys(next)) if (!next[name]) delete next[name]; const all = { ...views.get() }; if (Object.keys(next).length) all[key] = next; else delete all[key]; views.set(all); };
 const VIEWED = new Set(['property', 'mentions', 'due', 'through']);
@@ -175,7 +177,6 @@ function viewItems(state, box, at) {
     timeline,
     { word: 'Date', sub: [...choose('Date', 'date', [['', 'Date or journal'], ...offers.dates.map(name => [name, name === 'Journal' ? 'The day it is written on' : name, name === 'Journal' ? '' : 'prop']), ['none', 'No date']]),
       { gap: true }, ...dayPlaces(now.at === 'start', start => set({ at: start ? 'start' : '' }))] },
-    ...(list.kind === 'property' ? [{ gap: true }, ...ofName(state, box, at)] : []),   // a property's list: how it reads back, and hiding it where it points
     { gap: true },
     { word: picking ? 'Stop selecting' : 'Select several', take: () => { if (picking) { view.picking.delete(key); view.picked.delete(key); } else view.picking.add(key); state.redraw(); if (!picking) box.querySelector(':scope > .lk-list-head .lk-tick-all')?.focus({ preventScroll: true }); } },   // the keys go to the head's tick box, so Escape ends the picking at once
     ...(at0 > 0 || (at0 >= 0 && at0 < keys.length - 1) ? [{ gap: true }] : []),
@@ -185,15 +186,6 @@ function viewItems(state, box, at) {
 }
 // The one menu of a list's head, whichever way it is opened: the ⋯ on the head, or a right-click anywhere on it.
 const menu = (state, box, at) => G.menu(at, viewItems(state, box, at));
-// What a property's list offers beside its View: how the property reads on the pages it points to, and hiding it there.
-function ofName(state, box, at) {
-  const list = box.lkList, title = list.prop.title, give = name => { const all = { ...reads.get() }; if (name && name !== G.reads.back(title)) all[title] = name; else delete all[title]; reads.set(all); state.again(); };
-  return [
-    { word: 'Name from the other side…', take: () => G.menu(at, [{ group: `How ${title} reads on the pages it points to` }, { word: G.reads.back(title), value: 'by grammar', on: !reads.get()[title], take: () => give('') },
-      ...(G.reads.back(title) === title ? [] : [{ word: title, value: 'its own name', on: reads.get()[title] === title, take: () => give(title) }])], { find: 'Or type how it reads', enter: give }) },
-    { word: 'Hide on the pages it points to', take: () => { oneEnd.set([...new Set([...oneEnd.get(), list.prop.ident])]); state.again(); G.say(`${list.name} is no longer listed on the pages it points to. Right-click the word Relations to bring it back.`); } },
-  ];
-}
 // Every kind of a list with its count, for "and 3 more".
 function kindsMenu(state, box, at) {
   const list = box.lkList, now = state.view.kinds.get(list.key) || '';
@@ -268,14 +260,7 @@ function drags(state) {
   for (const [type, fn] of ears) el.addEventListener(type, fn);
   return () => { for (const [type, fn] of ears) el.removeEventListener(type, fn); };
 }
-// The properties hidden where they point, to bring back: a list at the word Relations.
-async function hiddenMenu(at, again) {
-  const idents = oneEnd.get(), props = await G.read.properties();
-  if (!idents.length) return false;
-  G.menu(at, [{ group: 'Hidden where they point. A press shows one again' }, ...idents.map(ident => ({ word: props.get(ident)?.title || ident, face: 'prop', take: () => { oneEnd.set(oneEnd.get().filter(one => one !== ident)); again(); } }))]);
-  return true;
-}
-G.listview = { dayPlaces, state, order, shape, head, items, paint, act, menu, viewOf, setView, VIEWED, hiddenMenu, drags, named: () => reads.get(), hidden: () => oneEnd.get() };
+G.listview = { dayPlaces, state, order, shape, head, items, paint, act, menu, viewOf, setView, VIEWED, drags };
 G.listview.CSS = `
 /* Derived relations in the tab row (node/followed.js): an arrow from the kinds, the ƒ with its count, kept tabs in the property's face,
    and the one being looked at with a dot (not kept) and a + (keep).  */

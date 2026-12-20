@@ -147,7 +147,7 @@ const CHECKS = [
     await run('lk-untagged'); await sleep(2500);
     const rows = await page.evaluate(() => [...document.querySelectorAll('.lk-untagged-row[data-uuid]')].map(r => ({ said: r.querySelector('.lk-untagged-in')?.innerText || '', high: Math.round(r.getBoundingClientRect().height) })));
     const bare = rows.filter(r => !r.said), fine = bare.length > 0 && bare.every(r => r.high <= 37) && !rows.some(r => /nowhere/i.test(r.said));
-    return (/⇧↩ in sidebar/.test(hints) && /↩ to journal/.test(hints) && /⌥↩ new page/.test(hints) && /Name from the other side…/.test(words) && /Hide on the pages it points to/.test(words) && /Select several/.test(words) && fine) || JSON.stringify({ hints, words, rows: rows.slice(0, 4) });
+    return (/⇧↩ in sidebar/.test(hints) && /↩ to journal/.test(hints) && /⌥↩ new page/.test(hints) && !/Name from the other side…/.test(words) && !/Hide on the pages it points to/.test(words) && /Select several/.test(words) && fine) || JSON.stringify({ hints, words, rows: rows.slice(0, 4) });
   }],
   ['Search finds by its own index: “bill” lists Bills and the bills (Logseq’s own search left them out), a word written a moment ago is found, a page sent to the Recycle is not', async (page, frame) => {
     const shown = words => frame().evaluate(async w => { const G = window.PluginDoor; return (await G.read.search(w, 80)).map(n => n.words); }, words);
@@ -1664,7 +1664,7 @@ const CHECKS = [
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(4200);
     await page.locator('.lk-fx[data-fx]').first().click();
-    await page.locator('.lk-menu').getByText('Bill Occurences', { exact:true }).first().click();
+    await page.locator('.lk-menu').getByText('Bill Occurence of', { exact:true }).first().click();
     const box = page.locator('.lk-explore').first();
     const choose = async name => {
       await box.locator('.lk-axis').first().click();

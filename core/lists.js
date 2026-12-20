@@ -13,7 +13,7 @@
 const byRow = (a, b) => (b.day || 0) - (a.day || 0) || String(a.words).localeCompare(String(b.words)) || String(a.uuid).localeCompare(String(b.uuid));
 /* A name for several of its kind, by its last word: "Transfer" -> "Transfers", "Category" -> "Categories", "Bills" stays,
    "Person" -> "People", "Contact person" -> "Contact people", "Child" -> "Children". The one plural: a list's head (here and
-   in core/view.js) and a property read from the page it points to (core/reads.js) all ask this. */
+   in core/view.js) asks this. */
 const MANY = { child: 'children', person: 'people', man: 'men', woman: 'women', foot: 'feet', tooth: 'teeth', mouse: 'mice' };
 function plural(name) {
   const text = String(name || '').trimEnd(), at = text.search(/\S+$/);

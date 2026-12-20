@@ -636,3 +636,11 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   below"). One word for every property and every kind of thing, so nothing is split. Derived headings are to spell out the
   chain with the same word, avoiding guesswork and too many words or symbols ("REPORT with Report on: something with
   Ordered: ◇" offered; not chosen yet).
+- **The property in a heading sits in a faint pill, apart from "With"** (20 December 2026, design only: "do something to make
+  them visually apart they look like part of the same thing", then "that looks good"): "With [Ordered: ◇]", the pill in dark
+  type on a faint grey ground, "With" plain grey before it. The same pill for each property in a derived heading.
+- **"Name from the other side…" and "Hide on the pages it points to" are taken out** (20 December 2026, in 0.123.0: a list hidden
+  by mistake could not be found again, "remove this feature"; "Ordered by" shown as "Ordered" made its nodes seem ordered,
+  "remove the feature of changing prepositional or grammar of how it is read"). A property's list is named by the property's
+  own name, word for word, everywhere (derived tabs too); every list hidden before is shown again. Do not reword a
+  property's name by grammar again.

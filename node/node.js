@@ -442,8 +442,7 @@ function related(el, uuid, from = '') {
     view.own = node.day || 0;
     const besides = ids => Promise.all([G.read.held(ids), G.read.where(ids), G.read.withLines(ids)]);
     const [pointing, dues] = await Promise.all([G.read.pointingAt(node.id, besides), node.day ? G.read.dues(node.day) : []]);
-    const hidden = new Set(G.listview.hidden()), named = G.listview.named();
-    const made = await G.followed.add(L.lists({ ...pointing, dues, own: node.day || 0 }).filter(list => !(list.kind === 'property' && hidden.has(list.prop.ident))), node, view.derived, hidden, schema);   // a list followed one step further stands above its own (node/followed.js)
+    const made = await G.followed.add(L.lists({ ...pointing, dues, own: node.day || 0 }), node, view.derived, schema);   // a list followed one step further stands above its own (node/followed.js)
     let [held, sits, lined] = pointing.also || [new Map(), new Map(), null];
     const late = made.flatMap(list => list.rows.map(row => row.id)).filter(id => !held.has(id));   // what Logseq's dates put on a day
     if (late.length) held = new Map([...held, ...await G.read.held(late)]);
@@ -451,7 +450,7 @@ function related(el, uuid, from = '') {
     const quiet = props.filter(prop => prop.hidden).map(prop => prop.title);   // set to "Hide by default": not said after a line
     for (const list of made) {
       list.types = types; list.hidden = quiet; list.own_name = list.prop?.title || '';
-      if (list.kind === 'property') list.name = G.reads.back(list.prop.title, named);   // read from this end: "Prescribed by" is "Prescribed" here
+      if (list.kind === 'property') list.name = list.prop.title;   // the property's own name, never reworded (the owner, 20 December 2026: "Ordered by" read as "Ordered" made its nodes seem ordered)
       if (from) list.rows = list.rows.filter(row => row.uuid !== from);   // never back to the node it was opened from (the owner's marked page, 26 Nov)
       list.rows = list.rows.map(row => ({ ...row, held: held.get(row.id) || {}, where: list.kind === 'mentions' && !row.isPage ? (sits.get(row.id) || []) : [], ...(lined && !late.includes(row.id) ? { holds: lined.has(row.id), linesRead: true } : {}) }));
     }
