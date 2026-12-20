@@ -15,6 +15,7 @@
      LEAD                    the line said before every question in the way 'kinds'; RULES: the lines in the way 'rules'
      WAYS                    ['plain', 'kinds', 'rules']; lead(way): what is said first
      questions(set)          -> [{ set, hard, kind: 'place' | 'twin' | 'fit' | 'propTwin' | 'range', about, q: { text, names, ids }, truth }]
+     held(has, model)        -> the name to ask Ollama for the model by, among the names it has, or null
      plan()                  -> [{ way, one }]: what a model is asked, in order: the harder tree first (so that a run stopped early
                              still has it), plain, with the line, and with the rules (the rules only where a tag is placed or a
                              property fitted: they say nothing of the rest); then the simple trees, plain and with the line
@@ -272,7 +273,14 @@ function report(rows, info = {}) {
   }
   return lines.join('\n');
 }
-const api = { SETS, LEAD, RULES, WAYS, KINDS, lead, questions, plan, score, tally, report };
+// the name to ask Ollama for `model` by, among the names it `has`: the bare name where it has that or its usual ending
+// (":latest"), else the first copy with another ending, asked for in full (by the bare name Ollama says it has no such model);
+// null where it has none
+function held(has, model) {
+  if (has.includes(model) || has.includes(`${model}:latest`)) return model;
+  return has.find(name => name.startsWith(`${model}:`)) || null;
+}
+const api = { SETS, LEAD, RULES, WAYS, KINDS, lead, questions, plan, held, score, tally, report };
 if (node) module.exports = api;
 else (root.PluginDoor ||= {}).reviewTrial = api;
 })(typeof window !== 'undefined' ? window : globalThis);
