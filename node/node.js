@@ -48,7 +48,7 @@ function mount(holder, uuid, from = '', bare = false) {   // bare: without what 
   const doc = holder.ownerDocument, view = doc.defaultView, k = String(++count);
   holder.dataset.k = k; holder.dataset.node = uuid;
   const rule = doc.createElement('style'), page = doc.createElement('div'), head = doc.createElement('div'), rel = doc.createElement('div');
-  page.className = 'lk-editor'; head.className = 'lk-relhead'; head.textContent = 'Relations'; rel.className = 'lk-rel';
+  page.className = 'lk-editor'; head.className = 'lk-relhead'; head.textContent = 'Connections'; rel.className = 'lk-rel';
   holder.append(rule, page);
   if (!bare) holder.append(head, rel);
   const dugs = new Map();   // the uuid of a value -> the holder of the node dug into
@@ -455,7 +455,18 @@ function related(el, uuid, from = '') {
       list.rows = list.rows.map(row => ({ ...row, held: held.get(row.id) || {}, where: list.kind === 'mentions' && !row.isPage ? (sits.get(row.id) || []) : [], ...(lined && !late.includes(row.id) ? { holds: lined.has(row.id), linesRead: true } : {}) }));
     }
     total = made.reduce((n, list) => n + list.rows.length, 0);
-    return G.view.ordered(from ? made.filter(list => list.rows.length || list.kind === 'through') : made, G.listview.order(uuid));   // a list that held only the way back is left out
+    /* Connections, then Associations: what is one step further stands in a section of its own under the page's own lists, a
+       list for each property it comes through, not in the tab row of that property's list (the owner, 20 December 2026: the
+       sketch of "Connections" and "Associations", "begin building the overall structure"). Its derived relations are kept
+       under the property list's key, so the tabs kept before stay. */
+    const order = G.listview.order(uuid), own = [], further = [];
+    for (const list of made) {
+      if (list.kind === 'through') { further.push(list); continue; }
+      if (list.kind === 'property' && list.derived) { further.push({ kind: 'assoc', key: `assoc:${list.key}`, derivedKey: list.key, name: list.prop.title, prop: list.prop, rows: [], derived: list.derived, types: list.types, hidden: list.hidden, own_name: list.own_name }); delete list.derived; }
+      if (!from || list.rows.length) own.push(list);   // a list that held only the way back is left out
+    }
+    for (const list of further) list.zone = 'assoc';
+    return [...G.view.ordered(own, order), ...(further.length ? [{ kind: 'section', key: '@associations', name: 'Associations', rows: [], zone: 'assoc' }, ...G.view.ordered(further, order)] : [])];
   }, { view, few: 10, add: true });
   const offDrags = G.listview.drags(mounted.get(el));
   return { ...handle, off() { offDrags(); handle.off(); }, rows: () => total, day: () => view.own, find(words) { view.find = G.view.parse(words, D.number(new Date())); mounted.get(el)?.redraw(); } };
@@ -574,17 +585,18 @@ function draw(state, made, names, statuses) {
     const lined = via || (made && (list.count || made.derived));   // two lines: what the list is, then what it holds
     const first = list.kind === 'through'
       ? `<span class="lk-via-word">Via</span> <span class="lk-prop">${G.esc(list.prop.title)}</span>`
-      : via ? `<span class="lk-with">With</span><span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}`   // the line each node below holds, "Ordered by: <this page>", the page as its mark (the owner, 20 December 2026: "With" plain, the property and ◇ in a faint pill apart from it)
+      : list.kind === 'assoc' ? `<span class="lk-via-word">Via</span><span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>`   // through the nodes with "Ordered by: <this page>"; the words of its heading are still to be settled with the owner
+      : via ? `<span class="lk-with">With</span><span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made?.by === 'Tag' ? G.listview.dots() : ''}`   // by type, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark (the owner, 20 December 2026: "With" plain, the property and ◇ in a faint pill apart from it)
       : lined ? `<span class="${list.kind === 'due' ? 'lk-prop' : 'lk-plain'}">${G.esc(list.name)}</span>${plus}` : '';   // the + always after the name (the owner, 4 December 2026): the line of kinds under it ends with the ⋯ alone
     const name = made && (list.count || made.derived) ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
       : `<span class="${list.kind === 'due' ? 'lk-prop' : list.kind === 'none' ? 'lk-none' : 'lk-plain'}">${G.esc(list.name)}</span>${said ? ` <span class="lk-tag">${G.esc(said)}</span>` : ''}${list.note ? `<span class="lk-head-note">${G.esc(list.note)}</span>` : ''}${list.act ? `<button type="button" class="lk-head-act" title="${G.esc(list.act.title || '')}">${G.esc(list.act.word)}</button>` : ''}`;   // note: a quiet word after the name (Todo: "2 of 6 done"); act: a press at the head's right end (Todo's pick: Done)
     if (head.children[1].innerHTML !== first) head.children[1].innerHTML = first;
     if (made && !head.dataset.thin) { head.dataset.thin = '1'; head.firstElementChild.innerHTML = CHEV; }
     if (made) head.children[1].draggable = true;   // a list's name dragged among the page's lists sets their order
-    head.toggleAttribute('data-one', !!lined && !list.count && !made?.derived); head.toggleAttribute('data-plain', !!lined && !via);
+    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || (made?.by === 'Tag' && !name)); head.toggleAttribute('data-plain', !!lined && !via);
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;
-    head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.face = list.face || '';
+    head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.face = list.face || '';
     rowsEl.hidden = isFolded;
     const items = made ? G.listview.items(state, list, made, state.few) : L.shown(list.rows, state.all.has(list.key), list.few || state.few, !!list.few).map(row => ({ type: 'row', key: row.uuid, row }));
     if (state.hold?.list === list.key) {   // the row changed from its own line stays after the row it stood after
@@ -630,7 +642,7 @@ function draw(state, made, names, statuses) {
       if (said) { if (!end) { end = doc.createElement('button'); end.type = 'button'; end.className = 'lk-end'; el.appendChild(end); } if (end.textContent !== said.word) end.textContent = said.word; end.classList.toggle('lk-on', !!said.on); end.title = said.title || ''; } else end?.remove();
       const want = made?.finding ? G.search.tokens(state.view.find.words) : [];
       // A list of one node has a head that names no kind (nothing to count), so its row says the tag itself.
-      const tagShown = row.tagShown || (!!made && !list.count);
+      const tagShown = row.tagShown || (!!made && !list.count && made.by !== 'Tag');   // by type, the type's heading says it
       el.lkHeadSays = made ? [...(made.shared || []), ...(!tagShown && row.tag ? [row.tag] : [])] : [];
       hush(el);
       const html = G.line.html(row, { names, statuses, tagShown, said: made?.shared, day: front && made && dated.length ? day : undefined }) + (want.length ? `<!--${G.esc(want.join(' '))}-->` : ''), line = el.querySelector(':scope > .lk-line');
@@ -708,7 +720,7 @@ function handle(state, event) {
   // Only the arrow folds a list to a press; the rest of its head line (the property's name, the tags) is for reading and choosing
   // (the owner, 26 November 2026: "only click on the chevron shpuld fold the sections of relations not the entire row"). The keys
   // still fold it from the head.
-  if (head && head.parentElement.dataset.kind !== 'none' && ((event.type === 'click' && target.closest('.lk-fold')) || (event.type === 'keydown' && (event.key === 'Enter' || event.key === ' ')))) {
+  if (head && !['none', 'section'].includes(head.parentElement.dataset.kind) && ((event.type === 'click' && target.closest('.lk-fold')) || (event.type === 'keydown' && (event.key === 'Enter' || event.key === ' ')))) {
     if (target.closest('.lk-tick, button')) return;
     event.preventDefault(); event.stopPropagation(); foldList(state, head.parentElement); return;
   }
@@ -742,7 +754,7 @@ function pin(find, top) {
    line went first and came last (F136). */
 function foldList(state, box) {
   const key = box.dataset.key, head = box.firstElementChild;
-  const flip = () => { folded.flip(key); state.view?.kinds.delete(key); state.view?.derived.delete(key); state.redraw(); };
+  const flip = () => { folded.flip(key); state.view?.kinds.delete(key); state.view?.derived.delete(box.lkList?.derivedKey || key); state.redraw(); };
   if (box.lkShutting) return;
   const clear = () => { for (const name of ['height', 'overflow', 'transition']) box.style.removeProperty(name); }, view = el => el.ownerDocument.defaultView;
   // The room under the head goes and comes inside the one roll, at once: eased on its own, the head's lines moved 6 inside the roll.
@@ -956,6 +968,12 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 /* What points at the node: under one word and a thin line, apart from the node's own rows. */
 .lk-relhead { display: flex; align-items: center; gap: 10px; margin: 6px 0 0 22px; color: var(--lk-quiet); font-size: var(--lk-line-size); line-height: var(--lk-line-lead); }
 .lk-relhead::after { content: ""; flex: 1; height: 1px; background: var(--lk-hair); }
+/* Associations: what is one step further, in a section of its own under Connections, its word and line as the word Connections has them. */
+.lk-list[data-kind="section"] > .lk-list-head { display: flex; align-items: center; margin-top: 22px; color: var(--lk-quiet); cursor: default; }
+.lk-list[data-kind="section"] > .lk-list-head > .lk-fold { visibility: hidden; }
+.lk-list[data-kind="section"] > .lk-list-head > .lk-list-name { flex: 1; display: flex; align-items: center; }
+.lk-list[data-kind="section"] > .lk-list-head > .lk-list-name > .lk-plain { font-weight: 400; color: var(--lk-quiet); font-size: var(--lk-words-size); }
+.lk-list[data-kind="section"] > .lk-list-head > .lk-list-name::after { content: ""; flex: 1; height: 1px; margin-left: 8px; background: var(--lk-hair); }
 .lk-open > .lk-relhead:not(:has(+ .lk-rel > .lk-list)) { display: none; }
 .lk-dugopen > .lk-relhead { margin-left: 0; }
 .lk-row > .lk-open > .lk-rel { margin: 2px 0 6px 40px; }   /* one step in under the word Relations, so a head's mark stands where the word starts */

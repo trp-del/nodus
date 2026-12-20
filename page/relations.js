@@ -1,10 +1,11 @@
-/* PAGE: Relations. On every page Logseq shows (the main page, a page in the sidebar), the lists of what points at the page
+/* PAGE: Connections (called Relations until 20 December 2026, when the owner chose "Connections" for what points at a page
+   and "Associations" for what is one step further). On every page Logseq shows (the main page, a page in the sidebar), the lists of what points at the page
    stand under the page's title and properties, above its own bullets, where the plugin before the rebuild had them, and
    Logseq's own Linked references and two-way tabs, which say the same less plainly, are taken away there. A journal day has
    them at its foot, after its bullets. A day in the journals feed has them too, at the foot of the day; with nothing pointing at it they
    take no place there.
-   The section stands under its own line, the word Relations with a thin line after it: a press folds the whole of it, kept
-   for each page. From twenty nodes up a find line stands under that line (Relations: find in them calls it up anywhere):
+   The section stands under its own line, the word Connections with a thin line after it: a press folds the whole of it, kept
+   for each page. From twenty nodes up a find line stands under that line (Connections: find in them calls it up anywhere):
    words narrow every list, "on Oct 7" turns the lists back to that day, Enter opens the first node found, Escape empties it. */
 (function () {
 const G = window.PluginDoor;
@@ -13,7 +14,7 @@ const keep = G.touch.kept(SHUT, []);   // through the one keeper (ground/touch.j
 const shut = { read() { const was = keep.get(); return new Set(Array.isArray(was) ? was : []); },
   flip(uuid) { const set = shut.read(); if (!set.delete(uuid)) set.add(uuid); keep.set([...set]); return set.has(uuid); } };
 G.part({
-  key: 'relations', title: 'Relations', about: 'Under a page: every node that points at it, one list for each property, and where it is mentioned. Any row opens in place.',
+  key: 'relations', title: 'Connections', about: 'Under a page: every node that points at it, one list for each property, and where it is mentioned. Any row opens in place.',
   start(base) {
     base.style('hides', G.touch.HIDES + G.touch.HELD + `
 /* Measured, one rule (the owner, 25 November 2026: "can you measure things to make sure they are aligned and proper spacing"):
@@ -55,7 +56,7 @@ G.part({
     const doc = G.host();
     const section = (page, foot) => {
       const head = foot.previousElementSibling, uuid = page.uuid;
-      head.innerHTML = `<div class="lk-relhead" role="button" tabindex="0" aria-expanded="${!shut.read().has(uuid)}"><span class="lk-fold">${G.node.CHEV}</span>Relations</div><div class="lk-relfind" hidden><span class="lk-relfind-icon">${G.touch.icon('search', 15)}</span><input class="lk-field" type="text" placeholder="Search" title="Words narrow every list. A day turns the lists back: on Oct 7" aria-label="Find in Relations" spellcheck="false" autocomplete="off"><span class="lk-relday" hidden><button type="button" class="lk-btn lk-low" data-by="-7">‹ a week earlier</button><button type="button" class="lk-btn lk-low" data-by="7">a week later ›</button><button type="button" class="lk-btn lk-low" data-by="0">Today</button></span></div>`;
+      head.innerHTML = `<div class="lk-relhead" role="button" tabindex="0" aria-expanded="${!shut.read().has(uuid)}"><span class="lk-fold">${G.node.CHEV}</span>Connections</div><div class="lk-relfind" hidden><span class="lk-relfind-icon">${G.touch.icon('search', 15)}</span><input class="lk-field" type="text" placeholder="Search" title="Words narrow every list. A day turns the lists back: on Oct 7" aria-label="Find in Relations" spellcheck="false" autocomplete="off"><span class="lk-relday" hidden><button type="button" class="lk-btn lk-low" data-by="-7">‹ a week earlier</button><button type="button" class="lk-btn lk-low" data-by="7">a week later ›</button><button type="button" class="lk-btn lk-low" data-by="0">Today</button></span></div>`;
       const line = head.firstElementChild, find = head.lastElementChild, field = find.querySelector('.lk-field');
       // On a day: a week earlier, a week later, and back to today.
       const steps = find.lastElementChild, today = () => G.days.number(new Date());
@@ -101,7 +102,7 @@ G.part({
     };
     // A right-click in the section is the section's own. The section stands inside Logseq's block for the page's title, so a
     // right-click the plugin let pass opened Logseq's menu for the page, with Delete page in it. What has a menu of the plugin's
-    // (the word Relations, a list's head, a line) has taken the press by now; anywhere else in the section no menu opens. An
+    // (the word Connections, a list's head, a line) has taken the press by now; anywhere else in the section no menu opens. An
     // opened node is Logseq's own editor and keeps Logseq's menus; the find line keeps the menu of a field.
     const ownRight = event => {
       if (event.target.closest('.lk-open') || (event.type !== 'contextmenu' && event.button !== 2)) return;
@@ -127,7 +128,7 @@ G.part({
     base.onStop(G.touch.watch(pass));
     base.onStop(() => { for (const [foot, one] of kept) { one.off(); wrapOf(foot)?.remove(); } kept.clear(); for (const el of doc.querySelectorAll('.lk-relfoot')) el.remove(); });
     // The find line called up where it does not stand by itself: on the page in front.
-    G.touch.command('lk-relations-find', 'Relations: find in them', () => {
+    G.touch.command('lk-relations-find', 'Connections: find in them', () => {
       const live = [...kept].filter(([foot]) => foot.isConnected && foot.firstElementChild), one = (live.find(([, sec]) => !sec.side) || live[0])?.[1];
       if (one) one.show(); else G.say('Nothing points at this page yet.');
     });

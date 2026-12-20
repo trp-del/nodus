@@ -36,7 +36,7 @@ const SKETCH = {
   graphs: () => pop(lit(t('Finance')), r(t('Health')), r(t('House')), r(t('Work'))) + r(k('⌃'), k('Tab'), q('goes through your graphs')),
   glide: () => r(q('Bills / December'), q('↑')) + r(dot, t('Mortgage payment December')) + r(in1, dot, t('Paid from Everyday Checking')),
   keys: () => pop(r(q('<b>Moving around</b>')), r(t('Journals'), gap, k('g'), k('j')), r(t('Todo'), gap, k('g'), k('d')), r(t('Search'), gap, k('⌘K'))) + r(k('⌥'), q('held for a moment')),
-  relations: () => r(q('Relations'), '<i class="lk-pv-rule"></i>') + r(q('⌄ <b>Billed by</b>')) + r(in1, dot, t('Electricity, November'), q('Bill payment')) + r(q('⌄ <b>Mentioned in</b>')) + r(in1, dot, t('Call about the card')),
+  relations: () => r(q('Connections'), '<i class="lk-pv-rule"></i>') + r(q('With <b>Billed by: ◇</b>')) + r(in1, dot, t('Electricity, November'), q('Bill payment')) + r(q('⌄ <b>Mentioned in</b>')) + r(in1, dot, t('Call about the card')),
   through: () => r(chip('Billed by', ' lk-pv-on'), chip('Ordered by', ' lk-pv-dash'), chip('Consulted by', ' lk-pv-dash')) + r(dot, t('Electricity, November')) + r(dot, t('Gas, November')),
   place: () => r(t('<b>Nick Wilmers</b>'), gap, q('Person / Entity / Continuant')),
   folded: () => r('<i class="lk-pv-ringed"></i>', t('Kitchen renovation'), q('○ 2 &nbsp;✉ 1 &nbsp;▣ 3 &nbsp;Dec 8')),   // no arrow since 10 December; the envelope since 16 December

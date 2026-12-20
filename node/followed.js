@@ -86,7 +86,7 @@ const tabLabel = one => one.propertySuffix
 function view(state, list) {
   const d = list.derived;
   if (!d || !on()) return null;
-  const key = list.key, now = state.view.kinds.get(key) || '', held = T.kept(kept.get(), key);
+  const key = list.derivedKey || list.key, now = state.view.kinds.get(key) || '', held = T.kept(kept.get(), key);
   const ok = !now || now === '@new' ? () => true : member => (d.members.get(member)?.tag || '@none') === now;
   const all = T.restrict(d.cands, ok, { first: held, keep: held, few: Infinity, limit: Infinity }), byIdent = new Map(all.map(one => [one.ident, one]));
   const keptTabs = held.map(ident => byIdent.get(ident) || (() => { const was = d.cands.find(one => one.ident === ident); return was && { ...was, n: 0, inside: [], pairs: [] }; })()).filter(Boolean);
@@ -126,7 +126,7 @@ function tabs(dv) {
   return out;
 }
 function act(state, event, box) {
-  const target = event.target, list = box.lkList, key = list.key;
+  const target = event.target, list = box.lkList, key = list.derivedKey || list.key;
   const press = event.type === 'click' || (event.type === 'keydown' && (event.key === 'Enter' || event.key === ' '));
   const tab = target.closest('[data-derived]'), fx = target.closest('[data-fx]'), keep = target.closest('[data-dkeep]');
   if (!tab && !fx && !keep) return false;
@@ -152,7 +152,7 @@ function act(state, event, box) {
   return true;
 }
 G.followed = { add, view, tabs, act, clear: () => kept.set([]) };
-G.part({ key: 'through', title: 'Derived relations', about: 'Follow two property links in either direction. Use ƒ to preview a relation and + to keep its tab.',
+G.part({ key: 'through', title: 'Associations', about: 'What is one step further: follow two property links in either direction, under Associations below Connections. Use ƒ to preview a relation and + to keep its tab.',
   settings: [{ key: 'throughRoot', type: 'string', default: '', title: 'Happenings root tag (optional)', description: 'Rank results tagged with this tag or its descendants first. Leave blank to discover relations without a preferred tag.' }],
   start() {} });
 })();

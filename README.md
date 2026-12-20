@@ -90,7 +90,7 @@ section, the plugin says so in a notice when one is asked for.
 
 ## What is built
 
-### Relations (`page/relations.js`)
+### Connections and Associations (`page/relations.js`)
 
 On every page Logseq shows (the main page, a page in the right sidebar):
 
@@ -105,8 +105,14 @@ On every page Logseq shows (the main page, a page in the right sidebar):
   nothing else again: not the tags, the properties, a page's place, Ontology's tables or what a folded bullet holds;
 - a row you have open stays open, where it is, until you close it, also when its node no longer belongs to the list (you
   changed in it the very value that pointed here): it leaves when it is closed;
-- the lists stand under the quiet word **Relations** and a hairline, each list's name on that word's edge, its fold arrow
-  before it; the find line under it says **Search**;
+- the lists stand under the quiet word **Connections** (called Relations until 0.125.0) and a hairline, each list's name on
+  that word's edge, its fold arrow before it; the find line under it says **Search**;
+- a property's list is headed **With [Property: ◇]** and goes by type: a heading for each type (its tag and count) over its
+  nodes, in place of the row of kinds; the ⋯ stands after the property. **Organize by** in the ⋯ sets it to **Flat list**
+  (the row of kinds as before), a month or a property;
+- what is one step further stands under its own word, **Associations**, after the page's lists: a list for each property a
+  derived relation comes through (**Via [Property: ◇]**, its **ƒ** and kept tabs), and the lists that follow the page's own
+  values (**Via** a property);
 - a second hairline closes the section under its last row, running on under the word. A press on the word rolls the lists up
   and the line draws up and fades with them, leaving the one line; pressed again, they roll out (no motion where less motion
   is asked for);
@@ -143,17 +149,17 @@ A property set to "Hide by default" in Logseq is not said after a line, and no l
 it still stands, since it is what points at the page; Search and a list's find line still find nodes by it; a list's menu can
 still group or sort by it; and the day at a line's end stays, though it comes from a hidden date.
 
-### What a list of Relations can do
+### What a list of Connections can do
 
 Everything the plugin's Relations did before the rebuild, built again on the rebuild's pieces (`core/view.js`, `core/time.js`,
 `core/reads.js` decide; `node/view.js`, `node/pick.js`, `node/time.js` draw).
 
 | On | Do | Result |
 |---|---|---|
-| The word Relations | Click | Folds the whole section, kept for the page. A right-click anywhere in the section is the section's own: Logseq's menu for the page never opens from it |
-| The find line (from twenty nodes up, or **Relations: find in them**) | Type words | Every list narrows to them, ten nodes and then **Show more**, as any list. A node found by what it holds under a property says so under its line: the property, its values with the words marked, and **Show the rest**, which opens the node (from three letters; twenty nodes at most). "on Oct 7", "up to 7 Oct", "until 2026-10-07" turn the lists back to that day, the later nodes faint under a "since" line; a week earlier, a week later and Today step the day. Enter opens the first node found, Down goes to it, Escape empties the line |
-| A list's head | Click a kind | A list whose nodes hold different tags names its three most held kinds, each with its count, All first; a kind narrows the list to it, "and 2 more" lists the rest. "2 new" narrows to the nodes made since the page was last open, which also carry a darker dot |
-| The ⋯ on a head, or a right-click anywhere on it (one menu) | Group by, Sort by, Timeline, Date | Group by (tag, month, or a property whose groups hold two nodes each on the whole; a group shows twelve nodes, then **Show more**), Sort by (day, last changed, name, tag), Timeline, Date (which day the list goes by: its own, the day written, any date its nodes hold, Deadline, Scheduled, or none; and **Date position**, the beginning or the end of the line). What is not the default is said quietly on the head, and a press on it opens the same menu. Kept for the property on every page |
+| The word Connections | Click | Folds the whole section, kept for the page. A right-click anywhere in the section is the section's own: Logseq's menu for the page never opens from it |
+| The find line (from twenty nodes up, or **Connections: find in them**) | Type words | Every list narrows to them, ten nodes and then **Show more**, as any list. A node found by what it holds under a property says so under its line: the property, its values with the words marked, and **Show the rest**, which opens the node (from three letters; twenty nodes at most). "on Oct 7", "up to 7 Oct", "until 2026-10-07" turn the lists back to that day, the later nodes faint under a "since" line; a week earlier, a week later and Today step the day. Enter opens the first node found, Down goes to it, Escape empties the line |
+| A list's head, organized as a flat list | Click a kind | A list whose nodes hold different tags names its three most held kinds, each with its count, All first; a kind narrows the list to it, "and 2 more" lists the rest. "2 new" narrows to the nodes made since the page was last open, which also carry a darker dot |
+| The ⋯ on a head, or a right-click anywhere on it (one menu) | Organize by, Sort by, Timeline, Date | Organize by (Type, the list's own way for a property's list; Flat list; a month, or a property whose groups hold two nodes each on the whole; a group shows twelve nodes, then **Show more**), Sort by (day, last changed, name, tag), Timeline, Date (which day the list goes by: its own, the day written, any date its nodes hold, Deadline, Scheduled, or none; and **Date position**, the beginning or the end of the line). What is not the default is said quietly on the head, and a press on it opens the same menu. Kept for the property on every page |
 | | Select several | A tick box before each node and one on the head for all; Space picks the node the keys are on. The bar: Open in sidebar, Set tag, Set property, More (Select all, Clear a property, Take out this page, Change this page, and Make it… for mentions), Delete, which asks first and says where each thing picked goes (a bullet comes back with Undo, a page goes to the Recycle, today's journal loses its bullets, of which a copy is kept for 7 days; tags and properties picked alone get the one question that counts what goes, and among other things they are left). The bar comes with the tick boxes, saying 0 with all but its × greyed until a node is picked, and goes with them (the ×, or Escape); it rolls in above the rows and out again without moving them: the rows stay where they stood, and what is above them gives way. One line then says what was done, with an Undo: the Undo arrow's own, for the steps that were made; the line and its Undo go at the next change to the graph (Cmd-Z among them), as the arrow does. Set property asks for the value by the property's kind: its set choices where it has them, a node (found by typing its name, however many there are), yes or no, a day ("Oct 7" is this year's), a day and a time ("Oct 7 14:30"), a number, words |
 | | Move up, Move down | The list's place among the page's lists, kept for the page. A list's name can also be dragged above or below another |
 | The timeline | Click a dot, or drag across | A dot for each dated node from the first node's month to today. A dot narrows the list to its week; Left and Right walk the dots, Enter opens the node; a drag narrows to any span. By a property: a lane for each of its three most held values and one for the others; a lane's name narrows to it. Taller piles a week's dots. Where the months' names would run into each other, only every second, third or more is named, each month keeping its tick. Escape lets go of the lane, then of the span |
@@ -187,9 +193,9 @@ Not kept: the files of pictures and other assets (only the bullets showing them)
 Everything inside an opened node is Logseq's own: its words, bullets, properties, menus and keys. How it is laid out, and how
 a node it points at is opened under it, is under "An opened node, and digging" below.
 
-### Derived relations in a list's tab row (`node/followed.js`, decided in `core/through.js`)
+### Associations: derived relations (`node/followed.js`, decided in `core/through.js`)
 
-Open **ƒ** in Relations. No setup is needed. **Happenings root tag** is optional and moves
+Open **ƒ** under Associations, below Connections. No setup is needed. **Happenings root tag** is optional and moves
 routes with matching results higher in the menu. An unknown tag works like a blank setting.
 
 - **Via** followed by a property name starts from values on the current node. For example, choose
@@ -2758,3 +2764,13 @@ The owner, 20 December 2026, after seeing tag faces drawn side by side ("try J c
 - **Tags are written in Charis SIL.** Charis SIL is Charter under a free licence: a serif drawn to stay clear when small, so a tag reads as a different kind of word from your own without being louder. It takes the place of Commissioner everywhere a tag is written (after a bullet, in Relations, in menus, in search, in the ontology, on a printed page) at the same size and grey.
 - **A list in Relations says which line its nodes hold.** Its heading reads "With [Payment Source: ◇]": With in plain grey, then the property, a colon and the page's diamond in a faint pill, so the nodes below are the ones with "Payment Source: this page", and the property no longer looks like a group of its own.
 - Checks: a new check in the test Logseq looks for With, the pill, the colon and the diamond on one middle line, and the tag in Charis SIL; the printed page's check looks for the tag in Charis.
+
+### Changed in 0.125.0
+
+The owner, 20 December 2026, from their sketch of "Connections" and "Associations" ("Moving away from tabs may be better if items arise plus this show some logic"; "begin building the overall struucture. Be sure to treat everything else like dates the same. dont change").
+
+- **Relations is now Connections.** The word over the lists, the command **Connections: find in them** and the setting's name.
+- **A property's list goes by type.** Under "With [Payment Source: ◇]" each type has a heading with its count, its nodes under it, in place of the row of kinds ("All 12 · Bill payment 8 · and 2 more"). The ⋯ stands after the property. A list whose nodes hold no tag stays a plain list.
+- **Organize by** takes the place of Group by in the ⋯: **Type** or **Flat list** first (Flat list is the list with its row of kinds, as before), then a month or a property as Group by offered them. Sort by, Timeline, Date, Select several and moving a list are as they were.
+- **Associations.** What is one step further stands in a section of its own under the page's lists, no longer in each list's row: a list for each property it comes through, "Via [Payment Source: ◇]" with its **ƒ** and the tabs you kept (they stay), and the lists that follow the page's own values. Its headings' words are still to be settled.
+- Checks: a new check in the test Logseq looks for the word Connections, the type headings with no row of kinds, the ⋯ beside the property, Organize by turning the list flat and back, and the Associations section after the lists.
