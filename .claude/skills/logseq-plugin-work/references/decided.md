@@ -547,9 +547,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   places in the tree are mostly where this is not yet clean; the review finds them, it does not impose BFO from outside.
 - **The review's new questions are on a page for the owner to correct; nothing in it is decided yet** (20 December 2026). The page
   "Questions for the ontology review" (https://claude.ai/artifact/XBbToKUvJ5xTtFtcdMsxnA, the owner's own, with their real names:
-  never copy it into the repository) writes eleven questions in full, worked by hand on their tree, and ends with eight things
-  only they can settle, answered by number or in comments on the page: read those before building. No model was asked and the
-  test is unchanged. How the questions are built, mine until they say otherwise: (1) count first, with no model (what links to
+  never copy it into the repository) writes the questions in full, worked by hand on their tree, and ends with the choices I
+  made; they may comment on the page: read those before building. No model was asked and the test is unchanged. How the questions are built, mine until they say otherwise: (1) count first, with no model (what links to
   what, how often filled, the tags of the notes a property is on or links to); (2) the model reads a name without being shown
   where it is filed, what it links to or how it is kept; (3) the plugin compares, and where they agree nothing more is asked, so
   a finding is never "it did not say None"; (4) only a disagreement gets a second look, both sides shown, one test. The answers
@@ -559,5 +558,13 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   there and can change (asked of one note); which thing can it not do without (a repair and its machine); for a property on a
   happening, lay one thing beside all its happenings: a fact the same on each belongs to the thing (and tends to be filled once);
   a day on a thing is its own start or end, a deadline, or a happening folded in. Not to raise: a thing with no happening, a
-  missing link to the owner themself, new groups or tags, anything by an outside rule, more than five at a time. Not ready: which
-  middle group a tag goes in, until the owner writes what each group holds.
+  missing link to the owner themself, new groups or tags, anything by an outside rule, more than five at a time. Left out: which
+  middle group a tag goes in (the groups' names do not say what they hold).
+- **Do not ask the owner how their ontology should be read; decide, and write the questions for the model** (20 December 2026,
+  after the page ended with eight questions to them and my message with one more: "But you are supposed to make the question
+  for the LLM, not me. Why are you asking me questions?"). Where a question to the model can go two ways, choose, say which was
+  chosen, and let "Not this" on a finding be their answer. The eight are settled so, mine: a happening is what takes time; a
+  happening kept as one day on a thing is shown only where a tag for that happening exists; a name read two ways is left alone
+  unless their links settle it, and they are not asked to define tags; the model sees names and counts only, no values or note
+  titles; one "happening of", not sorted into types; no new groups and no moves between middle groups; two tags that sort the
+  same things on different grounds are never offered as rivals.
