@@ -1659,7 +1659,7 @@ const CHECKS = [
     }
     return true;
   }],
-  ['a property\'s list is headed "[Payment Source: ◇]": the property with a colon and the page\'s diamond, large and on no grey, no word before it, on one middle line with the + and the ⋯; a tag is written in PT Serif, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 20 December 2026)', async (page) => {
+  ['a property\'s list is headed "[Payment Source: ◇]": the property with a colon and the page\'s diamond, bold and on no grey, no word before it, on one middle line with the + and the ⋯; a tag is written in PT Serif, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 20 December 2026)', async (page) => {
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(3500);
     const got = await page.evaluate(() => {
@@ -1671,7 +1671,7 @@ const CHECKS = [
       const diamond = pill.querySelector('.lk-pill-page');
       if (!diamond || getComputedStyle(diamond).maskImage === 'none' && getComputedStyle(diamond).webkitMaskImage === 'none') return 'no diamond';
       if (getComputedStyle(pill).backgroundColor !== 'rgba(0, 0, 0, 0)') return 'pill still has a ground: ' + getComputedStyle(pill).backgroundColor;   // no grey behind it (the owner, 20 December 2026: "remove the gray")
-      if (parseFloat(getComputedStyle(pill).fontSize) < 17 || diamond.getBoundingClientRect().width < 16) return 'heading small: ' + getComputedStyle(pill).fontSize + ' diamond ' + diamond.getBoundingClientRect().width;   // larger, with a larger diamond
+      if (Number(getComputedStyle(pill).fontWeight) < 600 || diamond.getBoundingClientRect().width < 13) return 'heading not bold: ' + getComputedStyle(pill).fontWeight + ' ' + getComputedStyle(pill).fontSize + ' diamond ' + diamond.getBoundingClientRect().width;   // bold, with the diamond as large as its letters
       const marks = [pill, diamond, head.querySelector('.lk-plus'), head.querySelector('.lk-dots')].filter(Boolean).map(mid);
       if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
       const tag = document.querySelector('.lk-group-head a.lk-tag'), after = document.querySelector('.lk-row .lk-tag');
