@@ -601,3 +601,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **No margin notes beside each bullet** (20 December 2026: "this is repetitive information", circling the notes and the "What
   came of these" line drawn together). One step further is shown once, as one line of kinds under the property; what came of a
   single bullet is seen by digging it.
+- **One step further sits apart, as queries** (20 December 2026, design only: ""What came of these" doesn't make sense for
+  most things. It is good to separate it visually. can have this section as like a query you described with many already
+  there or suggested"). Below the properties, on its own ground, each query is one line, "<kind> through <property>"
+  ("Reports through Ordered 2"); kept ones are kept on the tag; the rest are offered by counting what the notes hold (the
+  owner asked for these offers: they are counts, not guesses, so they do not undo the removal of suggestions).
