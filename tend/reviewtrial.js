@@ -21,6 +21,9 @@ const G = window.PluginDoor, T = G.reviewTrial, R = G.tagReview, S = G.stagedRev
 const KEY = 'review-trial', limits = { front: 600000 };
 const say = (words, status = 'info', stays = false) => G.say(`Review trial: ${words}`, status, stays, KEY);
 const within = (promise, ms, what) => Promise.race([promise, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error(what), { late: what })), ms))]);
+// the small questions of core/stagedreview.js in plain words, and its fixed answers, for the counts
+const STEPS = { kind: 'lasts or happens', group: 'which group', weigh: 'move or stay', double: 'a double of which tag', both: 'every one also the other', fit: 'which property does not belong', own: 'about the tag itself', propDouble: 'a double of which property', sameFact: 'the same fact', rangeKind: 'points to what lasts or happens', rangeGroup: 'which tag for its pages', rangeWeigh: 'that tag or the one now' };
+const FIXED = new Set([S.LAST, S.HAPPEN, S.YES, S.NO, S.NONE, S.EITHER]);
 const run_ = { on: false, stop: false };
 async function run() {
   if (run_.on) { run_.stop = true; say('stopping after this question; the counts so far follow.', 'info', true); return; }
@@ -40,15 +43,31 @@ async function run() {
     // first question got no answer
     const sets = Object.keys(T.SETS).sort((a, b) => !!T.SETS[b].hard - !!T.SETS[a].hard);
     async function all(name, ask) {
-      let asked = 0; const count = (text, names) => { asked++; return ask(text, names); };
+      // what was answered to each kind of small question, for the counts: a way that finds nothing does not say whether the
+      // model said "none" at the first question or was turned down at the second look (the owner's counts of 0.120.0: Gemma 4
+      // E4B caught 1 of 31 in small steps and 18 the plain way)
+      let asked = 0, told = new Map(), tags = null;
+      const count = async (text, names, about) => {
+        asked++;
+        const said = await ask(text, names), by = told.get(about?.step) || told.set(about?.step, new Map()).get(about?.step);
+        const to = about?.to != null ? tags?.get(about.to)?.title : null;
+        const what = !names.includes(said) ? 'no answer' : FIXED.has(said) ? said.toLowerCase()
+          : about?.step === 'weigh' ? (said === `Under "${to}"` ? 'move' : 'stay') : about?.step === 'rangeWeigh' ? (said === `"${to}"` ? 'the new tag' : 'the one now')
+          : about?.step === 'own' ? (/another thing$/.test(said) ? 'another thing' : 'the tag itself') : /^(Directly under|Any) "/.test(said) ? 'stays there' : 'a name';
+        by.set(what, (by.get(what) || 0) + 1);
+        return said;
+      };
+      const tellOf = () => [...told].map(([step, by]) => `${STEPS[step] || step} ${[...by.values()].reduce((a, b) => a + b, 0)} (${[...by].map(([what, k]) => `${what} ${k}`).join(', ')})`).join('; ');
       for (const set of sets) {
         if (run_.stop) return false;
         const t = Date.now(), label = T.SETS[set].hard ? 'harder notes' : `simple notes (${set})`;
-        const got = await S.staged(T.built(set), count, { each: (i, of) => say(`${name}, in small steps, ${label}: ${i} of ${of}…`, 'info', true), stopped: () => run_.stop });
+        const built = T.built(set); tags = built.tags;
+        const got = await S.staged(built, count, { each: (i, of) => say(`${name}, in small steps, ${label}: ${i} of ${of}…`, 'info', true), stopped: () => run_.stop });
         const mine = T.rowsOf(set, got, name); for (const row of mine) row.ms = (Date.now() - t) / Math.max(1, mine.length);
         rows.push(...mine);
         if (got.error) { lines.push(`${name} stopped at question ${asked}: ${got.error}.`); return asked === 1; }
         lines.push(`${name}, in small steps, ${label}: ${got.calls} small questions in ${Math.round((Date.now() - t) / 1000)} s, never more than ${got.most} choices.`);
+        lines.push(`  answered: ${tellOf()}.`); told = new Map();
       }
       let i = 0;
       for (const { way, one } of plan) {

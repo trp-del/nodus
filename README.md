@@ -2911,3 +2911,10 @@ The owner, 20 December 2026, after Ollama could not read Ternary Bonsai 2.5 27B 
 - The model is left loaded in LM Studio when the test ends. Ollama is no longer used by the plugin.
 - Tried against a real LM Studio server with a small model, from the test Logseq: the list of loaded models, an answer held to the names offered, and the command itself.
 - Checks: the real-Logseq check of the test now covers LM Studio not answering, no model loaded, and a loaded model asked by its own name.
+
+### Changed in 0.120.1
+
+The owner, 20 December 2026, pasted the counts of Gemma 4 E4B in LM Studio: asked in small steps it caught 1 of 31 planted mistakes on the harder tree with no false alarm, and asked the plain way 18 of 31 with 27 false alarms.
+
+- **The counts now say what the model answered to each kind of small question.** Under each tree asked in small steps, a line gives every kind of question (lasts or happens, which group, move or stay, a double of which tag, and so on) with how often each answer came, and how often no readable answer came. A way that finds almost nothing did not say whether the model answered "none" at the first question, was turned down at the second look, or was not understood; this line does.
+- Checks: the real-Logseq check of the test looks for the new line.
