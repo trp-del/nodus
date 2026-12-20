@@ -1,28 +1,29 @@
 /* TEND: the review trial, run once from the command palette on the owner's Mac (the owner, 19 December 2026: "perhaps we need a
-   bigger model for this", then "yes build the test for my mac but try Inkling 2 Mini"). "Ontology: Test Inkling 2 Mini on made-up
-   notes" asks Inkling 2 Mini alone (the owner, 20 December 2026: "yes release it but only test inkling") the questions of the review on made-up trees with mistakes planted
-   (core/reviewtrial.js): first in small steps (core/stagedreview.js; the owner, 20 December 2026, after the research: "yes build
-   those changes into the test") on every tree, the harder one first; then the plain way of the review as it is
-   (core/tagreview.js) on the harder tree, to hold against it and against the run before. Inkling 2 Mini
-   runs in Ollama, the free app (ground/ollama.js), downloaded by it once, about 20 GB. Nemotron (ground/nemotron.js, held in
-   Logseq where Auto-fill is on) is let go before Inkling is asked, so the two never share the Mac's 32 GB, and made ready again
-   afterwards.
+   bigger model for this"). "Ontology: Test Gemma 4 12B on made-up notes" asks one bigger model the questions of the review on
+   made-up trees with mistakes planted (core/reviewtrial.js): first in small steps (core/stagedreview.js; the owner, 20 December
+   2026, after the research: "yes build those changes into the test") on every tree, the harder one first; then the plain way of
+   the review as it is (core/tagreview.js) on the harder tree, to hold against it and against the run before.
+   The model is Gemma 4 12B, about 8 GB in memory: Inkling 2 Mini, tried first ("try Inkling 2 Mini"), took 21 of the Mac's
+   32 GB, and the owner, 20 December 2026: "that is too mich", then chose a mid-size model. It runs in Ollama, the free app
+   (ground/ollama.js), downloaded by it once. Nemotron is not asked ("yes release it but only test inkling"); where Auto-fill
+   holds it in Logseq (ground/nemotron.js) it is let go before the model is asked, so that only one is in memory ("my ram goes
+   into red with inkling when it started"), and made ready again afterwards.
    Reads nothing of the person's notes and writes nothing. The counts, with each miss and false alarm (made-up names only), go to
    the clipboard once Logseq is in front, or else to a file the person picks. Run again while it runs, it stops after the question
    being asked and gives the counts so far.
      reviewRun.run()    the trial
-     reviewRun.limits   { front, model }: the wait for Logseq to be in front, may
-                        take; the model Ollama is asked for (a small one in the real check) */
+     reviewRun.limits   { front, model, name }: the wait for Logseq to be in front; the model Ollama is asked for, and what the
+                        person is told it is called */
 (function () {
 const G = window.PluginDoor, T = G.reviewTrial, R = G.tagReview, S = G.stagedReview, O = G.ollama;
-const KEY = 'review-trial', limits = { front: 600000, model: 'inkling-2-mini' };
+const KEY = 'review-trial', limits = { front: 600000, model: 'gemma4:12b', name: 'Gemma 4 12B' };
 const say = (words, status = 'info', stays = false) => G.say(`Review trial: ${words}`, status, stays, KEY);
 const within = (promise, ms, what) => Promise.race([promise, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error(what), { late: what })), ms))]);
 const run_ = { on: false, stop: false };
 async function run() {
   if (run_.on) { run_.stop = true; say('stopping after this question; the counts so far follow.', 'info', true); return; }
   Object.assign(run_, { on: true, stop: false });
-  const MODEL = limits.model, began = Date.now(), rows = [], lines = [], plan = T.plan(), n = plan.length;
+  const MODEL = limits.model, NAME = limits.name, began = Date.now(), rows = [], lines = [], plan = T.plan(), n = plan.length;
   try {
     say('checking Ollama… Your notes are not read, and nothing is written.', 'info', true);
     let have;
@@ -34,15 +35,15 @@ async function run() {
     // the bare name Ollama then says it has no such model (the owner's run of 0.115.0: "status 404 Not Found" at question 1)
     let model = T.held(have, MODEL);
     if (!model) {
-      say('Ollama is downloading Inkling 2 Mini, about 20 GB, once. This can take an hour; leave Logseq and Ollama open.', 'info', true);
+      say(`Ollama is downloading ${NAME}, about 8 GB, once. This can take a while; leave Logseq and Ollama open.`, 'info', true);
       const t = Date.now();
       try { await O.pull(MODEL); } catch (error) {
-        console.error('Logseq Plugin: Ollama could not download Inkling 2 Mini', error?.message);
-        say('Ollama could not download Inkling 2 Mini. Check the connection and run this again; what came in is kept.', 'warning', true);
+        console.error('Logseq Plugin: Ollama could not download the model', error?.message);
+        say(`Ollama could not download ${NAME}. Check the connection and run this again; what came in is kept.`, 'warning', true);
         return;
       }
       model = MODEL;
-      lines.push(`Inkling 2 Mini was downloaded in ${Math.round((Date.now() - t) / 60000)} min.`);
+      lines.push(`${NAME} was downloaded in ${Math.round((Date.now() - t) / 60000)} min.`);
     }
     // one model: in small steps on every tree, the harder first, then the plain way on the harder tree. -> true where its
     // first question got no answer
@@ -69,13 +70,13 @@ async function run() {
       return false;
     }
     say('Leave Logseq be while this runs: an hour or more. The new way of asking comes first; run this command again to stop early and keep the counts so far.', 'info', true);
-    // Nemotron let go first where Auto-fill holds it (about 5 GB): Inkling needs nearly all of a 32 GB Mac (the owner, 20 December
-    // 2026, of 0.115.1, which asked Inkling first and forgot this: "my ram goes into red with inkling when it started")
+    // Nemotron let go first where Auto-fill holds it (about 5 GB), so that only one model is in memory (the owner, 20 December
+    // 2026, of 0.115.1, which had dropped this: "my ram goes into red with inkling when it started")
     G.formalise.nemoOff();
     let first = true;
-    const failed = await all('Inkling 2 Mini', async (text, names) => {
+    const failed = await all(NAME, async (text, names) => {
       const got = await O.ask(model, text + R.REPLY, names);
-      if (first) { first = false; lines.push(`Inkling 2 Mini (${model}): its first answer, with getting it ready, took ${Math.round(got.ms / 1000)} s.`); }
+      if (first) { first = false; lines.push(`${NAME} (${model}): its first answer, with getting it ready, took ${Math.round(got.ms / 1000)} s.`); }
       return got.said;
     });
     if (failed) lines[lines.length - 1] += ` Ollama has: ${have.join(', ') || 'no model'}.`;

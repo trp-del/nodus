@@ -279,7 +279,8 @@ function rowsOf(set, answers, model, ms = 0) {
 // null where it has none
 function held(has, model) {
   if (has.includes(model) || has.includes(`${model}:latest`)) return model;
-  return has.find(name => name.startsWith(`${model}:`)) || null;
+  const more = model.includes(':') ? '-' : ':';   // "gemma4:12b" is also held as "gemma4:12b-nvfp4"
+  return has.find(name => name.startsWith(model + more)) || null;
 }
 const api = { SETS, KINDS, built, questions, plan, rowsOf, held, score, tally, report };
 if (node) module.exports = api;

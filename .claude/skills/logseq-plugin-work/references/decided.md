@@ -514,3 +514,6 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **The review trial asks Inkling 2 Mini alone** (20 December 2026: "that will take forever with inkling", "will it just test
   inkling now", then "yes release it but only test inkling"; in 0.116.1). Do not put Nemotron back into the trial unasked.
   One model in memory at a time: Nemotron is let go before Inkling loads ("my ram goes into red with inkling when it started").
+- **Inkling 2 Mini is too much memory; a mid-size model is tried for the review** (20 December 2026: with Inkling loaded Ollama
+  took 21 of their 32 GB, "that is too mich"; offered a mid-size model, staying with Nemotron, or finishing the one Inkling run,
+  they chose the mid-size model; in 0.117.0). The trial asks Gemma 4 12B, about 8 GB. Do not propose a model of 20 GB or so again.

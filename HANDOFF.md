@@ -753,3 +753,10 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   same id `lk-review-trial`); `nemoOff()` before Inkling's first question (0.115.1 had dropped it when it put Inkling first),
   `nemoReady()` again afterwards where `nemoWanted()`. Their copy is `inkling-2-mini:26b-a5b-nvfp4`. Nemotron in small steps
   has not been counted on their Mac. **Next:** Inkling's counts from the owner.
+- **0.117.0** (20 December 2026, a picture of their memory with Inkling loaded: Ollama 21 GB, 90 in 100 used, "that is too mich";
+  asked, they chose "Try a mid-size model"): the trial asks `gemma4:12b` (Ollama's library: 7.7 to 8.0 GB; MLX copies
+  `gemma4:12b-mlx`, `-nvfp4`), told as "Gemma 4 12B" (`limits.model`, `limits.name` in tend/reviewtrial.js). `T.held` also finds
+  a copy with a longer ending of a name that carries its size. Considered: Qwen3.5 9B (6.6 GB, `qwen3.5:9b`), Phi-4 14B and
+  Qwen3 14B (9 GB and more, older). Not run here on the real model (the container has no graphics chip); the request path was
+  checked against a real Ollama with a tiny model in 0.115.1. **Next:** Gemma 4 12B's counts from the owner; if poor, Qwen3.5 9B
+  is the other mid-size one to try.

@@ -126,3 +126,9 @@ test('the name Ollama is asked by: the bare name where it has that or its usual 
   assert.equal(T.held(['inkling-2-mini-large:latest', 'gemma3:270m'], 'inkling-2-mini'), null);
   assert.equal(T.held([], 'inkling-2-mini'), null);
 });
+
+test('the name Ollama is asked by, for a model named with its size: that name, or a copy of that size with a longer ending', () => {
+  assert.equal(T.held(['gemma4:12b', 'gemma4:latest'], 'gemma4:12b'), 'gemma4:12b');
+  assert.equal(T.held(['gemma4:latest', 'gemma4:12b-nvfp4'], 'gemma4:12b'), 'gemma4:12b-nvfp4');
+  assert.equal(T.held(['gemma4:latest', 'gemma4:26b', 'inkling-2-mini:26b-a5b-nvfp4'], 'gemma4:12b'), null);
+});

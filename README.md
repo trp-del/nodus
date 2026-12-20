@@ -2870,3 +2870,13 @@ The owner, 20 December 2026: "my ram goes into red with inkling when it started"
 - **Only one model in memory.** Since 0.115.1 asked Inkling 2 Mini first, Nemotron (about 5 GB, held where Auto-fill's suggestions are on) was still loaded when Inkling 2 Mini (about 20 GB) came in. Nemotron is now let go before Inkling 2 Mini is asked, and made ready again for Auto-fill once the test ends.
 - Running the command again still stops it and copies the counts so far.
 - Checks: the real-Logseq check of the test holds Nemotron first and finds it let go before Inkling's first question, and no question asked of Nemotron.
+
+### Changed in 0.117.0
+
+The owner, 20 December 2026, of Inkling 2 Mini taking 21 of the Mac's 32 GB: "that is too mich", then chose a mid-size model.
+
+- **The test now tries Gemma 4 12B, a model of about 8 GB.** It is the bigger sister of the model Nemotron is built on, so it shows what more size alone gives the review. The command is now **Ontology: Test Gemma 4 12B on made-up notes**.
+- Ollama downloads it once, about 8 GB. A copy of it already in Ollama under a longer name is used as it is.
+- Everything else is as before: only this model is asked, Nemotron is let go first, and running the command again stops it and copies the counts so far.
+- Inkling 2 Mini is no longer used by the plugin. Its 20 GB stay on the disk until it is removed in Ollama.
+- Checks: a new check of the name asked for (`test/reviewtrial.test.js`); the real-Logseq check of the test asks for the new model.
