@@ -587,3 +587,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   "Relations" ("too vague"), "Depends on it" ("doesn't make sense"), "Its role" / "Roles" ("Its doesn't apply to all things";
   "would role make sense in medical nodes, cancer, research"). Any word must fit every kind of page (people, diseases,
   research, money), not only the test bills; the meaning lives in the property's own name.
+- **A property's list is never split** (20 December 2026, design only: "You are splitting "Ordered" property ... Are you sure
+  you have a vision", after a drawing moved its 3 undated items to a list of names and its 6 dated ones to a shared timeline,
+  and put the property name at the right). What points at a page stays grouped by the property, the owner's own word for the
+  tie. Sorting by kind of thing (lasting / happened) is not a reason to break a property apart.
