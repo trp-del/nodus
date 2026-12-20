@@ -619,3 +619,5 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   to be all capitals, regular weight", after asking whether "Ordered" is a property and "Reports" a tag). So a tag never reads
   like a property or a page: TREATMENT SESSION after a bullet, REPORT 2 as a heading among derived connections, by the tag's
   own name (singular), not a plural made up for it.
+- **A property's name in Relations ends with a colon** (20 December 2026, design only: "put `:` after each property"):
+  "Ordered:", "Recommended:", so it reads as the line each bullet below holds ("Ordered: <this page>").
