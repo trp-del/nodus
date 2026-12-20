@@ -37,6 +37,8 @@ Keep each entry to what was decided and why. No names or words from the owner's 
 - **Untagged pages has no count line over its rows**; the tab says the number (5 December 2026).
 - **A page mentioned nowhere has no second line** on Untagged pages (5 December 2026).
 
+- **Relations: nothing that matters waits behind a press** (20 December 2026, of a page's Relations with the ƒ tab, kind tabs and a "Via" block: "I hate having to press to reveal everything", "derived can be confused", "the ui overall could be made more intuitive"). A thing reached through another (a report through the procedure that produced it) is to be shown in place, with the words that join them, not as a tab of the same rank as the kinds. Not built yet.
+
 ## How the plugin behaves
 
 - **Nodes opened inside the plugin's lists and relations keep their names in one column.** Do not make them
