@@ -631,7 +631,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   [diamond glyph used elsewhere]` so that make it clear that the items below are from when `Property: Page` because it could
   look like the items are part of that property"). The ◇ is the plugin's page mark (search, Recent); it stands for this page,
   so the heading reads as the line each bullet below holds, without repeating the page's name.
-- **Direct headings read "With Ordered: ◇"** (20 December 2026, design only: "I mean With, so like nodes with "Ordered: ◇" are
+- **Direct headings read "With Ordered: ◇"**, "With" in regular grey, never bold ("With should not be bolded. that
+  doesn't make any sense") (20 December 2026, design only: "I mean With, so like nodes with "Ordered: ◇" are
   below"). One word for every property and every kind of thing, so nothing is split. Derived headings are to spell out the
   chain with the same word, avoiding guesswork and too many words or symbols ("REPORT with Report on: something with
   Ordered: ◇" offered; not chosen yet).
