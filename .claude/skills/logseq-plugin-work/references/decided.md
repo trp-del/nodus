@@ -533,3 +533,9 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **One trial command, for whichever model is loaded in LM Studio** (20 December 2026: asked "did you take away commands for
   both models?", told yes and offered two commands that load their own model, they said "no"). Keep the one command; the
   owner loads the model to test in LM Studio. (0.120.0 made this change without asking first: ask before undoing what they asked for.)
+- **The review trial's questions are not precise enough, and its counts mislead** (20 December 2026, after seeing the questions
+  asked: "your questions are not very precise or show nuances. your tests are a waste of time and misleading"). Do not present
+  its counts as a verdict on a model, and do not run more models through it as it stands. Faults seen in it: "things that last
+  or happen" in place of what an ontology distinguishes (a kind of, a part of, a role, a paper about, a quality or condition);
+  the tag being placed shown inside its present group, which hints to leave it; made-up trees whose own placements can be
+  argued. Next questions are shown to the owner to correct before any model is asked.
