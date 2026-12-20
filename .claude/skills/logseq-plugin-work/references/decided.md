@@ -568,3 +568,6 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   unless their links settle it, and they are not asked to define tags; the model sees names and counts only, no values or note
   titles; one "happening of", not sorted into types; no new groups and no moves between middle groups; two tags that sort the
   same things on different grounds are never offered as rivals.
+- **No more models for the ontology review** (20 December 2026: "no more models", after Gemma 4 E4B and Ternary Bonsai 2.5 27B
+  each caught almost nothing in small steps: 1 of 31 and 3 of 31, both saying "none" to nearly every double). Do not propose
+  trying another model for the review unasked. Work on the small questions themselves, or on something else.
