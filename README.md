@@ -65,7 +65,7 @@ Each layer uses only the layers under it. `node tools/layers.js` fails if a file
 
 | Layer | Folder | What it gives |
 |---|---|---|
-| 0 Ground | `core/`, `ground/` | One way to read the graph, one way to write, Logseq's own Undo, one fenced file for everything that touches Logseq's own screen, and the look's ground: the greys, the sizes and the faces (a tag in Charis SIL, a property's name in Fragment Mono, both carried in `fonts/`). |
+| 0 Ground | `core/`, `ground/` | One way to read the graph, one way to write, Logseq's own Undo, one fenced file for everything that touches Logseq's own screen, and the look's ground: the greys, the sizes and the faces (a tag in PT Serif, a property's name in Fragment Mono, both carried in `fonts/`). |
 | 1 The node | `node/` | One line for any node. A press opens the node in place as Logseq's own editor, with the lists of what points at it underneath, each row a line that opens in turn. What the plugin changes carries a small faint Undo arrow right after its words. One table, its rows sorted by a press on a column's name and held in groups that fold (Ontology's properties). |
 | 2 The node's page | `page/` | Relations: under a page, one list for each property that points at it, then where it is mentioned. At the right end of a page's title, its tags and the tags above them; on a tag's page, its parent above the title. |
 | 3 Arriving | `arrive/` | Search: a section of the right sidebar to reach any node by its words, a kind or a value, opening in the main view. Todo: your open tasks by day, on a page of its own and in the right sidebar. |
@@ -107,7 +107,7 @@ On every page Logseq shows (the main page, a page in the right sidebar):
   changed in it the very value that pointed here): it leaves when it is closed;
 - the lists stand under the quiet word **Connections** (called Relations until 0.125.0) and a hairline, each list's name on
   that word's edge, its fold arrow before it; the find line under it says **Search**;
-- a property's list is headed **With [Property: ◇]** and goes by type: a heading for each type (its tag and count) over its
+- a property's list is headed **[Property: ◇]** and goes by type: a heading for each type (its tag and count) over its
   nodes, in place of the row of kinds; the ⋯ stands after the property. **Organize by** in the ⋯ sets it to **Flat list**
   (the row of kinds as before), a month or a property;
 - what is one step further stands under its own word, **Associations**, after the page's lists: a list for each property a
@@ -231,7 +231,7 @@ Nothing is written to the graph.
 - A node's bullet is Logseq's own, with Logseq's ring round it where the node holds lines that are folded away. A tick box
   is a small rounded square with a short check, in black on white in light and the reverse in dark; every box Logseq
   draws (in tables, among a page's properties, in its menus and settings) is drawn the same.
-- A tag is written in Charis SIL (Charter, freely licensed), quiet grey, with no # and no box. A property's name is written in Fragment Mono, quiet grey,
+- A tag is written in PT Serif, quiet grey, with no # and no box. A property's name is written in Fragment Mono, quiet grey,
   with no small picture before it. A link to a node is the ink with a faint underline, never blue, never in brackets. A web
   link is the same with a small grey arrow ↗ after it, wherever it stands. This
   holds on Logseq's own pages, in the sidebar and inside an opened node, as in the plugin's lists. On Logseq's own pages a
@@ -2774,3 +2774,15 @@ The owner, 20 December 2026, from their sketch of "Connections" and "Association
 - **Organize by** takes the place of Group by in the ⋯: **Type** or **Flat list** first (Flat list is the list with its row of kinds, as before), then a month or a property as Group by offered them. Sort by, Timeline, Date, Select several and moving a list are as they were.
 - **Associations.** What is one step further stands in a section of its own under the page's lists, no longer in each list's row: a list for each property it comes through, "Via [Payment Source: ◇]" with its **ƒ** and the tabs you kept (they stay), and the lists that follow the page's own values. Its headings' words are still to be settled.
 - Checks: a new check in the test Logseq looks for the word Connections, the type headings with no row of kinds, the ⋯ beside the property, Organize by turning the list flat and back, and the Associations section after the lists.
+
+### Changed in 0.126.0
+
+The owner, 20 December 2026, after trying 0.125.0: "remove "With" Lighten grey background behind property and diamond. reconcile two menus. Fix odd spacing when grouped by, lack of ability to click on tag, small font of tag headers, odd input part under a tag. change serif to pt serif".
+
+- **Tags are written in PT Serif**, in place of Charis SIL, everywhere a tag is written and on a printed page.
+- **A list's heading is the pill alone**: "[Ordered by: ◇]", without With, on a lighter grey.
+- **A type's heading is as large as a tag after a line**, and pressing its name opens that tag's page (Shift: in the sidebar); the arrow and the rest of the line still fold it.
+- **What is set and the list's days stand on the heading's line**, at its right end, when the list goes by type: on a line of their own they stood apart from everything. The rows of one type keep one step between them, dated or not.
+- **One word in both menus**: Sort by says Type, as Organize by does, and is not offered while the list goes by type.
+- **The + on a type's heading opens a line with the name alone**: the heading already says the type, the list's heading the property; with no day among that type's nodes, the name starts right after the +.
+- Checks: the check of the heading now looks for the pill with no word before it, PT Serif, the type's heading at a tag's size, and that it opens the tag.

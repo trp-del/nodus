@@ -190,6 +190,10 @@ G.adding.CSS = `
 .lk-day-end > .lk-draft > .lk-draft-room, .lk-day-end > :where(.lk-rows) > .lk-draft > .lk-draft-room { grid-column: 1; }
 .lk-day-end > .lk-draft > .lk-draft-line, .lk-day-end > :where(.lk-rows) > .lk-draft > .lk-draft-line { grid-column: 2; }
 .lk-day-end .lk-draft .lk-dayin { display: none; }
+.lk-group-head + .lk-draft:not(:has(+ .lk-row .lk-dayin)) .lk-dayin { display: none; }   /* under a type whose nodes have no day, the words start after the +, as theirs do (a day's width stood empty) */
+/* Under a type's heading the line is the name alone: the heading says its type and the list's head its property (the owner,
+   20 December 2026: "odd input part under a tag"). */
+.lk-list[data-by="Tag"] .lk-group-head + .lk-draft :is(.lk-draft-tag, .lk-draft-props) { display: none; }
 .lk-draft .lk-draft-plus::before { content: none; }
 .lk-draft .lk-draft-plus { color: var(--lk-off); }
 .lk-list:not(:has(.lk-row .lk-dayin)) .lk-draft .lk-dayin { display: none; }

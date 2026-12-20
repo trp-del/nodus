@@ -130,9 +130,9 @@ function shape(list, view = {}, find = {}, today = 0) {
   }
   const days = rows.map(row => row.dayShown).filter(Boolean), from = days.length ? Math.min(...days) : 0, to = days.length ? Math.max(...days) : 0;
   const said = [];
-  if (view.group) said.push(view.group === 'Month' ? 'By month' : `By ${view.group === 'Tag' ? 'tag' : view.group}`);
+  if (view.group) said.push(view.group === 'Month' ? 'By month' : `By ${view.group === 'Tag' ? 'type' : view.group}`);
   if (view.date) said.push(view.date === 'none' ? 'No date' : view.date);
-  if (view.sort) said.push(view.sort === 'changed' ? 'Last changed first' : view.sort === 'name' ? 'By name' : 'By tag');
+  if (view.sort) said.push(view.sort === 'changed' ? 'Last changed first' : view.sort === 'name' ? 'By name' : 'By type');
   return { tabs, more: every.length === 4 ? 0 : Math.max(0, every.length - 3), one: oneTag, rows, groups, since: later, count: rows.length, of: oneTag ? (rows.length === 1 ? oneTag : plural(oneTag)) : (rows.length === 1 ? 'node' : 'nodes'),
     from: from !== to ? from : 0, to: from !== to ? to : 0, said, fresh, total: all.length, shared: sharedBy(all),
     dots: timed.filter(row => row.goesBy).map(row => ({ day: row.goesBy, uuid: row.uuid, title: String(row.plain ?? row.words ?? ''), off: !(inSpan(row) && inLane(row)), row })).sort((a, b) => a.day - b.day || (a.row.goesAt || 0) - (b.row.goesAt || 0)) };

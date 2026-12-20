@@ -64,7 +64,7 @@ function shape(state, list, names, today) {
     for (const group of made.groups || []) group.name = W.plain(W.firstLine(group.name).line, names) || 'Untitled';
   }
   made.derived = dv; made.by = dv?.rows ? '' : by;
-  if (typed) made.said = made.said.filter(word => word !== 'By tag');
+  if (by === 'Tag') made.said = made.said.filter(word => word !== 'By type' || !typed && viewOf(list.key).group === 'Tag');   // by type as its own way: not said
   if (time.span || time.lane) made.said.push(`showing ${[time.lane ? `${viewOf(list.key).timeline} ${time.lanes.names[time.lane.at]}` : '', time.span ? `${D.short(time.span[0], today)} to ${D.short(time.span[1], today)}` : ''].filter(Boolean).join(', ')}`);
   made.finding ||= !!(time.span || time.lane);
   made.finding = !!(view.find.words || view.find.upTo) || made.finding;
@@ -96,10 +96,17 @@ function head(state, list, made, plus, today) {
   // it, that word goes to the next line with them, and the line starts on the edge every line of the head starts on.
   if (made.derived && list.kind !== 'property') kinds.push(...G.followed.tabs(made.derived));   // a property's derived relations stand under Associations (node/followed.js)
   const span = made.from && made.to ? `<span class="lk-span">${G.esc(D.short(made.from, today))} to ${G.esc(D.short(made.to, today))}</span>` : '';
-  if (typed && !kinds.length && !said && !span && !made.picking) return '';   // nothing to say under the first line
-  if (typed) return `${made.picking ? `<input type="checkbox" class="lk-tick lk-tick-all" aria-label="Pick every node of the list">` : ''}<span class="lk-tabs">${kinds.join('')}</span><span class="lk-head-end">${said}${span}</span>`;
+  if (typed && !kinds.length && !made.picking) return '';   // nothing under the first line: what is set and the days stand on it (ends)
+  if (typed) return `${made.picking ? `<input type="checkbox" class="lk-tick lk-tick-all" aria-label="Pick every node of the list">` : ''}<span class="lk-tabs">${kinds.join('')}</span>`;
   const last = kinds.pop() || '';
   return `${made.picking ? `<input type="checkbox" class="lk-tick lk-tick-all" aria-label="Pick every node of the list">` : ''}<span class="lk-tabs">${kinds.join('')}<span class="lk-head-last">${last}<span class="lk-head-do">${plus}${dotted}</span></span></span><span class="lk-head-end">${said}${made.from && made.to ? `<span class="lk-span">${G.esc(D.short(made.from, today))} to ${G.esc(D.short(made.to, today))}</span>` : ''}</span>`;   // the span of the list's days at the head's right end, as before the rebuild (the owner's choice, 26 November 2026: "before for list head")
+}
+/* By type, what is set and the list's days stand at the right end of the head's first line, after the property: on a line of
+   their own under it they stood apart from everything (the owner, 20 December 2026: "odd spacing when grouped by"). */
+function ends(state, made, today) {
+  const said = made.said.length ? `<button type="button" class="lk-set" title="View">${G.esc(made.said.join(' · '))}</button>` : '';
+  const span = made.from && made.to ? `<span class="lk-span">${G.esc(D.short(made.from, today))} to ${G.esc(D.short(made.to, today))}</span>` : '';
+  return said || span ? `<span class="lk-head-end">${said}${span}</span>` : '';
 }
 // What stands under the head, in order: a group's line, a node's row, the line saying since when.
 const GROUP_FEW = 12;   // a group's nodes before its own "Show more", as before the rebuild
@@ -149,7 +156,7 @@ function paint(el, item, today) {
     return;
   }
   const html = item.type === 'group'
-    ? `<span class="lk-fold">${G.node.CHEV}</span><span class="${item.group.tag ? 'lk-tag' : 'lk-group-name'}">${G.esc(item.group.name)}</span><span class="lk-n">${item.group.rows.length}</span>${item.plus ? `<button type="button" class="lk-plus" title="Add a node here" aria-label="Add a node here">${icon('plus', 12)}</button>` : ''}`
+    ? `<span class="lk-fold">${G.node.CHEV}</span>${item.group.tag ? `<a class="lk-tag" data-tag="${G.esc(item.group.name)}" title="Open ${G.esc(item.group.name)}">${G.esc(item.group.name)}</a>` : `<span class="lk-group-name">${G.esc(item.group.name)}</span>`}<span class="lk-n">${item.group.rows.length}</span>${item.plus ? `<button type="button" class="lk-plus" title="Add a node here" aria-label="Add a node here">${icon('plus', 12)}</button>` : ''}`
     : `<span>since ${G.esc(D.short(item.day, today))}</span><span class="lk-n">${item.n}</span>`;
   el.className = item.type === 'group' ? 'lk-group-head' : 'lk-since';
   if (item.type === 'group') { el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-expanded', String(!item.shut)); el.dataset.group = item.group.key; el.lkGroup = item.group; }
@@ -174,7 +181,7 @@ function viewItems(state, box, at) {
   if ((list.kind === 'through' || list.kind === 'assoc') && active) return modes.slice(0, -1);
   const set = change => { setView(key, change); state.redraw(); };
   const choose = (title, name, choices) => choices.map(([value, word, face]) => ({ word, face, on: (now[name] || '') === value, take: () => set({ [name]: value }) }));
-  const sortWord = { '': 'Day', changed: 'Last changed', name: 'Name', tag: 'Tag' };
+  const sortWord = { '': 'Day', changed: 'Last changed', name: 'Name', tag: 'Type' };   // one word for a tag as a kind in both menus (the owner: "reconcile two menus")
   const boxes = [...state.el.querySelectorAll(':scope > .lk-list:not([data-kind="section"])')], zone = box.dataset.zone || '';   // moved among the lists of its own section
   const keys = boxes.filter(one => (one.dataset.zone || '') === zone).map(one => one.dataset.key), at0 = keys.indexOf(key);
   const move = by => { orders.set({ ...orders.get(), [view.uuid]: [...boxes.filter(one => (one.dataset.zone || '') !== zone).map(one => one.dataset.key), ...V.moved(keys, key, by)] }); state.again(); };
@@ -192,7 +199,7 @@ function viewItems(state, box, at) {
   return [
     ...modes,
     ...(!active ? [{ word: 'Organize by', sub: organize }] : []),
-    { word: 'Sort by', sub: choose('Sort by', 'sort', [['', 'Day'], ...offers.sorts.map(name => [name, sortWord[name]])]) },
+    { word: 'Sort by', sub: choose('Sort by', 'sort', [['', 'Day'], ...offers.sorts.filter(name => !(name === 'tag' && by === 'Tag')).map(name => [name, sortWord[name]])]) },   // by type, sorting by it says nothing
     timeline,
     { word: 'Date', sub: [...choose('Date', 'date', [['', 'Date or journal'], ...offers.dates.map(name => [name, name === 'Journal' ? 'The day it is written on' : name, name === 'Journal' ? '' : 'prop']), ['none', 'No date']]),
       { gap: true }, ...dayPlaces(now.at === 'start', start => set({ at: start ? 'start' : '' }))] },
@@ -236,6 +243,8 @@ function act(state, event) {
   if (dots) { event.preventDefault(); menu(state, box, dots); return true; }
   const source = target.closest('.lk-source-name');
   if (source) { event.preventDefault(); G.touch.open(source.dataset.source, event.shiftKey); return true; }
+  const tagged = target.closest('.lk-group-head a.lk-tag[data-tag]');   // a type's heading opens its tag's page; the rest of the line folds (the owner, 20 December 2026: "lack of ability to click on tag")
+  if (tagged) { event.preventDefault(); G.touch.open(tagged.dataset.tag, event.shiftKey); return true; }
   const group = target.closest('.lk-group-head');
   if (group) { event.preventDefault(); G.node.moved(state.el, () => { G.node.folded.flip(`${key}/${group.dataset.group}`); state.redraw(); }); return true; }
   return false;
@@ -279,7 +288,7 @@ function drags(state) {
   for (const [type, fn] of ears) el.addEventListener(type, fn);
   return () => { for (const [type, fn] of ears) el.removeEventListener(type, fn); };
 }
-G.listview = { dayPlaces, state, order, shape, head, items, paint, act, menu, viewOf, setView, VIEWED, drags, dots, organized };
+G.listview = { dayPlaces, state, order, shape, head, items, paint, act, menu, viewOf, setView, VIEWED, drags, dots, organized, ends };
 G.listview.CSS = `
 /* Derived relations in the tab row (node/followed.js): an arrow from the kinds, the ƒ with its count, kept tabs in the property's face,
    and the one being looked at with a dot (not kept) and a + (keep).  */
@@ -355,6 +364,7 @@ G.listview.CSS = `
 .lk-source-name:hover { text-decoration: underline; }
 .lk-group-head.lk-source-group .lk-fold[aria-expanded="false"] svg { transform: none; }
 .lk-group-head:first-child { margin-top: 0; }
+.lk-group-head > a.lk-tag { font-size: calc(var(--lk-words-size) * .92); line-height: var(--lk-line-h); }   /* a type's heading as large as a tag after a node's words, one size for a tag everywhere (the owner: "small font of tag headers") */
 .lk-day-end > .lk-rows > :is(.lk-group-head, .lk-since) { margin-left: 0; }   /* the day at the line's end: nothing stands before a heading (it stood a day's width in) */
 .lk-group-head:focus-visible { outline: none; background: var(--lk-wash); }
 .lk-group-head .lk-fold { opacity: 1; margin-top: 0; }

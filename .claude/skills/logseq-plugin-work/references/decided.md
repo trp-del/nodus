@@ -658,3 +658,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   and Flat list first (then a month or a property); Sort by, Timeline, Date and the rest unchanged. Derived relations stand
   under **Associations** below, one list per property they come through ("Via [Property: ◇]" for now). The Associations
   headings ("REPORT · [Report on:] a PROCEDURE EVENT above" offered) are still to be worked out with the owner.
+- **Tags in PT Serif; the heading is the pill alone** (20 December 2026, in 0.126.0: "change serif to pt serif", "remove
+  "With" Lighten grey background behind property and diamond"). Charis SIL lasted one release. A list's heading reads
+  "[Ordered by: ◇]" on a lighter grey (4%). A type's heading is a tag at a tag's size (.92 of the words) and opens the tag;
+  Sort by says Type as Organize by does ("reconcile two menus") and is hidden while the list goes by type; what is set and
+  the days stand at the heading line's right end; the + under a type asks the name alone.
