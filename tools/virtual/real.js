@@ -1031,7 +1031,14 @@ const CHECKS = [
         Object.assign(G.ollama, { models: async () => ['gemma4:12b-nvfp4'], ask: async model => { L.push(`ask ${model}`); throw new Error('status 404'); } }); });
       await run();
       const other = await frame().evaluate(() => ({ log: window.__nemo.trial.log, copied: window.__nemo.trial.copied || '' }));
-      return (JSON.stringify(other.log) === JSON.stringify(['pull hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'ask hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'unload hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'ask gemma4:12b-nvfp4', 'unload gemma4:12b-nvfp4']) && /Ternary Bonsai 2\.5 27B stopped at question 1/.test(other.copied) && /stopped at question 1: status 404\. Ollama has: gemma4:12b-nvfp4\./.test(other.copied)) || JSON.stringify(other).slice(0, 400);
+      if (!(JSON.stringify(other.log) === JSON.stringify(['pull hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'ask hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'unload hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'ask gemma4:12b-nvfp4', 'unload gemma4:12b-nvfp4']) && /Ternary Bonsai 2\.5 27B stopped at question 1/.test(other.copied) && /stopped at question 1: status 404\. Ollama has: gemma4:12b-nvfp4\./.test(other.copied))) return JSON.stringify(other).slice(0, 400);
+      // a command for each model (the owner, 20 December 2026: "add commands to do seprate one for bonsai, the other gemma"): Gemma's asks Gemma alone
+      const alone = await frame().evaluate(async () => { const G = PluginDoor, L = window.__nemo.trial.log; L.length = 0;
+        Object.assign(G.ollama, { models: async () => ['gemma4:12b'], ask: async (model, text, names) => { L.push(`ask ${model}`); return { said: names[0], ms: 3 }; } });
+        const names = G.touch.commands().map(c => c.name); await G.touch.commands().find(c => c.name === 'lk-review-trial-gemma').run();
+        for (let i = 0; i < 600 && !L.some(x => x.startsWith('unload')); i++) await new Promise(r => setTimeout(r, 200));
+        return { names: names.filter(n => n.startsWith('lk-review-trial')).sort(), log: L.filter((x, i) => x !== L[i - 1]) }; });
+      return JSON.stringify(alone) === JSON.stringify({ names: ['lk-review-trial-bonsai', 'lk-review-trial-gemma'], log: ['ask gemma4:12b', 'unload gemma4:12b'] }) || JSON.stringify(alone).slice(0, 400);
     } finally {
       await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo; if (S?.trial) { Object.assign(G.ollama, S.trial.kept); G.touch.copy = S.trial.copy; } }).catch(() => {});
       await nemoStandOut(frame);

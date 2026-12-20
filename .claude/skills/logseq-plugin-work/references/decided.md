@@ -519,3 +519,5 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   they chose the mid-size model; in 0.117.0). The trial asks Gemma 4 12B, about 8 GB. Do not propose a model of 20 GB or so again.
 - **Ternary Bonsai 2.5 27B is tried for the review, beside Gemma 4 12B** (20 December 2026: "how about Ternary Bonsai 2.5 27B";
   in 0.118.0). Their pick is asked first. Which model the review uses still waits on the counts.
+- **Each model in the review trial has its own command** (20 December 2026: "add commands to do seprate one for bonsai, the
+  other gemma"; in 0.119.0). A model added to the trial gets a command of its own, not a place in one long run.
