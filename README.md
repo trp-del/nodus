@@ -2841,6 +2841,16 @@ The owner, 19 December 2026, of the test's two made-up trees: "what does it test
 - The trees are spelled Occurrent, as yours is.
 - Checks: a new check of the harder tree, the order of asking and its counting (`test/reviewtrial.test.js`); the real-Logseq check of the test now counts every question of the new order.
 
+### Fixed in 0.115.1
+
+The owner, 20 December 2026, pasted the test's counts: Nemotron answered all 887 questions in 45 minutes, then "Inkling 2 Mini stopped at question 1: HTTP request failed with status 404 Not Found".
+
+- **The test of a bigger model now reaches Inkling 2 Mini where Ollama holds it under a longer name.** Ollama keeps a model under a name with an ending (the usual one, or another where a copy was fetched by hand). The test saw that Inkling 2 Mini was there, then asked for it by the short name, and Ollama answered that it had no such model. It now asks by the name Ollama holds it under, and does not download it again.
+- **Inkling 2 Mini is asked first, Nemotron after.** Its counts are the ones still missing, and a fault with it now shows in the first minute, not after Nemotron's 45. Where Inkling 2 Mini cannot answer its first question, the test stops there, says which models Ollama has, and does not ask Nemotron.
+- To get Inkling 2 Mini's counts without waiting for Nemotron's again: run the command a second time once the message says "Nemotron: question…"; it stops and gives the counts so far.
+- Found by asking a real Ollama from the test Logseq: the short name gave the same "status 404 Not Found", the held name an answer.
+- Checks: a new check of the name asked for (`test/reviewtrial.test.js`); the real-Logseq check of the test now has Inkling first, a copy under a longer name asked by it, and Nemotron left alone where Inkling cannot answer.
+
 ### Changed in 0.116.0
 
 The owner, 19 December 2026, of the review's questions: "is this considered best practice for tasks like this", and on 20 December, told what the research found (fewer choices, show the tree, check each answer again): "yes build those changes into the test". The report is `reports/Prompting local LLMs for ontology review.md`.

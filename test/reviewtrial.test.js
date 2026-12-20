@@ -118,3 +118,11 @@ test('in small steps: nothing is suggested on one answer, the choices are few an
   assert.equal(failed.error, 'no answer');
   assert.ok(T.rowsOf('money', cut, 'A').length < T.questions('money').length, 'what was not reached has no row');
 });
+
+test('the name Ollama is asked by: the bare name where it has that or its usual ending, a longer name in full, null where it has none', () => {
+  assert.equal(T.held(['inkling-2-mini:latest', 'gemma3:270m'], 'inkling-2-mini'), 'inkling-2-mini');
+  assert.equal(T.held(['inkling-2-mini'], 'inkling-2-mini'), 'inkling-2-mini');
+  assert.equal(T.held(['gemma3:270m', 'inkling-2-mini:26b-a5b-nvfp4'], 'inkling-2-mini'), 'inkling-2-mini:26b-a5b-nvfp4');
+  assert.equal(T.held(['inkling-2-mini-large:latest', 'gemma3:270m'], 'inkling-2-mini'), null);
+  assert.equal(T.held([], 'inkling-2-mini'), null);
+});

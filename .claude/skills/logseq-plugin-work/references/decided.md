@@ -499,6 +499,12 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   happening it is about, a happening under the thing it happens to), with look-alikes that are not doubles. Every name in it is
   made up: their own tree is never copied into the repository, only its size. The test runs on their main computer (32 GB), by the
   command in Logseq; their development computer has too little memory for the bigger model.
+- **Nemotron's counts in the review trial, on their main computer** (20 December 2026, 0.115.0, pasted by the owner). On the harder
+  made-up tree, the size of theirs: asked plainly it caught 20 of 31 planted mistakes and raised 53 false alarms in 219 fine
+  things; told what Continuant and Occurrent hold, 15 of 31 and 37; told the rules of a tag tree too, 2 of 11 and 24 in 80. So
+  better wording does not do in place of a bigger model, and on a tree like theirs most of what Nemotron's review lists is wrong.
+  Inkling 2 Mini did not answer in that run (a fault of the trial's, fixed in 0.115.1); the choice of model still waits on its
+  counts. Nothing is decided about the review itself yet.
 - **The review's way of asking is to be changed as the research found, tried in the test first** (20 December 2026, after the
   report `reports/Prompting local LLMs for ontology review.md`, asked for with "is this considered best practice for tasks like
   this"; told in short: fewer choices, show the tree, check each answer again, count before asking; "yes build those changes into

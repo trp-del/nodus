@@ -21,6 +21,7 @@
      questions(set)          -> [{ set, hard, kind: 'place' | 'twin' | 'fit' | 'propTwin' | 'range', about, q: { text, names, ids }, truth }]
      plan()                  -> [{ way: 'plain', one }]: the plain questions of the harder tree
      rowsOf(set, answers, model)   the answers of the step-by-step way as rows (way 'staged'); what was not reached has no row
+     held(has, model)        -> the name to ask Ollama for the model by, among the names it has, or null
      score(one, answer)      answer: one of q.names -> 'caught' | 'missed' (where a mistake was planted), 'alarm' | 'quiet' (where none was)
      tally(rows)             rows: [{ model, way, hard, kind, score, ms }] -> { 'model|harder or simple|way': { kind: { caught, planted, alarms, fine }, ms, n } }
      report(rows, info)      the counts in short lines, with each miss and false alarm (made-up names only) */
@@ -273,7 +274,14 @@ function rowsOf(set, answers, model, ms = 0) {
   for (const one of questions(set)) { const got = answers[one.kind]; if (!got?.has(one.about)) continue; const said = got.get(one.about) ?? null; out.push({ model, way: 'staged', hard: one.hard, kind: one.kind, about: `${set}/${one.about}`, said, score: score(one, said), ms }); }
   return out;
 }
-const api = { SETS, KINDS, built, questions, plan, rowsOf, score, tally, report };
+// the name to ask Ollama for `model` by, among the names it `has`: the bare name where it has that or its usual ending
+// (":latest"), else the first copy with another ending, asked for in full (by the bare name Ollama says it has no such model);
+// null where it has none
+function held(has, model) {
+  if (has.includes(model) || has.includes(`${model}:latest`)) return model;
+  return has.find(name => name.startsWith(`${model}:`)) || null;
+}
+const api = { SETS, KINDS, built, questions, plan, rowsOf, held, score, tally, report };
 if (node) module.exports = api;
 else (root.PluginDoor ||= {}).reviewTrial = api;
 })(typeof window !== 'undefined' ? window : globalThis);
