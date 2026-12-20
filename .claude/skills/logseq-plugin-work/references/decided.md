@@ -511,4 +511,6 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   the test"). The test gets a new way of asking beside the plain one; the review itself in To tidy stays as it is until the
   counts say which way and which model it should use. They also asked whether a normal review asks 800 questions: no, about 200
   for a tree their size, the test asks more because it asks several trees several ways.
-
+- **The review trial asks Inkling 2 Mini alone** (20 December 2026: "that will take forever with inkling", "will it just test
+  inkling now", then "yes release it but only test inkling"; in 0.116.1). Do not put Nemotron back into the trial unasked.
+  One model in memory at a time: Nemotron is let go before Inkling loads ("my ram goes into red with inkling when it started").

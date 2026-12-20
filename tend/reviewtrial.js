@@ -1,21 +1,21 @@
 /* TEND: the review trial, run once from the command palette on the owner's Mac (the owner, 19 December 2026: "perhaps we need a
-   bigger model for this", then "yes build the test for my mac but try Inkling 2 Mini"). "Ontology: Compare Nemotron and Inkling 2
-   Mini on made-up notes" asks both models the questions of the review on made-up trees with mistakes planted
+   bigger model for this", then "yes build the test for my mac but try Inkling 2 Mini"). "Ontology: Test Inkling 2 Mini on made-up
+   notes" asks Inkling 2 Mini alone (the owner, 20 December 2026: "yes release it but only test inkling") the questions of the review on made-up trees with mistakes planted
    (core/reviewtrial.js): first in small steps (core/stagedreview.js; the owner, 20 December 2026, after the research: "yes build
    those changes into the test") on every tree, the harder one first; then the plain way of the review as it is
-   (core/tagreview.js) on the harder tree, to hold against it and against the run before. Nemotron runs inside Logseq
-   (ground/nemotron.js, the model Auto-fill uses); Inkling 2 Mini runs in Ollama, the free app (ground/ollama.js), downloaded by
-   it once, about 20 GB. One model at a time: Inkling is asked first (its counts are the ones waited for, and a fault with it
-   shows in the first minute) and let go before Nemotron is made ready, so the two never share the Mac's 32 GB.
+   (core/tagreview.js) on the harder tree, to hold against it and against the run before. Inkling 2 Mini
+   runs in Ollama, the free app (ground/ollama.js), downloaded by it once, about 20 GB. Nemotron (ground/nemotron.js, held in
+   Logseq where Auto-fill is on) is let go before Inkling is asked, so the two never share the Mac's 32 GB, and made ready again
+   afterwards.
    Reads nothing of the person's notes and writes nothing. The counts, with each miss and false alarm (made-up names only), go to
    the clipboard once Logseq is in front, or else to a file the person picks. Run again while it runs, it stops after the question
    being asked and gives the counts so far.
      reviewRun.run()    the trial
-     reviewRun.limits   { answer, front, model }: the longest an answer of Nemotron, and the wait for Logseq to be in front, may
+     reviewRun.limits   { front, model }: the wait for Logseq to be in front, may
                         take; the model Ollama is asked for (a small one in the real check) */
 (function () {
-const G = window.PluginDoor, T = G.reviewTrial, R = G.tagReview, S = G.stagedReview, N = G.nemotron, O = G.ollama;
-const KEY = 'review-trial', limits = { answer: 180000, front: 600000, model: 'inkling-2-mini' };
+const G = window.PluginDoor, T = G.reviewTrial, R = G.tagReview, S = G.stagedReview, O = G.ollama;
+const KEY = 'review-trial', limits = { front: 600000, model: 'inkling-2-mini' };
 const say = (words, status = 'info', stays = false) => G.say(`Review trial: ${words}`, status, stays, KEY);
 const within = (promise, ms, what) => Promise.race([promise, new Promise((_, no) => setTimeout(() => no(Object.assign(new Error(what), { late: what })), ms))]);
 const run_ = { on: false, stop: false };
@@ -68,8 +68,6 @@ async function run() {
       }
       return false;
     }
-    // Inkling 2 Mini first, in Ollama: its counts are the ones waited for, and a fault with it shows in the first minute, not
-    // after Nemotron's 45 (the owner's run of 0.115.0). Then let go, so that Nemotron has the memory
     say('Leave Logseq be while this runs: an hour or more. The new way of asking comes first; run this command again to stop early and keep the counts so far.', 'info', true);
     // Nemotron let go first where Auto-fill holds it (about 5 GB): Inkling needs nearly all of a 32 GB Mac (the owner, 20 December
     // 2026, of 0.115.1, which asked Inkling first and forgot this: "my ram goes into red with inkling when it started")
@@ -80,22 +78,11 @@ async function run() {
       if (first) { first = false; lines.push(`Inkling 2 Mini (${model}): its first answer, with getting it ready, took ${Math.round(got.ms / 1000)} s.`); }
       return got.said;
     });
-    if (failed) lines[lines.length - 1] += ` Ollama has: ${have.join(', ') || 'no model'}. Nemotron was not asked.`;
+    if (failed) lines[lines.length - 1] += ` Ollama has: ${have.join(', ') || 'no model'}.`;
     await O.unload(model);
-    // Nemotron, inside Logseq; not where Inkling never answered: its counts alone are known
-    const ready = !failed && !run_.stop && await (async () => {
-      say('getting Nemotron ready…', 'info', true);
-      const t = Date.now(), ok = await G.formalise.nemoReady().catch(() => false);
-      lines.push(ok ? `Nemotron was ready in ${Math.round((Date.now() - t) / 1000)} s.` : 'Nemotron could not be made ready; only Inkling 2 Mini was asked.');
-      return ok;
-    })();
-    if (ready) await all('Nemotron', async (text, names) => {
-      const choices = R.choices(names);
-      await within(N.fix(text, 'trial'), limits.answer, 'Nemotron gave no answer');
-      const got = await within(N.ask(R.REPLY, choices, 'trial'), limits.answer, 'Nemotron gave no answer');
-      return names[choices.indexOf(got.said)] ?? null;
-    });
-    if (!failed) G.formalise.nemoOff();
+    // Nemotron is not asked (the owner, 20 December 2026: "yes release it but only test inkling"; its counts the plain way are
+    // in hand from 0.115.0). Where Auto-fill wants it, it is made ready again, not waited for
+    if (G.formalise.nemoWanted()) G.formalise.nemoReady().catch(() => false);
     lines.push(`${rows.length} answers in ${Math.round((Date.now() - began) / 60000)} min.`);
     const text = T.report(rows, { version: G.touch.ownVersion() || '?', when: new Date().toISOString().slice(0, 10), lines });
     const given = await give(text);
