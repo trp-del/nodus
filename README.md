@@ -2899,3 +2899,15 @@ The owner, 20 December 2026: "add commands to do seprate one for bonsai, the oth
 - **A command for each model.** **Ontology: Test Ternary Bonsai 2.5 27B on made-up notes** and **Ontology: Test Gemma 4 12B on made-up notes** each ask one model alone, and download only that one. The command that asked both in turn is gone.
 - While one runs, either command stops it and copies the counts so far.
 - Checks: the real-Logseq check of the test finds both commands and that Gemma's asks Gemma alone.
+
+### Changed in 0.120.0
+
+The owner, 20 December 2026, after Ollama could not read Ternary Bonsai 2.5 27B ("unsupported tensor … size overflow"): "i am going to switch to lm studio".
+
+- **The test now asks the model you have loaded in LM Studio.** One command, **Ontology: Test the model loaded in LM Studio on made-up notes**, in place of the two for Ollama. Which model is tried is whichever you load, so any model LM Studio can run can be tested without a new release.
+- In LM Studio: download and load the model, then open Developer and switch on **Start server**. LM Studio shows the download as it comes.
+- Where LM Studio does not answer, or no model is loaded, the test says so and what to do, and asks nothing.
+- The counts start with the model's name, so runs of different models can be told apart. Run the command again to stop early.
+- The model is left loaded in LM Studio when the test ends. Ollama is no longer used by the plugin.
+- Tried against a real LM Studio server with a small model, from the test Logseq: the list of loaded models, an answer held to the names offered, and the command itself.
+- Checks: the real-Logseq check of the test now covers LM Studio not answering, no model loaded, and a loaded model asked by its own name.

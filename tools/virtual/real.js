@@ -1003,44 +1003,33 @@ const CHECKS = [
       await frame().evaluate(async made => { const G = PluginDoor; for (const p of made.pages) { const one = await logseq.Editor.getPage(p); if (one?.name) await logseq.Editor.deletePage(one.name).catch(() => {}); } for (const u of [...made.props, ...made.tags]) { try { await G.write.remove(u, true); } catch (error) { /* left in the test graph */ } } G.read.forget(); }, set).catch(() => {});
     }
   }],
-  ['the review trial (the owner, 19 December 2026: "yes build the test for my mac but try Inkling 2 Mini"): with Ollama shut it says so and asks nothing; open, it downloads the model once, asks Ternary Bonsai 2.5 27B (the owner, 20 December 2026: "how about Ternary Bonsai 2.5 27B") and then Gemma 4 12B (of the 21 GB Inkling 2 Mini took: "that is too mich"), one let go before the next, through Ollama in small steps on every tree, the harder first, then the plain way on the harder tree, lets it go, and copies the counts; Nemotron is not asked (the owner, 20 December 2026: "yes release it but only test inkling"); a copy Ollama holds under a longer name is asked by that name and not downloaded again; Nemotron, where Auto-fill holds it, is let go before Inkling is asked (the owner, 20 December 2026: "my ram goes into red with inkling when it started"); where Inkling cannot answer it says what Ollama has (the owner\'s run, 20 December 2026: "status 404 Not Found" at question 1)', async (page, frame) => {
+  ['the review trial (the owner, 20 December 2026: "i am going to switch to lm studio"): with LM Studio not answering it says how to switch its server on and asks nothing; with no model loaded it says to load one; with one loaded it lets Nemotron go where Auto-fill holds it ("my ram goes into red with inkling when it started"), asks that model by its own name in small steps on every tree, the harder first, then the plain way on the harder tree, never Nemotron ("only test inkling"), and copies the counts with the model named', async (page, frame) => {
     await nemoStandIn(frame);
     const run = () => frame().evaluate(async () => { const G = PluginDoor; window.__said = []; const say = G.say; G.say = Object.assign((words, ...rest) => { window.__said.push(String(words)); return say(words, ...rest); }, { kept: say.kept, count: say.count });
       try { await G.reviewRun.run(); } finally { G.say = say; } return window.__said; });
-    await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo; S.trial = { kept: { ...G.ollama }, copy: G.touch.copy, log: [] }; const L = S.trial.log;
+    await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo; S.trial = { kept: { ...G.lmstudio }, copy: G.touch.copy, log: [] };
       G.touch.copy = async text => { S.trial.copied = text; return true; };
-      Object.assign(G.ollama, { models: async () => { throw Object.assign(new Error('no'), { cannot: 'ollama' }); } }); });
+      Object.assign(G.lmstudio, { loaded: async () => { throw Object.assign(new Error('no'), { cannot: 'server' }); } }); });
     try {
       const shut = await run(), shutAsked = await frame().evaluate(() => window.__nemo.asks.length);
+      await frame().evaluate(() => { PluginDoor.lmstudio.loaded = async () => []; });
+      const none = await run();
       await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo, L = S.trial.log, Nm = G.nemotron, ask = Nm.ask;
         Nm.ask = async (...a) => { L.push('nemotron'); return ask(...a); }; Nm.stop = () => { L.push('nemotron let go'); };
-        Object.assign(G.ollama, { models: async () => ['gemma3:270m'], pull: async model => { L.push(`pull ${model}`); return { status: 'success' }; },
-          ask: async (model, text, names) => { L.push(`ask ${model}`); return { said: names[0], ms: 3 }; }, unload: async model => { L.push(`unload ${model}`); } }); });
-      await frame().evaluate(() => PluginDoor.formalise.nemoReady());   // held, as where Auto-fill is on: let go before Inkling is asked
+        Object.assign(G.lmstudio, { loaded: async () => [{ id: 'made/up-27b', name: 'Made Up 27B', format: 'mlx', thinks: false }],
+          ask: async (id, text, names) => { L.push(`ask ${id}`); return { said: names[0], ms: 3 }; } }); });
+      await frame().evaluate(() => PluginDoor.formalise.nemoReady());   // held, as where Auto-fill is on: let go before the model is asked
       const said = await run();
-      const { log, copied } = await frame().evaluate(() => ({ log: window.__nemo.trial.log, copied: window.__nemo.trial.copied || '' }));
-      const order = log.filter((x, i) => x !== log[i - 1]), n = log.filter(x => x === 'nemotron').length, k = log.filter(x => x === 'ask gemma4:12b').length, kb = log.filter(x => x === 'ask hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0').length;
-      const ok = shut.some(w => /Ollama is not open\. Install it from ollama\.com/.test(w)) && shutAsked === 0
-        && JSON.stringify(order) === JSON.stringify(['nemotron let go', 'pull hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'ask hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'unload hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'pull gemma4:12b', 'ask gemma4:12b', 'unload gemma4:12b']) && n === 0 && k > 600 && kb === k
-        && /^Ternary Bonsai 2\.5 27B, harder notes, in small steps: caught \d+ of 31/m.test(copied)
-        && /^Review trial, .* Made-up notes only\./.test(copied) && /^Gemma 4 12B, harder notes, in small steps: caught \d+ of 31/m.test(copied) && /^Gemma 4 12B, harder notes, the plain way: caught \d+ of 31/m.test(copied) && !/Nemotron/.test(copied) && /^Gemma 4 12B, simple notes, in small steps: caught \d+ of 35/m.test(copied) && /Gemma 4 12B, in small steps, harder notes: \d+ small questions in \d+ s, never more than \d choices\./.test(copied) && !/stopped/.test(copied)
+      const { log, copied, commands } = await frame().evaluate(() => ({ log: window.__nemo.trial.log, copied: window.__nemo.trial.copied || '', commands: PluginDoor.touch.commands().map(c => c.name).filter(n => n.startsWith('lk-review-trial')) }));
+      const order = log.filter((x, i) => x !== log[i - 1]), n = log.filter(x => x === 'nemotron').length, k = log.filter(x => x === 'ask made/up-27b').length;
+      const ok = shut.some(w => /LM Studio does not answer\. Open LM Studio, go to Developer and switch on “Start server”/.test(w)) && shutAsked === 0
+        && none.some(w => /no model is loaded in LM Studio\. Load the one to test there/.test(w))
+        && JSON.stringify(order) === JSON.stringify(['nemotron let go', 'ask made/up-27b']) && n === 0 && k > 600 && JSON.stringify(commands) === '["lk-review-trial"]'
+        && /^Review trial, .* Made-up notes only\.\nModel: Made Up 27B \(made\/up-27b, mlx\), in LM Studio\./.test(copied) && /^Made Up 27B, harder notes, in small steps: caught \d+ of 31/m.test(copied) && /^Made Up 27B, harder notes, the plain way: caught \d+ of 31/m.test(copied) && !/Nemotron/.test(copied) && /^Made Up 27B, simple notes, in small steps: caught \d+ of 35/m.test(copied) && /Made Up 27B, in small steps, harder notes: \d+ small questions in \d+ s, never more than \d choices\./.test(copied) && !/stopped/.test(copied)
         && said.some(w => /answers\. The counts are on the clipboard: paste them to me\./.test(w));
-      if (!ok) return JSON.stringify({ shut, shutAsked, order, n, k, copied: copied.slice(0, 300), said: said.slice(-3) });
-      // held under a longer name, and answering nothing: asked by that name, once
-      await frame().evaluate(() => { const G = PluginDoor, L = window.__nemo.trial.log; L.length = 0; window.__nemo.trial.copied = '';
-        Object.assign(G.ollama, { models: async () => ['gemma4:12b-nvfp4'], ask: async model => { L.push(`ask ${model}`); throw new Error('status 404'); } }); });
-      await run();
-      const other = await frame().evaluate(() => ({ log: window.__nemo.trial.log, copied: window.__nemo.trial.copied || '' }));
-      if (!(JSON.stringify(other.log) === JSON.stringify(['pull hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'ask hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'unload hf.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF:Q2_0', 'ask gemma4:12b-nvfp4', 'unload gemma4:12b-nvfp4']) && /Ternary Bonsai 2\.5 27B stopped at question 1/.test(other.copied) && /stopped at question 1: status 404\. Ollama has: gemma4:12b-nvfp4\./.test(other.copied))) return JSON.stringify(other).slice(0, 400);
-      // a command for each model (the owner, 20 December 2026: "add commands to do seprate one for bonsai, the other gemma"): Gemma's asks Gemma alone
-      const alone = await frame().evaluate(async () => { const G = PluginDoor, L = window.__nemo.trial.log; L.length = 0;
-        Object.assign(G.ollama, { models: async () => ['gemma4:12b'], ask: async (model, text, names) => { L.push(`ask ${model}`); return { said: names[0], ms: 3 }; } });
-        const names = G.touch.commands().map(c => c.name); await G.touch.commands().find(c => c.name === 'lk-review-trial-gemma').run();
-        for (let i = 0; i < 600 && !L.some(x => x.startsWith('unload')); i++) await new Promise(r => setTimeout(r, 200));
-        return { names: names.filter(n => n.startsWith('lk-review-trial')).sort(), log: L.filter((x, i) => x !== L[i - 1]) }; });
-      return JSON.stringify(alone) === JSON.stringify({ names: ['lk-review-trial-bonsai', 'lk-review-trial-gemma'], log: ['ask gemma4:12b', 'unload gemma4:12b'] }) || JSON.stringify(alone).slice(0, 400);
+      return ok || JSON.stringify({ shut, shutAsked, none: none.slice(-1), order, n, k, commands, copied: copied.slice(0, 300), said: said.slice(-3) });
     } finally {
-      await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo; if (S?.trial) { Object.assign(G.ollama, S.trial.kept); G.touch.copy = S.trial.copy; } }).catch(() => {});
+      await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo; if (S?.trial) { Object.assign(G.lmstudio, S.trial.kept); G.touch.copy = S.trial.copy; } }).catch(() => {});
       await nemoStandOut(frame);
     }
   }],

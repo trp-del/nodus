@@ -770,3 +770,15 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
 - **0.119.0** (20 December 2026, "add commands to do seprate one for bonsai, the other gemma"): `reviewRun.run(only)` asks the
   model whose `key` is `only`; commands `lk-review-trial-bonsai` and `lk-review-trial-gemma` in tend/ontology.js; the command
   for both is gone (`run()` with no key still asks all, for the real check). **Next:** the owner's counts for each.
+- **0.120.0** (20 December 2026: Bonsai 2.5 from Hugging Face gave "status 500" at question 1; in Ollama's own chat "read GGUF
+  metadata ...: unsupported tensor "output.weight" size overflow"; then "i am going to switch to lm studio"): ground/ollama.js is
+  gone; ground/lmstudio.js (`loaded()`, `ask(id, text, names)`) goes by `logseq.Net` to 127.0.0.1:1234: `/api/v1/models`
+  (`loaded_instances`), `/v1/chat/completions` with `response_format` json_schema and an enum. The trial (tend/reviewtrial.js,
+  one command `lk-review-trial`) asks the first loaded model; no download, load or unload is done by the plugin. Tried with
+  LM Studio's headless server (llmster 0.1.6, `lms` from lmstudio.ai/install.sh; unset BUN_OPTIONS in the cloud container or
+  `lms` fails with "unknown option '--smol'") and qwen/qwen3.5-2b: works; LM Studio accepts the origin lsp://logseq.com; a model
+  name it does not know is answered by the loaded model without complaint. Also asked for and unmet in Ollama: "show a download
+  indicator in the corner like past models" (Logseq's request cannot read a download as it comes; neither Logseq's page nor the
+  plugin's is an origin Ollama accepts); LM Studio shows its own. Seen in the real run: a run stopped in the middle of a tree
+  in small steps gives no rows for that tree (12 small questions, "0 answers"): the counts so far are whole trees only.
+  **Next:** the owner's counts from LM Studio, for whichever models they try.
