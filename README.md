@@ -2732,3 +2732,10 @@ The owner, 20 December 2026: "notes are shown morphed on a tag page ... notes ar
 
 - **A page's note no longer shows a second time in its properties.** On a page, a tag page too, the note stands under the title as before; the stretched column of single letters in the properties below it is gone.
 - Checks: a real-Logseq check that the page's properties hold no copy of its note.
+
+### Fixed in 0.122.2
+
+The owner, 20 December 2026: "I clicked in subtitle and the one below showed up".
+
+- **Writing a page's note now happens on the line under the title.** Clicking it used to open the box down in the page's properties; now the box lies over the grey line, as it does under a bullet.
+- Checks: the real-Logseq check of a page's note also presses it and looks where the box is.

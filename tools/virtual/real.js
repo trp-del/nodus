@@ -1070,8 +1070,11 @@ const CHECKS = [
     await frame().evaluate(async name => { const pg = await logseq.Editor.createPage(name, {}, { redirect: false }); await logseq.Editor.updateBlock(await PluginDoor.write.note(pg.uuid), 'Zreturned because loose'); }, name);
     await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3000);
     const seen = await page.evaluate(() => ({ line: document.querySelectorAll('.ls-page-title .lk-note-line').length, rows: [...document.querySelectorAll('.ls-page-properties .property-pair[data-property-title="Note" i]')].filter(row => row.offsetParent).length }));
-    await page.evaluate(n => window.logseq.Editor.deletePage(n), name).catch(() => {});
-    return (seen.line === 1 && seen.rows === 0) || JSON.stringify(seen);
+    await page.mouse.click(300, 135); await sleep(1500);   // written in: Logseq's box lies over the line under the title, not down in the properties
+    seen.over = await page.evaluate(() => { const box = document.querySelector('.ls-page-properties .property-pair[data-property-title="Note" i] textarea'), line = document.querySelector('.ls-page-title .lk-note-line'); if (!box || !line) return 'no box'; const b = box.getBoundingClientRect(), l = line.getBoundingClientRect(); return Math.abs(b.top - l.top) < 12 && Math.abs(b.left - l.left) < 12; });
+    await page.keyboard.press('Escape'); await sleep(500);
+    await frame().evaluate(async n => { await logseq.Editor.deletePage(n); }, name).catch(() => {});
+    return (seen.line === 1 && seen.rows === 0 && seen.over === true) || JSON.stringify(seen);
   }],
   ['A note left shows its marks and links drawn, bold and italic darker than the rest, and as typed while written in; Return brings the next bullet at once and loses no letter typed right after it (the owner, 16 December 2026: "it should allow md to be in formatted mode once out of there", "the enter and creation of new node is slow")', async (page, frame) => {
     const stamp = Date.now().toString(36), name = `Zmarked ${stamp}`, out = {};
