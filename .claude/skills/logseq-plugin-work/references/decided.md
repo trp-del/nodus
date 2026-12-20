@@ -581,3 +581,9 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   lists of what you press yourself. Do not propose bringing any of these back unasked.
 - **Certain values are removed too** (20 December 2026: told what they and the links from names were, asked whether both go: "remove
   certain values"; in 0.122.0). Auto-link names and Link web addresses stay. Nothing is written into a property by itself any more.
+- **What points at a page is headed "As <property>"** (20 December 2026, design only, not built: "the As makes it clearer").
+  Each list of pages that name this page in one of their own facts reads "As Diagnosis · 3 patients", "As Payment Source ·
+  Electricity, Internet". Group words were turned down one after another: "Things / Story" ("not a fan of names"),
+  "Relations" ("too vague"), "Depends on it" ("doesn't make sense"), "Its role" / "Roles" ("Its doesn't apply to all things";
+  "would role make sense in medical nodes, cancer, research"). Any word must fit every kind of page (people, diseases,
+  research, money), not only the test bills; the meaning lives in the property's own name.
