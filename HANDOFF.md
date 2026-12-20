@@ -793,3 +793,11 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   on, `max_tokens` used up in thinking leaves `content` empty ("no answer"); `reasoning_effort: "none"` on /v1/chat/completions
   did not switch it off. The owner has found how to switch thinking off in LM Studio. **Next:** their rerun with thinking off;
   read the "answered" line before changing the small steps.
+- **Ternary Bonsai 2.5 27B in LM Studio (0.120.1, the owner's counts, 20 December 2026):** in small steps, harder tree 3 of 31
+  caught, 2 false alarms in 219 (5.1 s a question); simple trees 5 of 35, 5 in 113. The "answered" lines show why: it answers
+  "none" to nearly every "a double of ..." question (65 of 65, 150 of 151 on the harder tree) and "stays there" to most "which
+  tag" ones, so it is cautious rather than unreadable (every question was answered, no "no answer"). The two double kinds
+  (tags, properties) were caught 0 of 16. The plain way stopped at question 82 (AbortError from LM Studio's side, 11.9 s a
+  question), with 5 of 8 caught and 5 false alarms in 73 before it stopped: not a whole tree, so not comparable. Same shape as
+  Gemma 4 E4B: small steps suggest next to nothing. **Next:** the owner's say on whether to keep trying models or change the
+  small questions; a longer wait per question would stop the abort.

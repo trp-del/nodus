@@ -2918,3 +2918,9 @@ The owner, 20 December 2026, pasted the counts of Gemma 4 E4B in LM Studio: aske
 
 - **The counts now say what the model answered to each kind of small question.** Under each tree asked in small steps, a line gives every kind of question (lasts or happens, which group, move or stay, a double of which tag, and so on) with how often each answer came, and how often no readable answer came. A way that finds almost nothing did not say whether the model answered "none" at the first question, was turned down at the second look, or was not understood; this line does.
 - Checks: the real-Logseq check of the test looks for the new line.
+
+### Changed in 0.120.2
+
+The owner, 20 December 2026, pasted the counts of Ternary Bonsai 2.5 27B in LM Studio: asked in small steps it caught 3 of 31 planted mistakes on the harder tree with 2 false alarms in 219, and 5 of 35 on the simple notes. It said "none" to nearly every "a double of ..." question, so it found none of the 16 doubles. The plain way stopped at question 82 when LM Studio cut the run off.
+
+- **Nothing changes in the plugin.** The owner decided: no more models for the ontology review ("no more models"). The test command stays so the counts of a model already on the Mac can still be taken.
