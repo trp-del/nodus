@@ -517,3 +517,5 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **Inkling 2 Mini is too much memory; a mid-size model is tried for the review** (20 December 2026: with Inkling loaded Ollama
   took 21 of their 32 GB, "that is too mich"; offered a mid-size model, staying with Nemotron, or finishing the one Inkling run,
   they chose the mid-size model; in 0.117.0). The trial asks Gemma 4 12B, about 8 GB. Do not propose a model of 20 GB or so again.
+- **Ternary Bonsai 2.5 27B is tried for the review, beside Gemma 4 12B** (20 December 2026: "how about Ternary Bonsai 2.5 27B";
+  in 0.118.0). Their pick is asked first. Which model the review uses still waits on the counts.

@@ -278,9 +278,10 @@ function rowsOf(set, answers, model, ms = 0) {
 // (":latest"), else the first copy with another ending, asked for in full (by the bare name Ollama says it has no such model);
 // null where it has none
 function held(has, model) {
-  if (has.includes(model) || has.includes(`${model}:latest`)) return model;
+  const low = model.toLowerCase(), names = has.map(name => String(name).toLowerCase()), at = i => (i < 0 ? null : has[i]);
+  if (names.includes(low) || names.includes(`${low}:latest`)) return model;
   const more = model.includes(':') ? '-' : ':';   // "gemma4:12b" is also held as "gemma4:12b-nvfp4"
-  return has.find(name => name.startsWith(model + more)) || null;
+  return at(names.findIndex(name => name.startsWith(low + more)));
 }
 const api = { SETS, KINDS, built, questions, plan, rowsOf, held, score, tally, report };
 if (node) module.exports = api;
