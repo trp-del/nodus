@@ -545,3 +545,19 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   what is owed). Any review of the ontology, and any question put to a model about it, starts from this distinction: is a tag
   the thing or a happening, which thing, are the two kept apart and joined, which side a property describes. The confusing
   places in the tree are mostly where this is not yet clean; the review finds them, it does not impose BFO from outside.
+- **The review's new questions are on a page for the owner to correct; nothing in it is decided yet** (20 December 2026). The page
+  "Questions for the ontology review" (https://claude.ai/artifact/XBbToKUvJ5xTtFtcdMsxnA, the owner's own, with their real names:
+  never copy it into the repository) writes eleven questions in full, worked by hand on their tree, and ends with eight things
+  only they can settle, answered by number or in comments on the page: read those before building. No model was asked and the
+  test is unchanged. How the questions are built, mine until they say otherwise: (1) count first, with no model (what links to
+  what, how often filled, the tags of the notes a property is on or links to); (2) the model reads a name without being shown
+  where it is filed, what it links to or how it is kept; (3) the plugin compares, and where they agree nothing more is asked, so
+  a finding is never "it did not say None"; (4) only a disagreement gets a second look, both sides shown, one test. The answers
+  are the reasons (a kind of, a happening of, a record of, a part of, sorted on other grounds), never a place and never a free
+  sentence; "the name is used both ways" and "the name does not say enough" are answers, and give a short list of names for the
+  owner to write a line on, not a call to move or merge. The tests: a happening takes time and is partly there, a thing is all
+  there and can change (asked of one note); which thing can it not do without (a repair and its machine); for a property on a
+  happening, lay one thing beside all its happenings: a fact the same on each belongs to the thing (and tends to be filled once);
+  a day on a thing is its own start or end, a deadline, or a happening folded in. Not to raise: a thing with no happening, a
+  missing link to the owner themself, new groups or tags, anything by an outside rule, more than five at a time. Not ready: which
+  middle group a tag goes in, until the owner writes what each group holds.
