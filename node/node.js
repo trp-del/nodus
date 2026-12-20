@@ -586,7 +586,7 @@ function draw(state, made, names, statuses) {
     const first = list.kind === 'through'
       ? `<span class="lk-via-word">Via</span> <span class="lk-prop">${G.esc(list.prop.title)}</span>`
       : list.kind === 'assoc' ? `<span class="lk-via-word">Via</span><span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>`   // through the nodes with "Ordered by: <this page>"; the words of its heading are still to be settled with the owner
-      : via ? `<span class="lk-with">With</span><span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made?.by === 'Tag' ? G.listview.dots() : ''}`   // by type, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark (the owner, 20 December 2026: "With" plain, the property and ◇ in a faint pill apart from it)
+      : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made?.by === 'Tag' ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // by type, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
       : lined ? `<span class="${list.kind === 'due' ? 'lk-prop' : 'lk-plain'}">${G.esc(list.name)}</span>${plus}` : '';   // the + always after the name (the owner, 4 December 2026): the line of kinds under it ends with the ⋯ alone
     const name = made && (list.count || made.derived) ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
       : `<span class="${list.kind === 'due' ? 'lk-prop' : list.kind === 'none' ? 'lk-none' : 'lk-plain'}">${G.esc(list.name)}</span>${said ? ` <span class="lk-tag">${G.esc(said)}</span>` : ''}${list.note ? `<span class="lk-head-note">${G.esc(list.note)}</span>` : ''}${list.act ? `<button type="button" class="lk-head-act" title="${G.esc(list.act.title || '')}">${G.esc(list.act.word)}</button>` : ''}`;   // note: a quiet word after the name (Todo: "2 of 6 done"); act: a press at the head's right end (Todo's pick: Done)
@@ -596,7 +596,7 @@ function draw(state, made, names, statuses) {
     head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || (made?.by === 'Tag' && !name)); head.toggleAttribute('data-plain', !!lined && !via);
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;
-    head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.face = list.face || '';
+    head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.by = made?.by || ''; box.dataset.face = list.face || '';
     rowsEl.hidden = isFolded;
     const items = made ? G.listview.items(state, list, made, state.few) : L.shown(list.rows, state.all.has(list.key), list.few || state.few, !!list.few).map(row => ({ type: 'row', key: row.uuid, row }));
     if (state.hold?.list === list.key) {   // the row changed from its own line stays after the row it stood after
@@ -859,9 +859,9 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-head[aria-expanded="false"]:not([data-rolling]):has(> .lk-list-via:not(:empty)) > .lk-list-name { display: none; }   /* closed: one line, its name (while it rolls shut the second line is still there, rolling up with the rows) */
 .lk-list-head[aria-expanded="false"]:has(> .lk-list-via:not(:empty)) { padding-bottom: 0; }
 .lk-list-via > .lk-prop { color: var(--lk-text); font-size: var(--lk-line-size); line-height: 24px; }   /* what the list is: the property, in the ink, at the size of the lines it heads */
-.lk-list-via > .lk-with { font-size: var(--lk-line-size); line-height: 24px; color: var(--lk-off); margin-right: 6px; }
-.lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 22px; margin-top: 1px; padding: 0 7px; border-radius: var(--lk-corner); background: var(--lk-wash); color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: var(--lk-small); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }
+.lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 22px; margin-top: 1px; padding: 0 7px; border-radius: var(--lk-corner); background: color-mix(in srgb, var(--lk-text) 4%, transparent); color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: var(--lk-small); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }
 .lk-pill > .lk-prop { color: inherit; font-size: inherit; line-height: 22px; overflow: hidden; text-overflow: ellipsis; }
+.lk-list-via > .lk-head-end { margin-left: auto; align-self: center; }   /* by type, what is set and the days at the first line's right end */
 .lk-list-via > .lk-pill + .lk-plus { margin-top: 2px; margin-left: 6px; }   /* its middle on the pill's */
 .lk-pill > .lk-pill-page { flex: none; width: 12px; height: 12px; margin-left: .6em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
 .lk-list-via > .lk-via-word { font: inherit; font-size: var(--lk-small); color: var(--lk-quiet); margin-right: 5px; }
@@ -882,7 +882,7 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 /* A node with no day, in a list of dated ones: no empty day before its words. They come after the dated ones, a little apart
    (the owner's marked page, 26 November 2026: "No day, so a wide hole"). */
 .lk-list[data-viewed] > .lk-rows > .lk-row > .lk-line > .lk-dayin:empty { display: none; }
-.lk-list[data-viewed] > .lk-rows > .lk-row:has(> .lk-line > .lk-dayin:not(:empty)) + .lk-row:has(> .lk-line > .lk-dayin:empty) { margin-top: 10px; }
+.lk-list[data-viewed]:not([data-by="Tag"]) > .lk-rows > .lk-row:has(> .lk-line > .lk-dayin:not(:empty)) + .lk-row:has(> .lk-line > .lk-dayin:empty) { margin-top: 10px; }   /* by type, the rows of a type keep one step: the headings part the kinds */
 .lk-list[data-viewed]:has(> .lk-rows > .lk-row > .lk-line > .lk-dayin) > .lk-rows > .lk-row:has(> .lk-line > .lk-dayin:empty) > .lk-open { --lk-open-shift: -2px; padding-left: 0; }   /* as in a list with no days: opened, it stands where its line stood (the owner, 7 December 2026: "the node moves") */
 .lk-list[data-viewed] > .lk-rows > .lk-row[data-open="1"]::before { content: ""; position: absolute; left: 23px; top: 11px; width: 6px; height: 6px; border-radius: 50%; background: var(--lk-line); z-index: 1; }
 .lk-list-head[data-thin] { padding-bottom: 6px; align-items: flex-start; transition: padding-bottom .16s ease-out; }   /* the room under the head goes and comes with the fold, in its time */
