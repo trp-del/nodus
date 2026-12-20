@@ -767,3 +767,6 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   without any warning and produce garbage", so counts near chance from Bonsai mean an old Ollama, not a poor model. The maker's
   own numbers put it near the full model; nothing independent found. Command: "Ontology: Test bigger models on made-up notes".
   Neither real model was run here. **Next:** the owner's counts for both.
+- **0.119.0** (20 December 2026, "add commands to do seprate one for bonsai, the other gemma"): `reviewRun.run(only)` asks the
+  model whose `key` is `only`; commands `lk-review-trial-bonsai` and `lk-review-trial-gemma` in tend/ontology.js; the command
+  for both is gone (`run()` with no key still asks all, for the real check). **Next:** the owner's counts for each.

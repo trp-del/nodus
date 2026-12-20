@@ -2891,3 +2891,11 @@ The owner, 20 December 2026: "how about Ternary Bonsai 2.5 27B".
 - Running the command again stops it and copies the counts so far.
 - Ollama must be up to date for Bonsai: its makers say older versions load it without complaint and answer nonsense.
 - Checks: a new check of the name asked for (`test/reviewtrial.test.js`); the real-Logseq check of the test asks both models in turn, each let go before the next.
+
+### Changed in 0.119.0
+
+The owner, 20 December 2026: "add commands to do seprate one for bonsai, the other gemma".
+
+- **A command for each model.** **Ontology: Test Ternary Bonsai 2.5 27B on made-up notes** and **Ontology: Test Gemma 4 12B on made-up notes** each ask one model alone, and download only that one. The command that asked both in turn is gone.
+- While one runs, either command stops it and copies the counts so far.
+- Checks: the real-Logseq check of the test finds both commands and that Gemma's asks Gemma alone.
