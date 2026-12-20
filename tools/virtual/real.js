@@ -1003,7 +1003,7 @@ const CHECKS = [
       await frame().evaluate(async made => { const G = PluginDoor; for (const p of made.pages) { const one = await logseq.Editor.getPage(p); if (one?.name) await logseq.Editor.deletePage(one.name).catch(() => {}); } for (const u of [...made.props, ...made.tags]) { try { await G.write.remove(u, true); } catch (error) { /* left in the test graph */ } } G.read.forget(); }, set).catch(() => {});
     }
   }],
-  ['the review trial (the owner, 19 December 2026: "yes build the test for my mac but try Inkling 2 Mini"): with Ollama shut it says so and asks nothing; open, it downloads the model once, asks Inkling 2 Mini through Ollama in small steps on every tree, the harder first, then the plain way on the harder tree, lets it go, and copies the counts; Nemotron is not asked (the owner, 20 December 2026: "yes release it but only test inkling"); a copy Ollama holds under a longer name is asked by that name and not downloaded again; Nemotron, where Auto-fill holds it, is let go before Inkling is asked (the owner, 20 December 2026: "my ram goes into red with inkling when it started"); where Inkling cannot answer it says what Ollama has (the owner\'s run, 20 December 2026: "status 404 Not Found" at question 1)', async (page, frame) => {
+  ['the review trial (the owner, 19 December 2026: "yes build the test for my mac but try Inkling 2 Mini"): with Ollama shut it says so and asks nothing; open, it downloads the model once, asks Gemma 4 12B (the owner, 20 December 2026, of the 21 GB Inkling 2 Mini took: "that is too mich") through Ollama in small steps on every tree, the harder first, then the plain way on the harder tree, lets it go, and copies the counts; Nemotron is not asked (the owner, 20 December 2026: "yes release it but only test inkling"); a copy Ollama holds under a longer name is asked by that name and not downloaded again; Nemotron, where Auto-fill holds it, is let go before Inkling is asked (the owner, 20 December 2026: "my ram goes into red with inkling when it started"); where Inkling cannot answer it says what Ollama has (the owner\'s run, 20 December 2026: "status 404 Not Found" at question 1)', async (page, frame) => {
     await nemoStandIn(frame);
     const run = () => frame().evaluate(async () => { const G = PluginDoor; window.__said = []; const say = G.say; G.say = Object.assign((words, ...rest) => { window.__said.push(String(words)); return say(words, ...rest); }, { kept: say.kept, count: say.count });
       try { await G.reviewRun.run(); } finally { G.say = say; } return window.__said; });
@@ -1019,18 +1019,18 @@ const CHECKS = [
       await frame().evaluate(() => PluginDoor.formalise.nemoReady());   // held, as where Auto-fill is on: let go before Inkling is asked
       const said = await run();
       const { log, copied } = await frame().evaluate(() => ({ log: window.__nemo.trial.log, copied: window.__nemo.trial.copied || '' }));
-      const order = log.filter((x, i) => x !== log[i - 1]), n = log.filter(x => x === 'nemotron').length, k = log.filter(x => x === 'ask inkling-2-mini').length;
+      const order = log.filter((x, i) => x !== log[i - 1]), n = log.filter(x => x === 'nemotron').length, k = log.filter(x => x === 'ask gemma4:12b').length;
       const ok = shut.some(w => /Ollama is not open\. Install it from ollama\.com/.test(w)) && shutAsked === 0
-        && JSON.stringify(order) === JSON.stringify(['pull inkling-2-mini', 'nemotron let go', 'ask inkling-2-mini', 'unload inkling-2-mini']) && n === 0 && k > 600
-        && /^Review trial, .* Made-up notes only\./.test(copied) && /^Inkling 2 Mini, harder notes, in small steps: caught \d+ of 31/m.test(copied) && /^Inkling 2 Mini, harder notes, the plain way: caught \d+ of 31/m.test(copied) && !/Nemotron/.test(copied) && /^Inkling 2 Mini, simple notes, in small steps: caught \d+ of 35/m.test(copied) && /Inkling 2 Mini, in small steps, harder notes: \d+ small questions in \d+ s, never more than \d choices\./.test(copied) && !/stopped/.test(copied)
+        && JSON.stringify(order) === JSON.stringify(['pull gemma4:12b', 'nemotron let go', 'ask gemma4:12b', 'unload gemma4:12b']) && n === 0 && k > 600
+        && /^Review trial, .* Made-up notes only\./.test(copied) && /^Gemma 4 12B, harder notes, in small steps: caught \d+ of 31/m.test(copied) && /^Gemma 4 12B, harder notes, the plain way: caught \d+ of 31/m.test(copied) && !/Nemotron/.test(copied) && /^Gemma 4 12B, simple notes, in small steps: caught \d+ of 35/m.test(copied) && /Gemma 4 12B, in small steps, harder notes: \d+ small questions in \d+ s, never more than \d choices\./.test(copied) && !/stopped/.test(copied)
         && said.some(w => /answers\. The counts are on the clipboard: paste them to me\./.test(w));
       if (!ok) return JSON.stringify({ shut, shutAsked, order, n, k, copied: copied.slice(0, 300), said: said.slice(-3) });
       // held under a longer name, and answering nothing: asked by that name, once
       await frame().evaluate(() => { const G = PluginDoor, L = window.__nemo.trial.log; L.length = 0; window.__nemo.trial.copied = '';
-        Object.assign(G.ollama, { models: async () => ['inkling-2-mini:26b-a5b-nvfp4'], ask: async model => { L.push(`ask ${model}`); throw new Error('status 404'); } }); });
+        Object.assign(G.ollama, { models: async () => ['gemma4:12b-nvfp4'], ask: async model => { L.push(`ask ${model}`); throw new Error('status 404'); } }); });
       await run();
       const other = await frame().evaluate(() => ({ log: window.__nemo.trial.log, copied: window.__nemo.trial.copied || '' }));
-      return (JSON.stringify(other.log) === JSON.stringify(['ask inkling-2-mini:26b-a5b-nvfp4', 'unload inkling-2-mini:26b-a5b-nvfp4']) && /stopped at question 1: status 404\. Ollama has: inkling-2-mini:26b-a5b-nvfp4\./.test(other.copied)) || JSON.stringify(other).slice(0, 400);
+      return (JSON.stringify(other.log) === JSON.stringify(['ask gemma4:12b-nvfp4', 'unload gemma4:12b-nvfp4']) && /stopped at question 1: status 404\. Ollama has: gemma4:12b-nvfp4\./.test(other.copied)) || JSON.stringify(other).slice(0, 400);
     } finally {
       await frame().evaluate(() => { const G = PluginDoor, S = window.__nemo; if (S?.trial) { Object.assign(G.ollama, S.trial.kept); G.touch.copy = S.trial.copy; } }).catch(() => {});
       await nemoStandOut(frame);
