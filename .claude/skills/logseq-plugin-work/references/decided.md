@@ -627,3 +627,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   hollow bullet, then a grey arrow to the direct bullet it points at (the arrow follows the tie: the report points at the
   biopsy; corrected the same day after "is arrow in one direct make sense though?"); no date column. Turned down for this: grouping
   under each source, and counts on the direct bullets.
+- **A property heading in Relations reads "Ordered: ◇"** (20 December 2026, design only, the owner's idea: "put `Property:
+  [diamond glyph used elsewhere]` so that make it clear that the items below are from when `Property: Page` because it could
+  look like the items are part of that property"). The ◇ is the plugin's page mark (search, Recent); it stands for this page,
+  so the heading reads as the line each bullet below holds, without repeating the page's name.
