@@ -69,7 +69,7 @@ Each layer uses only the layers under it. `node tools/layers.js` fails if a file
 | 1 The node | `node/` | One line for any node. A press opens the node in place as Logseq's own editor, with the lists of what points at it underneath, each row a line that opens in turn. What the plugin changes carries a small faint Undo arrow right after its words. One table, its rows sorted by a press on a column's name and held in groups that fold (Ontology's properties). |
 | 2 The node's page | `page/` | Relations: under a page, one list for each property that points at it, then where it is mentioned. At the right end of a page's title, its tags and the tags above them; on a tag's page, its parent above the title. |
 | 3 Arriving | `arrive/` | Search: a section of the right sidebar to reach any node by its words, a kind or a value, opening in the main view. Todo: your open tasks by day, on a page of its own and in the right sidebar. |
-| 4 Writing | `write/` | Certain values: on leaving a bullet, what its words say for certain is written into its empty properties. Typing # shows your tags as an outline. A new tag asks where it goes, and a new page asks what it is. Auto-fill: a bullet with no tag is offered one, and a tagged bullet what its empty properties may hold, each put in only on a press. |
+| 4 Writing | `write/` | Typing # shows your tags as an outline. A new tag asks where it goes, and a new page asks what it is. Auto-fill: a bullet with no tag is offered one, and a tagged bullet what its empty properties may hold, each put in only on a press. |
 | 5 Tending | `tend/` | Ontology: your tags as an outline and your properties as a table, on a page of its own and in the right sidebar; a press on a name goes to its page. Move values: the values of one property put into another. |
 | Beside the stack | `beside/` | Focusing into a bullet and out glides. Key sheet: Option held alone shows the keys. Export: a page or some bullets out as a printed page (PDF) or as Markdown, with a preview whose words can be changed first. Plugin updates: two keys bring every plugin to its newest: Logseq's own updater for those it installed (from its marketplace or a GitHub release), a reload for those from a folder. |
 
@@ -563,25 +563,13 @@ parent's heading the row does not say it again.
 A task's right-click has **Priority…** (Urgent, High, Medium, Low, and Remove priority when it has one) and **Deadline…**
 (Today, Tomorrow, Next week, and Remove deadline when it has one), each with the Undo arrow at the task's line.
 
-### Certain values (`write/sure.js`)
-
-**Off until you switch it on** (Preferences, Certain values): it writes to your graph without asking. When you leave a bullet
-you wrote in, what its words already say for certain is written into its empty properties:
-
-- a node you linked, under the one property of the bullet's tags that takes that kind of node;
-- the page the bullet is on, under the one property that takes the page's kind, when no link fits it;
-- the journal day it is written on, under a date property, when every earlier node of that tag was dated the day it was written
-  (three at least).
-
-Nothing is written where two things could be meant, into a property that already holds a value, or on a bullet you did not
-change. Each value is one step of Logseq's own Undo, and is written once: a value you take away (by Undo or by hand) is not
-written again. Each write is kept on this Mac (`lk.sure-written`, the 2000 newest) and said in the console.
+### Link web addresses (`write/sure.js`)
 
 A web address held by a plain-text property reads very short in the property's row: the site's name, `/…` when the address
 goes further, underlined like other links. No web address in a property has the arrow after it. Cmd-click opens it; the full address shows under the pointer,
 and a plain click stays Logseq's. Nothing in the graph is changed.
 
-With its own switch on (**Link web addresses**, off by default), a web address typed without http:// in front is
+With the switch on (**Link web addresses**, Preferences, Writing; off by default, and since 0.122.0 the only thing that part does), a web address typed without http:// in front is
 made a link when you leave its bullet: `vanguard.com` is written as
 `[vanguard.com](https://vanguard.com)`, so it reads as typed, with the arrow after it, and one step of Undo takes it back.
 An address starts with www. or ends in a common ending (.com, .org, .gov …); .in, .me, .app and the like need www. before
@@ -2729,3 +2717,11 @@ The owner, 20 December 2026: "can you remove any features with models or suggest
 - **Untagged pages no longer suggests a tag** from a page's name or from its properties: each line has Tag… and Delete, and the key S is gone. The list of tags that opens when you make a page or a tag no longer puts a "Suggested" tag first; Recent stays.
 - What stays: values written where exactly one thing can be meant (Certain values), the links made from names (their own switches), and everything you press yourself.
 - Checks: the pieces and tools that only these features used are taken out, and the real-Logseq checks of them with them; the check of To tidy keeps its counted lines, the checks of Untagged pages and Todo are changed to match.
+
+### Changed in 0.122.0
+
+The owner, 20 December 2026, told what Certain values and the links from names were: "remove certain values".
+
+- **Certain values are gone.** Leaving a bullet no longer writes anything into its properties by itself: not a linked page under the property that takes it, not the page you are on, not the day. The Preferences entry under Writing is now **Link web addresses**, which does only what its switch always said: a web address typed without http:// becomes a link on leaving the bullet. It is off until switched on; a copy that had Certain values on has the links on.
+- **The links from names stay** (Auto-link names, its own switch), as does Start a link.
+- Checks: the checks of the removed rules are taken out; the pieces and the real-Logseq checks that remain pass.

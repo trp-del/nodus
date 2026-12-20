@@ -41,7 +41,7 @@ const SKETCH = {
   place: () => r(t('<b>Nick Wilmers</b>'), gap, q('Person / Entity / Continuant')),
   folded: () => r('<i class="lk-pv-ringed"></i>', t('Kitchen renovation'), q('○ 2 &nbsp;✉ 1 &nbsp;▣ 3 &nbsp;Dec 8')),   // no arrow since 10 December; the envelope since 16 December
   // a tag, and since 0.99.0 what a tagged bullet's empty properties may hold
-  sure: () => r(dot, t('See <u>example.com</u> for the form')) + r(q('a value read plainly from the words is written for you')),
+  sure: () => r(dot, t('See <u>example.com</u> for the form')),
   where: () => r(dot, t('Paid the plumber #')) + pop(lit(t('Continuant')), r(in1, t('Entity')), r(in1, in1, t('Person')), r(t('Occurent')), r(in1, t('Bill payment'))),
   placing: () => r(dot, t('Met the new #Electrician')) + pop(r(q('Put “Electrician” under')), lit(in1, t('Person')), r(in1, t('Organization'))),
   kind: () => r(dot, t('Called [[Bright Utilities]]')) + pop(r(q('“Bright Utilities” is a')), lit(t('Company')), r(t('Person')), r(t('Just a page'))),

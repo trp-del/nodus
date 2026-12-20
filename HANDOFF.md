@@ -807,5 +807,9 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   ground/lmstudio.js), To tidy's guesses (core/coherence.js, same.js, wants.js, around.js), Todo's "What for today?" (`pick`), and the
   tag suggested on Untagged pages and in the new-page list (`suggest`, `suggester` in core/tags.js). The old comparison tools
   (tools/tagways, fillways, origins, replay, tagweights) went with them. To tidy keeps only counted lines (empty, once, seldom,
-  never, Said no to). Kept as not guesses: Certain values (write/sure.js), Auto-link names (write/link.js), the tag list on #.
+  never, Said no to). Kept as not guesses: Auto-link names (write/link.js), the tag list on # (Certain values went in 0.122.0).
   **Next:** the owner tries 0.121.0; nothing is asked of them. Do not bring any of this back unasked (decided.md).
+- **0.122.0** (20 December 2026, "remove certain values", after 0.121.0 and being told what it was): the rules that wrote a value into a
+  property where the words left no doubt are gone (core/sure.js `sure`, ground/read.js `writing`). The part keeps its key `sure`,
+  now titled "Link web addresses", off by default; its inner switch is gone, so a copy with the part on has the links on.
+  Auto-link names (write/link.js) stays: the owner was asked and chose to remove only Certain values.
