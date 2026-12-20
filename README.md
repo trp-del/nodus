@@ -2861,3 +2861,12 @@ The owner, 19 December 2026, of the review's questions: "is this considered best
 - The counts say, for each model and tree, how many small questions the new way took. On the harder tree it is about 500 to 850, each short; the whole test still takes an hour or more.
 - Not in the test, as made-up notes cannot show it: counting what your notes hold before a property is asked about. The review in To tidy is unchanged until the counts say which way and which model it should use.
 - Checks: with a stand-in that knows the answers, the new way finds every planted mistake on all three trees with no false alarm and never more than nine choices, so its short lists leave no right answer out; a second check of its second looks, its order and a run stopped early (`test/reviewtrial.test.js`). The real-Logseq check runs the new order with stand-ins; a whole run through Ollama with a very small model took 7 minutes.
+
+### Changed in 0.116.1
+
+The owner, 20 December 2026: "my ram goes into red with inkling when it started", then "yes release it but only test inkling".
+
+- **The test asks Inkling 2 Mini alone.** Nemotron is no longer asked: its counts the plain way came with 0.115.0. The command is now **Ontology: Test Inkling 2 Mini on made-up notes**.
+- **Only one model in memory.** Since 0.115.1 asked Inkling 2 Mini first, Nemotron (about 5 GB, held where Auto-fill's suggestions are on) was still loaded when Inkling 2 Mini (about 20 GB) came in. Nemotron is now let go before Inkling 2 Mini is asked, and made ready again for Auto-fill once the test ends.
+- Running the command again still stops it and copies the counts so far.
+- Checks: the real-Logseq check of the test holds Nemotron first and finds it let go before Inkling's first question, and no question asked of Nemotron.

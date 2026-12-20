@@ -748,4 +748,8 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   before the answer, the embedding shortlist the papers use (the tree's own groups stand in for it). **Next:** the owner's counts from 0.116.0 (small steps against plain, both models; Nemotron's of 0.115.0 are above: plain 20 of 31 with
   53 false alarms in 219); then the review in `tend/ontology.js` takes the
   way and the model that win, and the property questions get their counts from `ground/read.js`.
-
+- **0.116.1** (20 December 2026, "my ram goes into red with inkling when it started", then "yes release it but only test
+  inkling"): tend/reviewtrial.js asks Inkling 2 Mini alone (command renamed "Ontology: Test Inkling 2 Mini on made-up notes",
+  same id `lk-review-trial`); `nemoOff()` before Inkling's first question (0.115.1 had dropped it when it put Inkling first),
+  `nemoReady()` again afterwards where `nemoWanted()`. Their copy is `inkling-2-mini:26b-a5b-nvfp4`. Nemotron in small steps
+  has not been counted on their Mac. **Next:** Inkling's counts from the owner.
