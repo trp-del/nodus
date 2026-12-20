@@ -539,3 +539,9 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   or happen" in place of what an ontology distinguishes (a kind of, a part of, a role, a paper about, a quality or condition);
   the tag being placed shown inside its present group, which hints to leave it; made-up trees whose own placements can be
   argued. Next questions are shown to the owner to correct before any model is asked.
+- **The ontology keeps the thing itself apart from its happening** (20 December 2026: "there needs to be a distinction for the
+  thing itself and its temporal manifestation", and of the tree: "it is imperfect"). The thing sits under Continuant, its
+  happening under Occurrent, joined by a property from the happening to the thing (as a stay points to its hotel, a payment to
+  what is owed). Any review of the ontology, and any question put to a model about it, starts from this distinction: is a tag
+  the thing or a happening, which thing, are the two kept apart and joined, which side a property describes. The confusing
+  places in the tree are mostly where this is not yet clean; the review finds them, it does not impose BFO from outside.
