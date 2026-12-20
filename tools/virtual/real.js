@@ -1705,7 +1705,19 @@ const CHECKS = [
     await page.locator('.lk-list[data-kind="property"] .lk-dots').first().click(); await sleep(400);   // flat: the ⋯ on the kinds' line again
     await page.locator('.lk-menu .lk-item', { hasText: 'Organize by' }).first().hover(); await sleep(500);
     await page.locator('.lk-menu .lk-item', { hasText: 'Type' }).last().click(); await sleep(1500);
-    if (flat.groups.length || flat.dotsFirst) return 'flat ' + JSON.stringify(flat);
+    if (flat.groups.length || flat.tabs || !flat.dotsFirst) return 'flat ' + JSON.stringify(flat);   // a flat list has no row of kinds either: each node says its type
+    // The ⋯ holds Organize by (Type, Flat list, Month), Sort by (Date, Last changed, Name), Select several; the days open what is about dates alone.
+    const words = async () => page.evaluate(() => [...document.querySelectorAll('.lk-menu .lk-item')].map(one => one.innerText.replace(/\s+/g, ' ').trim()));
+    await page.keyboard.press('Escape'); await sleep(300);
+    await page.locator('.lk-list[data-kind="property"] .lk-dots').first().click(); await sleep(400);
+    const main = await words();
+    if (main.some(word => /^(Timeline|Date)\b/.test(word)) || !main.includes('Organize by') || !main.includes('Sort by') || !main.includes('Select several')) return 'menu ' + main.join('|');
+    await page.locator('.lk-menu .lk-item', { hasText: 'Sort by' }).first().hover(); await sleep(500);
+    const sort = await words();
+    if (!sort.includes('Date') || sort.includes('Day')) return 'sort ' + sort.join('|');
+    await page.keyboard.press('Escape'); await sleep(300);
+    const span = page.locator('.lk-list[data-kind="property"] .lk-head-end .lk-span, .lk-list[data-kind="property"] .lk-head-end .lk-set').first();
+    if (await span.count()) { await span.click(); await sleep(400); const dated = await words(); if (!dated.includes('Timeline') || !dated.some(word => /End of the line/.test(word)) || dated.includes('Organize by')) return 'date menu ' + dated.join('|'); await page.keyboard.press('Escape'); await sleep(300); }
     const back = await look();
     return back.groups.join() === 'Bills' && back.dotsFirst ? true : 'back ' + JSON.stringify(back);
   }],

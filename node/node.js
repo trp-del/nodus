@@ -586,14 +586,14 @@ function draw(state, made, names, statuses) {
     const first = list.kind === 'through'
       ? `<span class="lk-via-word">Via</span> <span class="lk-prop">${G.esc(list.prop.title)}</span>`
       : list.kind === 'assoc' ? `<span class="lk-via-word">Via</span><span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>`   // through the nodes with "Ordered by: <this page>"; the words of its heading are still to be settled with the owner
-      : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made?.by === 'Tag' ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // by type, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
+      : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // a property's list, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
       : lined ? `<span class="${list.kind === 'due' ? 'lk-prop' : 'lk-plain'}">${G.esc(list.name)}</span>${plus}` : '';   // the + always after the name (the owner, 4 December 2026): the line of kinds under it ends with the ⋯ alone
     const name = made && (list.count || made.derived) ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
       : `<span class="${list.kind === 'due' ? 'lk-prop' : list.kind === 'none' ? 'lk-none' : 'lk-plain'}">${G.esc(list.name)}</span>${said ? ` <span class="lk-tag">${G.esc(said)}</span>` : ''}${list.note ? `<span class="lk-head-note">${G.esc(list.note)}</span>` : ''}${list.act ? `<button type="button" class="lk-head-act" title="${G.esc(list.act.title || '')}">${G.esc(list.act.word)}</button>` : ''}`;   // note: a quiet word after the name (Todo: "2 of 6 done"); act: a press at the head's right end (Todo's pick: Done)
     if (head.children[1].innerHTML !== first) head.children[1].innerHTML = first;
     if (made && !head.dataset.thin) { head.dataset.thin = '1'; head.firstElementChild.innerHTML = CHEV; }
     if (made) head.children[1].draggable = true;   // a list's name dragged among the page's lists sets their order
-    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || (made?.by === 'Tag' && !name)); head.toggleAttribute('data-plain', !!lined && !via);
+    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || (via && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;
     head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.by = made?.by || ''; box.dataset.face = list.face || '';
@@ -859,11 +859,11 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-head[aria-expanded="false"]:not([data-rolling]):has(> .lk-list-via:not(:empty)) > .lk-list-name { display: none; }   /* closed: one line, its name (while it rolls shut the second line is still there, rolling up with the rows) */
 .lk-list-head[aria-expanded="false"]:has(> .lk-list-via:not(:empty)) { padding-bottom: 0; }
 .lk-list-via > .lk-prop { color: var(--lk-text); font-size: var(--lk-line-size); line-height: 24px; }   /* what the list is: the property, in the ink, at the size of the lines it heads */
-.lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 22px; margin-top: 1px; padding: 0 7px; border-radius: var(--lk-corner); background: color-mix(in srgb, var(--lk-text) 4%, transparent); color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: var(--lk-small); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }
-.lk-pill > .lk-prop { color: inherit; font-size: inherit; line-height: 22px; overflow: hidden; text-overflow: ellipsis; }
+.lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 26px; padding: 0; color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: calc(var(--lk-line-size) * 1.12); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }   /* the property and the page's mark: the largest thing on the page, set apart by space and no longer by grey (the owner, 20 December 2026: "make ordered by the property plus the diamond bigger, remove the gray") */
+.lk-pill > .lk-prop { color: inherit; font-size: inherit; line-height: 26px; overflow: hidden; text-overflow: ellipsis; }
 .lk-list-via > .lk-head-end { margin-left: auto; align-self: center; }   /* by type, what is set and the days at the first line's right end */
-.lk-list-via > .lk-pill + .lk-plus { margin-top: 2px; margin-left: 6px; }   /* its middle on the pill's */
-.lk-pill > .lk-pill-page { flex: none; width: 12px; height: 12px; margin-left: .6em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
+.lk-list-via > .lk-pill + .lk-plus { margin-top: 4px; margin-left: 8px; }   /* its middle on the pill's */
+.lk-pill > .lk-pill-page { flex: none; width: 17px; height: 17px; margin-left: .45em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
 .lk-list-via > .lk-via-word { font: inherit; font-size: var(--lk-small); color: var(--lk-quiet); margin-right: 5px; }
 .lk-list-via:empty { display: none; }
 .lk-list-via > svg:first-child { flex: none; width: 13px; height: 13px; margin: 5.5px 5.5px 0 1.5px; color: var(--lk-off); }

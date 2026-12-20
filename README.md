@@ -2786,3 +2786,14 @@ The owner, 20 December 2026, after trying 0.125.0: "remove "With" Lighten grey b
 - **One word in both menus**: Sort by says Type, as Organize by does, and is not offered while the list goes by type.
 - **The + on a type's heading opens a line with the name alone**: the heading already says the type, the list's heading the property; with no day among that type's nodes, the name starts right after the +.
 - Checks: the check of the heading now looks for the pill with no word before it, PT Serif, the type's heading at a tag's size, and that it opens the tag.
+
+### Changed in 0.127.0
+
+The owner, 20 December 2026, on a call, looking at the list heads and their menus: "make ordered by the property plus the diamond bigger, remove the gray", "get rid of the tab", "the date menu deals with dates, dots deal with sorting and more".
+
+- **A property's list has no tabs**, grouped by type or flat: a flat list says each node's type after its words, as the types already head the nodes when it goes by type. The ⋯ and the + stand beside the property on the heading's first line either way.
+- **The heading is larger, with a larger diamond and no grey behind it**: space sets one list from the next.
+- **The words that say what is set, and the days beside them, open only what is about dates**: which date, where it stands on the line, and the Timeline. The same menu is no longer reached from two places.
+- **The ⋯ keeps the rest**: Organize by (Type, Flat list, Month, and below them a property, where the list holds one that most of its nodes share), Sort by (Date, Last changed, Name; Date was called Day), Select several, and moving the list.
+- Checks: the check of the Connections section now looks for no tabs in a flat list, no Timeline or Date in the ⋯, Sort by saying Date, and the days opening the date menu.
+

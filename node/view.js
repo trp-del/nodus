@@ -51,7 +51,7 @@ function shape(state, list, names, today) {
     const time = G.timeline.narrowing(state, { ...one, rows });
     return { time, made: V.shape({ ...one, rows, own: view.own }, { ...viewOf(list.key), group, kind, since: view.since, span: time.span, lane: time.lane }, view.find, today) };
   };
-  const chosen = view.kinds.get(list.key) || '', own = run(list, by === 'Tag' && chosen !== '@new' ? '' : chosen);   // by type, the types are the headings: no kind narrows the list
+  const chosen = view.kinds.get(list.key) || '', own = run(list, (by === 'Tag' || list.kind === 'property') && chosen !== '@new' ? '' : chosen);   // a property's list has no row of kinds (the owner, 20 December 2026: "get rid of the tabs"): no kind narrows it
   let made = own.made, time = own.time;
   if (dv?.rows) { const shown = run({ ...list, rows: dv.rows }, '', ''); time = shown.time; made = { ...made, rows: shown.made.rows, groups: shown.made.groups, since: shown.made.since, dots: shown.made.dots, from: shown.made.from, to: shown.made.to }; }
   if (dv?.rows) {
@@ -80,7 +80,7 @@ function head(state, list, made, plus, today) {
   const dotted = dots();
   if (list.kind === 'through' || list.kind === 'assoc') return `<span class="lk-tabs">${G.followed.tabs(made.derived).slice(1).join('')}${made.derived.open ? dotted : ''}</span>`;
   const tab = (kind, word, n, on, extra = '') => `<button type="button" class="lk-tab${on ? ' on' : ''}${extra}" data-kind="${G.esc(kind)}" aria-pressed="${on}">${G.esc(word)}${n == null ? '' : ` <span class="lk-n">${n}</span>`}</button>`;
-  const kinds = [], typed = made.by === 'Tag';   // the head's words, one piece each, in order; by type, no kinds: the types head their nodes
+  const kinds = [], typed = list.kind === 'property';   // the head's words, one piece each, in order; a property's list has no kinds: by type the types head the nodes, flat each node says its type
   if (typed) { /* the ⋯ stands on the first line, after the property (node/node.js) */ }
   else if (made.tabs.length) {
     kinds.push(...made.tabs.map(one => tab(one.kind, one.word, one.n, one.on)));
@@ -165,7 +165,7 @@ function paint(el, item, today) {
 // Where a row's day stands, the same two lines in every list's menu: before the words, or at the line's right end.
 const dayPlaces = (start, take) => [{ group: 'Date position' }, ...[[true, 'Beginning of the line'], [false, 'End of the line']].map(([value, word]) => ({ word, on: value === start, take: () => take(value) }))];
 // View: what a list goes by, as an ordinary menu: a line per setting, its choices in a menu beside it, the one in force ticked.
-function viewItems(state, box, at) {
+function viewItems(state, box, at, only) {
   const list = box.lkList, key = list.key, now = viewOf(key), offers = V.offers(list.rows), view = state.view;
   const active = G.followed.view(state, list)?.open;
   const layout = routeKey(key, active);
@@ -181,28 +181,28 @@ function viewItems(state, box, at) {
   if ((list.kind === 'through' || list.kind === 'assoc') && active) return modes.slice(0, -1);
   const set = change => { setView(key, change); state.redraw(); };
   const choose = (title, name, choices) => choices.map(([value, word, face]) => ({ word, face, on: (now[name] || '') === value, take: () => set({ [name]: value }) }));
-  const sortWord = { '': 'Day', changed: 'Last changed', name: 'Name', tag: 'Type' };   // one word for a tag as a kind in both menus (the owner: "reconcile two menus")
+  const sortWord = { '': 'Date', changed: 'Last changed', name: 'Name', tag: 'Type' };   // one word for a tag as a kind in both menus (the owner: "reconcile two menus")
   const boxes = [...state.el.querySelectorAll(':scope > .lk-list:not([data-kind="section"])')], zone = box.dataset.zone || '';   // moved among the lists of its own section
   const keys = boxes.filter(one => (one.dataset.zone || '') === zone).map(one => one.dataset.key), at0 = keys.indexOf(key);
   const move = by => { orders.set({ ...orders.get(), [view.uuid]: [...boxes.filter(one => (one.dataset.zone || '') !== zone).map(one => one.dataset.key), ...V.moved(keys, key, by)] }); state.again(); };
   const picking = view.picking.has(key);
   // Organize by: Type and Flat list first, then a month or a property as Group by offered them before (the owner, 20 December 2026).
   const by = organized(list) || 'flat', mine = ownWay(list);
-  const organize = [...(mine === 'Tag' || offers.groups.includes('Tag') ? [['Tag', 'Type']] : []), ['flat', 'Flat list'], ...offers.groups.filter(name => name !== 'Tag').map(name => [name, name, name === 'Month' ? '' : 'prop'])]
-    .map(([value, word, face], i, all) => ({ word, face, on: by === value, take: () => set({ group: value === mine ? '' : value }) }));
-  if (organize.length > 2) organize.splice(organize.findIndex(one => one.word === 'Flat list') + 1, 0, { gap: true });
+  const way = ([value, word, face]) => ({ word, face, on: by === value, take: () => set({ group: value === mine ? '' : value }) });
+  const props = offers.groups.filter(name => name !== 'Tag' && name !== 'Month');
+  const organize = [...(mine === 'Tag' || offers.groups.includes('Tag') ? [['Tag', 'Type']] : []), ['flat', 'Flat list'], ...(offers.groups.includes('Month') ? [['Month', 'Month']] : [])].map(way);
+  if (props.length) organize.push({ gap: true }, ...props.map(name => way([name, name, 'prop'])));   // properties below the ways every list has (the owner, 20 December 2026)
   const timeline = { word: 'Timeline', sub: [
     { word: 'Hidden', on: !now.timeline, take: () => { view.spans.delete(key); view.lanes.delete(key); view.lit.delete(key); set({ timeline: '' }); } }, { word: 'One line', on: now.timeline === 'line', take: () => { view.lanes.delete(key); set({ timeline: 'line' }); } },
     ...offers.groups.filter(name => name !== 'Tag' && name !== 'Month').map(name => ({ word: `By ${name}`, face: 'prop', on: now.timeline === name, take: () => { view.lanes.delete(key); set({ timeline: name }); } })),
     ...(now.timeline ? [{ gap: true }, { word: 'Taller', on: !!now.tall, take: () => set({ tall: now.tall ? '' : '1' }) }] : [])] };
-  // The order and the words the plugin had before the rebuild: Group by, Sort by, Timeline, Date; then Pick nodes; then moving the list.
+  const date = [{ group: 'Date' }, ...choose('Date', 'date', [['', 'Date or journal'], ...offers.dates.map(name => [name, name === 'Journal' ? 'The day it is written on' : name, name === 'Journal' ? '' : 'prop']), ['none', 'No date']]),
+    { gap: true }, ...dayPlaces(now.at === 'start', start => set({ at: start ? 'start' : '' })), { gap: true }, timeline];
+  if (only === 'date') return date;   // the label and the days open what is about dates alone; the ⋯ holds the rest
   return [
     ...modes,
     ...(!active ? [{ word: 'Organize by', sub: organize }] : []),
-    { word: 'Sort by', sub: choose('Sort by', 'sort', [['', 'Day'], ...offers.sorts.filter(name => !(name === 'tag' && by === 'Tag')).map(name => [name, sortWord[name]])]) },   // by type, sorting by it says nothing
-    timeline,
-    { word: 'Date', sub: [...choose('Date', 'date', [['', 'Date or journal'], ...offers.dates.map(name => [name, name === 'Journal' ? 'The day it is written on' : name, name === 'Journal' ? '' : 'prop']), ['none', 'No date']]),
-      { gap: true }, ...dayPlaces(now.at === 'start', start => set({ at: start ? 'start' : '' }))] },
+    { word: 'Sort by', sub: choose('Sort by', 'sort', [['', 'Date'], ...offers.sorts.filter(name => !(name === 'tag' && by === 'Tag')).map(name => [name, sortWord[name]])]) },   // by type, sorting by it says nothing
     { gap: true },
     { word: picking ? 'Stop selecting' : 'Select several', take: () => { if (picking) { view.picking.delete(key); view.picked.delete(key); } else view.picking.add(key); state.redraw(); if (!picking) box.querySelector(':scope > .lk-list-head .lk-tick-all')?.focus({ preventScroll: true }); } },   // the keys go to the head's tick box, so Escape ends the picking at once
     ...(at0 > 0 || (at0 >= 0 && at0 < keys.length - 1) ? [{ gap: true }] : []),
@@ -211,7 +211,7 @@ function viewItems(state, box, at) {
   ];
 }
 // The one menu of a list's head, whichever way it is opened: the ⋯ on the head, or a right-click anywhere on it.
-const menu = (state, box, at) => G.menu(at, viewItems(state, box, at));
+const menu = (state, box, at, only) => G.menu(at, viewItems(state, box, at, only));
 // Every kind of a list with its count, for "and 3 more".
 function kindsMenu(state, box, at) {
   const list = box.lkList, now = state.view.kinds.get(list.key) || '';
@@ -239,7 +239,9 @@ function act(state, event) {
     else { const kind = tab.dataset.kind; if (!kind || view.kinds.get(key) === kind) view.kinds.delete(key); else view.kinds.set(key, kind); state.redraw(); }
     return true;
   }
-  const dots = target.closest('.lk-dots, .lk-set');
+  const dated = target.closest('.lk-head-end .lk-set, .lk-head-end .lk-span');   // what is set and the days: only what is about dates (the owner, 20 December 2026)
+  if (dated) { event.preventDefault(); menu(state, box, dated, 'date'); return true; }
+  const dots = target.closest('.lk-dots');
   if (dots) { event.preventDefault(); menu(state, box, dots); return true; }
   const source = target.closest('.lk-source-name');
   if (source) { event.preventDefault(); G.touch.open(source.dataset.source, event.shiftKey); return true; }
@@ -346,6 +348,8 @@ G.listview.CSS = `
 @container lk-list (max-width: 300px) { .lk-head-end:not(:has(> :not(.lk-span)))::before { content: none; } }
 .lk-set { font-size: var(--lk-small); }
 .lk-set:hover, .lk-set:focus-visible { color: var(--lk-text); outline: none; }
+.lk-head-end .lk-span { cursor: pointer; }
+.lk-head-end .lk-span:hover { color: var(--lk-text); }
 .lk-group-head, .lk-since { display: flex; align-items: center; gap: var(--lk-mark-gap); min-height: var(--lk-line-h); margin: 6px 0 0 calc(var(--lk-daycol, 0px)); color: var(--lk-quiet); font-size: var(--lk-line-size); cursor: default; border-radius: var(--lk-corner); }
 .lk-explore { font-size: .9em; overflow-x: auto; padding: 5px 0 9px; color: var(--lk-quiet); }
 .lk-explore button { font: inherit; text-align: left; padding: 2px 4px; border: none; color: inherit; background: none; cursor: pointer; }

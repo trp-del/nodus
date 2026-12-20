@@ -663,3 +663,6 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   "[Ordered by: ◇]" on a lighter grey (4%). A type's heading is a tag at a tag's size (.92 of the words) and opens the tag;
   Sort by says Type as Organize by does ("reconcile two menus") and is hidden while the list goes by type; what is set and
   the days stand at the heading line's right end; the + under a type asks the name alone.
+
+- **A property's list has no tabs; the heading is large and without grey; two menus, one for dates** (20 December 2026, in 0.127.0, on a call: "get rid of the tab", "make ordered by the property plus the diamond bigger, remove the gray", "date menu deals with dates, dots deal with sorting and more"). The label saying what is set and the days open Date, its position and Timeline alone; the ⋯ holds Organize by (Type, Flat list, Month, then properties), Sort by (Date, Last changed, Name), Select several and moving. A property is offered under Organize by only where most nodes hold it and its values are shared (core/view.js, offers): not changed; the owner wanted it placed below the other ways, written plainly (not with the diamond: on a page the diamond is that page). Still to settle: the words of the Associations headings.
+
