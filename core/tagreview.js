@@ -30,6 +30,8 @@
                             [[ident, tag id or null]], on: Map ident -> [the tags that give it] -> { offs: [{ tag, ident }], twins:
                             [[a, b]] (of one kind, once each), ranges: [{ ident, to }] (a tag it does not hold now, nor one that
                             gives it: asked, it named the tag of the bullets the property is on for 4 of 9 that were right) }
+     say(tags, notes, id), propSay(tags, prop), line: { ups, kids, aboveOf, belowOf }   a tag and a property as a question
+                            names them, and a tag's line up and down the tree, for core/stagedreview.js
    props: Map ident -> { ident, title, type, range: [tag id], hidden }; given: Map tag id -> [ident] (ground/read.js schema).
    tags: Map id -> { id, title, parents: [id] } (ground/read.js tags). */
 (function (root) {
@@ -100,7 +102,7 @@ function propFindings(props, fits = [], twins = [], ranges = [], on = new Map())
   for (const [ident, to] of ranges) if (to != null && props.has(ident) && !(props.get(ident).range || []).includes(to) && !(on.get(ident) || []).includes(to)) moved.push({ ident, to });
   return { offs, twins: pairs, ranges: moved };
 }
-const api = { broad, place, twin, choices, findings, fit, propTwin, range, propFindings, REPLY, NONE };
+const api = { broad, place, twin, choices, findings, fit, propTwin, range, propFindings, REPLY, NONE, say, propSay, line: { ups, kids, aboveOf, belowOf } };
 if (node) module.exports = api;
 else (root.PluginDoor ||= {}).tagReview = api;
 })(typeof window !== 'undefined' ? window : globalThis);

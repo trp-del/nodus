@@ -722,4 +722,19 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   219 (two link properties, one since renamed). **Next:** the owner runs it on their main computer (32 GB; their development
   computer has too little memory) and pastes the counts; then which model, and which wording, the review uses. What a reader sees
   in their real tree is in this session only (their notes are private): nothing of it is in the repository but its size.
+- **0.116.0** (20 December 2026, "is this considered best practice for tasks like this", research in
+  `reports/Prompting local LLMs for ontology review.md` and `research_notes/` of the same name, then "yes build those changes into
+  the test"): `core/stagedreview.js` `staged(set, ask, opts)`, the review asked in small steps: lasts or happens first (plain
+  words), a tag placed by going down the tree a level at a time (groups shown with what they hold, never more than 9 names), a
+  move weighed against the present place; doubles among the tags of the same top group (where it stands and where the model put
+  it), siblings and shared words, 8 at a time, then both ways round; a property off its tag asked whether it tells of the tag's
+  own thing; property doubles among those of one kind of value, 8 at a time, then "the same fact?"; a range by the same descent
+  (leaves too), weighed against what it holds now with "Either is fine". Choices shuffled by a seed (the same every run). `ask`
+  gets `{ step, of, to }` third, for stand-ins. The trial (`tend/reviewtrial.js` `all`) asks it on the three trees, harder first,
+  then `T.plan()` (plain, harder tree, 250). `LEAD`, `RULES`, `WAYS` went. With the key as answerer: every plant caught, no alarm,
+  141 + 129 + 494 questions; with a 270M model through Ollama 1,184 small questions in 330 s. Not built: counting from the notes
+  first (needs real notes: seldom-filled properties, the tags of the pages a property holds), three orders and a vote, a reason
+  before the answer, the embedding shortlist the papers use (the tree's own groups stand in for it). **Next:** the owner's counts
+  from 0.115.0 (plain, kinds, rules) and from 0.116.0 (small steps against plain); then the review in `tend/ontology.js` takes the
+  way and the model that win, and the property questions get their counts from `ground/read.js`.
 

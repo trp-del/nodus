@@ -499,4 +499,10 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   happening it is about, a happening under the thing it happens to), with look-alikes that are not doubles. Every name in it is
   made up: their own tree is never copied into the repository, only its size. The test runs on their main computer (32 GB), by the
   command in Logseq; their development computer has too little memory for the bigger model.
+- **The review's way of asking is to be changed as the research found, tried in the test first** (20 December 2026, after the
+  report `reports/Prompting local LLMs for ontology review.md`, asked for with "is this considered best practice for tasks like
+  this"; told in short: fewer choices, show the tree, check each answer again, count before asking; "yes build those changes into
+  the test"). The test gets a new way of asking beside the plain one; the review itself in To tidy stays as it is until the
+  counts say which way and which model it should use. They also asked whether a normal review asks 800 questions: no, about 200
+  for a tree their size, the test asks more because it asks several trees several ways.
 
