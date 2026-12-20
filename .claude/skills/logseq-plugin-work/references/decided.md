@@ -598,3 +598,6 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   idea") and margin notes ("Decent. How will you decide what to show?" - answered: by counting, rare kinds named, common ones
   as counts). Asked of folds under each row: you must be able to see all reports at once. A row of kinds over the list was
   questioned as no different from today's ƒ menu.
+- **No margin notes beside each bullet** (20 December 2026: "this is repetitive information", circling the notes and the "What
+  came of these" line drawn together). One step further is shown once, as one line of kinds under the property; what came of a
+  single bullet is seen by digging it.
