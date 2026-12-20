@@ -2739,3 +2739,9 @@ The owner, 20 December 2026: "I clicked in subtitle and the one below showed up"
 
 - **Writing a page's note now happens on the line under the title.** Clicking it used to open the box down in the page's properties; now the box lies over the grey line, as it does under a bullet.
 - Checks: the real-Logseq check of a page's note also presses it and looks where the box is.
+
+### Fixed in 0.122.3
+
+The owner, 20 December 2026, asked whether a page in the right-hand panel had the same fault.
+
+- **A page's note shows again in the right-hand panel.** 0.122.1 hid it there as well, and the panel draws no line under the name, so the note could not be seen. It stands there as one grey line, above Add property.
