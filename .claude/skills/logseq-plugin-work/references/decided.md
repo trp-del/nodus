@@ -611,3 +611,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   kept: "that should not appear this large"). Right after a property's bullets, on a shaded ground, its kept kinds (Reports 2,
   Lab results 8), with no "through" word since the place says it; the kinds not kept are one small line ("Also: Pharmacy fills
   6 · Side effects 6 · +").
+- **Under each property: "Direct connections", then "Derived connections"** (20 December 2026, the owner's own sketch: indented
+  or shaded, the derived part "looks like part of last bullet" or "takes precedence"; "keep it in same indentation, just
+  visually distinct ... Derived connections would take less prominent than Direct"). Same indent for both; the Derived
+  heading quieter than the Direct one; derived bullets hollow.
