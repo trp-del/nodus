@@ -11,23 +11,23 @@
    paper, a happening under the thing it happens to, a lasting condition among events, a tag one step too deep; look-alikes that
    are not doubles (a hotel and a stay in it) beside doubles that share no spelling; a property of the stay on the hotel; a
    property that should hold a happening, and one whose pages lie beside the tag it asks for.
+   Asked two ways (the owner, 20 December 2026, after the research on how such questions are best asked: "yes build those
+   changes into the test"): in small steps (core/stagedreview.js: few choices, the tree shown, a second look at every answer), on
+   every tree; and the plain way of the review as it is (core/tagreview.js), on the harder tree, to hold against it. The two lines
+   said first in the trial before (what Continuant and Occurrent hold; the rules of a tag tree) went out with this: their counts
+   are the run of 0.115.0's.
      SETS                    the made-up trees, by name; `hard: true` on the harder one
-     LEAD                    the line said before every question in the way 'kinds'; RULES: the lines in the way 'rules'
-     WAYS                    ['plain', 'kinds', 'rules']; lead(way): what is said first
+     built(set)              a tree as the review reads a graph: { tags, props, given, notes }
      questions(set)          -> [{ set, hard, kind: 'place' | 'twin' | 'fit' | 'propTwin' | 'range', about, q: { text, names, ids }, truth }]
+     plan()                  -> [{ way: 'plain', one }]: the plain questions of the harder tree
+     rowsOf(set, answers, model)   the answers of the step-by-step way as rows (way 'staged'); what was not reached has no row
      held(has, model)        -> the name to ask Ollama for the model by, among the names it has, or null
-     plan()                  -> [{ way, one }]: what a model is asked, in order: the harder tree first (so that a run stopped early
-                             still has it), plain, with the line, and with the rules (the rules only where a tag is placed or a
-                             property fitted: they say nothing of the rest); then the simple trees, plain and with the line
      score(one, answer)      answer: one of q.names -> 'caught' | 'missed' (where a mistake was planted), 'alarm' | 'quiet' (where none was)
      tally(rows)             rows: [{ model, way, hard, kind, score, ms }] -> { 'model|harder or simple|way': { kind: { caught, planted, alarms, fine }, ms, n } }
      report(rows, info)      the counts in short lines, with each miss and false alarm (made-up names only) */
 (function (root) {
 const node = typeof module !== 'undefined' && module.exports;
 const R = node ? require('./tagreview.js') : root.PluginDoor.tagReview;
-const LEAD = 'In this tree, "Continuant" holds things that last: people, organisations, places, objects, documents and accounts. "Occurrent" holds things that happen: events and activities, each at a time. A thing that lasts belongs under "Continuant", a thing that happens under "Occurrent".\n\n';
-const RULES = LEAD + 'In a tag tree, a tag filed under another is a kind of it: every note with the lower tag could have the upper one too. A part of a thing is not a kind of that thing. A role someone plays is not a kind of person. A paper about something that happened is not a kind of happening, and something that happens to a thing is not a kind of that thing.\n\n';
-const WAYS = ['plain', 'kinds', 'rules'], lead = way => way === 'rules' ? RULES : way === 'kinds' ? LEAD : '';
 /* A tree: tag -> [filed under, [two short notes]]; props: name -> [type, [tags that give it], range tag]; the mistakes planted:
    moved (tag -> the tags it belongs under), twins ([[a, b]]), misfit (tag -> property), ranges (property -> the right tags). */
 const SETS = {
@@ -235,12 +235,7 @@ function questions(set) {
   for (const ident of props.keys()) { const q = R.range(tags, props, ident, on.get(ident), notes); if (q) out.push({ set, hard, kind: 'range', about: ident, q, truth: S.ranges[ident] || null, now: props.get(ident).range, on: on.get(ident) || [] }); }
   return out;
 }
-function plan() {
-  const names = Object.keys(SETS), of = pick => names.filter(n => !!SETS[n].hard === pick).flatMap(questions), harder = of(true), simple = of(false), out = [];
-  for (const way of WAYS) for (const one of harder) if (way !== 'rules' || one.kind === 'place' || one.kind === 'fit') out.push({ way, one });
-  for (const way of WAYS) if (way !== 'rules') for (const one of simple) out.push({ way, one });
-  return out;
-}
+const plan = () => Object.keys(SETS).filter(n => SETS[n].hard).flatMap(questions).map(one => ({ way: 'plain', one }));
 // as the review would show it: a place that is no move, a double of the wrong kind, a range it holds or a tag that gives it, says nothing
 function score(one, answer) {
   const said = answer == null || answer === R.NONE ? null : answer;
@@ -260,7 +255,7 @@ function tally(rows) {
   return out;
 }
 const WORDS = { place: 'where a tag belongs', twin: 'two names for one tag', fit: 'a property on the wrong tag', propTwin: 'two names for one property', range: 'what a property’s pages are tagged' };
-const SAID = { plain: 'plain', kinds: 'told what Continuant and Occurrent hold', rules: 'told the rules of a tag tree too' };
+const SAID = { plain: 'the plain way', staged: 'in small steps' };
 function report(rows, info = {}) {
   const t = tally(rows), lines = [`Review trial, ${info.when || ''}, plugin ${info.version || '?'}. Made-up notes only.`];
   if (info.lines) lines.push(...info.lines);
@@ -273,6 +268,12 @@ function report(rows, info = {}) {
   }
   return lines.join('\n');
 }
+// the answers of the step-by-step way (core/stagedreview.js) as rows to count: what was not reached has no row
+function rowsOf(set, answers, model, ms = 0) {
+  const out = [];
+  for (const one of questions(set)) { const got = answers[one.kind]; if (!got?.has(one.about)) continue; const said = got.get(one.about) ?? null; out.push({ model, way: 'staged', hard: one.hard, kind: one.kind, about: `${set}/${one.about}`, said, score: score(one, said), ms }); }
+  return out;
+}
 // the name to ask Ollama for `model` by, among the names it `has`: the bare name where it has that or its usual ending
 // (":latest"), else the first copy with another ending, asked for in full (by the bare name Ollama says it has no such model);
 // null where it has none
@@ -280,7 +281,7 @@ function held(has, model) {
   if (has.includes(model) || has.includes(`${model}:latest`)) return model;
   return has.find(name => name.startsWith(`${model}:`)) || null;
 }
-const api = { SETS, LEAD, RULES, WAYS, KINDS, lead, questions, plan, held, score, tally, report };
+const api = { SETS, KINDS, built, questions, plan, rowsOf, held, score, tally, report };
 if (node) module.exports = api;
 else (root.PluginDoor ||= {}).reviewTrial = api;
 })(typeof window !== 'undefined' ? window : globalThis);

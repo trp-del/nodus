@@ -505,3 +505,10 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   better wording does not do in place of a bigger model, and on a tree like theirs most of what Nemotron's review lists is wrong.
   Inkling 2 Mini did not answer in that run (a fault of the trial's, fixed in 0.115.1); the choice of model still waits on its
   counts. Nothing is decided about the review itself yet.
+- **The review's way of asking is to be changed as the research found, tried in the test first** (20 December 2026, after the
+  report `reports/Prompting local LLMs for ontology review.md`, asked for with "is this considered best practice for tasks like
+  this"; told in short: fewer choices, show the tree, check each answer again, count before asking; "yes build those changes into
+  the test"). The test gets a new way of asking beside the plain one; the review itself in To tidy stays as it is until the
+  counts say which way and which model it should use. They also asked whether a normal review asks 800 questions: no, about 200
+  for a tree their size, the test asks more because it asks several trees several ways.
+

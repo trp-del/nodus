@@ -26,7 +26,6 @@ test('the questions: every tag asked where it belongs and whether it is another,
     const right = q.kind === 'place' || q.kind === 'range' ? q.truth || [] : q.kind === 'fit' ? [q.truth].filter(Boolean) : q.truth;
     if (right.length) assert.ok(right.some(to => q.q.names.includes(to)), `${set}: ${q.kind} ${q.about} may be answered ${right.join(' or ')}`);
   }
-  assert.ok(T.LEAD.includes('"Continuant"') && T.LEAD.includes('"Occurrent"'));
 });
 
 test('an answer counted as the review would show it', () => {
@@ -42,19 +41,15 @@ test('an answer counted as the review would show it', () => {
   assert.equal(T.score(find('range', 'Topic'), 'Call'), 'quiet', 'a tag that gives it says nothing');
   const rows = [{ model: 'A', way: 'plain', kind: 'place', score: 'caught', ms: 1000, about: 'Bill payment', said: 'Occurrent' }, { model: 'A', way: 'plain', kind: 'twin', score: 'alarm', ms: 3000, about: 'Bank', said: 'Company' }];
   const text = T.report(rows, { when: '2026-12-19', version: '0.114.0' });
-  assert.match(text, /A, simple notes, plain: caught 1 of 1, false alarms 1 of 1, 2\.0 s a question/);
+  assert.match(text, /A, simple notes, the plain way: caught 1 of 1, false alarms 1 of 1, 2\.0 s a question/);
   assert.doesNotMatch(text, /a property on the wrong tag/, 'a kind not asked has no line');
   assert.match(text, /wrong: alarm twin Bank said Company/);
 });
 
-test('the harder tree is asked first, three ways, the rules only where a tag is placed or a property fitted; the simple ones after, two ways', () => {
+test('the harder tree: its size, its plain questions, and how its answers are counted', () => {
   const plan = T.plan(), hard = T.questions('life'), simple = [...T.questions('money'), ...T.questions('home')];
   assert.ok(hard.every(q => q.hard) && simple.every(q => !q.hard));
-  const ruled = hard.filter(q => q.kind === 'place' || q.kind === 'fit').length;
-  assert.equal(plan.length, 2 * hard.length + ruled + 2 * simple.length);
-  assert.ok(plan.slice(0, 2 * hard.length + ruled).every(p => p.one.hard), 'the harder tree first');
-  assert.ok(plan.filter(p => p.way === 'rules').every(p => p.one.hard && (p.one.kind === 'place' || p.one.kind === 'fit')));
-  assert.equal(T.lead('plain'), ''); assert.equal(T.lead('kinds'), T.LEAD); assert.ok(T.lead('rules').startsWith(T.LEAD) && /is a kind of it/.test(T.RULES));
+  assert.equal(plan.length, hard.length, 'the plain way is asked on the harder tree only'); assert.ok(plan.every(p => p.way === 'plain' && p.one.hard));
   const S = T.SETS.life;
   assert.equal(Object.keys(S.tags).length, 65); assert.equal(Object.values(S.props).filter(p => !p[1].length).length, 11);
   const find = (kind, about) => hard.find(q => q.kind === kind && q.about === about);
@@ -68,8 +63,60 @@ test('the harder tree is asked first, three ways, the rules only where a tag is 
   assert.equal(T.score(find('range', 'Paid with'), 'Bank card'), 'caught');
   assert.equal(T.score(find('range', 'Paid with'), 'Asset'), 'missed');
   assert.equal(find('range', 'Works at'), undefined, 'a property on no tag is not asked what it holds');
-  const text = T.report([{ model: 'A', way: 'rules', hard: true, kind: 'place', score: 'caught', ms: 500, about: 'life/Landlord', said: 'Role' }], {});
-  assert.match(text, /A, harder notes, told the rules of a tag tree too: caught 1 of 1, false alarms 0 of 0/);
+  const text = T.report([{ model: 'A', way: 'staged', hard: true, kind: 'place', score: 'caught', ms: 500, about: 'life/Landlord', said: 'Role' }], {});
+  assert.match(text, /A, harder notes, in small steps: caught 1 of 1, false alarms 0 of 0/);
+});
+
+// a stand-in that knows the key: what it is asked at each step, it answers as the made-up tree should be
+const S = require('../core/stagedreview.js');
+function knowing(name) {
+  const set = T.SETS[name], fixed = Object.fromEntries(Object.entries(set.tags).map(([t, [up]]) => [t, set.moved[t] ? set.moved[t][0] : up]));
+  const lineUp = t => { const out = []; let at = t; while (at != null && !out.includes(at)) { out.push(at); at = fixed[at]; } return out; };
+  const happens = t => lineUp(t).includes('Occurrent'), pair = (list, a) => list.filter(p => p.includes(a)).map(p => p[0] === a ? p[1] : p[0]);
+  return async (text, names, { step, of, to }) => {
+    if (step === 'kind') return happens(of) ? S.HAPPEN : S.LAST;
+    if (step === 'group') return names.find(n => lineUp(fixed[of]).includes(n)) ?? names.find(n => n.startsWith('Directly')) ?? null;
+    if (step === 'weigh') return fixed[of] === to || (set.moved[of] || []).includes(to) ? `Under "${to}"` : names.find(n => n !== `Under "${to}"`);
+    if (step === 'double') return names.find(n => pair(set.twins, of).includes(n)) ?? S.NONE;
+    if (step === 'both') return pair(set.twins, of).includes(to) ? S.YES : S.NO;
+    if (step === 'fit') return set.misfit[of] && names.includes(set.misfit[of]) ? set.misfit[of] : S.NONE;
+    if (step === 'own') return names.find(n => /another thing/.test(n) === (set.misfit[of] === to));
+    if (step === 'propDouble') return names.find(n => pair(set.propTwins, of).includes(n)) ?? S.NONE;
+    if (step === 'sameFact') return pair(set.propTwins, of).includes(to) ? S.YES : S.NO;
+    const right = set.ranges[of] ? set.ranges[of][0] : set.props[of][2];
+    if (step === 'rangeKind') return happens(right) ? S.HAPPEN : S.LAST;
+    if (step === 'rangeGroup') return names.find(n => lineUp(right).includes(n)) ?? names.find(n => n.startsWith('Any')) ?? null;
+    if (step === 'rangeWeigh') return (set.ranges[of] || []).includes(to) ? `"${to}"` : S.EITHER;
+    throw new Error(`step ${step}`);
+  };
+}
+
+test('in small steps: an answerer that knows the key finds every planted mistake and raises no false alarm, never shown more than nine choices: the short lists leave no right answer out', async () => {
+  for (const name of Object.keys(T.SETS)) {
+    const got = await S.staged(T.built(name), knowing(name)), rows = T.rowsOf(name, got, 'Key');
+    assert.equal(rows.length, T.questions(name).length, `${name}: every question has its answer`);
+    assert.deepEqual(rows.filter(r => r.score === 'missed' || r.score === 'alarm').map(r => `${r.score} ${r.kind} ${r.about} said ${r.said}`), [], name);
+    assert.ok(got.most <= 9, `${name}: ${got.most} choices at most`); assert.ok(!got.error);
+  }
+});
+
+test('in small steps: nothing is suggested on one answer, the choices are few and shuffled the same way every run, and a stop or a failure keeps what was reached', async () => {
+  const seen = [], firstOf = async (text, names, about) => { seen.push({ text, names, about }); return names[0]; };
+  const one = await S.staged(T.built('money'), firstOf), texts = seen.map(x => x.text), again = [];
+  await S.staged(T.built('money'), async (text, names) => { again.push(text); return names[0]; });
+  assert.deepEqual(again, texts, 'the same questions in the same order on every run');
+  assert.ok(seen.every(x => x.names.length <= 9));
+  const place = seen.find(x => x.about.step === 'group');
+  assert.match(place.text, /\(holds: "/, 'a group is shown with the tags under it'); assert.match(place.text, /needs its place/);
+  // a model that says yes to the first look and no to the second suggests nothing
+  const wary = async (text, names, { step }) => step === 'both' || step === 'sameFact' ? S.NO : step === 'weigh' ? names.find(n => !n.includes('Occurrent')) ?? names[0] : step === 'own' ? names.find(n => !/another thing/.test(n)) : step === 'rangeWeigh' ? S.EITHER : names[0];
+  const none = await S.staged(T.built('money'), wary);
+  assert.ok([...none.twin.values()].every(v => v == null) && [...none.fit.values()].every(v => v == null) && [...none.propTwin.values()].every(v => v == null) && [...none.range.values()].every(v => v == null));
+  let n = 0; const cut = await S.staged(T.built('money'), firstOf, { stopped: () => ++n > 30 });
+  assert.ok(cut.stopped && !cut.error && cut.place.size < one.place.size, 'stopped early, what was reached is kept');
+  const failed = await S.staged(T.built('money'), async () => { throw new Error('no answer'); });
+  assert.equal(failed.error, 'no answer');
+  assert.ok(T.rowsOf('money', cut, 'A').length < T.questions('money').length, 'what was not reached has no row');
 });
 
 test('the name Ollama is asked by: the bare name where it has that or its usual ending, a longer name in full, null where it has none', () => {
