@@ -589,41 +589,6 @@ or a / after. Mail addresses, file names, code, page names and a property's valu
 in are touched, and never one you are writing in at that moment: gone back into at once, a bullet gets its link when you
 next leave it.
 
-### Auto-fill (`write/formalise.js`, read in `ground/read.js`)
-
-**Nemotron suggests, and nothing else does** (since 0.112.0; the owner, 19 December 2026: "the old system of auto suggesstion
-should be totally removed"). Nemotron 3.5 Bolt E4B, a language model, runs on this Mac's graphics chip (`ground/nemotron.js`),
-asked by `write/formalise.js` (`guess` for a tag, `decide` and `nemoValues` for values) with the questions of `core/tagtrial.js`.
-Two switches in Preferences, both off until switched on: **Suggest a tag** (a bullet with no tag is offered one of the person's
-tags of two tagged bullets or more, told from three of each tag's newest bullets read once and kept) and **Suggest values** (each
-empty property of a tagged bullet: a page, a choice or words among the values that property holds on that tag's bullets, and for
-a page also one the bullet links; a number or a date among those written in the bullet, or its journal day; up to ten of the
-tag's bullets shown with theirs). It may say None, and then nothing is offered. The model (about 5 GB) is downloaded the first
-time either is switched on and kept; **Auto-fill: Delete the Nemotron model from this Mac** deletes it and switches both off.
-Both off, its memory is given back. Where it cannot run, it says so once. The switches that were the old ways up to 0.111.1 stay
-on after the update only where Nemotron was on for them. Gone: the learned weights for tags (moved to `tools/tagweights.js` for
-the comparisons of ways), the places around a bullet for values (`core/around.js` keeps only its readers), the Nemotron test
-command and its counting.
-
-**The old filling of a bullet's properties from its words was taken out in 0.89.0** (the owner, 16 December 2026, of the filling: "It is
-not that very good at filling in the properties. create proposals that don't use LLM", then "get rid of the current system of
-filling properties first"). Gone with it: the sentence reader and its grammar library (`core/reader.js`, `core/read-*.js`,
-`vendor/compromise.js`, the verb dictionary), the rules of `core/extract.js` (an amount, a day, yes or no, a set choice, a
-labelled number, a mail address, a name with a slip), reading by meaning (`core/meaning.js`), "last time", where a value went
-before, the notes around a bullet (`core/context.js`), the grammar frames (`core/frames.js`) and the scorer learned from presses
-(`core/score.js`); the switches **Fill as I leave a bullet** and **Fill from the menu** and the command **Auto-fill this bullet’s
-properties** left Preferences and the palette with it (what they were set to is kept). `core/extract.js` keeps only the amount,
-day and slip readers Search and Ontology use. What writes, offers and takes back a value stays in `write/formalise.js`
-(`decide`): the new ways, none of them a language model, were to be compared each on its own
-first ("Compare all seprately first to see, then, if needed, we can combine them to complement each other"). Certain values
-(`write/sure.js`) is a feature of its own and stays.
-
-**As a bullet is left, or written in:** the tag, or the values, wait after the bullet's words as a temporary suggestion, dashed, or stands under
-the words a second after the typing stops (Option-Return accepts it there). A press puts it on, its × leaves it for good.
-Suggestions are kept on this Mac, not in the graph, for 30 days. The keys reach a suggestion too, and Tab stays Logseq's: where
-no bullet is selected, Tab and Shift-Tab come to it in the window's order; Enter or Space takes it, Delete leaves it, Left and
-Right go along the bullet's suggestions, Escape goes back to the bullet, selected.
-
 ### Single $ (`beside/dollar.js`, written in `ground/touch.js`)
 
 Logseq types $$ for a $ (it has no setting for it), so an amount such as $97.10 opened maths to the line's end. A $ typed in
@@ -891,27 +856,18 @@ and more), measured on one line and wrapped.
 
 **Ontology in the sidebar** in the command palette opens a section of the right sidebar
 with the same four tabs: your tags as an outline, each under the tag it sits under; your properties as a table; To tidy; History.
-**To tidy** (since 0.51.0, `core/tags.js` `tidy`) lists what the graph says needs tidying, each kind under a heading that says
-what it is: Possible duplicate tags, Possible duplicate properties, Properties worth adding to a tag, Tags that may belong
-under another tag, Properties that may belong on another tag, Pages missing the tag their property expects, Text properties
-that hold numbers or dates, Unused tags, Tags used only once, Properties rarely filled in ("Parking on Visit: filled in on 1 of
-its 11 bullets"), Unused properties, and last Said no to. A line with bullets behind it has, on the page, a press at its right end
+**To tidy** (since 0.51.0, `core/tags.js` `tidy`) lists what the graph shows is not used, each kind under a heading that says
+what it is: Unused tags, Tags used only once, Properties rarely filled in ("Parking on Visit: filled in on 1 of
+its 11 bullets"), Unused properties, and last Said no to. Only counts stand there: since 0.121.0 it guesses nothing (the owner,
+20 December 2026: "remove any features with models or suggestion or predictions"; the guesses it had, tags and properties that
+may be one, a tag that may belong under another, properties worth adding, values that may be the same, and the review by
+Nemotron, are gone). A line with bullets behind it has, on the page, a press at its right end
 after Not this, a panel's mark with how many bullets (since 0.72.1), which opens them in a panel at the right of the list (since 0.72.0; two fifths of the page, 280 at least and 600 at most, one
 line's bullets at a time, twenty-five of each list before Show more, shut by its × or the same press again); in the sidebar an arrow
 at the line's left unfolds them under it; every line shows its press and **Not this** at rest, nothing waits for the pointer; a press that
-changes something (Merge…, Move…, Add…, Tag…, Take off…, Delete…) first opens a box under its line that says what will
+changes something (Take off…, Delete…) first opens a box under its line that says what will
 change, and the message at the bottom says what was done and that History takes it back. A press on a name opens its page. A tag's properties at the right of the page say "seldom" after
 the count of one seldom filled there, its name faint.
-**Review with Nemotron** (since 0.113.0, `core/tagreview.js`, run from `tend/ontology.js`) stands at the top of To tidy. At a
-press Nemotron, on this Mac (the model Auto-fill uses, downloaded once), is asked one narrow question at a time: for each tag,
-which broad tag it should be filed under and whether it is another name for another tag; for each tag with two properties or
-more, which of them does not belong on it; for each property, whether it is another name for another; for each property that
-holds pages of a tag, which tag those pages should have. What it finds joins the lines of the same kind, said as Nemotron's,
-with their presses (Move…, Merge…, Take off…, and Change… for what a property's pages are to be tagged, under **Properties
-that may hold the wrong pages**; a property off its tag under **Properties that may not belong on their tag**) and Not this,
-and is kept until the next review. The line over the lists says how far it is (Stop ends it), then when it was made and how
-many of its lines are left. Nothing changes until a line is pressed; the model is let go after, unless Auto-fill's switches
-keep it.
 It works there as on the page; Logseq's own page
 for a tag or a property says what it keeps (the tag it extends, its properties, a property's kind and what it takes).
 
@@ -1063,168 +1019,6 @@ Not done: a chosen few pages in one copy (one page, or all of them; a pasted exp
 page that already stands are not added to it; where Logseq's log cannot be read (not the desktop app), the invalid things are
 counted but not named.
 
-
-### Tag ways test, run once (in 0.83.0 only; the ways and their counts in `tools/tagways.js`)
-
-One command in the command palette of 0.83.0, **Tags: Compare the ways of telling a bullet’s tag on my notes and copy the
-counts**, taken out again in 0.84.0 once the owner had pasted its counts; Learned weights, the best on their notes, has
-told Auto-fill's tags since 0.85.0 (`core/tagweights.js`, which the comparison now measures in its place). It answered which way of telling a bullet's tag works best on the owner's own notes (the owner, 16 December 2026: "create a set of
-different approaches and statistical methods to associate meaning with tags, then test them over a large sample size, then we
-will compare results"; "the notes should be a mix of short, medium, long"). Released to be run once and taken out again ("yes
-release it once"), as the Auto-fill test was taken out the same day. The ways, the bench and their checks stay among the
-tools (`tools/tagways.js`, `tools/tagways-bench.js`, `test/tagways.test.js`), out of the plugin.
-
-- **What it took:** the newest 3,000 bullets that carried a tag of the owner's: their words with their own
-  tags taken out, the pages they link and those pages' tags, their page, the tags of the bullet they stand under, and the day and
-  hour they were made. Never a page. Tags with fewer than five such bullets are left out with their bullets. A bullet with
-  several tags is learned under the most specific one most bullets have, and any of its tags counts as right.
-- **The ways** (`tools/tagways.js`, pure): *Word counts* (how often each word comes with each tag), *Rare words count more* (the
-  ten most alike notes, as the look-alike engine finds them), *Word pieces* (bits of three to five letters), *Shares the most
-  text* (which tag's notes predict the note's letters best, which is to say compress it best), *Telling words* (only words
-  that nearly always come with one tag), *Words that go together* (the most alike notes after grouping words that come
-  together), *Links and place* (the pages linked, the page, the bullet above), *Shape* (length, numbers, dates, money,
-  questions, links), *Learned weights* (a weight for each word and piece, learned), *Today's way* (`core/extract.js` `kind`,
-  as Auto-fill told a tag then; taken out with it in 0.87.0), *Commonest tag* (the floor), and *All together*, which learns on a part of the learning bullets
-  how far to trust each of the others.
-- **How it counts:** each way learns from four fifths of the bullets and names a tag for the fifth it has not seen, five times
-  round. For each way: right first, right among its first two, and, at the score above which 9 in 10 were right (drawn on one
-  half, counted on the other), how many it was sure enough of and how many of those were wrong; also how often its first was a
-  tag just above or below the right one. Short (8 words or fewer), medium (9 to 40) and long bullets are counted apart.
-- **What it gave:** a Markdown report of counts and the ways' names, copied to paste to a language model (saved to a file where
-  the clipboard cannot be reached). No words, tag names or page names. Nothing is written or kept. It works in pieces, giving
-  Logseq the screen between them, so the window stays usable (in the test Logseq the longest pause between two frames was 50 ms).
-- **On public notes** (`tools/tagways-bench.js`, 16 December 2026): 7,200 forum comments (24 forums as tags, a third of each
-  length), 8,350 short requests to an assistant (150 kinds), and 8,144 emails of seven people (their folders as tags, the people
-  on an email as links). Right first, out of 100: All together 47, 93 and 74; Learned weights 37, 93, 62; Word counts 42, 87,
-  59; Today's way 5, 33, 39 (it names no tag for 90, 57 and 46 in 100). All together, forum comments by length: 25 short, 50
-  medium, 67 long.
-- **On the owner's notes** (0.83.0, 16 December 2026, in about a second): 138 tagged bullets, of which 117 under 10 tags of five
-  bullets or more were tested (67 short, 49 medium, 1 long; 49 link a page, 15 stand under a tagged bullet, none has two tags).
-  Right first, out of 100: Learned weights 74, All together 74, Word pieces 70, Shares the most text 65, Word counts 64, Rare
-  words count more 62, Words that go together 57, Telling words 52, Shape 46, Links and place 43, Today's way 27, Commonest tag
-  18. Sure enough to tag by itself at 9 right in 10: Learned weights 59 (6 of them wrong), Word pieces 39, All together 33,
-  Today's way 12. Short bullets: Learned weights 81; medium: All together 80. With 117 bullets a figure can be off by about 8
-  either way, so the first three are not told apart; all three are far above today's way.
-
-### Fill ways test, run once (in 0.89.0 only; the ways and their counts in `tools/fillways.js`)
-
-One command in the command palette, **Auto-fill: Compare the ways of filling properties on my notes and copy the counts**
-taken out again in 0.90.0 once the owner had pasted its counts, as the tag ways test was. The ways, the bench and their
-checks stay among the tools (`tools/fillways.js`, `tools/fillways-bench.js`, `test/fillways.test.js`), out of the plugin. The owner, 16
-December 2026, after "It is not that very good at filling in the properties. create proposals that don't use LLM": "Compare all
-seprately first to see, then, if needed, we can combine them to complement each other. get rid of the current system of
-filling properties first". The old filling went in the same release.
-
-- **What it takes:** the newest 3,000 bullets that carry a tag of the owner's, their words with their own tags taken out, and
-  what each holds in the properties its tags give it. Each bullet is counted under its tag
-  that most bullets have; tags with fewer than five bullets are left out with their bullets.
-- **The six ways** (`core/fillways.js`, pure, none of them a language model): *Words point to the value* (each word learns how
-  far it points to each value of a property, as tags are learned), *Where in the sentence* (learns which run of words is the
-  value from the words around it, its shape and its place), *Values that go together* (the value that comes with the bullet's
-  other values), *The nearest twin* (the value of the most alike bullet under the same tag), *The usual value* (the commonest
-  one, the floor), *Learns from corrections* (answers each bullet in the order written, then learns from what was really there).
-- **How it counts:** each property holding a value is hidden in turn and every way guesses it, learning from four fifths of
-  the bullets and answering the fifth, five times round (Learns from corrections goes in time order instead). Counted: right,
-  wrong, left empty; filled where nothing belonged; and, at the sureness above which 9 in 10 were right (drawn on one half,
-  counted on the other), how many each way would fill by itself and how many of those were wrong; apart for short and long
-  bullets, for each kind of property, and for values in the bullet's words or not.
-- **What it gives:** a Markdown report of counts and the ways' names, copied to paste to a language model (saved to a file
-  where the clipboard cannot be reached). No words, tag, property or page names. Nothing is written or kept. It works in
-  pieces, giving Logseq the screen between them.
-- **On public notes** (`tools/fillways-bench.js`, 16 December 2026; eight graphs of 400 notes under ten tags each): short
-  requests to an assistant with their slots marked (median 6 words), and restaurant, hotel and train bookings from
-  conversations, one turn at a time (median 12) and whole (median 31). Right, out of 100 values: Where in the sentence 50, 52
-  and 64; Words point to the value 33, 26, 35; The nearest twin 30, 29, 28; The usual value 23, 24, 28; Learns from
-  corrections 23, 19, 21; Values that go together 2, 3, 23. Where in the sentence got 87 in 100 of the values that are in the
-  words, and none of those that are not; filling by itself at 9 right in 10, it filled 37, 20 and 42 in 100 rightly, with 3, 1
-  and 2 wrong.
-- **On the owner's notes** (0.89.0, 16 December 2026, in under a second): 139 tagged bullets, of which 118 under 10 tags of
-  five bullets or more were tested (90 values on short bullets, 51 on medium, none long), with 19 properties between them: 141
-  values filled, 204 left empty. Only 23 in 100 of the values are in the bullet's words. Right, wrong, left empty, out of 100
-  values: The nearest twin 29, 39, 32; Words point to the value 28, 28, 45; Learns from corrections 18, 43, 38; The usual value
-  12, 83, 5; Where in the sentence 5, 1, 94; Values that go together 1, 14, 84. No way was ever sure enough to fill by itself
-  at 9 right in 10. The two best are right mostly where the value is not in the words (31 and 32 in 100 of those): they copy
-  what alike bullets hold. With 141 values a figure can be off by about 8 either way, so those two are not told apart.
-
-### Origin count, run once (in 0.93.0 and 0.94.0 only; the steps and their counts in `tools/origins.js`)
-
-One command in the command palette, **Auto-fill: Count where my filled values came from and copy the counts**,
-taken out again in 0.95.0 once the owner had pasted its counts, as the two tests above were. The steps and their
-checks stay among the tools (`tools/origins.js`, `test/origins.test.js`), out of the plugin. The owner, 16
-December 2026, from a report on ways of filling that use no language model: before any is built, see where the values live, since
-a way can only find a value that stands somewhere it looks.
-
-- **What it takes:** the newest 3,000 bullets that carry a tag of the owner's, with no tag left out for being small, and every
-  value they hold in the properties their tags give them. A property is counted under the
-  bullet's tag that gives it.
-- **The steps**, each value in the first that holds: written in the bullet's words (as it is, or one letter off; a day as "Dec
-  4" or "tomorrow"); a page the bullet links; a page its parent bullet links, or what its parent holds in that property; the
-  same value in a bullet beside it, under the same parent (the day's own bullets stand beside each other too); the journal day;
-  a repeat, held before by an earlier bullet with that tag and property; new.
-- **A linked page's name is not counted as the bullet's own words**, or the second step would always be empty; the report says
-  how many linked pages that is. The 23 in 100 "in the words" of the Fill ways test counted them as words.
-- **Also counted:** filled and empty, by kind of property; the values seen only once (the chance the next is new); of the
-  repeats, how often the value was the one used last, and the most common so far (of two as common, the later used); the bullets
-  that link a page, and those under a bullet that does. Tick boxes are counted apart, on a line of their own.
-- **What it copies:** counts and percentages only. Tags and properties are "tag 1", "property 3", numbered by how many bullets
-  hold them. Nothing is written, kept or suggested.
-- **On the owner's notes** (0.94.0, 16 December 2026, in 0.1 seconds): 142 tagged bullets; 64 link a page, 21 stand under a
-  bullet that links one, 77 one or the other; 72 are on a journal day. 191 properties filled, 216 empty, 199 values (69 page
-  links, 26 numbers, 55 dates, 49 texts). Where they came from, of all values: the words 38 (19%), a page the bullet links 23
-  (12%), the parent 4 (2%), a bullet beside it 30 (15%; in 17 of them it was written earlier), the journal day 13 (7%), a repeat
-  13 (7%), new 78 (39%).
-  - By kind: page links: linked 21, words 12, beside 7, parent 4, repeat 2, new 23. Numbers: beside 9, words 6, repeat 3, new 8.
-    Dates: the day 13, words 11, beside 10, linked 2, repeat 2, new 17. Texts: words 9, repeat 6, beside 4, new 30.
-  - Seen only once: 129 of 199 (65%; texts 73%, dates 67%, page links 62%, numbers 50%). Used before, whatever the step: 41
-    (21%); in 31 of those it was the value used last, in 22 the most common so far.
-  - These are ceilings: a value that stands in the words or under a link can still be missed, or the wrong one taken.
-  - Filled or empty: "always empty" is right for 53 in 100. Each property of a tag answered by what it mostly is would be right
-    for 75 in 100 (304 of 405, worked out from the same counts afterwards, so a little flattering).
-
-### Three ideas for filling, replayed once (in 0.96.0 only; the ideas and their counts in `tools/replay.js`)
-
-One command in the command palette, **Auto-fill: Test three ideas for filling on my notes and copy the counts**
-taken out again in 0.97.0 once the owner had pasted its counts. The ideas and their checks stay among the tools
-(`tools/replay.js`, `test/replay.test.js`), out of the plugin. The owner, 16 December 2026: "Yes, test them",
-of the three ideas the origin count favoured.
-
-- **In the order written:** the newest 3,000 tagged bullets are gone through by when they were
-  made, and each is answered from the ones made before it alone; only then is it learned from. A page made after the bullet is
-  not offered it, nor what a later bullet beside it holds. Links and values are read as they stand today, which Logseq keeps no
-  earlier state of. Harder than the Fill ways test, whose ways also learned from later bullets, so the two are not compared;
-  the nearest earlier bullet, the value used last and the most common one are replayed here as yardsticks.
-- **1. Reading what is written:** a day, an amount, or the name of a page or choice the property may hold, as it is or one
-  letter off. **2. Copying from around:** a page the bullet links, if it is of a kind the property takes; the bullet beside it;
-  the journal day; the parent's value; a page the parent links. **3. Filled at all?** How often the property was filled so far
-  under that tag, then the same told apart by whether something is found in the words or a link.
-- **Which place is trusted:** the one whose first answer was right most often so far, for that tag and property, leaning on the
-  same kind of property while there is little to go by; places that agree make a value surer. Nothing was set by trying it on
-  the owner's notes.
-- **What it copies:** for each way, how often the first guess was right, and the right value among three offered; the same by
-  kind of property, for bullets that link a page and those that do not, and for the later half; each place by itself; filled or
-  empty against "always empty". Counts and percentages only. Nothing is written, kept or suggested.
-- **On the owner's notes** (16 December 2026, in 0.2 seconds): 142 tagged bullets, 191 properties filled, 216 left empty. (A first
-  run was on another graph, of 26 tagged bullets, and is not counted.)
-
-  | Way | First guess right | Right among three | Had a guess |
-  |---|---|---|---|
-  | The most common value so far | 22 (12%) | 37 (19%) | 151 |
-  | The value used last | 31 (16%) | 31 (16%) | 151 |
-  | The nearest earlier bullet | 28 (15%) | 29 (15%) | 101 |
-  | 1. Reading what is written | 21 (11%) | 21 (11%) | 36 |
-  | 2. Copying from around | 61 (32%) | 68 (36%) | 91 |
-  | 1 and 2 together | 73 (38%) | 82 (43%) | 114 |
-  | 1 and 2, then what earlier bullets held | 75 (39%) | 94 (49%) | 171 |
-
-  - 1 and 2 together by kind: dates 31 of 55, page links 29 of 61, numbers 11 of 26, texts 2 of 49; without the texts 71 of 142
-    (50%). In their surest half, 41 of 57 right. The last way was right 49 times where the nearest earlier bullet was wrong, and the
-    other way round twice.
-  - Each place by itself, right of those it had a guess for: the parent's value 8 of 8, the journal day 23 of 31, a page linked 20
-    of 28, the words 21 of 36, the bullet beside it 22 of 42, a page the parent links 2 of 6. On properties left empty they had a
-    guess 67 times in all, so 1 and 2 together offer on 67 of the 216 at most.
-  - Filled or empty: 282 of 407 right by how it mostly was so far (69%), against 216 (53%) for "always empty"; knowing whether
-    something is found added nothing (280). Put before the last way, it took the right first guesses from 75 to 58, and the
-    guesses on empty properties from 165 to 56.
 
 ## What it writes
 
@@ -2924,3 +2718,14 @@ The owner, 20 December 2026, pasted the counts of Gemma 4 E4B in LM Studio: aske
 The owner, 20 December 2026, pasted the counts of Ternary Bonsai 2.5 27B in LM Studio: asked in small steps it caught 3 of 31 planted mistakes on the harder tree with 2 false alarms in 219, and 5 of 35 on the simple notes. It said "none" to nearly every "a double of ..." question, so it found none of the 16 doubles. The plain way stopped at question 82 when LM Studio cut the run off.
 
 - **Nothing changes in the plugin.** The owner decided: no more models for the ontology review ("no more models"). The test command stays so the counts of a model already on the Mac can still be taken.
+
+### Changed in 0.121.0
+
+The owner, 20 December 2026: "can you remove any features with models or suggestion or predictions", then, offered models only or every guess: "the other things really have not been useful either".
+
+- **No language model is in the plugin any more.** Auto-fill is gone: the tags and property values offered under a bullet after you leave it or while you write it, Option-Return, the dashed suggestions, their switches (Suggest a tag, Suggest values), and the model they ran (Nemotron, about 5 GB; **Auto-fill: Delete the Nemotron model from this Mac** goes with it, so delete the model's files from the Mac's storage by hand if you want the room back). The ontology review and its trial commands (the one for LM Studio too) are gone, and with them every link to LM Studio.
+- **To tidy only counts now.** It lists Unused tags, Tags used only once, Properties rarely filled in and Unused properties, with Delete…, Take off… and Not this as before. The guesses are gone: tags or properties that may be one, a tag that may belong under another, a property that may belong on another tag, properties worth adding to a tag, values that may be the same, pages missing the tag their property expects, and text properties that hold numbers or dates.
+- **Todo no longer offers "What for today?"** and its switch (Offer a pick for the day) is gone. Now stays as it was.
+- **Untagged pages no longer suggests a tag** from a page's name or from its properties: each line has Tag… and Delete, and the key S is gone. The list of tags that opens when you make a page or a tag no longer puts a "Suggested" tag first; Recent stays.
+- What stays: values written where exactly one thing can be meant (Certain values), the links made from names (their own switches), and everything you press yourself.
+- Checks: the pieces and tools that only these features used are taken out, and the real-Logseq checks of them with them; the check of To tidy keeps its counted lines, the checks of Untagged pages and Todo are changed to match.

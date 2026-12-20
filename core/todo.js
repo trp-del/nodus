@@ -135,22 +135,7 @@ function progress(tasks, keyOf) {
   for (const task of tasks) { const key = keyOf(task); if (!key || task.state === 'out') continue; const sum = sums.get(key) || { done: 0, total: 0 }; sum.total++; if (task.state === 'done') sum.done++; sums.set(key, sum); }
   return new Map([...sums].map(([key, sum]) => [key, sum.done ? `${sum.done} of ${sum.total} done` : '']));
 }
-/* The day's pick (idea 7 of the same page, "Choose the day's few, in the morning"): pick(tasks, today, keyOf) answers one group,
-   "What for today?", of what is overdue (the longest first), what is due today, then each project's next step (the soonest due,
-   else the first written), each task once; null when there is nothing to offer. The tasks given are the open ones not in Now.
-   Nothing is ticked: a press on a line puts it in Now, and Done (the head's press, act) puts the pick away until tomorrow. */
-function pick(tasks, today, keyOf) {
-  const words = (a, b) => String(a.words).localeCompare(String(b.words)) || String(a.uuid).localeCompare(String(b.uuid));
-  const dated = (a, b) => a.day - b.day || words(a, b), open = tasks.filter(task => !task.ended);
-  const late = open.filter(task => task.day && task.day < today).sort(dated), due = open.filter(task => task.day === today).sort(words);
-  const taken = new Set([...late, ...due].map(task => task.uuid)), next = new Map();
-  for (const task of [...open].sort((a, b) => (a.day || 99999999) - (b.day || 99999999) || (a.made || Infinity) - (b.made || Infinity) || words(a, b))) { const key = keyOf(task); if (key && !next.has(key)) next.set(key, task); }
-  const steps = [...next.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([, task]) => task).filter(task => !taken.has(task.uuid));
-  const rows = [...late, ...due, ...steps];
-  return rows.length ? { key: 'todo:pick', kind: 'group', name: 'What for today?', tag: '', few: 7, act: { word: 'Done', title: 'Put the pick away until tomorrow' },
-    rows: rows.map(task => ({ ...task, tagShown: !!task.tag && task.tag !== 'Task', dayShown: task.day, late: !!task.day && task.day < today })) } : null;
-}
-const api = { groups, by, holding, under, dayIn, nextWeek, now, projectOf, projectIn, progress, pick };
+const api = { groups, by, holding, under, dayIn, nextWeek, now, projectOf, projectIn, progress };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else (root.PluginDoor ||= {}).todo = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -6,7 +6,7 @@ const assert = require('node:assert/strict');
 const vm = require('node:vm');
 const fs = require('node:fs');
 
-const SHEETS = ['OPENED', 'MARKS', 'MENDS', 'FILL', 'HELD_PROPERTIES'];
+const SHEETS = ['OPENED', 'MARKS', 'MENDS', 'FILL'];
 
 function load(files) {
   const G = { host: () => ({}), setting: () => undefined }, context = { window: { PluginDoor: G } };

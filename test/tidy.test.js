@@ -1,5 +1,4 @@
-// node --test test/     What needs tidying and what is seldom filled (core/tags.js usage, seldom, tidy), and the tag suggested from
-// what earlier notes say (core/extract.js kind). Made-up tags and notes.
+// node --test test/     What needs tidying and what is seldom filled (core/tags.js usage, seldom, tidy). Made-up tags and notes.
 const test = require('node:test'), assert = require('node:assert/strict');
 const T = require('../core/tags.js');
 

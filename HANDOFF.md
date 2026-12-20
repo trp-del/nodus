@@ -801,3 +801,11 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   question), with 5 of 8 caught and 5 false alarms in 73 before it stopped: not a whole tree, so not comparable. Same shape as
   Gemma 4 E4B: small steps suggest next to nothing. **Next:** the owner's say on whether to keep trying models or change the
   small questions; a longer wait per question would stop the abort.
+- **0.121.0** (20 December 2026, "can you remove any features with models or suggestion or predictions", then "the other things really
+  have not been useful either"): every model, suggestion and prediction is taken out: Auto-fill and Nemotron (write/formalise.js,
+  ground/nemotron.js), the review and its trial (core/tagreview.js, stagedreview.js, reviewtrial.js, tagtrial.js, tend/reviewtrial.js,
+  ground/lmstudio.js), To tidy's guesses (core/coherence.js, same.js, wants.js, around.js), Todo's "What for today?" (`pick`), and the
+  tag suggested on Untagged pages and in the new-page list (`suggest`, `suggester` in core/tags.js). The old comparison tools
+  (tools/tagways, fillways, origins, replay, tagweights) went with them. To tidy keeps only counted lines (empty, once, seldom,
+  never, Said no to). Kept as not guesses: Certain values (write/sure.js), Auto-link names (write/link.js), the tag list on #.
+  **Next:** the owner tries 0.121.0; nothing is asked of them. Do not bring any of this back unasked (decided.md).

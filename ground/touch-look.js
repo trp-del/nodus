@@ -5,13 +5,12 @@
      touch.OPENED, touch.MARKS, touch.MENDS, touch.FILL   the stylesheets of a node opened in place (Logseq's own editor in the
                               plugin's look), of the marks on Logseq's own pages (a link, a tag, a property's name, a value's
                               mark), of Logseq's own controls set right, and of a row being filled kept in sight
-     touch.HELD_PROPERTIES    auto-fill's values held out of sight while they come in (touch.holdProperties marks them)
      touch.CALM               Logseq's own screens quieted, one sheet for each piece the settings switch (beside/calm.js)
    Loaded right after ground/touch.js: the selectors both files use are written once there and handed over as touch.at. The
    sheets are added to touch under these names, so what uses them reads touch as before. */
 (function () {
 const G = window.PluginDoor;
-const { WORDLESS, NO_VALUE, BULLET, ROWS_OF, PRESSED, AREA, OUT, TOASTS, TOAST, PILLS, SIDE_PAGE, WRITING_IN, COMING, NOTE_ROW } = G.touch.at, { PAGE } = G.touch;
+const { WORDLESS, NO_VALUE, BULLET, ROWS_OF, PRESSED, AREA, OUT, TOASTS, TOAST, PILLS, SIDE_PAGE, NOTE_ROW } = G.touch.at, { PAGE } = G.touch;
 
 /* Logseq's editor draws a node as a whole page: a wide margin under it, the path to it above, a large title. Opened in a row it
    stands as the row's own line: no margins of a page, the path left out, a page's title at the size of the words around it.
@@ -337,8 +336,6 @@ ${PAGE} .ls-page-title .is-page-title-row :is(.flex-col, .block-main-content, .b
 `;   /* and a page's title stays inside its pane however narrow: Logseq's title row holds its words in boxes as wide as their longest
         word, which ran 11 px past the title's own edge and, with the right sidebar open and the main page 174 px wide, across the
         sidebar's edge line; let shrink, the words wrap inside, as Logseq already breaks a word too long for a line */
-// A row being filled stays in sight: past every rule that keeps an empty one out of it.
-const FILLING = '[data-lk-fill]'.repeat(8);
 const FILL = `
 /* The room at the right end of a bullet's own line for the count of its empty properties (node/empty.js): its tags stand that
    much further left, on every bullet alike, so they stay in one line down the page. */
@@ -347,20 +344,6 @@ const FILL = `
 /* After its tags: as far from them as at the end of the line, its middle on theirs. */
 .ls-block-right:has(> .lk-empty-count) { position: relative; }
 .ls-block-right > .lk-empty-count { left: calc(100% + 5px); right: auto !important; top: 50% !important; transform: translateY(-50%); }
-/* The way back after a value just filled (write/formalise.js): where the button after a value stands, in its place for that while. */
-.bottom-property-pill:has(> .lk-fill-undo) { position: relative !important; overflow: visible !important; }
-.bottom-property-pill > .lk-fill-undo { position: absolute; left: calc(100% + 2px); top: 50%; transform: translateY(-50%); margin: 0; }
-.bottom-property-pill:has(> .lk-fill-undo) > .lk-edit { display: none !important; }
-:is(#lk-none, html) .bottom-property-pill${FILLING} { display: flex !important; }
-:is(#lk-none, html) .lk-editor :is(.bottom-property-pill, .property-pair)${FILLING} { display: grid !important; }
-:is(#lk-none, html) .property-pair.property-panel-row${FILLING} { display: grid !important; }
-/* But where the rows run across the page (CALM.pills) a row is a line of its own making, name then value: as Logseq's grid
-   it had no width there, so while a property of words was being filled its name was gone, only the colon left, and the
-   typing place stood a line lower, the bullets under it moving 60 down and 36 back (seen 7 December 2026). */
-:is(#lk-none, html) :is(#main-content-container, #right-sidebar) .ls-block[blockid]:not(.lk-editor *) > .ls-block-content-indent > .ls-block-properties .property-pair.property-panel-row${FILLING} { display: flex !important; }
-/* The same way back after a value that stands as a row (a property of words): right after its words, where --lk-undo-left says. */
-.property-pair:has(> .lk-fill-undo) { position: relative !important; }
-.property-pair > .lk-fill-undo { position: absolute; left: var(--lk-undo-left, 100%); top: 50%; transform: translateY(-50%); margin: 0 0 0 2px; }
 `;
 /* A page in the sidebar. :not([data-lk-split]), here and on the sidebar's list below, always holds now (Side-by-side pages, which
    set it, was taken out in 0.81.0): kept so that these rules weigh what they were tuned to weigh against Logseq's own. */
@@ -403,7 +386,6 @@ ${AT_REST}[haschild="false"]:not([data-collapsed="true"]):has(${ROWS_OF}):not(${
 body:not([data-lk-all-props]) ${BULLET}:not([data-lk-all])${PRESSED} > .block-main-container .bottom-property-pill:has(.empty-value) { display: flex !important; }
 body:not([data-lk-all-props]) ${BULLET}:not([data-lk-all])${PRESSED} > .block-main-container .bottom-property-pill:has(.empty-value) { order: 2; height: 24px !important; }   /* after the mark that brought them, so the mark stays under the pointer that pressed it (the owner, 3 December 2026, of that mark: "it jumps") */
 ${AREA} ${EVERY}${OUT}:has(${ROWS_OF} .property-pair) > .block-main-container .positioned-properties.block-below { display: none !important; }`;
-const HELD_PROPERTIES = `\n:is(#lk-none, html) .ls-block[${WRITING_IN}] ${`[${COMING}]`.repeat(9)} { display: none !important; }`;   // over every other display of a pill or row (FILLING's included)
 /* Logseq's own screens, quieted, as the plugin drew them before the rebuild (the owner, 25 November 2026, choosing each from a
    picture of both). One sheet for each thing, so each can be switched off on its own. Nothing here is inside an opened node:
    those rows are laid out by OPENED. */
@@ -802,5 +784,5 @@ ${G.look.kind('.left-sidebar-inner .sidebar-navigations a.item[data-lk-kind]')}
 .cp__sidebar-help-btn { display: none !important; }
 `,
 };
-Object.assign(G.touch, { OPENED, MARKS, MENDS, FILL, HELD_PROPERTIES, CALM });
+Object.assign(G.touch, { OPENED, MARKS, MENDS, FILL, CALM });
 })();

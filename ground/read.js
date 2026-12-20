@@ -48,7 +48,6 @@
                               it takes a file: by the checksum it keeps of every file (never kept)
      read.tagged(tagIds)      the nodes holding any of these tags: [node]
      read.values(ids)         id -> [words]   what each node holds under the person's properties, a link read by its name
-     read.linksNamed(texts)   the texts with each link to a node, kept by its id, written as [[its name]]
      read.held(ids)           id -> { name: [words] }   the same, told apart by the property's name, a link read by its name
      read.where(ids)          id -> [{ uuid, words, day }]   where a bullet sits: its page (day: a journal's, else 0), then the bullet it is under
      read.withLines(ids)      which of these nodes keep lines under them (kept until the graph changes)
@@ -65,11 +64,6 @@
      read.recentKinds()       Logseq's list of the pages opened last, in its order: [{ title, kind }] (kind: 'page', 'property'
                               or 'tag')
      read.favoriteKinds()     Logseq's Favorites, in their order, the same way
-     read.tagLessons(most, was) the newest tagged bullets, as Auto-fill learns a bullet's tag from them (core/tagweights.js):
-                              { sign, notes: [{ text, tags }] | null }, notes null where the sign is still `was`
-     read.around(most, only)  the newest tagged bullets, or only the one of that uuid, with what stands around each: { notes, names },
-                              as core/around.js takes them (what Auto-fill offers a bullet's empty properties from)
-     read.plainWords(texts)   texts as they read, a link by its name and Logseq's marks taken away
      read.bulletNames()       the bullets holding one of the person's tags, by their words: [{ uuid, title }]
      read.pageNames()         every page of the person's own by name, journal days left out: [{ id, uuid, title }]
      read.allFiles()          every file in the graph: [{ id, uuid, type, title }], newest first
@@ -82,13 +76,10 @@
      read.emptiesOf(uuids)    what stands empty on each of those nodes, in one go: uuid -> { given: [prop], own: [task's own],
                               hidden: [the names of the hidden properties], seldom: [prop] }; a hidden property is never in
                               given, nor one seldom filled on the node's tags (core/tags.js seldom), which is in seldom
-     read.usage()             (tag id, ident) -> { n, of }: how filled each property is on each tag (core/tags.js usage)
-     read.textValues()        ident -> [text]: the words held under each text property, each value once (core/coherence.js)
      read.schema()            { props: ident -> { ident, title, type, hidden, at, range: [tag id], many }, byTag: tag id -> [ident] }
                               hidden: the property is set to "Hide by default" in Logseq
                               at: where Logseq shows it, 'properties' | 'block-left' | 'block-right' | 'block-below'
      read.writing(uuid)       what a bullet's words say, as core/sure.js takes it; null for a bullet with no tag of the person's
-     read.formalising(uuid)   what Auto-fill takes to read a bullet (reads only)
      read.typed(uuid)         a bullet's words as Logseq keeps them; null for a page, code or maths, and a property's value
      read.outline(uuid, isPage)  a node's bullets in their order: [{ id, uuid, depth, words, raw }], words as a person reads
                               them (a link as [[the node's name]]), raw as Logseq keeps them (a link as [[its id]])
@@ -187,33 +178,6 @@ const tagIds = async () => new Set((await q('[:find ?t ?i :where [?t :block/tags
 const holding = () => once('holding', async () => {
   const out = new Map();
   for (const [ident, b] of await q(`[:find ?i ?b :where [?p :block/tags :logseq.class/Property] [?p :db/ident ?i] [(namespace ?i) ?ns] [(= ?ns "user.property")] [?b ?i _] ${LIVE}]`)) { const key = bare(ident); if (!out.has(key)) out.set(key, []); out.get(key).push(b); }
-  return out;
-});
-/* Which kinds of page each bullet of the person's tags links (core/wants.js): bullet id -> [tag id of each page it links], the
-   person's tags only, a tag itself not counted as a page. Kept until the graph changes. */
-const tagLinks = () => once('tag links', async () => {
-  const mine = await tagIds(), out = new Map();
-  for (const [b, k] of await q(`[:find ?b ?k :where [?b :block/tags ?bt] [?b :block/refs ?r] [?r :block/tags ?k] (not [?r :block/tags :logseq.class/Tag]) (not [?b :block/name _]) ${LIVE}]`)) if (mine.has(k)) (out.get(b) || out.set(b, []).get(b)).push(k);
-  return out;
-});
-/* The pages held as values under each of the person's properties, with the nodes holding each (core/same.js pairs, Ontology's
-   To tidy): ident -> [{ id, uuid, title, holders: Set of node ids }]. Not a tag, a property or a day. Kept until the graph changes. */
-const valuePages = () => once('value pages', async () => {
-  const rows = await q(`[:find ?i ?b ?v ?t ?u :where [?p :block/tags :logseq.class/Property] [?p :db/ident ?i] [(namespace ?i) ?ns] [(= ?ns "user.property")] [?b ?i ?v] [?v :block/name _] [?v :block/title ?t] [?v :block/uuid ?u] (not [?v :block/tags :logseq.class/Tag]) (not [?v :block/tags :logseq.class/Property]) (not [?v :block/journal-day _]) (not [?v :logseq.property/deleted-at]) ${LIVE}]`);
-  const out = new Map();
-  for (const [ident, b, v, t, u] of rows) {
-    const key = bare(ident), list = out.get(key) || out.set(key, new Map()).get(key);
-    const one = list.get(v) || list.set(v, { id: v, uuid: String(u).toLowerCase(), title: String(t), holders: new Set() }).get(v);
-    one.holders.add(b);
-  }
-  return new Map([...out].map(([key, list]) => [key, [...list.values()]]));
-});
-// The words held under each text property (core/coherence.js misfits, values that do not fit): ident -> [text], each value
-// once. Kept until the graph changes.
-const textValues = () => once('text values', async () => {
-  const rows = await q(`[:find ?i ?v ?t :where [?p :block/tags :logseq.class/Property] [?p :db/ident ?i] [(namespace ?i) ?ns] [(= ?ns "user.property")] [(get-else $ ?p :logseq.property/type :default) ?ty] [(= ?ty :default)] [?b ?i ?v] [?v :block/title ?t] (not [?v :block/name _]) ${LIVE}]`);
-  const out = new Map();
-  for (const [ident, , t] of rows) { const key = bare(ident); (out.get(key) || out.set(key, []).get(key)).push(String(t)); }
   return out;
 });
 // How filled each property is on each tag (core/tags.js usage): (tag id, ident) -> { n, of }, kept until the graph changes.
@@ -719,25 +683,7 @@ async function writing(uuid) {
     page: isId(pageId) ? { id: pageId, tags: tagsFor(pageId), day: Number(pageDay) || 0 } : null, dated };
 }
 
-/* What Auto-fill takes to read a bullet (write/formalise.js; its old ways of deciding were taken out in 0.89.0): its words, the properties its tags give it, which already hold a value,
-   the set choices, and the nodes a plain name may mean (those of a tag at or under the range of an empty node property).
-   Asked afresh. null for a node with no tag of the person's, or no words of its own. Reads only. */
-async function formalising(uuid) {
-  const at = await node(uuid);
-  if (!at) return null;
-  const [tagIndex, known, mine, picks, text] = await Promise.all([tags(), schema(), tagsOf(at.id), choices(), typed(uuid)]);
-  const own = mine.filter(id => tagIndex.has(id));
-  if (!own.length || text == null) return null;
-  const props = givenBy(own, tagIndex, known);
-  const held = new Set((await q(`[:find ?a :where [${at.id} ?a _] [?p :db/ident ?a] [(namespace ?a) ?ns] [(= ?ns "user.property")]]`)).map(([a]) => bare(a)));
-  const ranges = new Set(props.filter(p => p.type === 'node' && !held.has(p.ident)).flatMap(p => p.range || []));
-  const within = [...tagIndex.keys()].filter(t => [...G.tags.above(t, tagIndex)].some(up => ranges.has(up)));
-  const rows = within.length ? await q(`[:find ?n ?t ?w ?pn :where ${among('?t', within)} [?n :block/tags ?t] [?n :block/title ?w] [(get-else $ ?n :block/name "") ?pn] ${live('?n')}]`) : [];
-  const names = new Map();
-  for (const [n, t, w, pn] of rows) { if (n === at.id) continue; if (!names.has(n)) names.set(n, { id: n, name: String(w), tags: [], isPage: !!pn }); names.get(n).tags.push(t); }
-  const [[day] = []] = await q(`[:find ?d :where [${at.id} :block/page ?p] [?p :block/journal-day ?d]]`);
-  return { id: at.id, uuid: at.uuid, text, tags: own, tagIndex, props, held, choices: picks, names: [...names.values()], day: Number(day) || 0 };
-}
+
 // What many nodes hold under these properties, in one go: id -> { held: ident -> [{ value, name? }], other }.
 async function heldMany(ids, props, picks) {
   const list = [...new Set(ids)].filter(isId), out = new Map();
@@ -764,117 +710,6 @@ async function heldMany(ids, props, picks) {
   for (const [b, one] of out) one.other = [...unfit.get(b)].filter(ident => !one.held.has(ident)).length;
   return out;
 }
-// The words of many nodes as they read (a link by its name): id -> words.
-async function wordsOf(ids) {
-  const list = [...new Set(ids)].filter(isId);
-  if (!list.length) return new Map();
-  const rows = await q(`[:find ?b ?t :where ${among('?b', list)} [?b :block/title ?t]]`), plain = await plainNamed(rows.map(([, t]) => W.firstLine(String(t)).line));
-  return new Map(rows.map(([b], i) => [b, plain[i]]));
-}
-/* What Auto-fill learns a bullet's tag from (core/tagweights.js; the owner, 16 December 2026, "yes build it"): the newest `most`
-   bullets holding one of the person's tags, as the comparison of ways read them on the owner's notes in 0.83.0: text, its words
-   as they read (a link by its name), its own tags taken out (a tag written in the words would tell its own answer); tags, its
-   tags of the person's. sign says which bullets hold which tags, so the words are read again only where that changed: where it
-   is still `was`, notes is null. Reads only. */
-async function tagLessons(most = 3000, was = '') {
-  const tagIndex = await tags(), mine = [...tagIndex.keys()];
-  if (!mine.length) return { sign: '', notes: [] };
-  const rows = await q(`[:find ?b ?t ?c :where ${among('?t', mine)} [?b :block/tags ?t] [?b :block/page _] (not [?b :block/name _]) (not [?b :logseq.property/created-from-property _]) [(get-else $ ?b :block/created-at 0) ?c] ${LIVE}]`);
-  const tagsBy = new Map(), made = new Map();
-  for (const [b, t, c] of rows) { (tagsBy.get(b) || tagsBy.set(b, []).get(b)).push(t); made.set(b, Number(c) || 0); }
-  const ids = [...made.keys()].sort((x, y) => made.get(y) - made.get(x) || x - y).slice(0, most);
-  let h = 0;
-  for (const b of ids) for (const t of tagsBy.get(b).sort((x, y) => x - y)) h = (Math.imul(h, 31) + Math.imul(b, 7) + t) | 0;
-  const sign = `${ids.length}.${h >>> 0}`;
-  if (sign === was) return { sign, notes: null };
-  const own = new Map([...tagIndex.values()].map(t => [String(t.uuid).toLowerCase(), t.id])), notes = [];
-  for (let i = 0; i < ids.length; i += 400) {
-    const part = ids.slice(i, i + 400), titles = new Map(await q(`[:find ?b ?w :where ${among('?b', part)} [?b :block/title ?w]]`));
-    const raw = part.map(b => { const mineHere = new Set(tagsBy.get(b)); return String(titles.get(b) ?? '').replace(/#?\[\[([0-9a-f-]{36})\]\]/gi, (m, u) => mineHere.has(own.get(u.toLowerCase())) ? ' ' : m); });
-    const named = await plainNamed(raw);
-    part.forEach((b, j) => { const text = String(named[j] || '').replace(/\s+/g, ' ').trim(); if (text) notes.push({ text, tags: tagsBy.get(b).filter(t => tagIndex.has(t)) }); });
-  }
-  return { sign, notes };
-}
-/* The newest `most` tagged bullets (or only the one named) with what stands around each, for what their empty properties may hold
-   (core/around.js says what each field is). Links are read from the words: Logseq counts a value held among a bullet's
-   references. Read as the replay of 0.96.0 read them on the owner's notes. Reads only. */
-async function around(most = 3000, only = '') {
-  const tagIndex = await tags(), mine = [...tagIndex.keys()];
-  if (!mine.length) return { notes: [], names: {} };
-  if (only && !UUID.test(only)) return { notes: [], names: {} };
-  const rows = await q(`[:find ?b ?t ?c :where ${only ? `[?b :block/uuid #uuid "${only}"]` : ''} ${among('?t', mine)} [?b :block/tags ?t] [?b :block/page _] (not [?b :block/name _]) (not [?b :logseq.property/created-from-property _]) [(get-else $ ?b :block/created-at 0) ?c] ${LIVE}]`);
-  const tagsBy = new Map(), made = new Map(), count = new Map();
-  for (const [b, t, c] of rows) { (tagsBy.get(b) || tagsBy.set(b, []).get(b)).push(t); made.set(b, Number(c) || 0); }
-  for (const [t] of await tagPairs()) count.set(t, (count.get(t) || 0) + 1);
-  const ids = [...made.keys()].sort((x, y) => made.get(y) - made.get(x) || x - y).slice(0, most);
-  const pieces = async (list, ask) => { const out = []; for (let i = 0; i < list.length; i += 400) out.push(...await ask(list.slice(i, i + 400))); return out; };
-  const [known, picks] = await Promise.all([schema(), choices()]);
-  const place = new Map((await pieces(ids, part => q(`[:find ?b ?up ?pg ?d :where ${among('?b', part)} [?b :block/parent ?up] [?b :block/page ?pg] [(get-else $ ?pg :block/journal-day 0) ?d]]`))).map(([b, up, page, day]) => [b, { up, page, day: Number(day) || 0 }]));
-  const ups = [...new Set([...place.values()].map(one => one.up))], beside = new Map();
-  for (const [s, up, c] of await pieces(ups, part => q(`[:find ?s ?up ?c :where ${among('?up', part)} [?s :block/parent ?up] (not [?s :block/name _]) (not [?s :logseq.property/created-from-property _]) [(get-else $ ?s :block/created-at 0) ?c]]`))) (beside.get(up) || beside.set(up, []).get(up)).push({ id: s, made: Number(c) || 0 });
-  const all = [...new Set([...ids, ...ups, ...[...beside.values()].flat().map(s => s.id)])], holds = new Map(), words = new Map(), pages = new Set([...place.values()].map(one => one.page));
-  const raws = await pieces(all, part => q(`[:find ?b ?a ?v :where ${among('?b', part)} [?b ?a ?v] [?p :db/ident ?a] [(namespace ?a) ?ns] [(= ?ns "user.property")]]`));
-  const told = new Map((await pieces([...new Set(raws.map(([, , v]) => v).filter(v => isId(v) && v < STAMP))], part => q(`[:find ?v ?t ?n ?d ?i :where ${among('?v', part)} (or [?v :block/uuid _] [?v :db/ident _]) [(get-else $ ?v :block/title "") ?t] [(get-else $ ?v :logseq.property/value "") ?n] [(get-else $ ?v :block/journal-day 0) ?d] [(get-else $ ?v :db/ident :none) ?i]]`))).map(([v, t, n, d, i]) => [v, { title: String(t), value: n, day: Number(d) || 0, none: bare(i) === 'logseq.property/empty-placeholder' }]));
-  for (const [b, w] of await pieces([...new Set([...ids, ...ups])], part => q(`[:find ?b ?w :where ${among('?b', part)} [?b :block/title ?w]]`))) words.set(b, String(w ?? ''));
-  const target = new Map((await pieces([...new Set([...words.values()].flatMap(W.linked))], part => q(`[:find ?u ?n ?d :where ${amongUuids('?u', part)} [?n :block/uuid ?u] [(get-else $ ?n :block/journal-day 0) ?d]]`))).map(([u, n, d]) => [String(u).toLowerCase(), { id: n, day: Number(d) || 0 }]));
-  const kindOf = ident => picks.has(ident) ? 'choice' : { node: 'node', number: 'number', date: 'date', datetime: 'date', checkbox: 'yes/no' }[known.props.get(ident)?.type] || 'text';
-  for (const [b, a, v] of raws) {
-    const ident = bare(a), kind = kindOf(ident), one = isId(v) && v < STAMP ? told.get(v) : null, day = kind !== 'date' ? 0 : one ? one.day : typeof v === 'number' && v >= STAMP ? dayOfTime(v) : 0;
-    if (!known.props.has(ident) || one?.none || one === undefined) continue;
-    const name = String(one ? (one.title || one.value) : v).trim();
-    if (kind === 'date' ? !day : !name) continue;   // a text property that holds no words is an empty one (the owner, 7 December 2026)
-    const held = holds.get(b) || holds.set(b, new Map()).get(b);
-    (held.get(ident) || held.set(ident, []).get(ident)).push({ key: kind === 'date' ? `d${day}` : (kind === 'node' || kind === 'choice') && one ? `#${v}` : `${kind}:${G.around.clean(name) || name}`, name, day });
-  }
-  const valuesOf = (b, ident) => holds.get(b)?.get(ident) || [];
-  const linkedIds = [...new Set([...target.values()].map(n => n.id))], tagsOn = new Map();
-  for (const [n, t] of await pieces(linkedIds, part => q(`[:find ?n ?t :where ${among('?n', part)} [?n :block/tags ?t]]`))) (tagsOn.get(n) || tagsOn.set(n, []).get(n)).push(t);
-  const within = (n, range) => (tagsOn.get(n) || []).some(t => range.includes(t) || tagIndex.has(t) && [...G.tags.above(t, tagIndex)].some(up => range.includes(up)));
-  const linksFor = (b, ident) => { const kind = kindOf(ident), range = known.props.get(ident)?.range || [], own = new Set(tagsBy.get(b)), list = W.linked(words.get(b) || '').map(u => target.get(u)).filter(n => n && !own.has(n.id));
-    return [...new Set(kind === 'date' ? list.filter(n => n.day).map(n => `d${n.day}`) : kind === 'node' ? list.filter(n => !n.day && (!range.length || within(n.id, range))).map(n => `#${n.id}`) : [])]; };
-  const unlinked = b => (words.get(b) || '').replace(/\[([^\]\n]+)\]\(\[\[[0-9a-f-]{36}\]\]\)/gi, '$1').replace(/#?\[\[[0-9a-f-]{36}\]\]/gi, ' ');
-  const here = ids.filter(b => place.has(b)), asked = new Set();
-  const uuids = new Map((await pieces(here, part => q(`[:find ?b ?u :where ${among('?b', part)} [?b :block/uuid ?u]]`))).map(([b, u]) => [b, String(u).toLowerCase()]));
-  const notes = here.map(b => {
-    const own = tagsBy.get(b).filter(t => tagIndex.has(t)).sort((x, y) => count.get(y) - count.get(x) || x - y), given = givenBy(own, tagIndex, known).map(p => p.ident), at = place.get(b), bullet = !pages.has(at.up);
-    for (const ident of given) asked.add(ident);
-    const each = read => Object.fromEntries(given.map(ident => [ident, read(ident)]));
-    // each property is counted under the bullet's tag that gives it (of two, the one more bullets have)
-    const gives = new Map(own.map(t => [t, new Set(givenBy([t], tagIndex, known).map(p => p.ident))]));
-    const before = (beside.get(at.up) || []).filter(s => s.id !== b && (s.made < made.get(b) || s.made === made.get(b) && s.id < b)).sort((x, y) => y.made - x.made || y.id - x.id);
-    return { uuid: uuids.get(b), words: unlinked(b),
-      links: each(ident => linksFor(b, ident)), up: each(ident => valuesOf(at.up, ident).map(v => v.key)), upLinks: each(ident => bullet ? linksFor(at.up, ident) : []), sides: each(ident => before.flatMap(s => valuesOf(s.id, ident).map(v => v.key))),
-      day: at.day, made: dayOfTime(made.get(b)), at: made.get(b), held: each(ident => valuesOf(b, ident)), kinds: each(kindOf), under: each(ident => own.find(t => gives.get(t).has(ident))), given };
-  });
-  // The pages a property may hold, those of the kinds it takes, each with when it was made.
-  const names = {};
-  for (const ident of asked) {
-    const range = known.props.get(ident)?.range || [];
-    if (kindOf(ident) !== 'node' || !range.length) continue;
-    names[ident] = await once(`pages for ${ident}`, async () => {
-      const kinds = [...tagIndex.keys()].filter(t => [...G.tags.above(t, tagIndex)].some(up => range.includes(up)));
-      if (!kinds.length) return [];
-      const rows = await q(`[:find ?n ?w ?c :where ${among('?t', kinds)} [?n :block/tags ?t] [?n :block/title ?w] [(get-else $ ?n :block/created-at 0) ?c] ${live('?n')}]`);
-      return rows.map(([n, w, c]) => ({ key: `#${n}`, name: W.firstLine(String(w)).line, made: Number(c) || 0 }));
-    });
-  }
-  return { notes, names };
-}
-/* The tagged bullets used to suggest properties in Ontology. */
-function tagNotes() {
-  return once('tag notes', async () => {
-    const mine = [...(await tags()).keys()];
-    if (!mine.length) return [];
-    const rows = await q(`[:find ?b ?t ?c :where ${among('?t', mine)} [?b :block/tags ?t] [(get-else $ ?b :block/created-at 0) ?c] (not [?b :block/name _]) ${LIVE}]`);
-    const tagsBy = new Map(), byTag = new Map();
-    for (const [b, t, c] of rows) { (tagsBy.get(b) || tagsBy.set(b, []).get(b)).push(t); (byTag.get(t) || byTag.set(t, []).get(t)).push([b, c]); }
-    const ids = [...new Set([...byTag.values()].flatMap(list => list.sort((x, y) => y[1] - x[1]).map(([b]) => b)))];
-    const words = await wordsOf(ids);
-    return ids.filter(b => String(words.get(b) || '').trim()).map(b => ({ id: b, text: words.get(b), tags: tagsBy.get(b) || [] }));
-  });
-}
-
 /* What stands empty on each of many nodes, read in one go for the bullets on the screen (the count at the right end of a bullet's
    line, node/empty.js): uuid -> { given: [prop], own: [{ builtin, title }] }.
      given  the properties its tags give it (their own and those of the tags above them) that it holds nothing in, by name;
@@ -1298,5 +1133,5 @@ async function folded(uuids) {
   return out;
 }
 
-G.read = { derivedEdges, structureRows, structureTitles, structurePreview, around, note, notes, plans, nowFinished, shutTasks, tagLessons, plainWords: plainNamed, allFiles, tagLinks, valuePages, textValues, finished, usage, heldMany, tagNotes, wordsOf, among, amongUuids, bulletNames, mentions, formalising, holdersOfMany, emptiesOf, priorities, tagProps, gives, rangeOf, linksNamed, recentKinds, favoriteKinds, files, fileTwin, chosen, sheet, recent, pageNames, pageNamed, outline, choices, recycled, held, where, withLines, byUuids, schema, typed, writing, search, tagged, values, tasks, journal, q, node, opened, describe, pointingAt, dues, names, properties, statuses, tags, tagIds, tagPairs, relations, holders, under, asKept, graph, newPages, tagsOf, isId, UUID, reach, folded, holding, forget };
+G.read = { heldMany, derivedEdges, structureRows, structureTitles, structurePreview, note, notes, plans, nowFinished, shutTasks, allFiles, finished, among, amongUuids, bulletNames, mentions, holdersOfMany, emptiesOf, priorities, tagProps, gives, rangeOf, recentKinds, favoriteKinds, files, fileTwin, chosen, sheet, recent, pageNames, pageNamed, outline, choices, recycled, held, where, withLines, byUuids, schema, typed, writing, search, tagged, values, tasks, journal, q, node, opened, describe, pointingAt, dues, names, properties, statuses, tags, tagIds, tagPairs, relations, holders, under, asKept, graph, newPages, tagsOf, isId, UUID, reach, folded, holding, forget };
 })();

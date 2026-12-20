@@ -6,7 +6,7 @@
    its words under every bullet, and Logseq's own row stands in only while the note is written in.
    Ctrl-Return while writing a bullet puts the caret in its note, beginning one where there is none; Ctrl-Return in the note goes
    back to the bullet's words (the owner chose Ctrl, 16 December 2026: Shift-Return stays Logseq's new line in a bullet, Cmd-Return
-   its task status, Option-Return takes the suggestions). Return in a note makes the next bullet; Shift-Return is a new line of the
+   its task status). Return in a note makes the next bullet; Shift-Return is a new line of the
    note (the owner, 16 December 2026, after 0.96.1 made Return a new line). A note left empty is taken off. A folded bullet is unfolded for its note to be written and folded again once the note
    is left. A press on a folded bullet's note opens it the same way. */
 (function () {

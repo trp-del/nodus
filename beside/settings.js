@@ -14,7 +14,7 @@ const GROUPS = [
   ['Search and moving around', ['search', 'graphs', 'glide', 'keys', 'calm-ready', 'readyAt', 'calm-search', 'calm-chrome'], 'search'],
   ['Writing', ['headings', 'notes', 'dollar', 'hyper', 'names', 'sure'], 'pencil'],
   ['Tags', ['ontology', 'where', 'placing', 'kind', 'place'], 'tag'],
-  ['Properties', ['formalise', 'propmenu', 'moving', 'calm-pills', 'calm-empties', 'ownLineText', 'ownLineNames', 'calm-add'], 'list-details'],
+  ['Properties', ['propmenu', 'moving', 'calm-pills', 'calm-empties', 'ownLineText', 'ownLineNames', 'calm-add'], 'list-details'],
   ['Tasks', ['todo', 'finishedNames', 'calm-overdue', 'calm-times', 'calm-today'], 'checkbox'],
   ['Pages', ['relations', 'through', 'folded', 'calm-title', 'calm-actions', 'calm-pictures', 'calm-files', 'calm-quotes', 'calm-table', 'calm-side'], 'file-text'],
   ['Look', ['calm', 'calm-bar', 'calm-left', 'calm-floats', 'calm-colors', 'calm-notices'], 'eye'],
@@ -41,7 +41,6 @@ const SKETCH = {
   place: () => r(t('<b>Nick Wilmers</b>'), gap, q('Person / Entity / Continuant')),
   folded: () => r('<i class="lk-pv-ringed"></i>', t('Kitchen renovation'), q('○ 2 &nbsp;✉ 1 &nbsp;▣ 3 &nbsp;Dec 8')),   // no arrow since 10 December; the envelope since 16 December
   // a tag, and since 0.99.0 what a tagged bullet's empty properties may hold
-  formalise: () => r(dot, t('Called the dentist about Friday'), chip('Tag: Call', ' lk-pv-dash')) + r(dot, t('Paid $45 for water'), chip('Amount: 45', ' lk-pv-dash'), chip('Date: Dec 4', ' lk-pv-dash')),
   sure: () => r(dot, t('See <u>example.com</u> for the form')) + r(q('a value read plainly from the words is written for you')),
   where: () => r(dot, t('Paid the plumber #')) + pop(lit(t('Continuant')), r(in1, t('Entity')), r(in1, in1, t('Person')), r(t('Occurent')), r(in1, t('Bill payment'))),
   placing: () => r(dot, t('Met the new #Electrician')) + pop(r(q('Put “Electrician” under')), lit(in1, t('Person')), r(in1, t('Organization'))),
