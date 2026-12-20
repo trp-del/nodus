@@ -782,3 +782,14 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   plugin's is an origin Ollama accepts); LM Studio shows its own. Seen in the real run: a run stopped in the middle of a tree
   in small steps gives no rows for that tree (12 small questions, "0 answers"): the counts so far are whole trees only.
   **Next:** the owner's counts from LM Studio, for whichever models they try.
+- **0.120.1** (20 December 2026, the owner's counts of Gemma 4 E4B, MLX, in LM Studio, thinking at its default (on), 648 answers
+  in 8 min): in small steps, harder tree 1 of 31 caught, 0 false alarms in 219 (525 small questions, 0.9 s a question); simple
+  trees 3 of 35, 0 in 113; the plain way on the harder tree 18 of 31, 27 false alarms in 219 (doubles 6 of 6 and 10 of 10, with
+  15 and 9 alarms; places 2 of 9). So in small steps it suggests next to nothing, where the answerer that knows the key finds
+  all 31 (test/reviewtrial.test.js). 525 is fewer questions than an answerer that says "none" everywhere asks (765), which fits
+  unreadable answers at "which group" as much as a cautious model: not known which. tend/reviewtrial.js now adds a line
+  "answered: ..." per tree: each kind of small question (`STEPS`, by `about.step`) with its answers counted, "no answer" where
+  the reply was none of the names. Seen with LM Studio's headless server and Gemma 4 E4B (GGUF) on the processor: with thinking
+  on, `max_tokens` used up in thinking leaves `content` empty ("no answer"); `reasoning_effort: "none"` on /v1/chat/completions
+  did not switch it off. The owner has found how to switch thinking off in LM Studio. **Next:** their rerun with thinking off;
+  read the "answered" line before changing the small steps.

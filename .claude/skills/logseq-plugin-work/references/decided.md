@@ -526,3 +526,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   whichever is loaded and names it in the counts. Do not bring Ollama back unasked.
 - **A model the plugin downloads shows its progress in the message at the bottom, as Nemotron's does** (20 December 2026: "next
   time, show a download indicator in the corner like past models"). Where another app downloads it (LM Studio), that app shows it.
+- **Gemma 4 E4B's counts in the review trial** (20 December 2026, pasted by the owner; LM Studio, thinking on). Harder tree: in
+  small steps 1 of 31 caught and no false alarm; the plain way 18 of 31 with 27 false alarms in 219 (Nemotron, built on it: 20
+  of 31 with 53). As it stands the small-steps way is no use with this model; why is not known yet (0.120.1 makes the counts
+  say). Nothing decided.
