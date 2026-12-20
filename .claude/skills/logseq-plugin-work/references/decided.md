@@ -651,3 +651,10 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   letters as tall as Commissioner's were) and grey. Small capitals for tags are set aside.
 - **A property's list in Relations is headed "With [Property: ◇]"** (20 December 2026, in 0.124.0: "change on main and add
   the diamond"): the With pill from the design, built. The diamond is the page's own mark (the kind mark of a page).
+- **Connections and Associations** (20 December 2026, in 0.125.0, from the owner's sketch: "Moving away from tabs may be
+  better if items arise plus this show some logic"; "begin building the overall struucture. Be sure to treat everything else
+  like dates the same. dont change"). The section is **Connections** (was Relations). A property's list goes by type: a
+  heading per type over its nodes, no row of kinds; the ⋯ after "With [Property: ◇]". The ⋯'s **Organize by** offers Type
+  and Flat list first (then a month or a property); Sort by, Timeline, Date and the rest unchanged. Derived relations stand
+  under **Associations** below, one list per property they come through ("Via [Property: ◇]" for now). The Associations
+  headings ("REPORT · [Report on:] a PROCEDURE EVENT above" offered) are still to be worked out with the owner.

@@ -1679,6 +1679,31 @@ const CHECKS = [
       return true;
     });
   }],
+  ['the section is Connections, a property\'s list goes by type (a heading for each type, no row of kinds, the ⋯ beside the property), Organize by turns it to a flat list and back, and what is one step further stands under Associations (the owner, 20 December 2026)', async (page) => {
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
+    await sleep(3500);
+    const look = () => page.evaluate(() => {
+      const wrap = document.querySelector('.lk-relwrap'), lists = [...wrap.querySelectorAll('.lk-relpage > .lk-list')], first = lists.find(one => one.dataset.kind === 'property');
+      return { word: wrap.querySelector('.lk-relhead')?.innerText.trim(), kinds: lists.map(one => one.dataset.kind), groups: [...first.querySelectorAll('.lk-group-head .lk-tag')].map(one => one.textContent), tabs: first.querySelectorAll('.lk-list-name .lk-tab').length,
+        dotsFirst: !!first.querySelector('.lk-list-via .lk-dots'), fx: first.querySelectorAll('.lk-fx').length, assoc: !!wrap.querySelector('.lk-list[data-kind="assoc"] .lk-fx'), section: wrap.querySelector('.lk-list[data-kind="section"]')?.innerText.trim() };
+    });
+    const at = await look();
+    if (at.word !== 'Connections') return 'the section is ' + at.word;
+    if (at.groups.join() !== 'Bills') return 'groups ' + at.groups.join();
+    if (at.tabs || at.fx || !at.dotsFirst) return 'head ' + JSON.stringify(at);
+    if (at.section !== 'Associations' || !at.assoc || at.kinds.indexOf('section') < at.kinds.lastIndexOf('property')) return 'associations ' + JSON.stringify(at);
+    const organize = async word => { await page.locator('.lk-list[data-kind="property"] .lk-list-via .lk-dots').first().click(); await sleep(400);
+      await page.locator('.lk-menu .lk-item', { hasText: 'Organize by' }).first().hover(); await sleep(500);
+      await page.locator('.lk-menu .lk-item', { hasText: word }).last().click(); await sleep(1500); };
+    await organize('Flat list');
+    const flat = await look();
+    await page.locator('.lk-list[data-kind="property"] .lk-dots').first().click(); await sleep(400);   // flat: the ⋯ on the kinds' line again
+    await page.locator('.lk-menu .lk-item', { hasText: 'Organize by' }).first().hover(); await sleep(500);
+    await page.locator('.lk-menu .lk-item', { hasText: 'Type' }).last().click(); await sleep(1500);
+    if (flat.groups.length || flat.dotsFirst) return 'flat ' + JSON.stringify(flat);
+    const back = await look();
+    return back.groups.join() === 'Bills' && back.dotsFirst ? true : 'back ' + JSON.stringify(back);
+  }],
   ['derived perspectives keep the chosen bills across views', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
