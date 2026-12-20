@@ -606,3 +606,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   there or suggested"). Below the properties, on its own ground, each query is one line, "<kind> through <property>"
   ("Reports through Ordered 2"); kept ones are kept on the tag; the rest are offered by counting what the notes hold (the
   owner asked for these offers: they are counts, not guesses, so they do not undo the removal of suggestions).
+- **What comes through a property sits under that property** (20 December 2026: "each can go under what they are related to ...
+  reports and labresults are connected via ordered, so they should be under ordered not recommended"; of the list of kinds not
+  kept: "that should not appear this large"). Right after a property's bullets, on a shaded ground, its kept kinds (Reports 2,
+  Lab results 8), with no "through" word since the place says it; the kinds not kept are one small line ("Also: Pharmacy fills
+  6 · Side effects 6 · +").
