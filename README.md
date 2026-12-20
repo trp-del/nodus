@@ -2725,3 +2725,10 @@ The owner, 20 December 2026, told what Certain values and the links from names w
 - **Certain values are gone.** Leaving a bullet no longer writes anything into its properties by itself: not a linked page under the property that takes it, not the page you are on, not the day. The Preferences entry under Writing is now **Link web addresses**, which does only what its switch always said: a web address typed without http:// becomes a link on leaving the bullet. It is off until switched on; a copy that had Certain values on has the links on.
 - **The links from names stay** (Auto-link names, its own switch), as does Start a link.
 - Checks: the checks of the removed rules are taken out; the pieces and the real-Logseq checks that remain pass.
+
+### Fixed in 0.122.1
+
+The owner, 20 December 2026: "notes are shown morphed on a tag page ... notes are not necessary", "it also shows improperly in the properties section too".
+
+- **A page's note no longer shows a second time in its properties.** On a page, a tag page too, the note stands under the title as before; the stretched column of single letters in the properties below it is gone.
+- Checks: a real-Logseq check that the page's properties hold no copy of its note.

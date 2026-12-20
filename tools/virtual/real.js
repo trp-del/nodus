@@ -1065,6 +1065,14 @@ const CHECKS = [
     await frame().evaluate(async n => { await logseq.Editor.removeProperty(n).catch(() => {}); }, `${name} link`).catch(() => {});
     return !out.length || out.join('; ');
   }],
+  ['A page\'s note stands only under its title: its row in the page\'s properties is not drawn a second time (the owner, 20 December 2026: "notes are shown morphed on a tag page", "it also shows improperly in the properties section too")', async (page, frame) => {
+    const name = `Zpagenote ${Date.now().toString(36)}`;
+    await frame().evaluate(async name => { const pg = await logseq.Editor.createPage(name, {}, { redirect: false }); await logseq.Editor.updateBlock(await PluginDoor.write.note(pg.uuid), 'Zreturned because loose'); }, name);
+    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3000);
+    const seen = await page.evaluate(() => ({ line: document.querySelectorAll('.ls-page-title .lk-note-line').length, rows: [...document.querySelectorAll('.ls-page-properties .property-pair[data-property-title="Note" i]')].filter(row => row.offsetParent).length }));
+    await page.evaluate(n => window.logseq.Editor.deletePage(n), name).catch(() => {});
+    return (seen.line === 1 && seen.rows === 0) || JSON.stringify(seen);
+  }],
   ['A note left shows its marks and links drawn, bold and italic darker than the rest, and as typed while written in; Return brings the next bullet at once and loses no letter typed right after it (the owner, 16 December 2026: "it should allow md to be in formatted mode once out of there", "the enter and creation of new node is slow")', async (page, frame) => {
     const stamp = Date.now().toString(36), name = `Zmarked ${stamp}`, out = {};
     const top = await frame().evaluate(async name => { const pg = await logseq.Editor.createPage(name, {}, { redirect: false }), a = await logseq.Editor.appendBlockInPage(pg.uuid, 'Zwith a note'); await logseq.Editor.updateBlock(await PluginDoor.write.note(a.uuid), `Zsome **bold** and *slanted* at [[${pg.uuid}]]`); return a.uuid; }, name);
