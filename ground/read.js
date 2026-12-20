@@ -79,7 +79,6 @@
      read.schema()            { props: ident -> { ident, title, type, hidden, at, range: [tag id], many }, byTag: tag id -> [ident] }
                               hidden: the property is set to "Hide by default" in Logseq
                               at: where Logseq shows it, 'properties' | 'block-left' | 'block-right' | 'block-below'
-     read.writing(uuid)       what a bullet's words say, as core/sure.js takes it; null for a bullet with no tag of the person's
      read.typed(uuid)         a bullet's words as Logseq keeps them; null for a page, code or maths, and a property's value
      read.outline(uuid, isPage)  a node's bullets in their order: [{ id, uuid, depth, words, raw }], words as a person reads
                               them (a link as [[the node's name]]), raw as Logseq keeps them (a link as [[its id]])
@@ -654,34 +653,6 @@ async function typed(uuid) {
     (not [?b :logseq.property/created-from-property _]) (not-join [?b] [?b :logseq.property.node/display-type ?kind] [(not= ?kind :quote)])]`);
   return rows.length ? String(rows[0][0]) : null;
 }
-// The properties a node's tags give it: those of each tag and of every tag above it, each once.
-const givenBy = (own, tagIndex, known) => { const idents = new Set(); for (const id of own) for (const up of G.tags.above(id, tagIndex)) for (const ident of known.byTag.get(up) || []) idents.add(ident); return [...idents].map(ident => known.props.get(ident)).filter(Boolean); };
-async function writing(uuid) {
-  const at = await node(uuid);
-  if (!at) return null;
-  const [tagIndex, known, mine] = await Promise.all([tags(), schema(), tagsOf(at.id)]);
-  const own = mine.filter(id => tagIndex.has(id));
-  if (!own.length) return null;
-  const props = givenBy(own, tagIndex, known);
-  if (!props.length) return null;
-  const [held, refs, [[pageId, pageDay] = []]] = await Promise.all([
-    q(`[:find ?a ?v :where [${at.id} ?a ?v] [?p :db/ident ?a] [(namespace ?a) ?ns] [(= ?ns "user.property")]]`),
-    q(`[:find ?r :where [${at.id} :block/refs ?r] [?r :block/title _] (not [?r :db/ident _])]`),
-    q(`[:find ?p ?d :where [${at.id} :block/page ?p] [(get-else $ ?p :block/journal-day 0) ?d]]`)]);
-  // A node the bullet already holds as a value is no link of its words (Logseq counts a value among a bullet's references): it
-  // is never offered to a second property.
-  const valued = new Set(held.map(([, v]) => v).filter(isId)), linkedRefs = refs.filter(([r]) => !valued.has(r));
-  const about = [...new Set([...linkedRefs.map(([r]) => r), pageId].filter(isId))];
-  const tagged = about.length ? await q(`[:find ?n ?t :where ${among('?n', about)} [?n :block/tags ?t]]`) : [];
-  const tagsFor = id => tagged.filter(([n, t]) => n === id && tagIndex.has(t)).map(([, t]) => t);
-  const dated = new Map();
-  if (pageDay) for (const prop of props.filter(one => one.type === 'date' && !held.some(([a]) => bare(a) === one.ident))) {
-    const rows = await q(`[:find ?b ?d ?jd :where ${among('?t', own)} [?b :block/tags ?t] [?b :${prop.ident} ?v] [?v :block/journal-day ?d] [?b :block/page ?pg] [?pg :block/journal-day ?jd]]`);
-    dated.set(prop.ident, { same: rows.filter(([, d, jd]) => d === jd).length, other: rows.filter(([, d, jd]) => d !== jd).length });
-  }
-  return { uuid: at.uuid, tags: own, tagIndex, props, held: new Set(held.map(([a]) => bare(a))), linked: linkedRefs.map(([r]) => ({ id: r, tags: tagsFor(r) })).filter(one => one.tags.length),
-    page: isId(pageId) ? { id: pageId, tags: tagsFor(pageId), day: Number(pageDay) || 0 } : null, dated };
-}
 
 
 // What many nodes hold under these properties, in one go: id -> { held: ident -> [{ value, name? }], other }.
@@ -1133,5 +1104,5 @@ async function folded(uuids) {
   return out;
 }
 
-G.read = { heldMany, derivedEdges, structureRows, structureTitles, structurePreview, note, notes, plans, nowFinished, shutTasks, allFiles, finished, among, amongUuids, bulletNames, mentions, holdersOfMany, emptiesOf, priorities, tagProps, gives, rangeOf, recentKinds, favoriteKinds, files, fileTwin, chosen, sheet, recent, pageNames, pageNamed, outline, choices, recycled, held, where, withLines, byUuids, schema, typed, writing, search, tagged, values, tasks, journal, q, node, opened, describe, pointingAt, dues, names, properties, statuses, tags, tagIds, tagPairs, relations, holders, under, asKept, graph, newPages, tagsOf, isId, UUID, reach, folded, holding, forget };
+G.read = { heldMany, derivedEdges, structureRows, structureTitles, structurePreview, note, notes, plans, nowFinished, shutTasks, allFiles, finished, among, amongUuids, bulletNames, mentions, holdersOfMany, emptiesOf, priorities, tagProps, gives, rangeOf, recentKinds, favoriteKinds, files, fileTwin, chosen, sheet, recent, pageNames, pageNamed, outline, choices, recycled, held, where, withLines, byUuids, schema, typed, search, tagged, values, tasks, journal, q, node, opened, describe, pointingAt, dues, names, properties, statuses, tags, tagIds, tagPairs, relations, holders, under, asKept, graph, newPages, tagsOf, isId, UUID, reach, folded, holding, forget };
 })();

@@ -578,3 +578,5 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   elsewhere, properties worth adding) and Todo's "What for today?" pick. Stays: what is counted, not guessed (unused tags and
   properties, tags used once, properties rarely filled), values written where exactly one thing can be meant, and the plugin's
   lists of what you press yourself. Do not propose bringing any of these back unasked.
+- **Certain values are removed too** (20 December 2026: told what they and the links from names were, asked whether both go: "remove
+  certain values"; in 0.122.0). Auto-link names and Link web addresses stay. Nothing is written into a property by itself any more.
