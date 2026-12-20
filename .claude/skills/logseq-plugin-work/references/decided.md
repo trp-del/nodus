@@ -280,6 +280,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   with and without: the 21 Calm look switches, the eight marks always on, the folded summary and the tag path; 16, Logseq's
   own search in the sidebar in the plugin's style, and 21, quotes, had been suggested for taking out). Do not offer them for
   cutting again unasked.
+- **A page's note is drawn once, as the line under its title, and written in on that line** (20 December 2026: "notes are shown morphed on a tag page. since they are shown in subtitle in this instance, notes are not necessary", "it also shows improperly in the properties section too", "I clicked in subtitle and the one below showed up"; in 0.122.1 to 0.122.3). Never again as a row in the page's properties. In the right-hand panel, where no line is drawn under the name, the row stays and is the only place the note shows.
 - **Telling a bullet's tag: ways compared on many notes, short, medium and long apart** (16 December 2026: "create a set of
   different approaches and statistical methods to associate meaning with tags, then test them over a large sample size, then
   we will compare results", and "the notes should be a mix of short, medium, long"). Before that, lining up a tag's bullets
