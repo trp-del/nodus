@@ -521,3 +521,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   in 0.118.0). Their pick is asked first. Which model the review uses still waits on the counts.
 - **Each model in the review trial has its own command** (20 December 2026: "add commands to do seprate one for bonsai, the
   other gemma"; in 0.119.0). A model added to the trial gets a command of its own, not a place in one long run.
+- **Bigger models are tried through LM Studio, not Ollama** (20 December 2026, after Ollama could not read Ternary Bonsai 2.5
+  27B: "i am going to switch to lm studio"; in 0.120.0). The owner downloads and loads the model in LM Studio; the plugin asks
+  whichever is loaded and names it in the counts. Do not bring Ollama back unasked.
+- **A model the plugin downloads shows its progress in the message at the bottom, as Nemotron's does** (20 December 2026: "next
+  time, show a download indicator in the corner like past models"). Where another app downloads it (LM Studio), that app shows it.
