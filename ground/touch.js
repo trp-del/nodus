@@ -28,7 +28,7 @@
      touch.seat(editor, uuid) where a node dug into stands under its value's row: { top, left, row, mark } or null
      touch.emptySlots(), touch.fillEmpty(row)   a node's empty properties kept out of sight: where their count stands on each
                               bullet's line, and one opened to be filled
-     touch.ownLineCss(names, text), touch.ownLines(base, names), touch.holdProperties(uuid) (auto-fill's values shown at once; their sheet, touch.HELD_PROPERTIES, is ground/touch-look.js's)   the properties that take a line of their own under a bullet: the
+     touch.ownLineCss(names, text), touch.ownLines(base, names),   the properties that take a line of their own under a bullet: the
                               sheet for those named and for those of words, and the pass that marks the named ones in the line
      touch.pages()            Logseq's own pages on screen, each { el, uuid, feed }: the main page, a page in the sidebar,
                               a day in the journals feed (feed: true)
@@ -90,7 +90,6 @@
      touch.nativeSideSearch(words)  Logseq's own search as a section of the right sidebar; answers whether it came
      touch.hyperLink(base)     the chosen shortcut in a bullet types [[
      touch.singleDollar(base)  a $ typed in a bullet stays one $ (Logseq puts $$); gives back what stops it
-     touch.bulletSpots(uuids) bullets on screen by uuid, not being written in: { uuid, at, note, put(el), values: [{ name, el }], marks, under(el) }, as foldedSpots
      touch.bulletBox(uuid)    where a bullet's own line stands on screen ({ left, right, top, bottom }), null where it is not
      touch.foldedSpots()      Logseq's folded bullets on screen, each { uuid, at, put(el), bare(on) }: at, what the plugin put after its
                               words before; put(el) places el right after its words. touch.FOLDED the stylesheet that shows
@@ -168,7 +167,7 @@
      touch.PAGE               the selector of a page's inner frame in Logseq's markup
      touch.at                 the selectors of Logseq's markup this file shares with the look (ground/touch-look.js), handed
                               over so that each is written once
-   The look itself, the plugin's stylesheets on Logseq's screen (touch.OPENED, MARKS, MENDS, FILL, HELD_PROPERTIES and CALM),
+   The look itself, the plugin's stylesheets on Logseq's screen (touch.OPENED, MARKS, MENDS, FILL and CALM),
    stands in ground/touch-look.js, the second fenced file, loaded right after this one (18 December 2026). */
 (function () {
 const G = window.PluginDoor;
@@ -2465,7 +2464,7 @@ function singleDollar(base) {
 }
 // Bullets on screen by their uuids, wherever shown and not being written in: each { uuid, at, put(el) }; at, what the plugin
 // put after its words before (.lk-pending); put(el) places el right after its words.
-/* Where a bullet's own line stands on screen, for something put beside it (Auto-fill's menu): the words being written, else
+/* Where a bullet's own line stands on screen, for something put beside it (the list of tags that opens where a tag is typed): the words being written, else
    its line (the selected one first, where the bullet shows in more than one place); null where it is not on screen. */
 function bulletBox(uuid) {
   const doc = host(), win = doc.defaultView, id = String(uuid || '').toLowerCase(), active = doc.activeElement;
@@ -2478,42 +2477,6 @@ function bulletBox(uuid) {
     if (box?.height && box.bottom > 0 && box.top < win.innerHeight) return { left: box.left, right: box.right, top: box.top, bottom: box.bottom };
   }
   return null;
-}
-function bulletSpots(uuids) {
-  const want = new Set([...uuids].map(u => String(u).toLowerCase()));
-  if (!want.size) return [];
-  const own = (block, selector) => [...block.querySelectorAll(selector)].find(el => el.closest('.ls-block[blockid]') === block);
-  return [...host().querySelectorAll('.ls-block[blockid]')].filter(block => want.has(block.getAttribute('blockid').toLowerCase())).map(block => {
-    const words = own(block, '.block-title-wrap');
-    if (!words) return null;
-    /* values: the bullet's properties that are drawn with a value, each by its name and its element (a value just filled gets
-       its way back after it; left, for one drawn as a row: where its words end); marks: those ways back standing now; under(el): el set on a line of its own under the properties,
-       or after the words where the bullet shows no property (true where it went under them). */
-    const mine = el => el.closest('.ls-block[blockid]') === block, holder = own(block, '.positioned-properties.block-below');
-    const values = [...block.querySelectorAll('.positioned-properties.block-below .bottom-property-pill')].filter(el => mine(el) && !el.querySelector('.empty-value') && el.getClientRects().length).map(el => ({ name: (el.querySelector('.property-k')?.textContent || '').trim(), el }));
-    /* A property of words stands as a row under the line: its value is drawn there, so the way back goes after its words
-       (left: where they end, from the row's edge), not on a line of the plugin's own beside the row. */
-    for (const row of block.querySelectorAll(`:scope > .ls-block-content-indent > .ls-block-properties .property-pair.property-panel-row:not(${NO_VALUE})`)) {
-      if (!mine(row) || !row.getClientRects().length) continue;
-      const name = (row.querySelector('.property-k')?.textContent || '').trim(), inner = row.querySelector('.property-value-inner');
-      if (!name || !inner || values.some(one => one.name === name)) continue;
-      const walk = inner.ownerDocument.createTreeWalker(inner, 4), range = inner.ownerDocument.createRange(); let end = 0;
-      for (let node = walk.nextNode(); node; node = walk.nextNode()) { if (!node.textContent.trim()) continue; range.selectNodeContents(node); end = Math.max(end, range.getBoundingClientRect().right); }
-      values.push({ name, el: row, left: end ? Math.round(end - row.getBoundingClientRect().left) : null });
-    }
-    return { uuid: block.getAttribute('blockid').toLowerCase(), at: own(block, '.lk-pending'), note: own(block, '.lk-filled'), put: el => words.append(el), values,
-      marks: [...block.querySelectorAll('.bottom-property-pill > .lk-fill-undo, .property-pair > .lk-fill-undo')].filter(mine), under: el => {
-        (holder || words).append(el);
-        /* Under the properties it is one more line of them: at the pitch of the line's own, not lower by the line's foot and
-           the holder's gap (measured, so it holds with the calm look on or off), and the foot comes after it instead. */
-        const line = holder?.querySelector('.bottom-properties-pills-strip'), row = line?.closest('.bottom-properties-row');
-        if (line?.getClientRects().length && row) {
-          const strip = line.getBoundingClientRect(), box = row.getBoundingClientRect(), top = el.getBoundingClientRect().top, up = Math.round(top - strip.bottom), foot = Math.max(0, Math.round(box.bottom - strip.bottom));
-          if (up > 0 && up < 24) { el.style.margin = `${-up}px 0 ${foot}px`; el.style.setProperty('--lk-foot-end', `${strip.height < 1 ? -Math.round(box.height + (top - box.bottom) - up) : foot}px`); }   // --lk-foot-end: its foot once it has closed, so the bullet ends where it will stand without it (no line of properties: no height at all)
-        }
-        return !!holder;
-      } };
-  }).filter(Boolean);
 }
 // The bullets marked bare that are no longer folded (all of them, when the plugin stops) lose the mark.
 function unbare(all) {
@@ -2868,31 +2831,6 @@ function ownLines(base, names) {
   base.onStop(watch(draw));
   base.onStop(() => { for (const pill of doc.querySelectorAll(`[${OWN_LINE}]`)) pill.removeAttribute(OWN_LINE); });
 }
-const COMING = 'data-lk-coming', WRITING_IN = 'data-lk-filling';
-/* While the values found on leaving a bullet are written (one change of Logseq's each), what they add stays out of sight, so
-   the line does not grow and shuffle once per value (calm review in action, 5 December 2026: four steps over a quarter second,
-   "···" between). holdProperties(uuid) -> done(): the bullet's properties held back while its values are written: what was not on show as it began (a property's pill or row,
-   or the line or panel that holds them) is kept out of sight until done(), which shows it all in one frame, once Logseq has
-   drawn the last value (no change to the bullet for 150 ms, at most a second). An empty property is often there already, unseen
-   (the empty ones are hidden), and is shown by its value: it counts as not on show. */
-function holdProperties(uuid) {
-  const doc = host(), view = doc.defaultView, ITEMS = '.bottom-property-pill, .property-pair, .positioned-properties.block-below, .ls-block-properties';
-  const blocks = () => [...doc.querySelectorAll(`.ls-block[blockid="${uuid}"]`)];
-  const own = block => [...block.querySelectorAll(ITEMS)].filter(el => el.closest('.ls-block') === block);
-  const had = new WeakSet(blocks().flatMap(own).filter(el => el.getClientRects().length));   // on show as it began (an empty property's pill is there already, unseen)
-  let last = Date.now();
-  const mark = () => { for (const block of blocks()) { if (!block.hasAttribute(WRITING_IN)) block.setAttribute(WRITING_IN, ''); for (const el of own(block)) if (!had.has(el) && !el.hasAttribute(COMING)) { el.setAttribute(COMING, ''); last = Date.now(); } } };
-  const heard = changes => { if (changes.some(change => change.target.nodeType === 1 && change.target.closest?.(`.ls-block[blockid="${uuid}"]`))) { last = Date.now(); mark(); } };
-  mark();
-  const stop = watch(heard, { changes: true });
-  return async () => {
-    const until = Date.now() + 1000;
-    while (Date.now() < until && Date.now() - last < 150) await new Promise(r => view.setTimeout(r, 50));
-    stop();
-    for (const el of doc.querySelectorAll(`[${COMING}]`)) el.removeAttribute(COMING);
-    for (const el of doc.querySelectorAll(`[${WRITING_IN}]`)) el.removeAttribute(WRITING_IN);
-  };
-}
 const TOASTS = '.ui__toaster-viewport', TOAST = `${TOASTS} .ui__toast`;
 /* On the main page the path of a page's tags stands at the right end of its title's line, where Logseq keeps a page's own
    tags; anywhere else (the sidebar, a page opened in a row) there is no such room and it stands under the title (pageHead).
@@ -3086,5 +3024,5 @@ async function mainPage() {
 // Logseq's right sidebar: whether it is open, and opening or shutting it (Search puts it back as it was).
 const sidebar = { isOpen: sideOpen, setOpen };
 const ownVersion = () => logseq.baseInfo?.version || '';
-G.touch = { note, paused, ownVersion, writingLine, progress, ready, finished, menuDress, emptyValue, gone, scrolled, hyperLink, linkShortcut, ednOut, ednIn, workerLog, copyFile, graphBackup, graphRepair, hiddenToggles, quotePages, TAGGING, openPage: mainPage, file, pdfText, fileInto, kept, keptParts, search, makeProperty, makeTag, addresses, sideKinds, sideNav, notices, destroying, goes, menuLines, topMenu, menuItem, menuLineWords, valueButtons, ownLineCss, ownLines, holdProperties, actingBlocks, actingNode, tagFirstProperties, keep, settingsChanged, copy, front, save, print, settled, pictures, queryShown, dragBand, graphChanged, graphs, sidebar, glide, sidePages, here, emptySlots, fillEmpty, busy, floating, titleEnd, tagCells, hushTags, watch, changed, writing, writingIn, edit, digs, once, seat, names, plugins, tableBar, pages, hold, HELD, starting, pageFoot, pageUnder, pageHead, editor, open, openUrl, left, tagList, key, command, commands, logseqCommands, keysRead, keepPlace, setDown, section, page, toolbar, icon, statusIcon, HIDES, HIDES_TAGS, PAGE, foldedSpots, bulletSpots, bulletBox, singleDollar, nativeSideSearch, nativeSearchGroups, unbare, FOLDED, handOver, leave, mayShow, joined, endPresses, unshown, at: { WORDLESS, NO_VALUE, BULLET, ROWS_OF, PRESSED, AREA, OUT, TOASTS, TOAST, PILLS, SIDE_PAGE, WRITING_IN, COMING, NOTE_ROW } };
+G.touch = { note, paused, ownVersion, writingLine, progress, ready, finished, menuDress, emptyValue, gone, scrolled, hyperLink, linkShortcut, ednOut, ednIn, workerLog, copyFile, graphBackup, graphRepair, hiddenToggles, quotePages, TAGGING, openPage: mainPage, file, pdfText, fileInto, kept, keptParts, search, makeProperty, makeTag, addresses, sideKinds, sideNav, notices, destroying, goes, menuLines, topMenu, menuItem, menuLineWords, valueButtons, ownLineCss, ownLines, actingBlocks, actingNode, tagFirstProperties, keep, settingsChanged, copy, front, save, print, settled, pictures, queryShown, dragBand, graphChanged, graphs, sidebar, glide, sidePages, here, emptySlots, fillEmpty, busy, floating, titleEnd, tagCells, hushTags, watch, changed, writing, writingIn, edit, digs, once, seat, names, plugins, tableBar, pages, hold, HELD, starting, pageFoot, pageUnder, pageHead, editor, open, openUrl, left, tagList, key, command, commands, logseqCommands, keysRead, keepPlace, setDown, section, page, toolbar, icon, statusIcon, HIDES, HIDES_TAGS, PAGE, foldedSpots, bulletBox, singleDollar, nativeSideSearch, nativeSearchGroups, unbare, FOLDED, handOver, leave, mayShow, joined, endPresses, unshown, at: { WORDLESS, NO_VALUE, BULLET, ROWS_OF, PRESSED, AREA, OUT, TOASTS, TOAST, PILLS, SIDE_PAGE, NOTE_ROW } };
 })();

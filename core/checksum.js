@@ -1,6 +1,6 @@
 /* SHA-256, a piece at a time, so a file of gigabytes is checked as it comes in without being held whole (the browser's own
-   crypto.subtle.digest takes a file only whole). Used to check each file of a model downloaded from Hugging Face against the
-   checksum Hugging Face publishes for it (ground/nemotron.js). No Logseq here.
+   crypto.subtle.digest takes a file only whole). Used to read the checksum of a file as Logseq keeps it (the files the plugin
+   copies in). No Logseq here.
      const h = sha256(); h.add(bytes); h.add(more); h.hex()   bytes: Uint8Array pieces, of any length */
 (function (root) {
 const node = typeof module !== 'undefined' && module.exports;

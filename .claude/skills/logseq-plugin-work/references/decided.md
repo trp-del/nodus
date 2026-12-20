@@ -571,3 +571,10 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 - **No more models for the ontology review** (20 December 2026: "no more models", after Gemma 4 E4B and Ternary Bonsai 2.5 27B
   each caught almost nothing in small steps: 1 of 31 and 3 of 31, both saying "none" to nearly every double). Do not propose
   trying another model for the review unasked. Work on the small questions themselves, or on something else.
+- **Every model, suggestion and prediction is taken out** (20 December 2026: asked to remove "any features with models or suggestion
+  or predictions"; offered models only, or every guess too, they said "the other things really have not been useful either").
+  Out: Auto-fill (the tags and property values offered under a bullet, Option-Return, the dashed suggestions), the model behind
+  it, the ontology review and its trial commands, To tidy's guesses (doubles of tags, properties and values, tags that belong
+  elsewhere, properties worth adding) and Todo's "What for today?" pick. Stays: what is counted, not guessed (unused tags and
+  properties, tags used once, properties rarely filled), values written where exactly one thing can be meant, and the plugin's
+  lists of what you press yourself. Do not propose bringing any of these back unasked.

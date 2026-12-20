@@ -178,7 +178,7 @@ test('a project said after "for" in a new task\'s words is read as its project',
   assert.equal(said('Buy for kit'), null, 'whole words only');
   assert.equal(said('for kitchen'), null, 'a project alone is not a task');
 });
-// A project's next step and how far along it is; the day's pick (the owner, 17 December 2026: "finish the two Todo ideas").
+// A project's next step and how far along it is.
 test('By project, a project shows its next step first (the soonest due, else the first written) and says how far along it is', () => {
   const tasks = [{ uuid: 'a', words: 'Zed', day: 0, made: 5, p: 'Kitchen' }, { uuid: 'b', words: 'Alpha', day: 0, made: 9, p: 'Kitchen' }, { uuid: 'c', words: 'Mid', day: 20261218, made: 20, p: 'Kitchen' }, { uuid: 'd', words: 'Lone', day: 0, made: 1, p: '' }];
   const notes = todo.progress([{ state: 'open', p: 'Kitchen' }, { state: 'open', p: 'Kitchen' }, { state: 'open', p: 'Kitchen' }, { state: 'done', p: 'Kitchen' }, { state: 'done', p: 'Kitchen' }, { state: 'out', p: 'Kitchen' }, { state: 'open', p: 'Tax' }, { state: 'done', p: '' }], one => one.p);
@@ -189,13 +189,6 @@ test('By project, a project shows its next step first (the soonest due, else the
   assert.equal(todo.by('project', tasks, 20261210, task => task.p)[0].few, undefined, 'not while words narrow the list');
   const { shown } = require('../core/lists.js');
   assert.deepEqual([shown([1, 2], false, 1, true).length, shown([1, 2], true, 1, true).length, shown([1, 2, 3], false, 1).length], [1, 2, 3]);
-});
-test('the day\'s pick offers what is overdue, what is due today and each project\'s next step, each task once', () => {
-  const tasks = [{ uuid: 'late2', words: 'B', day: 20261209, p: '' }, { uuid: 'late1', words: 'A', day: 20261201, p: 'Tax' }, { uuid: 'today', words: 'T', day: 20261210, p: '' },
-    { uuid: 'k2', words: 'K two', day: 0, made: 9, p: 'Kitchen' }, { uuid: 'k1', words: 'K one', day: 0, made: 3, p: 'Kitchen' }, { uuid: 'soon', words: 'S', day: 20261220, p: '' }, { uuid: 'shut', words: 'X', day: 20261201, ended: true, p: '' }];
-  const got = todo.pick(tasks, 20261210, task => task.p);
-  assert.deepEqual([got.name, got.act.word, got.rows.map(row => row.uuid), got.rows.map(row => row.late)], ['What for today?', 'Done', ['late1', 'late2', 'today', 'k1'], [true, true, false, false]]);
-  assert.equal(todo.pick([{ uuid: 'soon', words: 'S', day: 20261220 }], 20261210, () => ''), null, 'nothing to offer');
 });
 const { sure, addresses, links, linking } = require('../core/sure.js'), { above, folds, found } = require('../core/tags.js');
 test('a folded tag hides the tags under it, and only those', () => {
@@ -1049,12 +1042,6 @@ test('a tag\'s name holds the words typed: letters, first letters of its words, 
   const { holds } = require('../core/tags.js'), h = (name, typed) => holds(name, typed.toLowerCase().split(/\s+/).filter(Boolean));
   assert.deepEqual(['cov', 'letter co', 'cl', 'compny', 'comapny', 'conpany', 'companyy'].map(typed => h(typed.startsWith('c') && !/let|cl|cov/.test(typed) ? 'Company' : 'Cover Letter', typed)), [true, true, true, true, true, true, true]);
   assert.deepEqual([h('Company', 'cl'), h('Company', 'cmp'), h('Company', 'cxmpxny'), h('Cover Letter', 'lc'), h('Bill', 'ball'), h('Company', 'c')], [false, false, false, false, true, true]);
-});
-
-test('a new page\'s likely tag is read from its name: the tag\'s own name in it, or words it shares with that tag\'s pages', () => {
-  const { suggest } = require('../core/tags.js'), tags = new Map([[1, { title: 'Hotel' }], [2, { title: 'Doctor' }], [3, { title: 'Company' }]]);
-  const named = [{ title: 'Dr. Mei Chen', tags: [2] }, { title: 'Dr. Ana Ruiz', tags: [2] }, { title: 'Acme Insurance', tags: [3] }, { title: 'Chen Holdings', tags: [3] }];
-  assert.deepEqual([suggest('Hilton Hotel', tags, named), suggest('Dr. Lee', tags, named), suggest('Globe Insurance', tags, named), suggest('Chen', tags, named), suggest('Zebra crossing', tags, named), suggest('', tags, named)], [1, 2, 3, 0, 0, 0]);
 });
 
 test('naming: a page name in plain words becomes a link, carefully', () => {
