@@ -581,3 +581,66 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   lists of what you press yourself. Do not propose bringing any of these back unasked.
 - **Certain values are removed too** (20 December 2026: told what they and the links from names were, asked whether both go: "remove
   certain values"; in 0.122.0). Auto-link names and Link web addresses stay. Nothing is written into a property by itself any more.
+- **What points at a page is headed "As <property>"** (20 December 2026, design only, not built: "the As makes it clearer").
+  Each list of pages that name this page in one of their own facts reads "As Diagnosis · 3 patients", "As Payment Source ·
+  Electricity, Internet". Group words were turned down one after another: "Things / Story" ("not a fan of names"),
+  "Relations" ("too vague"), "Depends on it" ("doesn't make sense"), "Its role" / "Roles" ("Its doesn't apply to all things";
+  "would role make sense in medical nodes, cancer, research"). Any word must fit every kind of page (people, diseases,
+  research, money), not only the test bills; the meaning lives in the property's own name.
+- **A property's list is never split** (20 December 2026, design only: "You are splitting "Ordered" property ... Are you sure
+  you have a vision", after a drawing moved its 3 undated items to a list of names and its 6 dated ones to a shared timeline,
+  and put the property name at the right). What points at a page stays grouped by the property, the owner's own word for the
+  tie. Sorting by kind of thing (lasting / happened) is not a reason to break a property apart.
+- **One step further (derived relations): ten ways reviewed** (20 December 2026, design only, in comments on the page "One step
+  further: ten ways to show it"). Turned down: a grid of what she ordered × kinds ("won't apply to most things, confusing
+  visually"), full sentences ("complicated"), curves on the time line joining a thing to its cause ("just no"), a map of rings
+  ("no"), and routes drawn with arrows and property names ("way too much going on"). Liked: a rule set once on the tag ("decent
+  idea") and margin notes ("Decent. How will you decide what to show?" - answered: by counting, rare kinds named, common ones
+  as counts). Asked of folds under each row: you must be able to see all reports at once. A row of kinds over the list was
+  questioned as no different from today's ƒ menu.
+- **No margin notes beside each bullet** (20 December 2026: "this is repetitive information", circling the notes and the "What
+  came of these" line drawn together). One step further is shown once, as one line of kinds under the property; what came of a
+  single bullet is seen by digging it.
+- **One step further sits apart, as queries** (20 December 2026, design only: ""What came of these" doesn't make sense for
+  most things. It is good to separate it visually. can have this section as like a query you described with many already
+  there or suggested"). Below the properties, on its own ground, each query is one line, "<kind> through <property>"
+  ("Reports through Ordered 2"); kept ones are kept on the tag; the rest are offered by counting what the notes hold (the
+  owner asked for these offers: they are counts, not guesses, so they do not undo the removal of suggestions).
+- **What comes through a property sits under that property** (20 December 2026: "each can go under what they are related to ...
+  reports and labresults are connected via ordered, so they should be under ordered not recommended"; of the list of kinds not
+  kept: "that should not appear this large"). Right after a property's bullets, on a shaded ground, its kept kinds (Reports 2,
+  Lab results 8), with no "through" word since the place says it; the kinds not kept are one small line ("Also: Pharmacy fills
+  6 · Side effects 6 · +").
+- **Under each property: "Direct connections", then "Derived connections"** (20 December 2026, the owner's own sketch: indented
+  or shaded, the derived part "looks like part of last bullet" or "takes precedence"; "keep it in same indentation, just
+  visually distinct ... Derived connections would take less prominent than Direct"). Same indent for both; the Derived
+  heading quieter than the Direct one; derived bullets hollow.
+- **Tags are written in small capitals, regular weight** (20 December 2026, design only, then "smaller caps": a size below the
+  text, about 10.5 beside 16, counts beside them at the same small size; "first we have to make font change for tags
+  to be all capitals, regular weight", after asking whether "Ordered" is a property and "Reports" a tag). So a tag never reads
+  like a property or a page: TREATMENT SESSION after a bullet, REPORT 2 as a heading among derived connections, by the tag's
+  own name (singular), not a plural made up for it.
+- **A property's name in Relations ends with a colon** (20 December 2026, design only: "put `:` after each property"):
+  "Ordered:", "Recommended:", so it reads as the line each bullet below holds ("Ordered: <this page>").
+- **A derived row reads: the thing, an arrow, where it came from** (20 December 2026, design only: "a makes sense but the
+  other way. since we would be scanning for reports"). "○ Pathology report → Second liver biopsy": the derived thing first,
+  hollow bullet, then a grey arrow to the direct bullet it points at (the arrow follows the tie: the report points at the
+  biopsy; corrected the same day after "is arrow in one direct make sense though?"); no date column. Turned down for this: grouping
+  under each source, and counts on the direct bullets.
+- **A property heading in Relations reads "Ordered: ◇"** (20 December 2026, design only, the owner's idea: "put `Property:
+  [diamond glyph used elsewhere]` so that make it clear that the items below are from when `Property: Page` because it could
+  look like the items are part of that property"). The ◇ is the plugin's page mark (search, Recent); it stands for this page,
+  so the heading reads as the line each bullet below holds, without repeating the page's name.
+- **Direct headings read "With Ordered: ◇"**, "With" in regular grey, never bold ("With should not be bolded. that
+  doesn't make any sense") (20 December 2026, design only: "I mean With, so like nodes with "Ordered: ◇" are
+  below"). One word for every property and every kind of thing, so nothing is split. Derived headings are to spell out the
+  chain with the same word, avoiding guesswork and too many words or symbols ("REPORT with Report on: something with
+  Ordered: ◇" offered; not chosen yet).
+- **The property in a heading sits in a faint pill, apart from "With"** (20 December 2026, design only: "do something to make
+  them visually apart they look like part of the same thing", then "that looks good"): "With [Ordered: ◇]", the pill in dark
+  type on a faint grey ground, "With" plain grey before it. The same pill for each property in a derived heading.
+- **"Name from the other side…" and "Hide on the pages it points to" are taken out** (20 December 2026, in 0.123.0: a list hidden
+  by mistake could not be found again, "remove this feature"; "Ordered by" shown as "Ordered" made its nodes seem ordered,
+  "remove the feature of changing prepositional or grammar of how it is read"). A property's list is named by the property's
+  own name, word for word, everywhere (derived tabs too); every list hidden before is shown again. Do not reword a
+  property's name by grammar again.
