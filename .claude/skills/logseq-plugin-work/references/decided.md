@@ -615,7 +615,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   or shaded, the derived part "looks like part of last bullet" or "takes precedence"; "keep it in same indentation, just
   visually distinct ... Derived connections would take less prominent than Direct"). Same indent for both; the Derived
   heading quieter than the Direct one; derived bullets hollow.
-- **Tags are written in capitals, regular weight** (20 December 2026, design only: "first we have to make font change for tags
+- **Tags are written in small capitals, regular weight** (20 December 2026, design only, then "smaller caps": a size below the
+  text, about 10.5 beside 16, counts beside them at the same small size; "first we have to make font change for tags
   to be all capitals, regular weight", after asking whether "Ordered" is a property and "Reports" a tag). So a tag never reads
   like a property or a page: TREATMENT SESSION after a bullet, REPORT 2 as a heading among derived connections, by the tag's
   own name (singular), not a plural made up for it.
