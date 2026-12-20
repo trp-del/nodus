@@ -864,7 +864,7 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-via > .lk-head-end { margin-left: auto; align-self: center; }   /* by type, what is set and the days at the first line's right end */
 .lk-list-via > .lk-pill + .lk-plus { margin-left: 8px; }
 .lk-list-via > :is(.lk-pill, .lk-plus, .lk-dots) { align-self: center; }   /* the + and the ⋯ level with the larger heading's middle */   /* its middle on the pill's */
-.lk-pill > .lk-pill-page { flex: none; width: 14px; height: 14px; margin-left: .5em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
+.lk-pill > .lk-pill-page { flex: none; width: 19px; height: 19px; margin-left: .45em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
 .lk-list-via > .lk-via-word { font: inherit; font-size: var(--lk-small); color: var(--lk-quiet); margin-right: 5px; }
 .lk-list-via:empty { display: none; }
 .lk-list-via > svg:first-child { flex: none; width: 13px; height: 13px; margin: 5.5px 5.5px 0 1.5px; color: var(--lk-off); }
