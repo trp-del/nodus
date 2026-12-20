@@ -859,11 +859,12 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-head[aria-expanded="false"]:not([data-rolling]):has(> .lk-list-via:not(:empty)) > .lk-list-name { display: none; }   /* closed: one line, its name (while it rolls shut the second line is still there, rolling up with the rows) */
 .lk-list-head[aria-expanded="false"]:has(> .lk-list-via:not(:empty)) { padding-bottom: 0; }
 .lk-list-via > .lk-prop { color: var(--lk-text); font-size: var(--lk-line-size); line-height: 24px; }   /* what the list is: the property, in the ink, at the size of the lines it heads */
-.lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 26px; padding: 0; color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: calc(var(--lk-line-size) * 1.12); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }   /* the property and the page's mark: the largest thing on the page, set apart by space and no longer by grey (the owner, 20 December 2026: "make ordered by the property plus the diamond bigger, remove the gray") */
-.lk-pill > .lk-prop { color: inherit; font-size: inherit; line-height: 26px; overflow: hidden; text-overflow: ellipsis; }
+.lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 28px; padding: 0; color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: calc(var(--lk-line-size) * 1.3); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }   /* the property and the page's mark: the largest thing on the page, set apart by space and no longer by grey (the owner, 20 December 2026: "make ordered by the property plus the diamond bigger, remove the gray") */
+.lk-pill > .lk-prop { color: inherit; font-size: inherit; line-height: 28px; overflow: hidden; text-overflow: ellipsis; }
 .lk-list-via > .lk-head-end { margin-left: auto; align-self: center; }   /* by type, what is set and the days at the first line's right end */
-.lk-list-via > .lk-pill + .lk-plus { margin-top: 4px; margin-left: 8px; }   /* its middle on the pill's */
-.lk-pill > .lk-pill-page { flex: none; width: 17px; height: 17px; margin-left: .45em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
+.lk-list-via > .lk-pill + .lk-plus { margin-left: 8px; }
+.lk-list-via > :is(.lk-pill, .lk-plus, .lk-dots) { align-self: center; }   /* the + and the ⋯ level with the larger heading's middle */   /* its middle on the pill's */
+.lk-pill > .lk-pill-page { flex: none; width: 18px; height: 18px; margin-left: .45em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
 .lk-list-via > .lk-via-word { font: inherit; font-size: var(--lk-small); color: var(--lk-quiet); margin-right: 5px; }
 .lk-list-via:empty { display: none; }
 .lk-list-via > svg:first-child { flex: none; width: 13px; height: 13px; margin: 5.5px 5.5px 0 1.5px; color: var(--lk-off); }

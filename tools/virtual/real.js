@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Checks in real Logseq (2.0.4, an AppImage run headless in the cloud container): node tools/virtual/real.js [--port 9333] [--shot dir] [--only words]
+/* Checks in real Logseq (2.0.4, an AppImage run headless in the cloud container): node tools/virtual/real.js [--port 9333] [--shot dir] [--only words|more words] [--area lists]
    Expects a Logseq on that debugging port with a graph open (start.sh) and the pages of real-seed.js in it. It reloads the plugin
    from this repo's folder, opens the test page, runs the checks below and saves a screenshot of the page folded and unfolded. */
 const path = require('node:path'), ROOT = path.resolve(__dirname, '..', '..');
@@ -1659,7 +1659,7 @@ const CHECKS = [
     }
     return true;
   }],
-  ['a property\'s list is headed "[Payment Source: ◇]": the property with a colon and the page\'s diamond in a faint pill, no word before it, on one middle line with the + and the ⋯; a tag is written in PT Serif, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 20 December 2026)', async (page) => {
+  ['a property\'s list is headed "[Payment Source: ◇]": the property with a colon and the page\'s diamond, large and on no grey, no word before it, on one middle line with the + and the ⋯; a tag is written in PT Serif, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 20 December 2026)', async (page) => {
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(3500);
     const got = await page.evaluate(() => {
@@ -1670,7 +1670,8 @@ const CHECKS = [
       if (pill.textContent !== 'Payment Source:') return 'pill says ' + pill.textContent;
       const diamond = pill.querySelector('.lk-pill-page');
       if (!diamond || getComputedStyle(diamond).maskImage === 'none' && getComputedStyle(diamond).webkitMaskImage === 'none') return 'no diamond';
-      if (getComputedStyle(pill).backgroundColor === 'rgba(0, 0, 0, 0)') return 'pill has no ground';
+      if (getComputedStyle(pill).backgroundColor !== 'rgba(0, 0, 0, 0)') return 'pill still has a ground: ' + getComputedStyle(pill).backgroundColor;   // no grey behind it (the owner, 20 December 2026: "remove the gray")
+      if (parseFloat(getComputedStyle(pill).fontSize) < 17 || diamond.getBoundingClientRect().width < 16) return 'heading small: ' + getComputedStyle(pill).fontSize + ' diamond ' + diamond.getBoundingClientRect().width;   // larger, with a larger diamond
       const marks = [pill, diamond, head.querySelector('.lk-plus'), head.querySelector('.lk-dots')].filter(Boolean).map(mid);
       if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
       const tag = document.querySelector('.lk-group-head a.lk-tag'), after = document.querySelector('.lk-row .lk-tag');
@@ -2019,8 +2020,12 @@ const fold = page => press(page, 'true'), unfold = page => press(page, 'false');
   await fold(page); await sleep(1000);
   if (shots) await page.screenshot({ path: path.join(shots, 'folded.png') });
   let failed = 0;
-  const only = arg('--only', '');   // --only words: just the checks whose name holds them
-  for (const [name, check] of CHECKS.filter(([name]) => !only || name.includes(only))) {
+  // --only words: just the checks whose name holds them (several, split by |); --area lists: the checks of a list's head, its
+  // menus and the lists one step further, a few minutes in place of the whole run (the owner, 20 December 2026: "why is it 25
+  // minutes for not substantial change"). The whole run is for a release.
+  const AREAS = { lists: ['a property\'s list is headed', 'the section is Connections', 'derived perspectives', 'a list offers derived relations', 'in a list of Relations', 'menu says what its lines do'] };
+  const only = arg('--area', '') ? AREAS[arg('--area', '')] || [] : arg('--only', '').split('|').filter(Boolean);
+  for (const [name, check] of CHECKS.filter(([name]) => !only.length || only.some(words => name.includes(words)))) {
     // Every check starts with Logseq's left sidebar closed: one check opens it, and left open it took 246 from the page for every
     // check after it and for the next run, so lines of properties wrapped and Ontology's areas stacked: seven checks failed in one
     // full run and passed in the next, or alone (found 17 December 2026).
