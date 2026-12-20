@@ -519,8 +519,8 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   they chose the mid-size model; in 0.117.0). The trial asks Gemma 4 12B, about 8 GB. Do not propose a model of 20 GB or so again.
 - **Ternary Bonsai 2.5 27B is tried for the review, beside Gemma 4 12B** (20 December 2026: "how about Ternary Bonsai 2.5 27B";
   in 0.118.0). Their pick is asked first. Which model the review uses still waits on the counts.
-- **Each model in the review trial has its own command** (20 December 2026: "add commands to do seprate one for bonsai, the
-  other gemma"; in 0.119.0). A model added to the trial gets a command of its own, not a place in one long run.
+- **Each model in the review trial had its own command** (20 December 2026: "add commands to do seprate one for bonsai, the
+  other gemma"; in 0.119.0). Replaced by one command when the trial moved to LM Studio (below).
 - **Bigger models are tried through LM Studio, not Ollama** (20 December 2026, after Ollama could not read Ternary Bonsai 2.5
   27B: "i am going to switch to lm studio"; in 0.120.0). The owner downloads and loads the model in LM Studio; the plugin asks
   whichever is loaded and names it in the counts. Do not bring Ollama back unasked.
@@ -530,3 +530,6 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   small steps 1 of 31 caught and no false alarm; the plain way 18 of 31 with 27 false alarms in 219 (Nemotron, built on it: 20
   of 31 with 53). As it stands the small-steps way is no use with this model; why is not known yet (0.120.1 makes the counts
   say). Nothing decided.
+- **One trial command, for whichever model is loaded in LM Studio** (20 December 2026: asked "did you take away commands for
+  both models?", told yes and offered two commands that load their own model, they said "no"). Keep the one command; the
+  owner loads the model to test in LM Studio. (0.120.0 made this change without asking first: ask before undoing what they asked for.)
