@@ -71,6 +71,9 @@ async function run() {
     // Inkling 2 Mini first, in Ollama: its counts are the ones waited for, and a fault with it shows in the first minute, not
     // after Nemotron's 45 (the owner's run of 0.115.0). Then let go, so that Nemotron has the memory
     say('Leave Logseq be while this runs: an hour or more. The new way of asking comes first; run this command again to stop early and keep the counts so far.', 'info', true);
+    // Nemotron let go first where Auto-fill holds it (about 5 GB): Inkling needs nearly all of a 32 GB Mac (the owner, 20 December
+    // 2026, of 0.115.1, which asked Inkling first and forgot this: "my ram goes into red with inkling when it started")
+    G.formalise.nemoOff();
     let first = true;
     const failed = await all('Inkling 2 Mini', async (text, names) => {
       const got = await O.ask(model, text + R.REPLY, names);
