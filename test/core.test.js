@@ -590,7 +590,7 @@ test('the paper: a property\'s name in the mono, a tag in its serif, as everywhe
   const rule = name => (css.match(new RegExp(`\\.${name} \\{[^}]*\\}`)) || [''])[0];
   assert.ok(/font-family: "LK Fragment", Menlo/.test(rule('x-key')), rule('x-key'));
   assert.ok(!/LK Fragment/.test(rule('x-name')), rule('x-name'));   // a table's column of nodes' names stays in the words' face (F267)
-  assert.ok(/font-family: "LK Cutive Mono", "Courier New"/.test(rule('x-tag')) && !/Menlo/.test(rule('x-tag')), rule('x-tag'));
+  assert.ok(/font-family: "LK Quattro", "Helvetica Neue"/.test(rule('x-tag')) && !/Menlo/.test(rule('x-tag')), rule('x-tag'));
   assert.ok(paper.page('<p>x</p>', { faces: '@font-face { font-family: "LK Fragment"; }' }, 'T').includes('<style>@font-face { font-family: "LK Fragment"; }'));
 });
 test('the export\'s choices come back only as the window offers them, and lines are kept for each page', () => {

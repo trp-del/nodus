@@ -2869,3 +2869,9 @@ The owner, 21 December 2026: "make type large so via.... and with... can be larg
 - **Derived goes by type and by the node each bullet came through**: "Bill payment 3  via Electricity" with its bullets under it, then "Bill payment 1  via Internet". The bullets no longer say "via". The lines of one type stand together, the one holding the most first; a bullet that came through two stands under each. The name after "via" opens that node's page; each line folds on its own.
 - **In Direct, the types of one property stand together**: the property holding the most first, then its types, most held first, then the next property, so a list reads one property through (before, one property's line could fall between two of another's).
 - Checks: a new check for Derived's lines ("via" and its node on the type's line, sizes, one middle line, the lines of one type together, the name opening its page); the check of a type's line in Direct looks for "with" at 13 and the tag in Cutive Mono; the check of "via" pressed on a Derived bullet is taken out, as no bullet with a type says "via" now.
+
+### Changed in 0.133.1
+
+The owner, 21 December 2026, of Cutive Mono: "not good at all. try ia quatro"; shown in white and dark: "Yes, release".
+
+- **Tags are written in iA Writer Quattro**, the writing face of iA Writer, everywhere a tag is shown: after a bullet's words, as a type's heading in Relations, in the Ontology outline, in a page's place line and in print. Its letters are nearly even like a typewriter's but soft; larger and rounder than a property's plain mono, so the two stay apart. Cutive Mono is gone from the plugin. Free under the SIL Open Font License, its licence beside it in the plugin.
