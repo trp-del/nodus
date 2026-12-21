@@ -56,7 +56,13 @@ function mount(holder, uuid, from = '', bare = false) {   // bare: without what 
   const place = () => {
     if (!holder.isConnected) return;
     // The names' column is as wide as the longest name, up to 150, and where the node has the room up to three tenths of its width (220 at most), so a long name is whole on a page and cut only in a narrow place.
-    const wide = G.touch.names(page), most = Math.max(150, Math.min(220, Math.round(page.clientWidth * .3))), col = wide ? Math.min(most, Math.max(56, wide)) + 'px' : '';
+    const wide = G.touch.names(page), most = Math.max(150, Math.min(220, Math.round(page.clientWidth * .3)));
+    let col = wide ? Math.min(most, Math.max(56, wide)) + 'px' : '';
+    const row = holder.parentElement, link = row?.dataset?.keep ? parseFloat(view.getComputedStyle(row).getPropertyValue('--lk-linkcol')) : 0;
+    if (link) {   // a row that carries its link: the node's names stand in the link's column (it widens only where a name of the node is longer)
+      const own = parseFloat(col) || 0;
+      if (own > link) { row.style.setProperty('--lk-linkcol', own + 'px'); } else col = link + 'px';
+    }
     if (page.style.getPropertyValue('--lk-keycol') !== col) page.style.setProperty('--lk-keycol', col);
     let css = '';
     for (const row of shut) css += `.lk-open[data-k="${k}"] > .lk-editor ${row} { margin-bottom: 0 !important; transition: none !important; }\n`;
@@ -66,6 +72,7 @@ function mount(holder, uuid, from = '', bare = false) {   // bare: without what 
       if (!seat) { dug.style.top = dug.style.left = ''; continue; }
       dug.style.top = Math.round(page.offsetTop + seat.top) + 'px'; dug.style.left = Math.round(page.offsetLeft + seat.left) + 'px';
       css += `.lk-open[data-k="${k}"] > .lk-editor ${seat.mark}::before { transform: rotate(90deg); }\n`;
+      css += `.lk-open[data-k="${k}"] > .lk-editor ${seat.mark} { font-weight: 600 !important; }\n`;   // the value that is open is in bold (the owner, 21 December 2026: "fine to bold the item selected too")
       /* Room only once the node has come to rest: one move, not a stutter. The node then rolls out from nothing under its value,
          and the room follows it exactly, frame by frame, as it does whenever it changes after (a node dug further in rolling out or
          up, words written, the node itself rolling up). Eased on its own, the room fell behind: the node stood at its whole height
@@ -262,6 +269,23 @@ const rest = holder => {   // the node can hold the keys only until they leave i
   holder.tabIndex = -1; holder.focus({ preventScroll: true });
   holder.addEventListener('blur', () => holder.removeAttribute('tabindex'), { once: true });
 };
+/* The names of the links the rows of one list carry stand in one column, as wide as the longest of them and of the names an opened
+   node of the list will hold, so the other properties come in under them in the same column and nothing moves (the owner, 21
+   December 2026: "aligned with where the other properties will appear unfolded"). Set on the list as --lk-linkcol. */
+function fitLinks(box, list, tries = 0) {
+  const doc = box.ownerDocument, probe = doc.createElement('span');
+  if (!box.lkFonts) { box.lkFonts = true; doc.fonts?.ready.then(() => { if (box.isConnected) fitLinks(box, list); }); }   // the names' face may come after the first drawing
+  probe.className = 'lk-vkey'; probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:-.01em';
+  box.appendChild(probe);
+  const names = new Set([...box.querySelectorAll('.lk-line .lk-vkey')].map(key => key.textContent.replace(/^\u2190\s*/, '')));
+  for (const row of list.rows || []) for (const name of Object.keys(row.held || {})) names.add(name);
+  let wide = 0;
+  for (const name of names) { probe.textContent = name; wide = Math.max(wide, probe.getBoundingClientRect().width); }
+  probe.remove();
+  if (!wide && names.size && tries < 30) { doc.defaultView.requestAnimationFrame(() => { if (box.isConnected) fitLinks(box, box.lkList || list, tries + 1); }); return; }   // not laid out yet: measured on a later frame
+  const most = Math.max(150, Math.min(220, Math.round(box.clientWidth * .3))), col = wide ? Math.min(most, Math.max(56, Math.ceil(wide) + 1)) + 'px' : '';
+  if (box.style.getPropertyValue('--lk-linkcol') !== col) box.style.setProperty('--lk-linkcol', col);
+}
 // An opened row's title says no tag its list's head says (row.lkHeadSays, set where the list is drawn), as its closed line said none.
 function hush(row) {
   const holder = row.querySelector(':scope > .lk-open');
@@ -311,7 +335,7 @@ function close(row, focus = false) {
   if (!holder || holder.lkClosing) return;
   const end = () => {
     for (const inner of holder.querySelectorAll('.lk-open')) inner.lkOff?.();
-    holder.lkOff?.(); holder.remove(); delete row.dataset.open; delete row.dataset.via; delete row.dataset.keep; row.querySelector('.lk-vfold')?.setAttribute('aria-expanded', 'false');
+    holder.lkOff?.(); holder.remove(); delete row.dataset.open; delete row.dataset.via; delete row.dataset.keep; row.style.removeProperty('--lk-linkcol'); row.querySelector('.lk-vfold')?.setAttribute('aria-expanded', 'false');
     row.dispatchEvent(new (row.ownerDocument.defaultView.CustomEvent)('lk-closed', { bubbles: true }));   // its line is read again at once: what was written in it shows without a wait
     row.querySelector(':scope > .lk-fold')?.setAttribute('aria-label', 'Open');
     if (focus) row.querySelector(':scope > .lk-line')?.focus({ preventScroll: true });
@@ -488,7 +512,8 @@ function related(el, uuid, from = '') {
     const parts = own.filter(list => list.kind === 'property' && list.rows.length);
     const rows = parts.flatMap(part => part.rows.map(row => { const held = { ...row.held }; delete held[part.prop.title]; return { ...row, via: part.prop.title, held }; }));
     const direct = parts.length ? [{ kind: 'direct', key: 'direct', home, name: 'Direct', parts, rows, count: rows.length, types: parts[0].types, hidden: parts[0].hidden, own_name: '' }] : [];
-    return [...G.view.ordered([...direct, ...own.filter(list => list.kind !== 'property')], order), ...derived];
+    const said = own.filter(list => list.kind === 'mentions');   // Mentioned in is the third part, after Derived
+    return [...G.view.ordered([...direct, ...own.filter(list => list.kind !== 'property' && list.kind !== 'mentions')], order), ...derived, ...said];
   }, { view, few: 10, add: true });
   const offDrags = G.listview.drags(mounted.get(el));
   return { ...handle, off() { offDrags(); handle.off(); }, rows: () => total, day: () => view.own, find(words) { view.find = G.view.parse(words, D.number(new Date())); mounted.get(el)?.redraw(); } };
@@ -604,19 +629,19 @@ function draw(state, made, names, statuses) {
        the words' own face, the + and the days. A list of one node has nothing to count, so its head is the first line alone. */
     const said = list.said || list.tag || '', via = list.kind === 'property', made = G.listview.shape(state, list, names, today);
     const plus = state.add && via ? `<button type="button" class="lk-plus" title="Add a ${G.esc(list.one || 'node')}" aria-label="Add a ${G.esc(list.one || 'node')}">${G.touch.icon('plus', 14)}</button>` : '';   // on a list of several kinds too: the new node gets the kind most of them are
-    const lined = via || (made && (list.count || made.derived));   // two lines: what the list is, then what it holds
+    const lined = via || (made && (list.count || made.derived || list.kind === 'mentions'));   // two lines: what the list is, then what it holds
     const first = list.kind === 'through'
       ? `<span class="lk-pill"><span class="lk-pill-page"></span><span class="lk-prop">${G.esc(list.prop.title)}</span></span>${made ? G.listview.dots() : ''}`   // this page holds the property: the pill turned round, as in a row
-      : list.kind === 'assoc' || list.kind === 'direct' ? `<span class="lk-plain">${G.esc(list.name)}</span>`   // a part of Relations: its word (Direct, Derived)
+      : list.kind === 'assoc' || list.kind === 'direct' || list.kind === 'mentions' ? `<span class="lk-plain">${G.esc(list.name)}</span>`   // a part of Relations: its word (Direct, Derived, Mentioned in: the owner, 21 December 2026, "a third group with same look")
       : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // a property's list, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
       : lined ? `<span class="${list.kind === 'due' ? 'lk-prop' : 'lk-plain'}">${G.esc(list.name)}</span>${plus}` : '';   // the + always after the name (the owner, 4 December 2026): the line of kinds under it ends with the ⋯ alone
-    const name = made && (list.count || made.derived) ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
+    const name = made && (list.count || made.derived || list.kind === 'mentions') ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
       : `<span class="${list.kind === 'due' ? 'lk-prop' : list.kind === 'none' ? 'lk-none' : 'lk-plain'}">${G.esc(list.name)}</span>${said ? ` <span class="lk-tag">${G.esc(said)}</span>` : ''}${list.note ? `<span class="lk-head-note">${G.esc(list.note)}</span>` : ''}${list.act ? `<button type="button" class="lk-head-act" title="${G.esc(list.act.title || '')}">${G.esc(list.act.word)}</button>` : ''}`;   // note: a quiet word after the name (Todo: "2 of 6 done"); act: a press at the head's right end (Todo's pick: Done)
     if (head.children[1].innerHTML !== first) head.children[1].innerHTML = first;
     if (made && !head.dataset.thin) { head.dataset.thin = '1'; head.firstElementChild.innerHTML = CHEV; }
     if (made) head.children[1].draggable = true;   // a list's name dragged among the page's lists sets their order
-    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || ((via || list.kind === 'through' || list.kind === 'assoc') && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
-    head.toggleAttribute('data-inline', list.kind === 'mentions' && !!made && !made.tabs.length && !made.shared?.length && !made.fresh && !made.said.length && !made.picking && !made.derived);   // Mentioned in with one kind: "All 3 ⋯" on its word's line, not on a line of its own (the review of 21 December 2026, at the owner's yes)
+    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived && list.kind !== 'mentions') || ((via || list.kind === 'through' || list.kind === 'assoc') && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
+    head.toggleAttribute('data-inline', false && !!made && !made.tabs.length && !made.shared?.length && !made.fresh && !made.said.length && !made.picking && !made.derived);   // Mentioned in with one kind: "All 3 ⋯" on its word's line, not on a line of its own (the review of 21 December 2026, at the owner's yes)
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;
     head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.by = made?.by || ''; box.dataset.face = list.face || '';
@@ -684,6 +709,7 @@ function draw(state, made, names, statuses) {
         if (found.lkHtml !== said) { found.innerHTML = said; found.lkHtml = said; for (const words of found.querySelectorAll('.lk-words')) hit(words, want); }
       } else found?.remove();
     });
+    if (list.kind === 'direct' || list.kind === 'assoc') fitLinks(box, list);
     box.hidden = !made?.explore && !!made?.finding && !made.rows.length && !made.since.length;   // while finding, a list with nothing found is left out
     G.pick.bar(state, box, made);
     G.timeline.keep(state, box, made, today);
@@ -874,7 +900,7 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-head > .lk-list-name:has(> .lk-head-act) { flex: 1; display: flex; align-items: baseline; }
 .lk-list-head > .lk-list-name > .lk-head-act { margin-left: auto; padding: 0; border: 0; background: none; font: inherit; font-weight: 400; color: var(--lk-off); cursor: pointer; }
 .lk-list-head > .lk-list-name > .lk-head-act:hover { color: var(--lk-text); }
-.lk-list[data-kind="mentions"] > .lk-list-head > .lk-list-name { font-size: var(--lk-prop-size); }   /* Mentioned in as small as a property's name beside it */
+   /* Mentioned in as small as a property's name beside it */
 .lk-prop { font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: var(--lk-prop-size); letter-spacing: -.01em; color: var(--lk-quiet); }
 .lk-plain { color: var(--lk-quiet); }
 .lk-list-name { flex: 1; min-width: 0; display: flex; align-items: baseline; }   /* the kinds (in the tag's face), All and the counts share one baseline */
@@ -1011,14 +1037,15 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 /* The two parts of Relations, Direct and Derived: the small quiet word of a group (13, semibold, grey), no line of its own (the
    section's word Relations has the line), and at the line's right end what is set, the days and the ⋯ (the owner, 21 December
    2026: "the linked section will be called Relations and made up of Direct and Derived"). */
-.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head { display: flex; flex-wrap: nowrap; align-items: center; color: var(--lk-quiet); cursor: default; }
-.lk-list[data-kind="assoc"] > .lk-list-head { margin-top: 22px; }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"], [data-kind="mentions"]) > .lk-list-head { display: flex; flex-wrap: nowrap; align-items: center; color: var(--lk-quiet); cursor: default; }
+.lk-list:is([data-kind="assoc"], [data-kind="mentions"]) > .lk-list-head { margin-top: 22px; }
 .lk-list[data-kind="assoc"]:first-child > .lk-list-head { margin-top: 0; }   /* Derived first (an opened bullet with nothing direct): under Relations as Direct stands, no more room */
-.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-list-name { flex: none; display: flex; align-items: center; margin: 0 0 0 8px; }
-.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-list-name > .lk-head-end { margin-left: 0; padding-left: 0; margin-right: 4px; }
-.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-fold { visibility: hidden; }
-.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-list-via { flex: 1; display: flex; align-items: center; margin: 0; }
-.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-list-via > .lk-plain { font-weight: 600; color: var(--lk-quiet); font-size: var(--lk-small); }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"], [data-kind="mentions"]) > .lk-list-head > .lk-list-name { flex: none; display: flex; align-items: center; margin: 0 0 0 8px; }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"], [data-kind="mentions"]) > .lk-list-head > .lk-list-name > .lk-head-end { margin-left: 0; padding-left: 0; margin-right: 4px; }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"], [data-kind="mentions"]) > .lk-list-head > .lk-fold { visibility: hidden; }
+.lk-list[data-kind="mentions"] > .lk-list-head .lk-head-do { margin-right: -4px; }   /* its ⋯ ends where Direct's and Derived's do */
+.lk-list:is([data-kind="assoc"], [data-kind="direct"], [data-kind="mentions"]) > .lk-list-head > .lk-list-via { flex: 1; display: flex; align-items: center; margin: 0; }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"], [data-kind="mentions"]) > .lk-list-head > .lk-list-via > .lk-plain { font-weight: 600; color: var(--lk-quiet); font-size: var(--lk-small); }
 .lk-list[data-kind="section"] > .lk-list-head { display: flex; align-items: center; margin-top: 22px; color: var(--lk-quiet); cursor: default; }
 .lk-list[data-kind="section"] > .lk-list-head > .lk-fold { visibility: hidden; }
 .lk-list[data-kind="section"] > .lk-list-head > .lk-list-name { flex: 1; display: flex; align-items: center; }

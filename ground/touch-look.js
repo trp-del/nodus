@@ -56,6 +56,8 @@ const OPENED = `
    node's properties come up under the line (hiding the whole title block took the properties of a page with it). Under a name's arrow the
    node's rows also stand in from the line by the holder's own padding, so the margins are taken as in a value dug into. */
 .lk-row:is([data-via], [data-keep]) > .lk-open > .lk-editor .is-page-title-row { display: none !important; }
+/* a node that is a bullet, not a page, has its title in its first block (Logseq draws it with the tags and the count of what points at it): said once, on the row's line (the owner, 21 December 2026: "a bug of duplicate title") */
+.lk-row:is([data-via], [data-keep]) > .lk-open > .lk-editor:not(:has(.ls-page-title)) .ls-page-blocks .blocks-list-wrap > .ls-block:first-child > .block-main-container .block-main-content { display: none !important; }
 .lk-row[data-via] > .lk-open > .lk-editor .ls-page-title, .lk-row[data-via] > .lk-open > .lk-editor .ls-page-title .ls-block > div { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
 .lk-row[data-via] > .lk-open > .lk-editor .ls-page-properties { margin: 0 !important; }
 .lk-editor .positioned-properties.block-below { overflow: visible !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
