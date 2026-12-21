@@ -831,3 +831,12 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   `G.write.setText/setDay/setNode`, one step of Undo each, only into a still-empty property. Tests: `test/propchoice.test.js`, `test/suggest.test.js`.
   Counts and what goes wrong: `reports/AFM 3 Core with Logseq.md`. **Not seen in a real Logseq**; Advanced not measured for values.
   **Next:** the owner tries it; the year of a day said without one (this year now); URL, time and tick properties are not filled.
+- **0.133.3** (21 December 2026, the review of 0.128.2, "yes, all"): every fault of the review fixed, each with a check seen to fail
+  before it. Todo's Now marks at once and rolls the task in from the last reading while it is saved (`arrive/todo.js` `soon`), and
+  `G.node.moved` rolls the room a holder keeps between pieces (its row-gap) with a piece that comes or goes. The tag hidden while writing
+  in a bullet opened in a row, Logseq's × in the place of the #, the opened bullet's properties as when zoomed (`ground/touch-look.js`);
+  Search leaves out bullets on hidden pages (`ground/found.js`); a bullet opened in a row lays out its Relations as a page's, and
+  Mentioned in with one kind puts "All n ⋯" on its heading's line (`node/node.js`). The review, its pictures and the note for Logseq on
+  fault 1: branch `review/node-and-links`, `reports/review-node-2026-12-21/`. `viaHtml` in `node/line.js` is no longer called since
+  0.133.0 (with the band's CSS and the `.lk-viaw` press in `node/node.js`): left for whoever takes up Derived next.
+  **Next:** the owner's answer on the status circles' colours (17).

@@ -585,7 +585,7 @@ const CHECKS = [
     on = await seen();
     const bare = rows.filter(([, has]) => !has).map(([key]) => key);
     const once = new Set(rows.map(([key]) => key)).size === rows.length;
-    return (rows.length >= 19 && once && !bare.length && pane === 'Properties' && off === '0' && on === '0.5') || JSON.stringify({ rows: rows.length, once, bare, pane, off, on });
+    return (rows.length >= 19 && once && !bare.length && pane === 'Properties' && off === '0' && on === '1') || JSON.stringify({ rows: rows.length, once, bare, pane, off, on });   // shown whole, not at half: contrast 4.3 (the review of 21 December 2026, B2)
   }],
   ['properties that take a line of their own, set in Preferences under Properties: one named there (whatever its capitals) has its line to itself in the line of properties and as a row, and with the switch for text properties on each property of words has too; the rest still share lines and come first; emptied and switched off, they stand across the page again', async (page, frame) => {
     const run = name => frame().evaluate(name => { window.PluginDoor.touch.commands().find(c => c.name === name).run(); }, name);
