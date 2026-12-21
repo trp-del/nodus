@@ -2825,4 +2825,4 @@ The owner, 22 December 2026: "extend a little more past dates".
 
 The owner, 21 December 2026: "add the diamond as the icon of pages next to them on the left", then "I am referring to the actual page".
 
-- **A page's title has the page's diamond before it**, where a tag's page shows its # and a property's page its P: the same place, size and grey, and the title's words start where a tag's do. A page with an icon of its own, or whose tag has one, keeps that icon. A day's page has none: its date is its mark.
+- **A page's title has the page's diamond before it**, where a tag's page shows its # and a property's page its P: the same place, size and grey, and the title's words start where a tag's do. The diamond, the # and the P now sit on the middle of the title's line ("make it vertically centered with text"); Logseq set the # a little low, and a marked title a little lower than an unmarked one. A page with an icon of its own, or whose tag has one, keeps that icon. A day's page has none: its date is its mark.
