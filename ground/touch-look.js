@@ -52,6 +52,7 @@ const OPENED = `
    the values in the next. Every row stays Logseq's own, so a press on a value opens Logseq's own list. A property with no
    value draws nothing. */
 .lk-editor { --lk-keycol: 104px; --lk-gutter: 22px; }
+.lk-row[data-via] > .lk-open > .lk-editor .title.ls-page-title { display: none; }   /* a row opened by the arrow of the node it came through: that name is already on the line */
 .lk-editor .positioned-properties.block-below { overflow: visible !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
 .lk-editor .bottom-properties-row { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; padding: 0 !important; transition: none !important; }
 .lk-editor .bottom-properties-row > button { display: none !important; }
@@ -166,7 +167,7 @@ const OPENED = `
 .lk-editor .is-page-title-row .ls-page-icon { display: none !important; }   /* nor does its icon come in before the words */
 .lk-editor .ls-page-properties { margin: 2px 0 0 24px !important; }   /* a page's rows start where its title's words do */
 .lk-dugopen > .lk-editor .ls-page-properties { margin: 0 !important; }
-.lk-dugopen > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])) { display: none !important; }   /* no empty line at every level: a first bullet is added in the node opened from a row */
+.lk-dugopen > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])), .lk-row[data-via] > .lk-open > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])) { display: none !important; }   /* no empty line at every level: a first bullet is added in the node opened from a row */
 .lk-editor ${PAGE} > .page-inner { margin-bottom: 0 !important; gap: 0 !important; }
 .lk-editor .is-page-title-row > .block-control-wrap > .block-control { visibility: hidden !important; pointer-events: none !important; }   /* the row's own arrow closes it: one arrow, not two */
 .lk-editor .ls-page-title-actions { display: none !important; }   /* no "Add icon" and "Set property" over the row above: the run of words below keeps them out (the owner, 28 November 2026: "propert and add icon is appearing in the relations part when unfolded") */

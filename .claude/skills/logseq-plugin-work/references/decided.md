@@ -663,3 +663,22 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
   "[Ordered by: ◇]" on a lighter grey (4%). A type's heading is a tag at a tag's size (.92 of the words) and opens the tag;
   Sort by says Type as Organize by does ("reconcile two menus") and is hidden while the list goes by type; what is set and
   the days stand at the heading line's right end; the + under a type asks the name alone.
+
+- **A property's list has no tabs; the heading is large and without grey; two menus, one for dates** (20 December 2026, in 0.127.0, on a call: "get rid of the tab", "make ordered by the property plus the diamond bigger, remove the gray", "date menu deals with dates, dots deal with sorting and more"). The label saying what is set and the days open Date, its position and Timeline alone; the ⋯ holds Organize by (Type, Flat list, Month, then properties), Sort by (Date, Last changed, Name), Select several and moving. A property is offered under Organize by only where most nodes hold it and its values are shared (core/view.js, offers): not changed; the owner wanted it placed below the other ways, written plainly (not with the diamond: on a page the diamond is that page). Still to settle: the words of the Associations headings.
+
+
+- **The full check in the test Logseq runs only once enough has changed** (the owner, 20 December 2026: "I only want full check after I have made sufficient changes"). Between, run the quick checks and the one check that touches the change; the release and the pull request wait for that full check.
+
+
+- **Associations rows read `Name ~ › Middle (Prop: ◇)`** (the owner, 20–21 December 2026, after "none" to the first five designs and a dotted line, then "do ~"): the ~ sits close to the names; the brackets hold the property from the middle node to this page with the page's diamond, turned round `(◇ Prop)` where this page holds it. Only two-step links belong in Associations: no direct connection ("why would you have a direct connection?"). Folded rows are plain, no boxes or outlines; a box only appears on unfold.
+- **An unfolded middle node looks exactly like an unfolded node in Connections** (the owner, 21 December 2026): soft grey ground, thin line starting directly under its arrow, content indented under its name, one step in per unfold. The Associations heading is the property and the ⋯ (no "Via", no ƒ): the ⋯ holds Through (routes) and Look at (the views).
+
+
+- **Associations, the drawn layout (not built yet)** (the owner, 21 December 2026, after "the heading is misleading" and many drawings): no property heading, only "Associations" and the ⋯; a flat list, each item with its type in grey right after its name and its date at the right; line 2 is the item's own link, quiet and not bold, `Bill Occurence of: › Internet`; line 3 is the middle page's property, bold with the page's diamond (`Payment Source: ◇`, turned round `◇ Prop` where this page holds it), indented to hang under its own middle name (further in under a longer one, less under a shorter one). **No tilde** and **no stair line** between the lines (asked and turned down: "no"); a thin line appears only when the middle page is fully unfolded.
+
+
+- **The two sections are called "Pages directly linked" and "Derived links"** (the owner, 21 December 2026, after "connections and associations is too vague"; "Direct links" was said first, then changed to this): the first holds pages that wrote a link pointing at this page; the second holds what follows from two written links in a row, so nobody wrote it (the plugin works it out). Replaces "Connections" and "Associations" in the section headings and the words about them; not renamed in the code yet.
+
+- **Built in 0.128.0 (not released)**: the Derived links layout of the owner's sketch ("use this", 21 December 2026): grouped by type, one line per node with a quiet `via Node`, the two links under it on a press, in a grey band. Where no direction word was drawn, a link held by the middle node reads `← Prop:`.
+
+- **The first section is now "Direct Page Links"** (the owner, 21 December 2026), replacing "Pages directly linked" (and "Connections"); Derived links stays. In a derived row's band the node's properties are drawn as an opened node draws them: the name in a column, its value beside it (a page as a › and an underlined name, a tick as a box), the property that joins it to this page bold, with its real value.

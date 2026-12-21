@@ -48,7 +48,7 @@ function mount(holder, uuid, from = '', bare = false) {   // bare: without what 
   const doc = holder.ownerDocument, view = doc.defaultView, k = String(++count);
   holder.dataset.k = k; holder.dataset.node = uuid;
   const rule = doc.createElement('style'), page = doc.createElement('div'), head = doc.createElement('div'), rel = doc.createElement('div');
-  page.className = 'lk-editor'; head.className = 'lk-relhead'; head.textContent = 'Connections'; rel.className = 'lk-rel';
+  page.className = 'lk-editor'; head.className = 'lk-relhead'; head.textContent = 'Direct Page Links'; rel.className = 'lk-rel';
   holder.append(rule, page);
   if (!bare) holder.append(head, rel);
   const dugs = new Map();   // the uuid of a value -> the holder of the node dug into
@@ -266,16 +266,22 @@ function hush(row) {
   const css = G.touch.hushTags(holder.dataset.k, row.lkHeadSays || []);
   if (rule.textContent !== css) rule.textContent = css;
 }
-function open(row, keys = false, byKey = false) {   // byKey: opened from the keyboard, so no pointer rests on its line: it is brought into view
-  if (row.dataset.open || !G.touch.editor.can()) { if (!row.dataset.open) G.touch.open(row.dataset.uuid); return; }
+function open(row, keys = false, byKey = false, via = null) {   // byKey: opened from the keyboard, so no pointer rests on its line: it is brought into view. via: the arrow before the node the row came through, which opens that node in place of the row's own, its line staying
+  const uuid = via ? via.dataset.via : row.dataset.uuid;
+  if (row.dataset.open || !G.touch.editor.can()) { if (!row.dataset.open) G.touch.open(uuid); return; }
   const doc = row.ownerDocument, holder = doc.createElement('div'); holder.className = 'lk-open';
   row.appendChild(holder); row.dataset.open = 'soon';
-  mount(holder, row.dataset.uuid, '', !!row.closest('[data-lk-brief]'));   // a list marked brief (Search's) opens a node without its Relations
+  if (via) {   // the line down from the arrow and the node's rows under its name, as a node dug into stands under its value (the owner, 21 December 2026)
+    const at = holder.getBoundingClientRect(), arrow = via.getBoundingClientRect(), name = via.closest('.lk-vlinks').querySelector('.lk-step').getBoundingClientRect();
+    row.dataset.via = uuid; holder.dataset.via = '1'; via.setAttribute('aria-expanded', 'true');
+    holder.style.setProperty('--lk-via-x', Math.round(arrow.left + arrow.width / 2 - at.left) + 'px'); holder.style.setProperty('--lk-via-pad', Math.round(name.left - at.left) + 'px'); holder.style.setProperty('--lk-via-top', Math.round(arrow.bottom + 3 - at.top) + 'px');
+  }
+  mount(holder, uuid, '', !!row.closest('[data-lk-brief]'));   // a list marked brief (Search's) opens a node without its Relations
   const releaseContext = G.touch.editor.context(row, holder), dispose = holder.lkOff;
   holder.lkOff = () => { releaseContext(); dispose(); };
   hush(row);
   // Logseq fills the node in over a few frames (a link's name, a property's value): it is shown once it has come to rest.
-  const shown = new (row.ownerDocument.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (row.dataset.open === 'soon') { const line = row.querySelector(':scope > .lk-line'), from = line?.offsetHeight || 28, had = keys && (doc.activeElement === line || doc.activeElement === doc.body || !doc.activeElement); row.dataset.open = '1'; holder.lkFrom = from; const full = holder.offsetHeight; roll(holder, from); if (byKey) reveal(row, full); if (had) rest(holder); } } });
+  const shown = new (row.ownerDocument.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (row.dataset.open === 'soon') { const line = row.querySelector(':scope > .lk-line'), from = line?.offsetHeight || 28, had = keys && (doc.activeElement === line || doc.activeElement === doc.body || !doc.activeElement); row.dataset.open = '1'; holder.lkFrom = via ? 0 : from; const full = holder.offsetHeight; roll(holder, via ? 0 : from); if (byKey) reveal(row, full); if (had) rest(holder); } } });
   shown.observe(holder, { attributes: true, attributeFilter: ['data-whole'] });
   holder.lkClose = () => close(row, true);
   row.querySelector(':scope > .lk-fold')?.setAttribute('aria-label', 'Close');
@@ -299,7 +305,7 @@ function close(row, focus = false) {
   if (!holder || holder.lkClosing) return;
   const end = () => {
     for (const inner of holder.querySelectorAll('.lk-open')) inner.lkOff?.();
-    holder.lkOff?.(); holder.remove(); delete row.dataset.open;
+    holder.lkOff?.(); holder.remove(); delete row.dataset.open; delete row.dataset.via; row.querySelector('.lk-vfold')?.setAttribute('aria-expanded', 'false');
     row.dispatchEvent(new (row.ownerDocument.defaultView.CustomEvent)('lk-closed', { bubbles: true }));   // its line is read again at once: what was written in it shows without a wait
     row.querySelector(':scope > .lk-fold')?.setAttribute('aria-label', 'Open');
     if (focus) row.querySelector(':scope > .lk-line')?.focus({ preventScroll: true });
@@ -465,8 +471,9 @@ function related(el, uuid, from = '') {
       if (list.kind === 'property' && list.derived) { further.push({ kind: 'assoc', key: `assoc:${list.key}`, derivedKey: list.key, name: list.prop.title, prop: list.prop, rows: [], derived: list.derived, types: list.types, hidden: list.hidden, own_name: list.own_name }); delete list.derived; }
       if (!from || list.rows.length) own.push(list);   // a list that held only the way back is left out
     }
-    for (const list of further) list.zone = 'assoc';
-    return [...G.view.ordered(own, order), ...(further.length ? [{ kind: 'section', key: '@associations', name: 'Associations', rows: [], zone: 'assoc' }, ...G.view.ordered(further, order)] : [])];
+    // One list for all of it, grouped by type, each node with the node it came through (the owner, 21 December 2026: Derived links).
+    const derived = further.length ? [{ kind: 'assoc', key: 'assoc:all', name: 'Derived links', parts: further, rows: [], derived: null, types: further[0].types, hidden: further[0].hidden, own_name: '', zone: 'assoc' }] : [];
+    return [...G.view.ordered(own, order), ...derived];
   }, { view, few: 10, add: true });
   const offDrags = G.listview.drags(mounted.get(el));
   return { ...handle, off() { offDrags(); handle.off(); }, rows: () => total, day: () => view.own, find(words) { view.find = G.view.parse(words, D.number(new Date())); mounted.get(el)?.redraw(); } };
@@ -584,16 +591,16 @@ function draw(state, made, names, statuses) {
     const plus = state.add && via ? `<button type="button" class="lk-plus" title="Add a ${G.esc(list.one || 'node')}" aria-label="Add a ${G.esc(list.one || 'node')}">${G.touch.icon('plus', 14)}</button>` : '';   // on a list of several kinds too: the new node gets the kind most of them are
     const lined = via || (made && (list.count || made.derived));   // two lines: what the list is, then what it holds
     const first = list.kind === 'through'
-      ? `<span class="lk-via-word">Via</span> <span class="lk-prop">${G.esc(list.prop.title)}</span>`
-      : list.kind === 'assoc' ? `<span class="lk-via-word">Via</span><span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>`   // through the nodes with "Ordered by: <this page>"; the words of its heading are still to be settled with the owner
-      : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made?.by === 'Tag' ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // by type, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
+      ? `<span class="lk-pill"><span class="lk-pill-page"></span><span class="lk-prop">${G.esc(list.prop.title)}</span></span>${made ? G.listview.dots() : ''}`   // this page holds the property: the pill turned round, as in a row
+      : list.kind === 'assoc' ? `<span class="lk-plain">${G.esc(list.name)}</span>`   // through the nodes with "Ordered by: <this page>"; the words of its heading are still to be settled with the owner
+      : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // a property's list, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
       : lined ? `<span class="${list.kind === 'due' ? 'lk-prop' : 'lk-plain'}">${G.esc(list.name)}</span>${plus}` : '';   // the + always after the name (the owner, 4 December 2026): the line of kinds under it ends with the ⋯ alone
     const name = made && (list.count || made.derived) ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
       : `<span class="${list.kind === 'due' ? 'lk-prop' : list.kind === 'none' ? 'lk-none' : 'lk-plain'}">${G.esc(list.name)}</span>${said ? ` <span class="lk-tag">${G.esc(said)}</span>` : ''}${list.note ? `<span class="lk-head-note">${G.esc(list.note)}</span>` : ''}${list.act ? `<button type="button" class="lk-head-act" title="${G.esc(list.act.title || '')}">${G.esc(list.act.word)}</button>` : ''}`;   // note: a quiet word after the name (Todo: "2 of 6 done"); act: a press at the head's right end (Todo's pick: Done)
     if (head.children[1].innerHTML !== first) head.children[1].innerHTML = first;
     if (made && !head.dataset.thin) { head.dataset.thin = '1'; head.firstElementChild.innerHTML = CHEV; }
     if (made) head.children[1].draggable = true;   // a list's name dragged among the page's lists sets their order
-    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || (made?.by === 'Tag' && !name)); head.toggleAttribute('data-plain', !!lined && !via);
+    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || ((via || list.kind === 'through' || list.kind === 'assoc') && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;
     head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.by = made?.by || ''; box.dataset.face = list.face || '';
@@ -711,6 +718,10 @@ function handle(state, event) {
   if (state.view && G.pick.act(state, event)) { event.stopPropagation(); return; }
   if (state.ticks && row && event.type === 'click' && target.matches('.lk-row > .lk-tick')) { event.stopPropagation(); row.classList.toggle('lk-picked', target.checked); state.ticks.flip(row.dataset.uuid, row, target.checked, event); return; }
   if (state.view && G.timeline.act(state, event)) { event.stopPropagation(); return; }
+  const viaw = row && target.closest('.lk-viaw');
+  if (viaw) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); const shown = row.toggleAttribute('data-links'); viaw.setAttribute('aria-expanded', String(shown)); if (shown) G.line.fillLinks(row); if (!shown && row.dataset.open) close(row, true); } return; }   // "via ...": the two links of a derived node, shown under it
+  const vfold = row && target.closest('.lk-vfold');
+  if (vfold) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); if (row.dataset.open) close(row, true); else open(row, true, false, vfold); } return; }   // the arrow before the node a row came through
   if (row && event.type === 'click' && state.press && target.closest('.lk-line') && !target.closest('.lk-status, a[data-to], .lk-url') && state.press(row, event)) { event.stopPropagation(); return; }
   if (row && event.type === 'keydown' && state.key && target.matches('.lk-line') && state.key(row, event)) { event.preventDefault(); event.stopPropagation(); return; }
   if (row && G.line.act(event, row, state.more)) { event.stopPropagation(); return; }
@@ -859,11 +870,13 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-head[aria-expanded="false"]:not([data-rolling]):has(> .lk-list-via:not(:empty)) > .lk-list-name { display: none; }   /* closed: one line, its name (while it rolls shut the second line is still there, rolling up with the rows) */
 .lk-list-head[aria-expanded="false"]:has(> .lk-list-via:not(:empty)) { padding-bottom: 0; }
 .lk-list-via > .lk-prop { color: var(--lk-text); font-size: var(--lk-line-size); line-height: 24px; }   /* what the list is: the property, in the ink, at the size of the lines it heads */
-.lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 22px; margin-top: 1px; padding: 0 7px; border-radius: var(--lk-corner); background: color-mix(in srgb, var(--lk-text) 4%, transparent); color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: var(--lk-small); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }
-.lk-pill > .lk-prop { color: inherit; font-size: inherit; line-height: 22px; overflow: hidden; text-overflow: ellipsis; }
+.lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 24px; padding: 0; color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: 700; font-size: var(--lk-line-size); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }   /* the property and the page's mark: set apart by weight and space, no longer by grey (the owner, 20 December 2026: "make ordered by the property plus the diamond bigger, remove the gray") */
+.lk-pill > .lk-prop { color: inherit; font-size: inherit; font-weight: inherit; line-height: 24px; overflow: hidden; text-overflow: ellipsis; }
 .lk-list-via > .lk-head-end { margin-left: auto; align-self: center; }   /* by type, what is set and the days at the first line's right end */
-.lk-list-via > .lk-pill + .lk-plus { margin-top: 2px; margin-left: 6px; }   /* its middle on the pill's */
-.lk-pill > .lk-pill-page { flex: none; width: 12px; height: 12px; margin-left: .6em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
+.lk-list-via > .lk-pill + .lk-plus { margin-left: 8px; }
+.lk-list-via > :is(.lk-pill, .lk-plus, .lk-dots) { align-self: center; }   /* the + and the ⋯ level with the larger heading's middle */   /* its middle on the pill's */
+.lk-pill > .lk-pill-page { flex: none; width: 19px; height: 19px; margin-left: .45em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
+.lk-pill > .lk-pill-page:first-child { margin: 0 .45em 0 0; }   /* the pill turned round: the diamond first */
 .lk-list-via > .lk-via-word { font: inherit; font-size: var(--lk-small); color: var(--lk-quiet); margin-right: 5px; }
 .lk-list-via:empty { display: none; }
 .lk-list-via > svg:first-child { flex: none; width: 13px; height: 13px; margin: 5.5px 5.5px 0 1.5px; color: var(--lk-off); }
@@ -959,6 +972,11 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-row > .lk-open { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); padding: 0 8px 6px 0; }   /* a soft band and the hairline down its side (the owner, 26 November 2026, of a picture with both: "have it look like this") */
 /* A line down the left side of the node opened from a row, from under its own line to its foot, as before the rebuild. */
 /* ... under the row's dot, as Logseq draws a bullet's line down to its children: the dot's box is the mark's box at the band's start. */
+.lk-row[data-links] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); }   /* a derived node whose two links are shown stands in a soft band, as an opened node does */
+.lk-row[data-via] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); }   /* opened by the arrow of the node it came through: the band holds the line too, and the line stays */
+.lk-row[data-via][data-open] > .lk-line { display: flex; }
+.lk-row[data-via] > .lk-open { background: none; padding-left: var(--lk-via-pad, 0px) !important; margin-left: 0; }
+.lk-row[data-via] > .lk-open::before { left: var(--lk-via-x, 0px); top: var(--lk-via-top, 0px); }   /* the line starts right under the arrow, beside the node's properties */
 .lk-row > .lk-open::before { content: ""; position: absolute; left: calc(var(--lk-mark-box) / 2 - .5px - var(--lk-open-shift)); top: 28px; bottom: 8px; width: 1px; background: var(--lk-line); pointer-events: none; }
 .lk-dugopen { position: absolute; right: 0; margin: 0; padding: 0 0 6px 14px; opacity: 0; pointer-events: none; container: lk-list / inline-size; }   /* a dug node is measured by its own width, so where it is narrow its rows take the narrow layout (name over value) */
 .lk-dugopen[data-whole] { opacity: 1; pointer-events: auto; transition: opacity .16s ease .04s; }
@@ -968,7 +986,14 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 /* What points at the node: under one word and a thin line, apart from the node's own rows. */
 .lk-relhead { display: flex; align-items: center; gap: 10px; margin: 6px 0 0 22px; color: var(--lk-quiet); font-size: var(--lk-line-size); line-height: var(--lk-line-lead); }
 .lk-relhead::after { content: ""; flex: 1; height: 1px; background: var(--lk-hair); }
-/* Associations: what is one step further, in a section of its own under Connections, its word and line as the word Connections has them. */
+/* Derived links: what is one step further, in a list of its own under the page's own, its word and line as the word of Direct Page Links has them, the ⋯ at the line's end. */
+.lk-list[data-kind="assoc"] > .lk-list-head { display: flex; align-items: center; margin-top: 22px; color: var(--lk-quiet); cursor: default; }
+.lk-list[data-kind="assoc"] > .lk-list-head { flex-wrap: nowrap; }
+.lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-name { flex: none; margin: 0 0 0 8px; }
+.lk-list[data-kind="assoc"] > .lk-list-head > .lk-fold { visibility: hidden; }
+.lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-via { flex: 1; display: flex; align-items: center; margin: 0; }
+.lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-via > .lk-plain { font-weight: 400; color: var(--lk-quiet); font-size: var(--lk-words-size); }
+.lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-via::after { content: ""; flex: 1; height: 1px; margin-left: 8px; background: var(--lk-hair); }
 .lk-list[data-kind="section"] > .lk-list-head { display: flex; align-items: center; margin-top: 22px; color: var(--lk-quiet); cursor: default; }
 .lk-list[data-kind="section"] > .lk-list-head > .lk-fold { visibility: hidden; }
 .lk-list[data-kind="section"] > .lk-list-head > .lk-list-name { flex: 1; display: flex; align-items: center; }

@@ -2786,3 +2786,24 @@ The owner, 20 December 2026, after trying 0.125.0: "remove "With" Lighten grey b
 - **One word in both menus**: Sort by says Type, as Organize by does, and is not offered while the list goes by type.
 - **The + on a type's heading opens a line with the name alone**: the heading already says the type, the list's heading the property; with no day among that type's nodes, the name starts right after the +.
 - Checks: the check of the heading now looks for the pill with no word before it, PT Serif, the type's heading at a tag's size, and that it opens the tag.
+
+### Changed in 0.127.0
+
+The owner, 20 December 2026, on a call, looking at the list heads and their menus: "make ordered by the property plus the diamond bigger, remove the gray", "get rid of the tab", "the date menu deals with dates, dots deal with sorting and more".
+
+- **A property's list has no tabs**, grouped by type or flat: a flat list says each node's type after its words, as the types already head the nodes when it goes by type. The ⋯ and the + stand beside the property on the heading's first line either way.
+- **The heading is bold, with its diamond as large as its letters and no grey behind it** (first tried larger; the owner: "smaller and bold actually is better"): weight and space set one list from the next.
+- **The words that say what is set, and the days beside them, open only what is about dates**: which date, where it stands on the line, and the Timeline. The same menu is no longer reached from two places.
+- **The ⋯ keeps the rest**: Organize by (Type, Flat list, Month, and below them a property, where the list holds one that most of its nodes share), Sort by (Date, Last changed, Name; Date was called Day), Select several, and moving the list.
+- Checks: the check of the Connections section now looks for no tabs in a flat list, no Timeline or Date in the ⋯, Sort by saying Date, and the days opening the date menu.
+
+
+### Changed in 0.128.0
+
+The owner, 20 and 21 December 2026, over many drawings: "none of these do a good job of highlighting what exactly connects things", "start with the items", "use this" (the sketch), "connections and associations is too vague".
+
+- **The two sections have new names**: **Direct Page Links** (was Connections) and **Derived links** (was Associations). Direct Page Links hold what wrote a link pointing at the page; Derived links hold what follows from two written links in a row, so nobody wrote them.
+- **Derived links is one list, grouped by type**, the first route of every property together, each node once. There is no heading for a property, no "Via … ƒ" line and no tabs: the word, a thin line and the ⋯.
+- **A row is one line**: the name, a quiet `via Node` and the date at the right. Pressing `via Node` opens a soft grey band under it with the two links: the node's own link, quiet (`Bill Occurence of: › Electricity`), and, hanging under the node's name, the node's own properties laid out as in an opened node (the name in a column, the value beside it), the one that joins it to this page bold, name and value. The arrow before the node opens it in place as a node opens in Direct Page Links, its line starting right under the arrow, with no empty bullet at its top.
+- **The ⋯ of Derived links** holds **Through** (the routes of each property, the one in use ticked) and **Look at** (Flat list, Grouped by node, Compare, Timeline, Distribution and the rest).
+- Checks: one for the row and its two links, one for the ⋯, and the check of the section follows the new names.
