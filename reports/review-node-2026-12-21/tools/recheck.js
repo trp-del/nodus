@@ -123,6 +123,6 @@ const MAIN = '#main-content-container';
     return ev(css => { const e = document.querySelector(css + ' .lk-empty-count'); return e && (({ ink, contrast, opacity }) => ({ ink, contrast, opacity }))(window.__rv.box(e)); }, `${MAIN} .ls-block[blockid="${uid('empty')}"]`);
   });
 
-  fs.writeFileSync(path.join(DATA, `recheck-${version}.json`), JSON.stringify(out, null, 1));
+  fs.writeFileSync(path.resolve(DATA, process.env.RV_OUT || `recheck-${version}.json`), JSON.stringify(out, null, 1));
   await L.tidy(); process.exit(0);
 })();
