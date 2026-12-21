@@ -84,3 +84,23 @@ Developer Forums thread asks exactly this (thread 842813); it sits behind a robo
 
 Sources: Apple TN3193 (developer.apple.com/documentation/technotes/tn3193-managing-the-on-device-foundation-model-s-context-window),
 modelfit.io's write-up of the `fm` command, `fm --help`, `fm serve --help`, `fm license`, and my own runs.
+
+## Filling a tagged bullet's properties (21 December 2026)
+
+Seven made-up tags with properties (a bill: amount, date, payee, payment source; a hotel stay, a call, a consultation, a flight, a
+subscription, a symptom) and 31 made-up notes, 112 properties in all, some of them not stated by the note, to see whether a tag's
+empty properties can be filled from the words alone. Plain text back (one `Property: value` line each), as for tags; the model
+copies the value as the note writes it and the plugin works out the day and the number and checks the rest (core/propchoice.js).
+
+- Bare question, then the plugin's checks: 91 of 112 before the checks, 92 after (they take out a 0 written for an amount never
+  given and the page's title written as a payee; they also drop a good value or two, "three" written as 3).
+- The role line and the DO NOT lines (the page's title, general words, guessing) moved the "offered though not stated" count from 8
+  to 11 on the plain question: no help alone. Three of the person's own notes of the same tag as examples, each with the values as
+  its words say them: 96 of 112, 12 offered though not stated; after the checks and the fixes found on the way (spelled-out
+  numbers, "1st of March", a number the model wrote as a digit where the note spells it): 103 right, 1 wrong, 2 missed, 6 offered
+  though not stated. Without examples 97.
+- No refusals in any run, health notes included (plain text again).
+- What goes wrong is of two kinds. A value the note does not state but a reader might guess: "neurologist" as a doctor, "nothing" as
+  advice, a time as a flight number, a choice for a call "about the flat" ("no answer"). Each shows on the line, and each can be
+  left. And a day said without a year, which the plugin reads as this year: "renews on 5 January" in December is next January.
+
