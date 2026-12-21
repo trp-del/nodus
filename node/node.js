@@ -274,7 +274,7 @@ function open(row, keys = false, byKey = false, via = null) {   // byKey: opened
   if (via) {   // the line down from the arrow and the node's rows under its name, as a node dug into stands under its value (the owner, 21 December 2026)
     const at = holder.getBoundingClientRect(), arrow = via.getBoundingClientRect(), name = via.closest('.lk-vlinks').querySelector('.lk-step').getBoundingClientRect();
     row.dataset.via = uuid; holder.dataset.via = '1'; via.setAttribute('aria-expanded', 'true');
-    holder.style.setProperty('--lk-via-x', Math.round(arrow.left + arrow.width / 2 - at.left) + 'px'); holder.style.setProperty('--lk-via-pad', Math.round(name.left - at.left) + 'px');
+    holder.style.setProperty('--lk-via-x', Math.round(arrow.left + arrow.width / 2 - at.left) + 'px'); holder.style.setProperty('--lk-via-pad', Math.round(name.left - at.left) + 'px'); holder.style.setProperty('--lk-via-top', Math.round(arrow.bottom + 3 - at.top) + 'px');
   }
   mount(holder, uuid, '', !!row.closest('[data-lk-brief]'));   // a list marked brief (Search's) opens a node without its Relations
   const releaseContext = G.touch.editor.context(row, holder), dispose = holder.lkOff;
@@ -976,7 +976,7 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-row[data-via] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); }   /* opened by the arrow of the node it came through: the band holds the line too, and the line stays */
 .lk-row[data-via][data-open] > .lk-line { display: flex; }
 .lk-row[data-via] > .lk-open { background: none; padding-left: var(--lk-via-pad, 0px) !important; margin-left: 0; }
-.lk-row[data-via] > .lk-open::before { left: var(--lk-via-x, 0px); top: 0; }
+.lk-row[data-via] > .lk-open::before { left: var(--lk-via-x, 0px); top: var(--lk-via-top, 0px); }   /* the line starts right under the arrow, beside the node's properties */
 .lk-row > .lk-open::before { content: ""; position: absolute; left: calc(var(--lk-mark-box) / 2 - .5px - var(--lk-open-shift)); top: 28px; bottom: 8px; width: 1px; background: var(--lk-line); pointer-events: none; }
 .lk-dugopen { position: absolute; right: 0; margin: 0; padding: 0 0 6px 14px; opacity: 0; pointer-events: none; container: lk-list / inline-size; }   /* a dug node is measured by its own width, so where it is narrow its rows take the narrow layout (name over value) */
 .lk-dugopen[data-whole] { opacity: 1; pointer-events: auto; transition: opacity .16s ease .04s; }

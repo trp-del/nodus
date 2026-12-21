@@ -288,7 +288,7 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vword { font-size: 11px; color: var(--lk-off); }   /* "via" smaller and lighter than the node's name, the whole close after the words (the owner, 21 December 2026: "that via looks weird") */
 .lk-viaw:hover, .lk-viaw:focus-visible { color: var(--lk-text); outline: none; }
 .lk-vlinks { display: none; align-items: flex-start; margin: 4px 0 2px 6px; font-size: var(--lk-small); color: var(--lk-quiet); }   /* the two links, the node and its property in one size, the same as "via" (the owner, 21 December 2026: "font sizes between things don't seem to make sense") */
-.lk-row[data-links] .lk-vlinks { display: flex; }
+.lk-row[data-links] > .lk-line .lk-vlinks { display: flex; }   /* its own links only, not those of the rows of a node opened inside it */
 .lk-vkey { font-family: var(--lk-prop-face); font-size: inherit; color: var(--lk-quiet); line-height: 22px; margin-right: 2px; }
 .lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; }
 .lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }

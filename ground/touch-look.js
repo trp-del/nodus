@@ -167,7 +167,7 @@ const OPENED = `
 .lk-editor .is-page-title-row .ls-page-icon { display: none !important; }   /* nor does its icon come in before the words */
 .lk-editor .ls-page-properties { margin: 2px 0 0 24px !important; }   /* a page's rows start where its title's words do */
 .lk-dugopen > .lk-editor .ls-page-properties { margin: 0 !important; }
-.lk-dugopen > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])) { display: none !important; }   /* no empty line at every level: a first bullet is added in the node opened from a row */
+.lk-dugopen > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])), .lk-row[data-via] > .lk-open > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])) { display: none !important; }   /* no empty line at every level: a first bullet is added in the node opened from a row */
 .lk-editor ${PAGE} > .page-inner { margin-bottom: 0 !important; gap: 0 !important; }
 .lk-editor .is-page-title-row > .block-control-wrap > .block-control { visibility: hidden !important; pointer-events: none !important; }   /* the row's own arrow closes it: one arrow, not two */
 .lk-editor .ls-page-title-actions { display: none !important; }   /* no "Add icon" and "Set property" over the row above: the run of words below keeps them out (the owner, 28 November 2026: "propert and add icon is appearing in the relations part when unfolded") */
