@@ -1014,7 +1014,9 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list[data-kind="section"] > .lk-list-head > .lk-list-name::after { content: ""; flex: 1; height: 1px; margin-left: 8px; background: var(--lk-hair); }
 .lk-open > .lk-relhead:not(:has(+ .lk-rel > .lk-list)) { display: none; }
 .lk-dugopen > .lk-relhead { margin-left: 0; }
-.lk-row > .lk-open > .lk-rel { margin: 2px 0 6px 40px; }   /* one step in under the word Relations, so a head's mark stands where the word starts */
+.lk-row > .lk-open > .lk-rel { margin: 2px 0 6px 20px; }   /* a list's name on the edge of the word Relations, its types and rows one step in, as on a page: the names stood 20 in, from when a head had an arrow on that edge (the review of 21 December 2026, at the owner's yes) */
+.lk-row > .lk-open > .lk-rel > .lk-list > .lk-rows { margin-left: -7px; }
+.lk-row > .lk-open > .lk-rel > .lk-list > .lk-more { position: relative; left: -7px; }
 .lk-dugopen > .lk-rel { margin: 2px 0 0 18px; }
 /* Narrower still (both sidebars open in a small window) the words take the room first (F222, F227): the bullet, which stands 8 out
    into the arrow's column, gives up the room it left empty before the words, and what stands on the words' edge (what a found node

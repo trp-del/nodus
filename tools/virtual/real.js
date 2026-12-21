@@ -1187,6 +1187,19 @@ const CHECKS = [
     await page.evaluate(async () => { await window.LSPluginCore.reload?.('nodus'); }); await sleep(8000);
     return (shut.every(v => v != null) && opened.every((v, i) => v != null && Math.abs(v - shut[i]) <= 1) && own != null && Math.abs(shut[2] - shut[0] - own) <= 1) || JSON.stringify({ shut, opened, own });
   }],
+  ['in a list of Relations, a bullet opened in a row lays out its own Relations as a page does: the names Direct and Derived on the edge of the word Relations, a type one step in (the review of 21 December 2026)', async (page) => {
+    const at = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3500); };
+    const edges = root => page.evaluate(root => { const o = document.querySelector(root); if (!o) return null; const word = e => { if (!e) return null; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode()) && !t.textContent.trim()); if (!t) return null; const r = document.createRange(); r.selectNodeContents(t); return Math.round(r.getBoundingClientRect().x); };
+      return { rel: word(o.querySelector(':scope > .lk-relhead, :scope > .lk-relsec .lk-relhead')), names: [...o.querySelectorAll(':scope > .lk-rel > .lk-list:is([data-kind="direct"], [data-kind="assoc"]) > .lk-list-head .lk-plain')].map(word), type: word(o.querySelector(':scope > .lk-rel > .lk-list .lk-group-head .lk-tag')) }; }, root);
+    await at('Everyday Checking');
+    const own = await edges('#main-content-container .lk-relwrap');
+    const row = page.locator('#main-content-container .lk-relwrap .lk-list[data-kind="direct"] .lk-row:not([data-open])').first();
+    await row.locator('> .lk-line').hover(); await sleep(300); await row.locator('> .lk-fold').click(); await sleep(3500); await page.mouse.move(5, 650);
+    const opened = await edges('#main-content-container .lk-relwrap .lk-row[data-open="1"] > .lk-open');
+    await row.locator('> .lk-fold').click(); await sleep(800);
+    const steps = e => e && e.rel != null && e.names.length && e.names.every(n => Math.abs(n - e.rel) <= 1) && e.type != null ? e.type - e.names[0] : null;
+    return steps(own) != null && steps(opened) != null && Math.abs(steps(own) - steps(opened)) <= 1 || JSON.stringify({ own, opened });
+  }],
   ['a task opened in a row of Relations shows Logseq’s Show hidden properties as the P mark and its dot only, no words', async (page, frame) => {
     const stamp = Date.now().toString(36), a = `Ztog ${stamp}`;
     const u = await page.evaluate(async a => { const api = window.logseq.api; await api.create_page(a, {}, { redirect: false });
