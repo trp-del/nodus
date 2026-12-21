@@ -608,6 +608,7 @@ function draw(state, made, names, statuses) {
     if (made && !head.dataset.thin) { head.dataset.thin = '1'; head.firstElementChild.innerHTML = CHEV; }
     if (made) head.children[1].draggable = true;   // a list's name dragged among the page's lists sets their order
     head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || ((via || list.kind === 'through' || list.kind === 'assoc') && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
+    head.toggleAttribute('data-inline', list.kind === 'mentions' && !!made && !made.tabs.length && !made.shared?.length && !made.fresh && !made.said.length && !made.picking && !made.derived);   // Mentioned in with one kind: "All 3 ⋯" on its word's line, not on a line of its own (the review of 21 December 2026, at the owner's yes)
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;
     head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.by = made?.by || ''; box.dataset.face = list.face || '';
@@ -876,6 +877,9 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-head:has(> .lk-list-via:not(:empty)) > .lk-list-name { flex: 0 0 100%; padding-left: calc(var(--lk-mark-box) + var(--lk-mark-gap)); }
 .lk-list-head[aria-expanded="false"]:not([data-rolling]):has(> .lk-list-via:not(:empty)) > .lk-list-name { display: none; }   /* closed: one line, its name (while it rolls shut the second line is still there, rolling up with the rows) */
 .lk-list-head[aria-expanded="false"]:has(> .lk-list-via:not(:empty)) { padding-bottom: 0; }
+.lk-list[data-kind="mentions"] > .lk-list-head[data-inline] { flex-wrap: nowrap; }
+.lk-list[data-kind="mentions"] > .lk-list-head[data-inline] > .lk-list-via { flex: none; }
+.lk-list[data-kind="mentions"] > .lk-list-head[data-inline] > .lk-list-name { flex: 1 1 0; padding-left: 12px; }
 .lk-list-via > .lk-prop { color: var(--lk-text); font-size: var(--lk-line-size); line-height: 24px; }   /* what the list is: the property, in the ink, at the size of the lines it heads */
 .lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 24px; padding: 0; color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: 700; font-size: var(--lk-line-size); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }   /* the property and the page's mark: set apart by weight and space, no longer by grey (the owner, 20 December 2026: "make ordered by the property plus the diamond bigger, remove the gray") */
 .lk-pill > .lk-prop { color: inherit; font-size: inherit; font-weight: inherit; line-height: 24px; overflow: hidden; text-overflow: ellipsis; }

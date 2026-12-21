@@ -1226,6 +1226,17 @@ const CHECKS = [
     const same = i => opened[i] && own[i] && opened[i].gap != null && opened[i].gap === own[i].gap && opened[i].size === own[i].size && opened[i].number !== false && own[i].number !== false;
     return same(0) && same(1) && opened[2] && opened[2].room === 0 || JSON.stringify({ opened, own });
   }],
+  ['in a list of Relations, Mentioned in with one kind says "All 2 ⋯" on its own line, not on a line of its own: its first row as far under it as a type\'s under Derived (the review of 21 December 2026)', async (page) => {
+    const stamp = Date.now().toString(36), name = `Zmen ${stamp}`;
+    const ids = await page.evaluate(async name => { const api = window.logseq.api; for (const n of [name, name + ' notes']) await api.create_page(n, {}, { redirect: false });
+      const out = []; for (const w of ['one', 'two']) out.push((await api.append_block_in_page(name + ' notes', `Zmen ${w} [[${name}]]`)).uuid); return out; }, name);
+    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3500);
+    const got = await page.evaluate(() => { const l = document.querySelector('#main-content-container .lk-list[data-kind="mentions"]'); if (!l) return null; const t = s => { const e = l.querySelector(s); return e && e.getClientRects().length ? Math.round(e.getBoundingClientRect().top) : null; };
+      return { word: t(':scope > .lk-list-head > .lk-list-via'), all: t(':scope > .lk-list-head > .lk-list-name'), row: t(':scope > .lk-rows > .lk-row'), text: l.querySelector(':scope > .lk-list-head > .lk-list-name')?.textContent.trim() }; });
+    for (const u of ids) await page.evaluate(u => window.logseq.api.remove_block(u), u);
+    for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(1000);
+    return got && /^All\s*2/.test(got.text) && got.word != null && Math.abs(got.all - got.word) <= 2 && got.row - got.word <= 32 || JSON.stringify(got);
+  }],
   ['a task opened in a row of Relations shows Logseq’s Show hidden properties as the P mark and its dot only, no words', async (page, frame) => {
     const stamp = Date.now().toString(36), a = `Ztog ${stamp}`;
     const u = await page.evaluate(async a => { const api = window.logseq.api; await api.create_page(a, {}, { redirect: false });
