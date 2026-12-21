@@ -53,7 +53,31 @@ function viaHtml(under, names) {
     : `<span class="lk-vpill"><span class="lk-prop">${G.esc(one.first)}</span>:<span class="lk-pill-page"></span></span>`;
   const more = under.length > 1 ? ` and ${under.length - 1} more` : '';
   // One line at rest: "via Node". Its two links stand under it when it is pressed: the node's own link (quiet) and the property of the node that joins it to this page (bold, hanging under the node's name).
-  return `<button type="button" class="lk-viaw" aria-expanded="false" title="Show the links"><span class="lk-vword">via</span> ${name}${more}</button><span class="lk-vlinks"><span class="lk-vkey">${one.onSource ? '← ' : ''}${key}:</span><button type="button" class="lk-vfold" data-via="${uuid}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><span class="lk-vcol"><a class="lk-step" data-to="${uuid}">${name}</a>${one.first ? `<span class="lk-vprop">${pill}</span>` : ''}</span></span>`;
+  return `<button type="button" class="lk-viaw" aria-expanded="false" title="Show the links"><span class="lk-vword">via</span> ${name}${more}</button><span class="lk-vlinks" data-member="${G.esc(String(one.member ?? ''))}" data-first="${G.esc(one.first || '')}"><span class="lk-vkey">${one.onSource ? '← ' : ''}${key}:</span><button type="button" class="lk-vfold" data-via="${uuid}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><span class="lk-vcol"><a class="lk-step" data-to="${uuid}">${name}</a>${one.first ? `<span class="lk-vprop">${pill}</span>` : ''}</span></span>`;
+}
+/* The node a row came through, among its own properties: pressing "via" reads what that node holds, so the property that joins it to
+   this page stands among the others, marked with the page's diamond (the owner, 21 December 2026: "let me see it among the other
+   properties"). Where it cannot be read, the one property drawn with the row stays. */
+async function fillLinks(row) {
+  const box = row.querySelector('.lk-vlinks'), col = box?.querySelector('.lk-vcol'), id = Number(box?.dataset.member);
+  if (!col || !id || box.dataset.filled) return;
+  box.dataset.filled = '1';
+  try {
+    const [schema, picks] = await Promise.all([G.read.schema(), G.read.choices()]);
+    const props = [...schema.props.values()].filter(p => !p.hidden), held = (await G.read.heldMany([id], props, picks)).get(id)?.held;
+    if (!held || !held.size) return;
+    const first = (box.dataset.first || '').toLowerCase(), today = G.days.number(new Date());
+    const say = (prop, one) => prop.type === 'date' || prop.type === 'datetime' ? G.days.short(one.value, today) : one.name != null ? W.plain(one.name, new Map()) : String(one.value);
+    const lines = [];
+    for (const [ident, values] of held) {
+      const prop = props.find(p => p.ident === ident); if (!prop) continue;
+      const joins = prop.title.toLowerCase() === first;
+      lines.push(`<span class="lk-vrow${joins ? ' lk-vjoin' : ''}"><span class="lk-prop">${G.esc(prop.title)}</span>:${joins ? '<span class="lk-pill-page"></span>' : ` <span class="lk-vval">${values.map(one => G.esc(say(prop, one))).join(', ')}</span>`}</span>`);
+    }
+    if (!lines.length || !lines.some(one => one.includes('lk-vjoin'))) return;
+    col.querySelector('.lk-vprop')?.remove();
+    col.insertAdjacentHTML('beforeend', `<span class="lk-vprops">${lines.join('')}</span>`);
+  } catch (error) { box.dataset.filled = ''; }
 }
 function html(node, { names, statuses, tagShown, day, said }) {
   const circle = statusHtml(node, statuses);
@@ -186,7 +210,7 @@ function act(event, row, more) {
   }
   return false;
 }
-G.line = { html, marked, act, menu, mark, ended, addProperty, pickTags };
+G.line = { html, marked, fillLinks, act, menu, mark, ended, addProperty, pickTags };
 G.line.CSS = `
 /* A row: its day, the fold arrow, the line. A row's day stands at the line's right end, as it comes, and the list's box says so
    (lk-day-end); the line then reaches under the day, so its wash holds both. Each list's menu can put the day in front instead:
@@ -266,9 +290,16 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vcol { display: flex; flex-direction: column; align-items: flex-start; }
 .lk-vcol > a.lk-step { color: var(--lk-quiet); text-decoration: none; cursor: pointer; line-height: 22px; }
 .lk-vcol > a.lk-step:hover { color: var(--lk-text); }
+.lk-vprops { display: flex; flex-direction: column; align-items: flex-start; margin: 2px 0 0 22px; }
+.lk-vrow { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); color: var(--lk-quiet); line-height: 20px; }
+.lk-vrow > .lk-prop { font-size: 1em; }
+.lk-vrow.lk-vjoin { color: var(--lk-text); }
+.lk-vrow.lk-vjoin > .lk-prop { font-weight: 700; color: var(--lk-text); }
+.lk-vrow > .lk-pill-page { flex: none; width: 15px; height: 15px; margin-left: .45em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
+.lk-vval { font-family: var(--lk-face, inherit); margin-left: .45em; }
 .lk-vprop { margin: 2px 0 0 22px; }   /* hanging in from the node's name, as a property stands under a value (the owner, 21 December 2026) */
-.lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: inherit; font-weight: 800; color: var(--lk-text); }
-.lk-vpill > .lk-prop { -webkit-text-stroke: .4px currentColor; font-weight: 800; font-size: 1em; color: var(--lk-text); }
+.lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: inherit; font-weight: 700; color: var(--lk-text); }
+.lk-vpill > .lk-prop { font-weight: 700; font-size: 1em; color: var(--lk-text); }
 .lk-vpill > .lk-pill-page { flex: none; width: 15px; height: 15px; margin-left: .35em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
 .lk-vpill.lk-vout > .lk-pill-page { margin: 0 .35em 0 0; }
 .lk-sits { display: block; font-size: var(--lk-small); line-height: 18px; color: var(--lk-quiet); margin: -2px 0 2px; }

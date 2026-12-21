@@ -719,7 +719,7 @@ function handle(state, event) {
   if (state.ticks && row && event.type === 'click' && target.matches('.lk-row > .lk-tick')) { event.stopPropagation(); row.classList.toggle('lk-picked', target.checked); state.ticks.flip(row.dataset.uuid, row, target.checked, event); return; }
   if (state.view && G.timeline.act(state, event)) { event.stopPropagation(); return; }
   const viaw = row && target.closest('.lk-viaw');
-  if (viaw) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); const shown = row.toggleAttribute('data-links'); viaw.setAttribute('aria-expanded', String(shown)); if (!shown && row.dataset.open) close(row, true); } return; }   // "via ...": the two links of a derived node, shown under it
+  if (viaw) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); const shown = row.toggleAttribute('data-links'); viaw.setAttribute('aria-expanded', String(shown)); if (shown) G.line.fillLinks(row); if (!shown && row.dataset.open) close(row, true); } return; }   // "via ...": the two links of a derived node, shown under it
   const vfold = row && target.closest('.lk-vfold');
   if (vfold) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); if (row.dataset.open) close(row, true); else open(row, true, false, vfold); } return; }   // the arrow before the node a row came through
   if (row && event.type === 'click' && state.press && target.closest('.lk-line') && !target.closest('.lk-status, a[data-to], .lk-url') && state.press(row, event)) { event.stopPropagation(); return; }
