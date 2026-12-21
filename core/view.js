@@ -128,10 +128,14 @@ function shape(list, view = {}, find = {}, today = 0) {
       else { const values = (row.held || {})[view.group] || []; if (values.length) for (const value of values) put(value, value, row); else put('', `No ${view.group}`, row); }
     }
     groups = [...by.values()];
-    // By type, the types most held first, and a type's properties one after the other under it, the one most held first.
-    const ofType = new Map(); for (const group of groups) ofType.set(group.name, (ofType.get(group.name) || 0) + group.rows.length);
+    /* By type, the types most held first. In Direct the lines of one property stand together, the property holding the most
+       first, then its types, most held first: the page reads "Ordered by" through all it ordered, then "Recommended by"
+       (the owner, 21 December 2026: "before it would have ordered by, then the medication, then recommended by"). */
+    const ofType = new Map(), ofProp = new Map();
+    for (const group of groups) { ofType.set(group.name, (ofType.get(group.name) || 0) + group.rows.length); ofProp.set(group.prop || '', (ofProp.get(group.prop || '') || 0) + group.rows.length); }
+    const byProp = (a, b) => ofProp.get(b.prop || '') - ofProp.get(a.prop || '') || String(a.prop || '').localeCompare(String(b.prop || ''));
     if (view.group === 'Month') groups.sort((a, b) => Number(b.key) - Number(a.key));
-    else if (view.group === 'Tag') groups.sort((a, b) => (!a.tag) - (!b.tag) || ofType.get(b.name) - ofType.get(a.name) || a.name.localeCompare(b.name) || b.rows.length - a.rows.length || String(a.prop || '').localeCompare(String(b.prop || '')));
+    else if (view.group === 'Tag') groups.sort((a, b) => byProp(a, b) || (!a.tag) - (!b.tag) || b.rows.length - a.rows.length || a.name.localeCompare(b.name));
     else groups.sort((a, b) => (!a.key) - (!b.key) || b.rows.length - a.rows.length || a.name.localeCompare(b.name) || String(a.prop || '').localeCompare(String(b.prop || '')));
   }
   const days = rows.map(row => row.dayShown).filter(Boolean), from = days.length ? Math.min(...days) : 0, to = days.length ? Math.max(...days) : 0;

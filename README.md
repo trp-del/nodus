@@ -110,8 +110,8 @@ On every page Logseq shows (the main page, a page in the right sidebar):
   hairline, in two parts, **Direct** and **Derived**, each a small word with its ⋯ at the line's right end; the find line
   under it says **Search**;
 - Direct goes by type: a heading for each type (its tag and count), the property after it in a property's own look, small and
-  grey, with the page's diamond, a small "with" before it. A type its nodes point here through two properties has a line for each, one after the
-  other; the + on a type's line adds a node of that type with that property. **Organize by** in Direct's ⋯ sets it to
+  grey, with the page's diamond, a small "with" before it. A type its nodes point here through two properties has a line for each. The lines of one
+  property stand together, the property holding the most first, so the list reads one property through; the + on a type's line adds a node of that type with that property. **Organize by** in Direct's ⋯ sets it to
   **Flat list** (a line for each property, each node saying its type), a month or a property;
 - what is one step further stands under **Derived**, after Direct, one list by type, each node with the node it came through;
 - a second hairline closes the section under its last row, running on under the word. A press on the word rolls the lists up
@@ -2842,3 +2842,7 @@ The owner, 21 December 2026: "the linked section will be called Relations and ma
 - **Direct goes by type first.** Every property that points at the page is one list: a heading for each type, and on its line, after the count, the property its nodes point through, small and grey in a property's own look, as large as the name after "via" in Derived, with the page's diamond, a small "with" before it as "via" stands in Derived: **Bills 2  with Payment Source: ◇**. A type whose nodes point here through two properties has a line for each, one after the other.
 - **The + is on each type's line**: it adds a node of that type with that property. The ⋯ (Organize by, Sort by, Select several) and the days stand on the Direct line. **Flat list** gives a line for each property with its nodes, each saying its type. **Take out this page** takes it out of every property it is held under; a node dragged onto another type's line gets that line's property.
 - Checks: the check of the section looks for Relations, Direct and Derived, the two properties of the test page in one list, Organize by turning it flat and back; the check of a type's line looks for the property after the count in a property's look and size, on the line's middle.
+
+### Fixed in 0.130.1
+
+- **In Direct, the types of one property stand together.** The property holding the most comes first, then its types, most held first, then the next property: "Medication with Ordered by", "Procedure Event with Ordered by", "Treatment Session with Ordered by", then "Recommendation with Recommended by". Before, the types went by size alone, so a "Recommended by" line could fall between two "Ordered by" ones (the owner, 21 December 2026: "before it would have ordered by, then the medication, then recommended by").
