@@ -145,7 +145,7 @@ before, record after.
   background with a long time limit (an hour or two): it stops when that limit ends, and the usual half hour is
   shorter than one full run of the checks.
   - After every edit: `node <this skill>/scripts/look.js reload`, or the checks run the old code.
-  - Only the checks of one area: `node tools/virtual/real.js --port 9333 --area lists` (a list's head, its menus, derived lists: about a minute and a half). `--only "words|more words"` takes several. The whole run is for a release (the owner, 20 December 2026: "why is it 25 minutes for not substantial change"; "I only want full check after I have made sufficient changes").
+  - Only the checks of one area: `node tools/virtual/real.js --port 9333 --area lists` (a list's head, its menus, derived lists: about a minute and a half). `--only "words|more words"` takes several. The whole run is only for a change that touches many different parts (the owner, 20 December 2026: "why is it 25 minutes for not substantial change"; 21 December 2026: "you don't have to run massive test for each change anymore, only when something touched many different parts").
   - One check: `node tools/virtual/real.js --port 9333 --only "words of its title"`. All of them take over twenty
     minutes: run them in the background with a long time limit, and do other work meanwhile.
   - **One run at a time.** Two scripts driving the one Logseq spoil each other.
