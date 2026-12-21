@@ -1910,9 +1910,9 @@ const CHECKS = [
       if (links.querySelector('.lk-pill-page')) return 'a diamond in a link';
       const b = [key, name, join].map(e => e.getBoundingClientRect());
       if (!(b[1].top >= b[0].top - 1 && Math.abs(mid(key) - mid(name)) < 3)) return 'the names are not across from the property ' + b.map(r => r.top);
-      if (!(b[2].top > b[1].bottom - 2)) return 'the joining line is not under the names';
-      const arrow = name.querySelector('.lk-vfold').getBoundingClientRect(), jk = join.querySelector('.lk-vkey').getBoundingClientRect();
-      if (!(jk.left > arrow.left + arrow.width / 2 + 10)) return 'the joining line is not one step in from the arrow ' + [arrow.left + arrow.width / 2, jk.left];
+      const jk = join.querySelector('.lk-vkey').getBoundingClientRect();   // the two links on one line, the second after a ∋ (the owner, 21 December 2026: "do b but with ∋")
+      if (getComputedStyle(join, '::before').content !== '"\u220b"') return 'no ∋ before the joining link: ' + getComputedStyle(join, '::before').content;
+      if (!(Math.abs(mid(key) - mid(join.querySelector('.lk-vkey'))) < 3 && jk.left > name.getBoundingClientRect().right)) return 'the joining link is not after the names on their line ' + [mid(key), mid(join.querySelector('.lk-vkey')), jk.left, name.getBoundingClientRect().right];
       return types.join();
     });
     if (typeof seen !== 'string' || !seen.startsWith('Bill payment')) return seen;
@@ -1935,7 +1935,7 @@ const CHECKS = [
     await frame().evaluate(() => PluginDoor.followed.clear());
     const derived = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(4200); return page.evaluate(() => [...document.querySelectorAll('.lk-list[data-kind="assoc"] .lk-group-head')].map(h => h.innerText.replace(/\s+/g, ' ').trim())); };
     const checking = await derived('Everyday Checking'), electricity = await derived('Electricity');
-    if (checking.join('|') !== 'Bill payment 3 via Electricity|Bill payment 1 via Internet') return 'Everyday Checking: ' + checking.join('|');
+    if (checking.join('|') !== 'Bill payment 4') return 'Everyday Checking: ' + checking.join('|');
     return electricity.length === 0 || 'Electricity: ' + electricity.join('|');
   }],
   ['one step further has no "Via" or ƒ line, and its ⋯ holds only where the day stands (Beginning or End of the line), no Through and no Look at (the owner, 21 December 2026: "get rid of the menu overall. also, i want to be able to change date position")', async (page, frame) => {

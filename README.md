@@ -2923,3 +2923,10 @@ The owner, 21 December 2026: "the nodes show will have what links them shown in 
 - An opened name or bullet no longer says the joining property a second time in its own list, and does not repeat its title.
 - In a narrow window the link drops under the words; a name is never broken letter by letter.
 - Checks: the check of a type's line in Direct and the check of Derived are rewritten for the new look (the type's line, the link in a column, the names across, the joining line one step in, the link in the same place folded and with a name opened, no property said twice); a check of the grouping (one group per type, two links on one bullet) in the pieces. Both new checks fail with the change taken out.
+
+### Changed in 0.136.1
+
+The owner, 21 December 2026, of Derived's two lines for each bullet, drawn as options: "for A, those are not the same properties of Internet, October"; "do b but with ∋".
+
+- **Derived says both links on one line**: "Bill Occurence of  Internet ∋ Payment Source  Everyday Checking". The second link is the middle page's property, not the bullet's, so it no longer stands on its own line stepped in under the first; the ∋ joins the two. In a narrow window the second link drops under the names.
+- Checks: the check of Derived's lines looks for the ∋ and the two links on one line (it fails with the change taken out); the check that Everyday Checking's Derived is one "Bill payment 4" group, which 0.136.0 had left out of date, now says so.
