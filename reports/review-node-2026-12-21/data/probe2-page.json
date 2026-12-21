@@ -1,0 +1,142 @@
+{
+ "where": "page",
+ "base": [
+  {
+   "n": 1,
+   "rest": {
+    "editing": false,
+    "base": 351,
+    "left": 190.5,
+    "font": "normal 400 16px Inter, sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "lh": 24,
+    "h": 56
+   },
+   "inn": {
+    "editing": true,
+    "base": 351,
+    "left": 190.5,
+    "font": "normal 400 16px Inter, sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "lh": 24,
+    "top": 333,
+    "pad": "0px",
+    "h": 56
+   },
+   "back": {
+    "editing": false,
+    "base": 351,
+    "left": 190.5,
+    "font": "normal 400 16px Inter, sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "lh": 24,
+    "h": 56
+   },
+   "dBase": 0,
+   "dLeft": 0
+  },
+  {
+   "n": 2,
+   "rest": {
+    "editing": false,
+    "base": 351,
+    "left": 190.5,
+    "font": "normal 400 16px Inter, sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "lh": 24,
+    "h": 56
+   },
+   "inn": {
+    "editing": true,
+    "base": 351,
+    "left": 190.5,
+    "font": "normal 400 16px Inter, sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "lh": 24,
+    "top": 333,
+    "pad": "0px",
+    "h": 56
+   },
+   "back": {
+    "editing": false,
+    "base": 351,
+    "left": 190.5,
+    "font": "normal 400 16px Inter, sans-serif, system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, \"Noto Sans\", serif, \"Apple Color Emoji\", \"Segoe UI Emoji\", \"Segoe UI Symbol\"",
+    "lh": 24,
+    "h": 56
+   },
+   "dBase": 0,
+   "dLeft": 0
+  }
+ ],
+ "menu": [
+  {
+   "n": 1,
+   "frames": 84,
+   "withDateMenu": 1,
+   "first": {
+    "t": 138,
+    "ms": [
+     {
+      "text": "TodayTomorrowYesterdayNext weekThis week",
+      "x": 191,
+      "y": 361,
+      "w": 176,
+      "h": 290,
+      "op": "0",
+      "vis": "visible"
+     }
+    ]
+   },
+   "last": {
+    "t": 138,
+    "ms": [
+     {
+      "text": "TodayTomorrowYesterdayNext weekThis week",
+      "x": 191,
+      "y": 361,
+      "w": 176,
+      "h": 290,
+      "op": "0",
+      "vis": "visible"
+     }
+    ]
+   },
+   "all": [
+    "138:TodayTomorrowYeste@191,361 176x290 op0"
+   ]
+  },
+  {
+   "n": 2,
+   "frames": 80,
+   "withDateMenu": 1,
+   "first": {
+    "t": 151,
+    "ms": [
+     {
+      "text": "TodayTomorrowYesterdayNext weekThis week",
+      "x": 191,
+      "y": 361,
+      "w": 176,
+      "h": 290,
+      "op": "0",
+      "vis": "visible"
+     }
+    ]
+   },
+   "last": {
+    "t": 151,
+    "ms": [
+     {
+      "text": "TodayTomorrowYesterdayNext weekThis week",
+      "x": 191,
+      "y": 361,
+      "w": 176,
+      "h": 290,
+      "op": "0",
+      "vis": "visible"
+     }
+    ]
+   },
+   "all": [
+    "3:OccurentWaitingNew@191,361 256x105 op1",
+    "151:TodayTomorrowYeste@191,361 176x290 op0"
+   ]
+  }
+ ]
+}

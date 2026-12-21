@@ -1,0 +1,5423 @@
+{
+ "rest": {
+  "default": [
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 236.8,
+      "right": 199.7,
+      "bottom": 243.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 240,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 233,
+      "right": 185.5,
+      "bottom": 247,
+      "w": 14,
+      "h": 14,
+      "mid": 240,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 231,
+      "right": 227.5,
+      "bottom": 249,
+      "w": 18,
+      "h": 18,
+      "mid": 240,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(235, 188, 0)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(235,188,0)",
+      "contrast": 1.7,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Drag items in the ontology outlinePlugin",
+      "left": 232.5,
+      "top": 228,
+      "right": 454.6,
+      "bottom": 270,
+      "w": 222.1,
+      "h": 42,
+      "mid": 249,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 231,
+      "base": 245,
+      "xMid": 241,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 230,
+      "right": 876.5,
+      "bottom": 251,
+      "w": 28,
+      "h": 21,
+      "mid": 240.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(16, 107, 163)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 232,
+      "base": 245,
+      "xMid": 241,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(16,107,163)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 5.6
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 342.8,
+      "right": 199.7,
+      "bottom": 349.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 346,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 339,
+      "right": 185.5,
+      "bottom": 353,
+      "w": 14,
+      "h": 14,
+      "mid": 346,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 337,
+      "right": 227.5,
+      "bottom": 355,
+      "w": 18,
+      "h": 18,
+      "mid": 346,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Parent with childPlugin test: folded",
+      "left": 232.5,
+      "top": 334,
+      "right": 343.2,
+      "bottom": 376,
+      "w": 110.7,
+      "h": 42,
+      "mid": 355,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 337,
+      "base": 351,
+      "xMid": 347,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "day",
+      "text": "Nov 30",
+      "left": 782.5,
+      "top": 332,
+      "right": 838.5,
+      "bottom": 358,
+      "w": 56,
+      "h": 26,
+      "mid": 345,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(205, 43, 49)",
+      "deco": "",
+      "pad": "2px 0px 0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 793.5,
+      "textTop": 338,
+      "base": 351,
+      "xMid": 347,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(205,43,49)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 5.1
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 336,
+      "right": 876.5,
+      "bottom": 357,
+      "w": 28,
+      "h": 21,
+      "mid": 346.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 338,
+      "base": 351,
+      "xMid": 347,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 448.8,
+      "right": 199.7,
+      "bottom": 455.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 452,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 445,
+      "right": 185.5,
+      "bottom": 459,
+      "w": 14,
+      "h": 14,
+      "mid": 452,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 443,
+      "right": 227.5,
+      "bottom": 461,
+      "w": 18,
+      "h": 18,
+      "mid": 452,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Linked task: renew the permitReview: Lin",
+      "left": 232.5,
+      "top": 440,
+      "right": 427.9,
+      "bottom": 482,
+      "w": 195.4,
+      "h": 42,
+      "mid": 461,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 443,
+      "base": 457,
+      "xMid": 453,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "day",
+      "text": "Dec 22",
+      "left": 782.5,
+      "top": 438,
+      "right": 838.5,
+      "bottom": 464,
+      "w": 56,
+      "h": 26,
+      "mid": 451,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.7)",
+      "deco": "",
+      "pad": "2px 0px 0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 793.8,
+      "textTop": 444,
+      "base": 457,
+      "xMid": 453,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.7,
+      "ink": "rgb(122,120,115)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 4.3
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 442,
+      "right": 876.5,
+      "bottom": 463,
+      "w": 28,
+      "h": 21,
+      "mid": 452.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 444,
+      "base": 457,
+      "xMid": 453,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 504.8,
+      "right": 199.7,
+      "bottom": 511.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 508,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 501,
+      "right": 185.5,
+      "bottom": 515,
+      "w": 14,
+      "h": 14,
+      "mid": 508,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 499,
+      "right": 227.5,
+      "bottom": 517,
+      "w": 18,
+      "h": 18,
+      "mid": 508,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Renew the car insuranceReview: Node kind",
+      "left": 232.5,
+      "top": 496,
+      "right": 396.1,
+      "bottom": 538,
+      "w": 163.6,
+      "h": 42,
+      "mid": 517,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 499,
+      "base": 513,
+      "xMid": 509,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "day",
+      "text": "Dec 22",
+      "left": 782.5,
+      "top": 494,
+      "right": 838.5,
+      "bottom": 520,
+      "w": 56,
+      "h": 26,
+      "mid": 507,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.7)",
+      "deco": "",
+      "pad": "2px 0px 0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 793.8,
+      "textTop": 500,
+      "base": 513,
+      "xMid": 509,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.7,
+      "ink": "rgb(122,120,115)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 4.3
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 498,
+      "right": 876.5,
+      "bottom": 519,
+      "w": 28,
+      "h": 21,
+      "mid": 508.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 500,
+      "base": 513,
+      "xMid": 509,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 560.8,
+      "right": 199.7,
+      "bottom": 567.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 564,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 557,
+      "right": 185.5,
+      "bottom": 571,
+      "w": 14,
+      "h": 14,
+      "mid": 564,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 555,
+      "right": 227.5,
+      "bottom": 573,
+      "w": 18,
+      "h": 18,
+      "mid": 564,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Book the boiler serviceReview: Node kind",
+      "left": 232.5,
+      "top": 552,
+      "right": 384.6,
+      "bottom": 594,
+      "w": 152.1,
+      "h": 42,
+      "mid": 573,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 555,
+      "base": 569,
+      "xMid": 565,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "day",
+      "text": "Dec 28",
+      "left": 782.5,
+      "top": 550,
+      "right": 838.5,
+      "bottom": 576,
+      "w": 56,
+      "h": 26,
+      "mid": 563,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.7)",
+      "deco": "",
+      "pad": "2px 0px 0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 793.8,
+      "textTop": 556,
+      "base": 569,
+      "xMid": 565,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.7,
+      "ink": "rgb(122,120,115)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 4.3
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 554,
+      "right": 876.5,
+      "bottom": 575,
+      "w": 28,
+      "h": 21,
+      "mid": 564.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 556,
+      "base": 569,
+      "xMid": 565,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 666.8,
+      "right": 199.7,
+      "bottom": 673.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 670,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 663,
+      "right": 185.5,
+      "bottom": 677,
+      "w": 14,
+      "h": 14,
+      "mid": 670,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 661,
+      "right": 227.5,
+      "bottom": 679,
+      "w": 18,
+      "h": 18,
+      "mid": 670,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "A task under itReview: Node kinds",
+      "left": 232.5,
+      "top": 658,
+      "right": 353.4,
+      "bottom": 700,
+      "w": 120.9,
+      "h": 42,
+      "mid": 679,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 661,
+      "base": 675,
+      "xMid": 671,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 660,
+      "right": 876.5,
+      "bottom": 681,
+      "w": 28,
+      "h": 21,
+      "mid": 670.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 662,
+      "base": 675,
+      "xMid": 671,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 722.8,
+      "right": 199.7,
+      "bottom": 729.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 726,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 719,
+      "right": 185.5,
+      "bottom": 733,
+      "w": 14,
+      "h": 14,
+      "mid": 726,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 717,
+      "right": 227.5,
+      "bottom": 735,
+      "w": 18,
+      "h": 18,
+      "mid": 726,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "A task under the folded oneReview: Linke",
+      "left": 232.5,
+      "top": 714,
+      "right": 415.7,
+      "bottom": 756,
+      "w": 183.2,
+      "h": 42,
+      "mid": 735,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 717,
+      "base": 731,
+      "xMid": 727,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 716,
+      "right": 876.5,
+      "bottom": 737,
+      "w": 28,
+      "h": 21,
+      "mid": 726.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 718,
+      "base": 731,
+      "xMid": 727,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 778.8,
+      "right": 199.7,
+      "bottom": 785.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 782,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 775,
+      "right": 185.5,
+      "bottom": 789,
+      "w": 14,
+      "h": 14,
+      "mid": 782,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 773,
+      "right": 227.5,
+      "bottom": 791,
+      "w": 18,
+      "h": 18,
+      "mid": 782,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Linked task: fix the gateReview: Linked ",
+      "left": 232.5,
+      "top": 770,
+      "right": 389.8,
+      "bottom": 812,
+      "w": 157.3,
+      "h": 42,
+      "mid": 791,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 773,
+      "base": 787,
+      "xMid": 783,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 772,
+      "right": 876.5,
+      "bottom": 793,
+      "w": 28,
+      "h": 21,
+      "mid": 782.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 774,
+      "base": 787,
+      "xMid": 783,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 834.8,
+      "right": 199.7,
+      "bottom": 841.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 838,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 831,
+      "right": 185.5,
+      "bottom": 845,
+      "w": 14,
+      "h": 14,
+      "mid": 838,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 829,
+      "right": 227.5,
+      "bottom": 847,
+      "w": 18,
+      "h": 18,
+      "mid": 838,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Order timber for the shedReview: Garden ",
+      "left": 232.5,
+      "top": 826,
+      "right": 400.1,
+      "bottom": 868,
+      "w": 167.6,
+      "h": 42,
+      "mid": 847,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 829,
+      "base": 843,
+      "xMid": 839,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 828,
+      "right": 876.5,
+      "bottom": 849,
+      "w": 28,
+      "h": 21,
+      "mid": 838.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 830,
+      "base": 843,
+      "xMid": 839,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 890.8,
+      "right": 199.7,
+      "bottom": 897.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 894,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 887,
+      "right": 185.5,
+      "bottom": 901,
+      "w": 14,
+      "h": 14,
+      "mid": 894,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 885,
+      "right": 227.5,
+      "bottom": 903,
+      "w": 18,
+      "h": 18,
+      "mid": 894,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(235, 188, 0)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(235,188,0)",
+      "contrast": 1.7,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Pay the council tax",
+      "left": 232.5,
+      "top": 882,
+      "right": 357.7,
+      "bottom": 906,
+      "w": 125.2,
+      "h": 24,
+      "mid": 894,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 885,
+      "base": 899,
+      "xMid": 895,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 884,
+      "right": 876.5,
+      "bottom": 905,
+      "w": 28,
+      "h": 21,
+      "mid": 894.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 886,
+      "base": 899,
+      "xMid": 895,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 28
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 928.8,
+      "right": 199.7,
+      "bottom": 935.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 932,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 925,
+      "right": 185.5,
+      "bottom": 939,
+      "w": 14,
+      "h": 14,
+      "mid": 932,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 923,
+      "right": 227.5,
+      "bottom": 941,
+      "w": 18,
+      "h": 18,
+      "mid": 932,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Return the library booksReview: Node kin",
+      "left": 232.5,
+      "top": 920,
+      "right": 391.2,
+      "bottom": 962,
+      "w": 158.7,
+      "h": 42,
+      "mid": 941,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 923,
+      "base": 937,
+      "xMid": 933,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 922,
+      "right": 876.5,
+      "bottom": 943,
+      "w": 28,
+      "h": 21,
+      "mid": 932.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 924,
+      "base": 937,
+      "xMid": 933,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 46
+   },
+   {
+    "kind": "row",
+    "parts": [
+     {
+      "part": "dot",
+      "text": "",
+      "left": 193.3,
+      "top": 984.8,
+      "right": 199.7,
+      "bottom": 991.2,
+      "w": 6.39062,
+      "h": 6.39062,
+      "mid": 988,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "drawnBy": "::before",
+      "cx": 196.5,
+      "opacity": 0.8,
+      "ink": "rgb(210,210,210)",
+      "contrast": 1.5,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "arrow",
+      "text": "",
+      "left": 171.5,
+      "top": 981,
+      "right": 185.5,
+      "bottom": 995,
+      "w": 14,
+      "h": 14,
+      "mid": 988,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 178.5,
+      "opacity": 0,
+      "ink": "rgb(252,252,252)",
+      "contrast": 1,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "status",
+      "text": "",
+      "left": 209.5,
+      "top": 979,
+      "right": 227.5,
+      "bottom": 997,
+      "w": 18,
+      "h": 18,
+      "mid": 988,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(133, 133, 133)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "cx": 218.5,
+      "opacity": 1,
+      "ink": "rgb(133,133,133)",
+      "contrast": 3.6,
+      "groundRgb": "rgb(252,252,252)"
+     },
+     {
+      "part": "words",
+      "text": "Ring the plumber",
+      "left": 232.5,
+      "top": 976,
+      "right": 345.2,
+      "bottom": 1000,
+      "w": 112.7,
+      "h": 24,
+      "mid": 988,
+      "font": "Inter",
+      "size": 14,
+      "weight": "400",
+      "lh": "24px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "rgb(23, 23, 23)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 232.5,
+      "textTop": 979,
+      "base": 993,
+      "xMid": 989,
+      "rangeH": 17,
+      "ascDesc": 17,
+      "opacity": 1,
+      "alpha": 1,
+      "ink": "rgb(23,23,23)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 17.5
+     },
+     {
+      "part": "summary",
+      "text": "Now",
+      "left": 848.5,
+      "top": 978,
+      "right": 876.5,
+      "bottom": 999,
+      "w": 28,
+      "h": 21,
+      "mid": 988.5,
+      "font": "Inter",
+      "size": 13,
+      "weight": "400",
+      "lh": "21px",
+      "ls": "normal",
+      "style": "normal",
+      "color": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+      "deco": "",
+      "pad": "0px",
+      "margin": "0px",
+      "radius": "0px",
+      "border": "",
+      "bg": "rgba(0, 0, 0, 0)",
+      "inkLeft": 848.5,
+      "textTop": 980,
+      "base": 993,
+      "xMid": 989,
+      "rangeH": 16,
+      "ascDesc": 16,
+      "opacity": 1,
+      "alpha": 0.56,
+      "ink": "rgb(148,146,142)",
+      "groundRgb": "rgb(252,252,252)",
+      "contrast": 3
+     }
+    ],
+    "boxH": 28
+   }
+  ]
+ },
+ "moves": [
+  {
+   "name": "todo-page-add a task-1",
+   "note": "",
+   "actAt": 123,
+   "pressAt": 343,
+   "downs": [
+    {
+     "t": 343,
+     "type": "pointerdown"
+    },
+    {
+     "t": 373,
+     "type": "keydown"
+    },
+    {
+     "t": 430,
+     "type": "keydown"
+    },
+    {
+     "t": 485,
+     "type": "keydown"
+    },
+    {
+     "t": 546,
+     "type": "keydown"
+    },
+    {
+     "t": 605,
+     "type": "keydown"
+    },
+    {
+     "t": 665,
+     "type": "keydown"
+    },
+    {
+     "t": 712,
+     "type": "keydown"
+    },
+    {
+     "t": 771,
+     "type": "keydown"
+    },
+    {
+     "t": 825,
+     "type": "keydown"
+    },
+    {
+     "t": 879,
+     "type": "keydown"
+    },
+    {
+     "t": 925,
+     "type": "keydown"
+    },
+    {
+     "t": 984,
+     "type": "keydown"
+    },
+    {
+     "t": 1040,
+     "type": "keydown"
+    },
+    {
+     "t": 1096,
+     "type": "keydown"
+    },
+    {
+     "t": 1152,
+     "type": "keydown"
+    },
+    {
+     "t": 1206,
+     "type": "keydown"
+    },
+    {
+     "t": 1260,
+     "type": "keydown"
+    },
+    {
+     "t": 1306,
+     "type": "keydown"
+    },
+    {
+     "t": 1360,
+     "type": "keydown"
+    },
+    {
+     "t": 1414,
+     "type": "keydown"
+    },
+    {
+     "t": 1461,
+     "type": "keydown"
+    },
+    {
+     "t": 1520,
+     "type": "keydown"
+    },
+    {
+     "t": 1577,
+     "type": "keydown"
+    },
+    {
+     "t": 1636,
+     "type": "keydown"
+    },
+    {
+     "t": 1683,
+     "type": "keydown"
+    },
+    {
+     "t": 1743,
+     "type": "keydown"
+    },
+    {
+     "t": 1800,
+     "type": "keydown"
+    },
+    {
+     "t": 1860,
+     "type": "keydown"
+    },
+    {
+     "t": 1918,
+     "type": "keydown"
+    },
+    {
+     "t": 1974,
+     "type": "keydown"
+    },
+    {
+     "t": 2029,
+     "type": "keydown"
+    },
+    {
+     "t": 2084,
+     "type": "keydown"
+    }
+   ],
+   "frames": 0,
+   "still": 3232,
+   "sampleMs": 16.7,
+   "moved": [
+    {
+     "k": "lk-row|0caec2ab|Parent with childPlugin te",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": 0,
+     "maxStep": 106,
+     "first": 387,
+     "lastT": 387,
+     "op": [],
+     "went": 442,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|7013d6d6|Linked task: renew the per",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": 0,
+     "maxStep": 106,
+     "first": 387,
+     "lastT": 387,
+     "op": [],
+     "went": 442,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|3f56fad2|Renew the car insuranceRev",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": 0,
+     "maxStep": 106,
+     "first": 387,
+     "lastT": 387,
+     "op": [],
+     "went": 442,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list-head||",
+     "steps": 3,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 430,
+     "first": 387,
+     "lastT": 2623,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:lat|",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": 0,
+     "maxStep": 106,
+     "first": 387,
+     "lastT": 387,
+     "op": [],
+     "went": 442,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list|todo:com|",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": -56,
+     "maxStep": 106,
+     "first": 387,
+     "lastT": 387,
+     "op": [],
+     "went": 442,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|23a1742d|Drag items in the ontology",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|a5f4eac1|Book the boiler serviceRev",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|e5000b1a|A task under itReview: Nod",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|8917fa78|A task under the folded on",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|138e3c46|Linked task: fix the gateR",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|8918eec6|Order timber for the shedR",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|24c196b2|Pay the council tax",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|770af6bf|Return the library booksRe",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list|todo:now|",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list|todo:any|",
+     "went": 387,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list|none|",
+     "came": 442,
+     "went": 2623,
+     "kind": "appeared"
+    },
+    {
+     "k": "lk-row|5b01e69c|Ring the plumber",
+     "came": 2791,
+     "kind": "appeared"
+    },
+    {
+     "k": "lk-row|6b290684|Water the plants on the ba",
+     "came": 2806,
+     "kind": "appeared"
+    },
+    {
+     "k": "lk-add||All openBy day",
+     "steps": 8,
+     "dx": 0,
+     "dy": 57,
+     "dh": 0,
+     "maxStep": 20,
+     "first": 2806,
+     "lastT": 2924,
+     "op": [],
+     "kind": "eased/several frames"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 377,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 377,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 378,
+     "what": "div.lk-list.lk-day-end \"OverdueNov 30Parent with child\""
+    },
+    {
+     "t": 378,
+     "what": "div.lk-list.lk-day-end \"Coming upDec 22Linked task: re\""
+    },
+    {
+     "t": 432,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 432,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 489,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 489,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 549,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 549,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 608,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 608,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 715,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 715,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 774,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 774,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 827,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 827,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 928,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 928,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 986,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 986,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1043,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1043,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1099,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1099,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1154,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1154,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1209,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1209,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1309,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1309,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1363,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1363,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1464,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1464,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1523,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1523,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1581,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1581,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1686,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1686,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1746,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1746,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1804,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1804,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1864,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1864,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1923,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1923,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1977,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1977,
+     "what": "#text \"By day\""
+    }
+   ],
+   "mut": {
+    "added": 63,
+    "removed": 64,
+    "firstAdds": [
+     "377 + #text \"All open\"",
+     "377 + #text \"By day\"",
+     "378 + div.lk-list.lk-day-end \"OverdueNov 30Parent with child\"",
+     "378 + div.lk-list.lk-day-end \"Coming upDec 22Linked task: re\"",
+     "432 + #text \"All open\"",
+     "432 + #text \"By day\"",
+     "433 + div.lk-list.lk-day-end \"No open tasks\"",
+     "489 + #text \"All open\"",
+     "489 + #text \"By day\"",
+     "549 + #text \"All open\"",
+     "549 + #text \"By day\"",
+     "608 + #text \"All open\""
+    ],
+    "firstRems": [
+     "377 - #text \"All open\"",
+     "377 - #text \"By day\"",
+     "378 - div.lk-list.lk-day-end \"OverdueNov 30Parent with child\"",
+     "378 - div.lk-row \"Dec 28Book the boiler serviceR\"",
+     "378 - div.lk-list.lk-day-end \"Coming upDec 22Linked task: re\"",
+     "378 - div.lk-list.lk-day-end \"NowDrag items in the ontology \"",
+     "378 - div.lk-list.lk-day-end \"Any timeA task under itReview:\"",
+     "432 - #text \"All open\"",
+     "432 - #text \"By day\"",
+     "433 - div.lk-list.lk-day-end \"OverdueNov 30Parent with child\"",
+     "433 - div.lk-list.lk-day-end \"Coming upDec 22Linked task: re\"",
+     "489 - #text \"All open\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 390,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 390,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 2104,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 2104,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 2305,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 2305,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 3005,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "span.lk-fold"
+    },
+    {
+     "t": 3005,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "span.lk-fold"
+    }
+   ],
+   "focus": [
+    "div.",
+    "input.lk-field",
+    "body.white-theme",
+    "input.lk-field"
+   ],
+   "wait": 14,
+   "pressKind": "keydown"
+  },
+  {
+   "name": "todo-page-add a task-2",
+   "note": "",
+   "actAt": 123,
+   "pressAt": 344,
+   "downs": [
+    {
+     "t": 344,
+     "type": "pointerdown"
+    },
+    {
+     "t": 349,
+     "type": "keydown"
+    },
+    {
+     "t": 402,
+     "type": "keydown"
+    },
+    {
+     "t": 460,
+     "type": "keydown"
+    },
+    {
+     "t": 512,
+     "type": "keydown"
+    },
+    {
+     "t": 564,
+     "type": "keydown"
+    },
+    {
+     "t": 615,
+     "type": "keydown"
+    },
+    {
+     "t": 659,
+     "type": "keydown"
+    },
+    {
+     "t": 711,
+     "type": "keydown"
+    },
+    {
+     "t": 766,
+     "type": "keydown"
+    },
+    {
+     "t": 821,
+     "type": "keydown"
+    },
+    {
+     "t": 867,
+     "type": "keydown"
+    },
+    {
+     "t": 921,
+     "type": "keydown"
+    },
+    {
+     "t": 977,
+     "type": "keydown"
+    },
+    {
+     "t": 1031,
+     "type": "keydown"
+    },
+    {
+     "t": 1085,
+     "type": "keydown"
+    },
+    {
+     "t": 1142,
+     "type": "keydown"
+    },
+    {
+     "t": 1193,
+     "type": "keydown"
+    },
+    {
+     "t": 1239,
+     "type": "keydown"
+    },
+    {
+     "t": 1295,
+     "type": "keydown"
+    },
+    {
+     "t": 1347,
+     "type": "keydown"
+    },
+    {
+     "t": 1392,
+     "type": "keydown"
+    },
+    {
+     "t": 1443,
+     "type": "keydown"
+    },
+    {
+     "t": 1494,
+     "type": "keydown"
+    },
+    {
+     "t": 1545,
+     "type": "keydown"
+    },
+    {
+     "t": 1591,
+     "type": "keydown"
+    },
+    {
+     "t": 1643,
+     "type": "keydown"
+    },
+    {
+     "t": 1696,
+     "type": "keydown"
+    },
+    {
+     "t": 1749,
+     "type": "keydown"
+    },
+    {
+     "t": 1806,
+     "type": "keydown"
+    },
+    {
+     "t": 1859,
+     "type": "keydown"
+    },
+    {
+     "t": 1910,
+     "type": "keydown"
+    },
+    {
+     "t": 1963,
+     "type": "keydown"
+    }
+   ],
+   "frames": 0,
+   "still": 3016,
+   "sampleMs": 16.7,
+   "moved": [
+    {
+     "k": "lk-row|0caec2ab|Parent with childPlugin te",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": 0,
+     "maxStep": 106,
+     "first": 360,
+     "lastT": 360,
+     "op": [],
+     "went": 416,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|7013d6d6|Linked task: renew the per",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": 0,
+     "maxStep": 106,
+     "first": 360,
+     "lastT": 360,
+     "op": [],
+     "went": 416,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|3f56fad2|Renew the car insuranceRev",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": 0,
+     "maxStep": 106,
+     "first": 360,
+     "lastT": 360,
+     "op": [],
+     "went": 416,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list-head||",
+     "steps": 3,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 430,
+     "first": 360,
+     "lastT": 2424,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:lat|",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": 0,
+     "maxStep": 106,
+     "first": 360,
+     "lastT": 360,
+     "op": [],
+     "went": 416,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list|todo:com|",
+     "steps": 1,
+     "dx": 0,
+     "dy": -106,
+     "dh": -56,
+     "maxStep": 106,
+     "first": 360,
+     "lastT": 360,
+     "op": [],
+     "went": 416,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|23a1742d|Drag items in the ontology",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|a5f4eac1|Book the boiler serviceRev",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|e5000b1a|A task under itReview: Nod",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|8917fa78|A task under the folded on",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|138e3c46|Linked task: fix the gateR",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|8918eec6|Order timber for the shedR",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|24c196b2|Pay the council tax",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|770af6bf|Return the library booksRe",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list|todo:now|",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list|todo:any|",
+     "went": 360,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list|none|",
+     "came": 416,
+     "went": 2424,
+     "kind": "appeared"
+    },
+    {
+     "k": "lk-row|5b01e69c|Ring the plumber",
+     "came": 2491,
+     "kind": "appeared"
+    },
+    {
+     "k": "lk-row|6b29068f|Water the plants on the ba",
+     "came": 2508,
+     "kind": "appeared"
+    },
+    {
+     "k": "lk-add||All openBy day",
+     "steps": 8,
+     "dx": 0,
+     "dy": 57,
+     "dh": 0,
+     "maxStep": 20,
+     "first": 2508,
+     "lastT": 2624,
+     "op": [],
+     "kind": "eased/several frames"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 351,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 351,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 351,
+     "what": "div.lk-list.lk-day-end \"OverdueNov 30Parent with child\""
+    },
+    {
+     "t": 351,
+     "what": "div.lk-list.lk-day-end \"Coming upDec 22Linked task: re\""
+    },
+    {
+     "t": 405,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 405,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 462,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 462,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 514,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 514,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 566,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 566,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 661,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 661,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 713,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 713,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 768,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 768,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 870,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 870,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 924,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 924,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 980,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 980,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1033,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1033,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1087,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1087,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1144,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1144,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1242,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1242,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1297,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1297,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1393,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1393,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1444,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1444,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1496,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1496,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1593,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1593,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1646,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1646,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1699,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1699,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1752,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1752,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1808,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1808,
+     "what": "#text \"By day\""
+    },
+    {
+     "t": 1861,
+     "what": "#text \"All open\""
+    },
+    {
+     "t": 1861,
+     "what": "#text \"By day\""
+    }
+   ],
+   "mut": {
+    "added": 63,
+    "removed": 64,
+    "firstAdds": [
+     "351 + #text \"All open\"",
+     "351 + #text \"By day\"",
+     "351 + div.lk-list.lk-day-end \"OverdueNov 30Parent with child\"",
+     "351 + div.lk-list.lk-day-end \"Coming upDec 22Linked task: re\"",
+     "405 + #text \"All open\"",
+     "405 + #text \"By day\"",
+     "405 + div.lk-list.lk-day-end \"No open tasks\"",
+     "462 + #text \"All open\"",
+     "462 + #text \"By day\"",
+     "514 + #text \"All open\"",
+     "514 + #text \"By day\"",
+     "566 + #text \"All open\""
+    ],
+    "firstRems": [
+     "351 - #text \"All open\"",
+     "351 - #text \"By day\"",
+     "351 - div.lk-list.lk-day-end \"OverdueNov 30Parent with child\"",
+     "351 - div.lk-row \"Dec 28Book the boiler serviceR\"",
+     "351 - div.lk-list.lk-day-end \"Coming upDec 22Linked task: re\"",
+     "351 - div.lk-list.lk-day-end \"NowDrag items in the ontology \"",
+     "351 - div.lk-list.lk-day-end \"Any timeA task under itReview:\"",
+     "405 - #text \"All open\"",
+     "405 - #text \"By day\"",
+     "405 - div.lk-list.lk-day-end \"OverdueNov 30Parent with child\"",
+     "405 - div.lk-list.lk-day-end \"Coming upDec 22Linked task: re\"",
+     "462 - #text \"All open\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 373,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 374,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1990,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1990,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 2140,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 2140,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 2708,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "span.lk-fold"
+    },
+    {
+     "t": 2708,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "span.lk-fold"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "input.lk-field",
+    "body.white-theme",
+    "input.lk-field"
+   ],
+   "wait": 11,
+   "pressKind": "keydown"
+  },
+  {
+   "name": "todo-page-press Now-1",
+   "note": "",
+   "actAt": 123,
+   "pressAt": 440,
+   "downs": [
+    {
+     "t": 440,
+     "type": "pointerdown"
+    }
+   ],
+   "frames": 0,
+   "still": 1552,
+   "sampleMs": 16.7,
+   "moved": [
+    {
+     "k": "lk-row|8918eec6|Order timber for the shedR",
+     "steps": 1,
+     "dx": 0,
+     "dy": -542,
+     "dh": 0,
+     "maxStep": 542,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|0caec2ab|Parent with childPlugin te",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|7013d6d6|Linked task: renew the per",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|3f56fad2|Renew the car insuranceRev",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|a5f4eac1|Book the boiler serviceRev",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|e5000b1a|A task under itReview: Nod",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|8917fa78|A task under the folded on",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|138e3c46|Linked task: fix the gateR",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list-head||",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list|todo:now|",
+     "steps": 1,
+     "dx": 0,
+     "dy": 0,
+     "dh": 56,
+     "maxStep": 0,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "lk-list|todo:lat|",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list|todo:com|",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list|todo:any|",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": -56,
+     "maxStep": 56,
+     "first": 925,
+     "lastT": 925,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 9,
+    "removed": 8,
+    "firstAdds": [
+     "675 + button.lk-undo",
+     "904 + #text \"All open\"",
+     "904 + #text \"By day\"",
+     "923 + div.lk-row \"Order timber for the shedRevie\"",
+     "923 + div.lk-row \"Pay the council taxNow\"",
+     "923 + div.lk-row \"Return the library booksReview\"",
+     "923 + div.lk-row \"Ring the plumberNow\"",
+     "1552 + #text \"All open\"",
+     "1552 + #text \"By day\""
+    ],
+    "firstRems": [
+     "904 - #text \"All open\"",
+     "904 - #text \"By day\"",
+     "923 - div.lk-row \"Pay the council taxNow\"",
+     "923 - div.lk-row \"Return the library booksReview\"",
+     "923 - div.lk-row \"Ring the plumberNow\"",
+     "923 - div.lk-row \"Order timber for the shedRevie\"",
+     "1552 - #text \"All open\"",
+     "1552 - #text \"By day\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 152,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 152,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 934,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 934,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "button.lk-end",
+    "body.white-theme"
+   ],
+   "wait": 485,
+   "pressKind": "pointerdown"
+  },
+  {
+   "name": "todo-page-press Now-2",
+   "note": "",
+   "actAt": 122,
+   "pressAt": 435,
+   "downs": [
+    {
+     "t": 435,
+     "type": "pointerdown"
+    }
+   ],
+   "frames": 0,
+   "still": 1430,
+   "sampleMs": 16.7,
+   "moved": [
+    {
+     "k": "lk-row|8918eec6|Order timber for the shedR",
+     "steps": 1,
+     "dx": 0,
+     "dy": -542,
+     "dh": 0,
+     "maxStep": 542,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|0caec2ab|Parent with childPlugin te",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|7013d6d6|Linked task: renew the per",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|3f56fad2|Renew the car insuranceRev",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|a5f4eac1|Book the boiler serviceRev",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|e5000b1a|A task under itReview: Nod",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|8917fa78|A task under the folded on",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|138e3c46|Linked task: fix the gateR",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list-head||",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list|todo:now|",
+     "steps": 1,
+     "dx": 0,
+     "dy": 0,
+     "dh": 56,
+     "maxStep": 0,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "lk-list|todo:lat|",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list|todo:com|",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list|todo:any|",
+     "steps": 1,
+     "dx": 0,
+     "dy": 56,
+     "dh": -56,
+     "maxStep": 56,
+     "first": 912,
+     "lastT": 912,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 9,
+    "removed": 9,
+    "firstAdds": [
+     "700 + button.lk-undo",
+     "890 + #text \"All open\"",
+     "890 + #text \"By day\"",
+     "910 + div.lk-row \"Order timber for the shedRevie\"",
+     "910 + div.lk-row \"Pay the council taxNow\"",
+     "910 + div.lk-row \"Return the library booksReview\"",
+     "910 + div.lk-row \"Ring the plumberNow\"",
+     "1430 + #text \"All open\"",
+     "1430 + #text \"By day\""
+    ],
+    "firstRems": [
+     "688 - button.lk-undo",
+     "890 - #text \"All open\"",
+     "890 - #text \"By day\"",
+     "910 - div.lk-row \"Pay the council taxNow\"",
+     "910 - div.lk-row \"Return the library booksReview\"",
+     "910 - div.lk-row \"Ring the plumberNow\"",
+     "910 - div.lk-row \"Order timber for the shedRevie\"",
+     "1430 - #text \"All open\"",
+     "1430 - #text \"By day\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 148,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 148,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 931,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 931,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "button.lk-end",
+    "body.white-theme"
+   ],
+   "wait": 477,
+   "pressKind": "pointerdown"
+  },
+  {
+   "name": "todo-page-type a long task-1",
+   "note": "",
+   "actAt": 123,
+   "pressAt": 131,
+   "downs": [
+    {
+     "t": 131,
+     "type": "pointerdown"
+    },
+    {
+     "t": 1057,
+     "type": "keydown"
+    },
+    {
+     "t": 1063,
+     "type": "keydown"
+    },
+    {
+     "t": 1091,
+     "type": "keydown"
+    },
+    {
+     "t": 1119,
+     "type": "keydown"
+    },
+    {
+     "t": 1149,
+     "type": "keydown"
+    },
+    {
+     "t": 1182,
+     "type": "keydown"
+    },
+    {
+     "t": 1229,
+     "type": "keydown"
+    },
+    {
+     "t": 1259,
+     "type": "keydown"
+    },
+    {
+     "t": 1287,
+     "type": "keydown"
+    },
+    {
+     "t": 1315,
+     "type": "keydown"
+    },
+    {
+     "t": 1343,
+     "type": "keydown"
+    },
+    {
+     "t": 1371,
+     "type": "keydown"
+    },
+    {
+     "t": 1401,
+     "type": "keydown"
+    },
+    {
+     "t": 1454,
+     "type": "keydown"
+    },
+    {
+     "t": 1483,
+     "type": "keydown"
+    },
+    {
+     "t": 1519,
+     "type": "keydown"
+    },
+    {
+     "t": 1548,
+     "type": "keydown"
+    },
+    {
+     "t": 1580,
+     "type": "keydown"
+    },
+    {
+     "t": 1610,
+     "type": "keydown"
+    },
+    {
+     "t": 1640,
+     "type": "keydown"
+    },
+    {
+     "t": 1669,
+     "type": "keydown"
+    },
+    {
+     "t": 1702,
+     "type": "keydown"
+    },
+    {
+     "t": 1734,
+     "type": "keydown"
+    },
+    {
+     "t": 1761,
+     "type": "keydown"
+    },
+    {
+     "t": 1791,
+     "type": "keydown"
+    },
+    {
+     "t": 1834,
+     "type": "keydown"
+    },
+    {
+     "t": 1863,
+     "type": "keydown"
+    },
+    {
+     "t": 1891,
+     "type": "keydown"
+    },
+    {
+     "t": 1924,
+     "type": "keydown"
+    },
+    {
+     "t": 1957,
+     "type": "keydown"
+    },
+    {
+     "t": 1991,
+     "type": "keydown"
+    },
+    {
+     "t": 2020,
+     "type": "keydown"
+    },
+    {
+     "t": 2049,
+     "type": "keydown"
+    },
+    {
+     "t": 2078,
+     "type": "keydown"
+    },
+    {
+     "t": 2106,
+     "type": "keydown"
+    },
+    {
+     "t": 2135,
+     "type": "keydown"
+    },
+    {
+     "t": 2163,
+     "type": "keydown"
+    },
+    {
+     "t": 2192,
+     "type": "keydown"
+    },
+    {
+     "t": 2220,
+     "type": "keydown"
+    },
+    {
+     "t": 2248,
+     "type": "keydown"
+    },
+    {
+     "t": 2277,
+     "type": "keydown"
+    },
+    {
+     "t": 2309,
+     "type": "keydown"
+    },
+    {
+     "t": 2340,
+     "type": "keydown"
+    },
+    {
+     "t": 2392,
+     "type": "keydown"
+    },
+    {
+     "t": 2423,
+     "type": "keydown"
+    },
+    {
+     "t": 2458,
+     "type": "keydown"
+    },
+    {
+     "t": 2489,
+     "type": "keydown"
+    },
+    {
+     "t": 2522,
+     "type": "keydown"
+    },
+    {
+     "t": 2553,
+     "type": "keydown"
+    },
+    {
+     "t": 2581,
+     "type": "keydown"
+    },
+    {
+     "t": 2618,
+     "type": "keydown"
+    },
+    {
+     "t": 2676,
+     "type": "keydown"
+    },
+    {
+     "t": 2714,
+     "type": "keydown"
+    },
+    {
+     "t": 2748,
+     "type": "keydown"
+    },
+    {
+     "t": 2779,
+     "type": "keydown"
+    },
+    {
+     "t": 2817,
+     "type": "keydown"
+    },
+    {
+     "t": 2855,
+     "type": "keydown"
+    },
+    {
+     "t": 2910,
+     "type": "keydown"
+    },
+    {
+     "t": 2949,
+     "type": "keydown"
+    },
+    {
+     "t": 2979,
+     "type": "keydown"
+    },
+    {
+     "t": 3011,
+     "type": "keydown"
+    },
+    {
+     "t": 3040,
+     "type": "keydown"
+    },
+    {
+     "t": 3069,
+     "type": "keydown"
+    },
+    {
+     "t": 3096,
+     "type": "keydown"
+    },
+    {
+     "t": 3125,
+     "type": "keydown"
+    },
+    {
+     "t": 3165,
+     "type": "keydown"
+    },
+    {
+     "t": 3194,
+     "type": "keydown"
+    },
+    {
+     "t": 3225,
+     "type": "keydown"
+    },
+    {
+     "t": 3269,
+     "type": "keydown"
+    },
+    {
+     "t": 3299,
+     "type": "keydown"
+    },
+    {
+     "t": 3335,
+     "type": "keydown"
+    },
+    {
+     "t": 3370,
+     "type": "keydown"
+    },
+    {
+     "t": 3404,
+     "type": "keydown"
+    },
+    {
+     "t": 3437,
+     "type": "keydown"
+    },
+    {
+     "t": 3482,
+     "type": "keydown"
+    },
+    {
+     "t": 3522,
+     "type": "keydown"
+    },
+    {
+     "t": 3557,
+     "type": "keydown"
+    },
+    {
+     "t": 3599,
+     "type": "keydown"
+    },
+    {
+     "t": 3629,
+     "type": "keydown"
+    },
+    {
+     "t": 3666,
+     "type": "keydown"
+    },
+    {
+     "t": 3702,
+     "type": "keydown"
+    },
+    {
+     "t": 3740,
+     "type": "keydown"
+    },
+    {
+     "t": 3786,
+     "type": "keydown"
+    },
+    {
+     "t": 3821,
+     "type": "keydown"
+    },
+    {
+     "t": 3860,
+     "type": "keydown"
+    },
+    {
+     "t": 3896,
+     "type": "keydown"
+    },
+    {
+     "t": 3923,
+     "type": "keydown"
+    },
+    {
+     "t": 3957,
+     "type": "keydown"
+    },
+    {
+     "t": 3987,
+     "type": "keydown"
+    },
+    {
+     "t": 4018,
+     "type": "keydown"
+    },
+    {
+     "t": 4048,
+     "type": "keydown"
+    },
+    {
+     "t": 4100,
+     "type": "keydown"
+    },
+    {
+     "t": 4147,
+     "type": "keydown"
+    }
+   ],
+   "frames": 0,
+   "still": 6053,
+   "sampleMs": 16.8,
+   "moved": [
+    {
+     "k": "ls-block|a5f4eac1|Book the boiler service",
+     "came": 224,
+     "steps": 22,
+     "dx": 0,
+     "dy": 65.5,
+     "dh": 28,
+     "maxStep": 46,
+     "first": 255,
+     "lastT": 5625,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "positioned-properties||Dec 28th, 2026",
+     "came": 224,
+     "steps": 22,
+     "dx": 0,
+     "dy": 65.5,
+     "dh": 28,
+     "maxStep": 46,
+     "first": 255,
+     "lastT": 5625,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-open||Book the boiler service",
+     "came": 380,
+     "steps": 29,
+     "dx": 0,
+     "dy": 111.5,
+     "dh": 61.5,
+     "maxStep": 10,
+     "first": 399,
+     "lastT": 5625,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|a5f4eac1|Book the boiler serviceRev",
+     "steps": 29,
+     "dx": 0,
+     "dy": 111.5,
+     "dh": 61.5,
+     "maxStep": 10,
+     "first": 399,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|e5000b1a|A task under itReview: Nod",
+     "steps": 29,
+     "dx": 0,
+     "dy": 173,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 399,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|8917fa78|A task under the folded on",
+     "steps": 29,
+     "dx": 0,
+     "dy": 173,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 399,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|138e3c46|Linked task: fix the gateR",
+     "steps": 29,
+     "dx": 0,
+     "dy": 173,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 399,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|8918eec6|Order timber for the shedR",
+     "steps": 30,
+     "dx": 0,
+     "dy": -486.5,
+     "dh": 0,
+     "maxStep": 649.5,
+     "first": 399,
+     "lastT": 5651,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|24c196b2|Pay the council tax",
+     "steps": 19,
+     "dx": 0,
+     "dy": 115,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 399,
+     "lastT": 2001,
+     "op": [],
+     "went": 519,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|770af6bf|Return the library booksRe",
+     "steps": 13,
+     "dx": 0,
+     "dy": 76,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 399,
+     "lastT": 2001,
+     "op": [],
+     "went": 418,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list-head||",
+     "steps": 29,
+     "dx": 0,
+     "dy": 173,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 399,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:com|",
+     "steps": 29,
+     "dx": 0,
+     "dy": 111.5,
+     "dh": 61.5,
+     "maxStep": 10,
+     "first": 399,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:any|",
+     "steps": 29,
+     "dx": 0,
+     "dy": 173,
+     "dh": -55.5,
+     "maxStep": 10.5,
+     "first": 399,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-add||All openBy day",
+     "steps": 18,
+     "dx": 0,
+     "dy": 289,
+     "dh": 0,
+     "maxStep": 61,
+     "first": 1117,
+     "lastT": 2001,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|5b01e69c|Ring the plumber",
+     "came": 1134,
+     "steps": 11,
+     "dx": 0,
+     "dy": 56,
+     "dh": 0,
+     "maxStep": 10,
+     "first": 1829,
+     "lastT": 2001,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|23a1742d|Drag items in the ontology",
+     "went": 1220,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list|todo:now|",
+     "went": 1220,
+     "steps": 7,
+     "dx": 0,
+     "dy": 0,
+     "dh": 35.5,
+     "maxStep": 0,
+     "first": 5519,
+     "lastT": 5625,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|0caec2ab|Parent with childPlugin te",
+     "steps": 20,
+     "dx": 0,
+     "dy": 111.5,
+     "dh": 0,
+     "maxStep": 10,
+     "first": 1829,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|7013d6d6|Linked task: renew the per",
+     "steps": 20,
+     "dx": 0,
+     "dy": 111.5,
+     "dh": 0,
+     "maxStep": 10,
+     "first": 1829,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|3f56fad2|Renew the car insuranceRev",
+     "steps": 20,
+     "dx": 0,
+     "dy": 111.5,
+     "dh": 0,
+     "maxStep": 10,
+     "first": 1829,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:lat|",
+     "steps": 20,
+     "dx": 0,
+     "dy": 111.5,
+     "dh": 0,
+     "maxStep": 10,
+     "first": 1829,
+     "lastT": 5625,
+     "op": [],
+     "kind": "eased/several frames"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 5451,
+     "what": "div.lk-row.lk-gone \"Order timber for the shedRevie\""
+    }
+   ],
+   "mut": {
+    "added": 34,
+    "removed": 25,
+    "firstAdds": [
+     "136 + div.lk-open \"Direct Page Links\"",
+     "136 + style.",
+     "136 + div.lk-editor",
+     "136 + div.lk-relhead \"Direct Page Links\"",
+     "136 + div.lk-rel",
+     "136 + style.lk-hush",
+     "212 + div..flex-1.page \"Review: Node kindsBook the boi\"",
+     "212 + div.lk-open-context \"Review: Node kinds\"",
+     "251 + button..bottom-property-pill.bottom-property-pill-focusable \"Show hidden properties\"",
+     "1439 + button.lk-undo",
+     "1803 + #text \"All open\"",
+     "1803 + #text \"By day\""
+    ],
+    "firstRems": [
+     "1427 - button.lk-undo",
+     "1803 - #text \"All open\"",
+     "1803 - #text \"By day\"",
+     "1826 - button.lk-undo",
+     "2364 - button.lk-undo",
+     "3573 - #text \"All open\"",
+     "3573 - #text \"By day\"",
+     "4075 - button.lk-undo",
+     "4122 - #text \"All open\"",
+     "4122 - #text \"By day\"",
+     "4657 - button.lk-undo",
+     "4824 - #text \"All open\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 167,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 167,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 167,
+     "type": "transitionrun",
+     "prop": "transform",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "svg."
+    },
+    {
+     "t": 167,
+     "type": "transitionstart",
+     "prop": "transform",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "svg."
+    },
+    {
+     "t": 398,
+     "type": "transitionrun",
+     "prop": "height",
+     "dur": "0.16s",
+     "delay": "0s",
+     "ease": "ease-out",
+     "el": "div.lk-open \"Review: Node kindsBook the boi\""
+    },
+    {
+     "t": 398,
+     "type": "transitionstart",
+     "prop": "height",
+     "dur": "0.16s",
+     "delay": "0s",
+     "ease": "ease-out",
+     "el": "div.lk-open \"Review: Node kindsBook the boi\""
+    },
+    {
+     "t": 1267,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 1267,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 5518,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 5518,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "div.lk-line",
+    "div.lk-open (in a row)"
+   ],
+   "wait": 124,
+   "pressKind": "pointerdown"
+  },
+  {
+   "name": "todo-page-type a long task-2",
+   "note": "",
+   "actAt": 122,
+   "pressAt": 128,
+   "downs": [
+    {
+     "t": 128,
+     "type": "pointerdown"
+    },
+    {
+     "t": 1059,
+     "type": "keydown"
+    },
+    {
+     "t": 1066,
+     "type": "keydown"
+    },
+    {
+     "t": 1095,
+     "type": "keydown"
+    },
+    {
+     "t": 1124,
+     "type": "keydown"
+    },
+    {
+     "t": 1158,
+     "type": "keydown"
+    },
+    {
+     "t": 1193,
+     "type": "keydown"
+    },
+    {
+     "t": 1241,
+     "type": "keydown"
+    },
+    {
+     "t": 1272,
+     "type": "keydown"
+    },
+    {
+     "t": 1301,
+     "type": "keydown"
+    },
+    {
+     "t": 1331,
+     "type": "keydown"
+    },
+    {
+     "t": 1360,
+     "type": "keydown"
+    },
+    {
+     "t": 1389,
+     "type": "keydown"
+    },
+    {
+     "t": 1422,
+     "type": "keydown"
+    },
+    {
+     "t": 1452,
+     "type": "keydown"
+    },
+    {
+     "t": 1481,
+     "type": "keydown"
+    },
+    {
+     "t": 1533,
+     "type": "keydown"
+    },
+    {
+     "t": 1575,
+     "type": "keydown"
+    },
+    {
+     "t": 1610,
+     "type": "keydown"
+    },
+    {
+     "t": 1641,
+     "type": "keydown"
+    },
+    {
+     "t": 1672,
+     "type": "keydown"
+    },
+    {
+     "t": 1715,
+     "type": "keydown"
+    },
+    {
+     "t": 1750,
+     "type": "keydown"
+    },
+    {
+     "t": 1781,
+     "type": "keydown"
+    },
+    {
+     "t": 1812,
+     "type": "keydown"
+    },
+    {
+     "t": 1841,
+     "type": "keydown"
+    },
+    {
+     "t": 1873,
+     "type": "keydown"
+    },
+    {
+     "t": 1918,
+     "type": "keydown"
+    },
+    {
+     "t": 1950,
+     "type": "keydown"
+    },
+    {
+     "t": 1983,
+     "type": "keydown"
+    },
+    {
+     "t": 2012,
+     "type": "keydown"
+    },
+    {
+     "t": 2051,
+     "type": "keydown"
+    },
+    {
+     "t": 2084,
+     "type": "keydown"
+    },
+    {
+     "t": 2116,
+     "type": "keydown"
+    },
+    {
+     "t": 2146,
+     "type": "keydown"
+    },
+    {
+     "t": 2175,
+     "type": "keydown"
+    },
+    {
+     "t": 2210,
+     "type": "keydown"
+    },
+    {
+     "t": 2240,
+     "type": "keydown"
+    },
+    {
+     "t": 2273,
+     "type": "keydown"
+    },
+    {
+     "t": 2301,
+     "type": "keydown"
+    },
+    {
+     "t": 2329,
+     "type": "keydown"
+    },
+    {
+     "t": 2358,
+     "type": "keydown"
+    },
+    {
+     "t": 2392,
+     "type": "keydown"
+    },
+    {
+     "t": 2425,
+     "type": "keydown"
+    },
+    {
+     "t": 2474,
+     "type": "keydown"
+    },
+    {
+     "t": 2519,
+     "type": "keydown"
+    },
+    {
+     "t": 2566,
+     "type": "keydown"
+    },
+    {
+     "t": 2597,
+     "type": "keydown"
+    },
+    {
+     "t": 2640,
+     "type": "keydown"
+    },
+    {
+     "t": 2675,
+     "type": "keydown"
+    },
+    {
+     "t": 2708,
+     "type": "keydown"
+    },
+    {
+     "t": 2741,
+     "type": "keydown"
+    },
+    {
+     "t": 2774,
+     "type": "keydown"
+    },
+    {
+     "t": 2807,
+     "type": "keydown"
+    },
+    {
+     "t": 2841,
+     "type": "keydown"
+    },
+    {
+     "t": 2872,
+     "type": "keydown"
+    },
+    {
+     "t": 2902,
+     "type": "keydown"
+    },
+    {
+     "t": 2933,
+     "type": "keydown"
+    },
+    {
+     "t": 2964,
+     "type": "keydown"
+    },
+    {
+     "t": 2996,
+     "type": "keydown"
+    },
+    {
+     "t": 3024,
+     "type": "keydown"
+    },
+    {
+     "t": 3062,
+     "type": "keydown"
+    },
+    {
+     "t": 3094,
+     "type": "keydown"
+    },
+    {
+     "t": 3126,
+     "type": "keydown"
+    },
+    {
+     "t": 3155,
+     "type": "keydown"
+    },
+    {
+     "t": 3185,
+     "type": "keydown"
+    },
+    {
+     "t": 3222,
+     "type": "keydown"
+    },
+    {
+     "t": 3253,
+     "type": "keydown"
+    },
+    {
+     "t": 3288,
+     "type": "keydown"
+    },
+    {
+     "t": 3318,
+     "type": "keydown"
+    },
+    {
+     "t": 3347,
+     "type": "keydown"
+    },
+    {
+     "t": 3374,
+     "type": "keydown"
+    },
+    {
+     "t": 3408,
+     "type": "keydown"
+    },
+    {
+     "t": 3455,
+     "type": "keydown"
+    },
+    {
+     "t": 3488,
+     "type": "keydown"
+    },
+    {
+     "t": 3524,
+     "type": "keydown"
+    },
+    {
+     "t": 3563,
+     "type": "keydown"
+    },
+    {
+     "t": 3592,
+     "type": "keydown"
+    },
+    {
+     "t": 3629,
+     "type": "keydown"
+    },
+    {
+     "t": 3676,
+     "type": "keydown"
+    },
+    {
+     "t": 3713,
+     "type": "keydown"
+    },
+    {
+     "t": 3747,
+     "type": "keydown"
+    },
+    {
+     "t": 3777,
+     "type": "keydown"
+    },
+    {
+     "t": 3808,
+     "type": "keydown"
+    },
+    {
+     "t": 3840,
+     "type": "keydown"
+    },
+    {
+     "t": 3873,
+     "type": "keydown"
+    },
+    {
+     "t": 3911,
+     "type": "keydown"
+    },
+    {
+     "t": 3943,
+     "type": "keydown"
+    },
+    {
+     "t": 3975,
+     "type": "keydown"
+    },
+    {
+     "t": 4009,
+     "type": "keydown"
+    },
+    {
+     "t": 4045,
+     "type": "keydown"
+    },
+    {
+     "t": 4079,
+     "type": "keydown"
+    },
+    {
+     "t": 4111,
+     "type": "keydown"
+    },
+    {
+     "t": 4152,
+     "type": "keydown"
+    }
+   ],
+   "frames": 0,
+   "still": 5840,
+   "sampleMs": 16.7,
+   "moved": [
+    {
+     "k": "ls-block|a5f4eac1|Book the boiler service",
+     "came": 226,
+     "steps": 2,
+     "dx": 0,
+     "dy": -46,
+     "dh": 28,
+     "maxStep": 46,
+     "first": 261,
+     "lastT": 341,
+     "went": 2423,
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dec 28th, 2026",
+     "came": 226,
+     "steps": 2,
+     "dx": 0,
+     "dy": -46,
+     "dh": 28,
+     "maxStep": 46,
+     "first": 261,
+     "lastT": 341,
+     "went": 2406,
+     "kind": "jump"
+    },
+    {
+     "k": "lk-open||Book the boiler service",
+     "came": 341,
+     "steps": 9,
+     "dx": 0,
+     "dy": 0,
+     "dh": 61.5,
+     "maxStep": 0,
+     "first": 365,
+     "lastT": 488,
+     "went": 2439,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|a5f4eac1|Book the boiler serviceRev",
+     "steps": 18,
+     "dx": 0,
+     "dy": 498,
+     "dh": -1,
+     "maxStep": 489,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|23a1742d|Drag items in the ontology",
+     "steps": 9,
+     "dx": 0,
+     "dy": 61.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 488,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|8918eec6|Order timber for the shedR",
+     "steps": 9,
+     "dx": 0,
+     "dy": 61.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 488,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|0caec2ab|Parent with childPlugin te",
+     "steps": 9,
+     "dx": 0,
+     "dy": 61.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 488,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|7013d6d6|Linked task: renew the per",
+     "steps": 9,
+     "dx": 0,
+     "dy": 61.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 488,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|3f56fad2|Renew the car insuranceRev",
+     "steps": 9,
+     "dx": 0,
+     "dy": 61.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 488,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|e5000b1a|A task under itReview: Nod",
+     "steps": 18,
+     "dx": 0,
+     "dy": 117,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|8917fa78|A task under the folded on",
+     "steps": 18,
+     "dx": 0,
+     "dy": 117,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|138e3c46|Linked task: fix the gateR",
+     "steps": 18,
+     "dx": 0,
+     "dy": 117,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|24c196b2|Pay the council tax",
+     "steps": 17,
+     "dx": 0,
+     "dy": 114.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "went": 488,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|770af6bf|Return the library booksRe",
+     "steps": 11,
+     "dx": 0,
+     "dy": 75.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "went": 390,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list-head||",
+     "steps": 18,
+     "dx": 0,
+     "dy": 117,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:now|",
+     "steps": 9,
+     "dx": 0,
+     "dy": 0,
+     "dh": 61.5,
+     "maxStep": 0,
+     "first": 365,
+     "lastT": 488,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:lat|",
+     "steps": 9,
+     "dx": 0,
+     "dy": 61.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 488,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:com|",
+     "steps": 18,
+     "dx": 0,
+     "dy": 61.5,
+     "dh": 55.5,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:any|",
+     "steps": 18,
+     "dx": 0,
+     "dy": 117,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 365,
+     "lastT": 2205,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|5b01e69c|Ring the plumber",
+     "came": 1121,
+     "steps": 9,
+     "dx": 0,
+     "dy": 55.5,
+     "dh": 0,
+     "maxStep": 10.5,
+     "first": 2071,
+     "lastT": 2205,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-add||All openBy day",
+     "steps": 16,
+     "dx": 0,
+     "dy": 289,
+     "dh": 0,
+     "maxStep": 61,
+     "first": 1121,
+     "lastT": 2462,
+     "op": [],
+     "kind": "eased/several frames"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 28,
+    "removed": 18,
+    "firstAdds": [
+     "132 + div.lk-open \"Direct Page Links\"",
+     "132 + style.",
+     "132 + div.lk-editor",
+     "132 + div.lk-relhead \"Direct Page Links\"",
+     "132 + div.lk-rel",
+     "132 + style.lk-hush",
+     "209 + div..flex-1.page \"Review: Node kindsBook the boi\"",
+     "210 + div.lk-open-context \"Review: Node kinds\"",
+     "258 + button..bottom-property-pill.bottom-property-pill-focusable \"Show hidden properties\"",
+     "1540 + button.lk-undo",
+     "2025 + #text \"All open\"",
+     "2025 + #text \"By day\""
+    ],
+    "firstRems": [
+     "1504 - button.lk-undo",
+     "1898 - button.lk-undo",
+     "2025 - #text \"All open\"",
+     "2025 - #text \"By day\"",
+     "3426 - #text \"All open\"",
+     "3426 - #text \"By day\"",
+     "4126 - #text \"All open\"",
+     "4126 - #text \"By day\"",
+     "4413 - button.lk-undo",
+     "4479 - #text \"All open\"",
+     "4479 - #text \"By day\"",
+     "4751 - button.lk-undo"
+    ]
+   },
+   "anims": [
+    {
+     "t": 171,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 171,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 171,
+     "type": "transitionrun",
+     "prop": "transform",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "svg."
+    },
+    {
+     "t": 171,
+     "type": "transitionstart",
+     "prop": "transform",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "svg."
+    },
+    {
+     "t": 365,
+     "type": "transitionrun",
+     "prop": "height",
+     "dur": "0.16s",
+     "delay": "0s",
+     "ease": "ease-out",
+     "el": "div.lk-open \"Review: Node kindsBook the boi\""
+    },
+    {
+     "t": 365,
+     "type": "transitionstart",
+     "prop": "height",
+     "dur": "0.16s",
+     "delay": "0s",
+     "ease": "ease-out",
+     "el": "div.lk-open \"Review: Node kindsBook the boi\""
+    },
+    {
+     "t": 2438,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "span.lk-fold"
+    },
+    {
+     "t": 2438,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "span.lk-fold"
+    },
+    {
+     "t": 2507,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "span.lk-fold"
+    },
+    {
+     "t": 2507,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "span.lk-fold"
+    },
+    {
+     "t": 2514,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 2514,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "div.lk-line",
+    "div.lk-open (in a row)"
+   ],
+   "wait": 133,
+   "pressKind": "pointerdown"
+  }
+ ],
+ "menus": {}
+}

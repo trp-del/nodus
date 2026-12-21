@@ -1,0 +1,215 @@
+{
+ "mode": "on",
+ "where": "page",
+ "runs": [
+  {
+   "n": 1,
+   "before": {
+    "title": "Paid the gas bill twice",
+    "props": [
+     "ID=Z-1",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": null,
+    "pageBullets": [
+     "Paid the gas bill twice",
+     "A bullet after it"
+    ]
+   },
+   "inn": {
+    "title": "Paid the gas bill twice",
+    "props": [
+     "ID=Z-1",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": {
+     "value": "Paid the gas bill twice",
+     "caret": 11,
+     "blockid": "4b9950d1-60af-4fb6-878d-6c38019787ce",
+     "isProp": false
+    },
+    "pageBullets": [
+     "Paid the gas bill twice",
+     "A bullet after it"
+    ]
+   },
+   "split": {
+    "title": "Paid the ga",
+    "props": [
+     "ID=Z-1",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": {
+     "value": "s bill twice",
+     "caret": 0,
+     "blockid": "6b28ff41-d076-4505-ad29-221663679ed4",
+     "isProp": false
+    },
+    "pageBullets": [
+     "Paid the ga",
+     "s bill twice",
+     "A bullet after it"
+    ]
+   },
+   "joined": {
+    "title": "Paid the ga",
+    "props": [
+     "ID=Z-1s bill twice",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": {
+     "value": "Z-1s bill twice",
+     "caret": 3,
+     "blockid": "6b28ff3a-bb92-47ec-8a5e-0d9e1e77be0a",
+     "isProp": true
+    },
+    "pageBullets": [
+     "Paid the ga",
+     "A bullet after it"
+    ]
+   },
+   "after": {
+    "title": "Paid the ga",
+    "props": [
+     "ID=Z-1s bill twice",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": null,
+    "pageBullets": [
+     "Paid the ga",
+     "A bullet after it"
+    ]
+   }
+  },
+  {
+   "n": 2,
+   "before": {
+    "title": "Paid the gas bill twice",
+    "props": [
+     "ID=Z-1",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": null,
+    "pageBullets": [
+     "Paid the gas bill twice",
+     "A bullet after it"
+    ]
+   },
+   "inn": {
+    "title": "Paid the gas bill twice",
+    "props": [
+     "ID=Z-1",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": {
+     "value": "Paid the gas bill twice",
+     "caret": 11,
+     "blockid": "4b9950d1-60af-4fb6-878d-6c38019787ce",
+     "isProp": false
+    },
+    "pageBullets": [
+     "Paid the gas bill twice",
+     "A bullet after it"
+    ]
+   },
+   "split": {
+    "title": "Paid the ga",
+    "props": [
+     "ID=Z-1",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": {
+     "value": "s bill twice",
+     "caret": 0,
+     "blockid": "6b28ff4b-bac7-4bba-b158-da887e02118b",
+     "isProp": false
+    },
+    "pageBullets": [
+     "Paid the ga",
+     "s bill twice",
+     "A bullet after it"
+    ]
+   },
+   "joined": {
+    "title": "Paid the ga",
+    "props": [
+     "ID=Z-1s bill twice",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": {
+     "value": "Z-1s bill twice",
+     "caret": 3,
+     "blockid": "6b28ff44-21a0-4ce9-a483-cb3dbd9bbe12",
+     "isProp": true
+    },
+    "pageBullets": [
+     "Paid the ga",
+     "A bullet after it"
+    ]
+   },
+   "after": {
+    "title": "Paid the ga",
+    "props": [
+     "ID=Z-1s bill twice",
+     "Node page=Review: Join test",
+     "Node parent=Review: Join test",
+     "Node references=Bill payment",
+     "Node references=ID",
+     "Node references=Tags",
+     "Tags=Bill payment"
+    ],
+    "editing": null,
+    "pageBullets": [
+     "Paid the ga",
+     "A bullet after it"
+    ]
+   }
+  }
+ ],
+ "pluginOn": true
+}

@@ -1,0 +1,2807 @@
+[
+ {
+  "pl": "page: Node kinds",
+  "key": "plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "long3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 76
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "link",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "note": "0 / 6",
+  "h": 56
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5,-0.5",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "task",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "taskdl",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "tasksc",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "taskof",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "taskdone",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 140
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "t1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "t2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 56
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "t3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "t1b",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Node kinds",
+  "key": "after",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-link",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5,-0.5",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-task",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-taskdl",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-taskdone",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 144
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-t1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-t2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 56
+ },
+ {
+  "pl": "page: Linked kinds",
+  "key": "L-t3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "page-top: Review: Dana Okafor",
+  "key": "?Review: Dana Okafor",
+  "tb": "",
+  "pn": 8,
+  "wp": 50,
+  "nv": 12,
+  "nvb": 1,
+  "note": "0 / 6",
+  "h": 1269
+ },
+ {
+  "pl": "page-top: Review: Middle",
+  "key": "?Review: Middle",
+  "tb": "",
+  "pn": 8,
+  "wp": 22,
+  "nv": 12,
+  "nvb": 1,
+  "note": "",
+  "h": 979
+ },
+ {
+  "pl": "page-top: Electricity",
+  "key": "?Electricity",
+  "tb": "",
+  "pn": 8,
+  "wp": 22,
+  "nv": 12,
+  "nvb": 1,
+  "note": "37 / 589",
+  "h": 1047
+ },
+ {
+  "pl": "page-top: Review: Garden shed",
+  "key": "?Review: Garden shed",
+  "tb": "",
+  "pn": 8,
+  "wp": 22,
+  "nv": 12,
+  "nvb": 1,
+  "note": "",
+  "h": 663
+ },
+ {
+  "pl": "journal day page",
+  "key": "j-task",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "journal day page",
+  "key": "j-task2",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "journal day page",
+  "key": "j-tag",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "journal day page",
+  "key": "j-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "journal day page",
+  "key": "j-done",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "journals feed",
+  "key": "?Dec 21st, 2026",
+  "tb": "",
+  "note": "",
+  "h": 43
+ },
+ {
+  "pl": "journals feed",
+  "key": "j-task",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "journals feed",
+  "key": "j-task2",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "journals feed",
+  "key": "j-tag",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "journals feed",
+  "key": "j-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "journals feed",
+  "key": "j-done",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "journals feed",
+  "key": "?Nov 1st, 2026",
+  "tb": "",
+  "note": "",
+  "h": 43
+ },
+ {
+  "pl": "zoomed",
+  "key": "tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "note": "0 / 6",
+  "h": 56
+ },
+ {
+  "pl": "zoomed",
+  "key": "filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "zoomed",
+  "key": "rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "zoomed",
+  "key": "taskdl",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "zoomed",
+  "key": "tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 140
+ },
+ {
+  "pl": "zoomed",
+  "key": "t1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "zoomed",
+  "key": "t2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 56
+ },
+ {
+  "pl": "zoomed",
+  "key": "t3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "zoomed",
+  "key": "t1b",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "zoomed",
+  "key": "folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 112
+ },
+ {
+  "pl": "zoomed",
+  "key": "f1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "zoomed",
+  "key": "f2",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "zoomed",
+  "key": "f3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "zoomed",
+  "key": "empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "-0.5",
+  "cx": -0.5,
+  "cg": 9,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar default",
+  "key": "plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar default",
+  "key": "long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 100
+ },
+ {
+  "pl": "sidebar default",
+  "key": "long3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 148
+ },
+ {
+  "pl": "sidebar default",
+  "key": "link",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar default",
+  "key": "tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "note": "0 / 30",
+  "h": 80
+ },
+ {
+  "pl": "sidebar default",
+  "key": "tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5,23.5",
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "sidebar default",
+  "key": "taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "sidebar default",
+  "key": "filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 32,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 108
+ },
+ {
+  "pl": "sidebar default",
+  "key": "rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 32,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 126
+ },
+ {
+  "pl": "sidebar default",
+  "key": "empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "cx": -0.5,
+  "cg": 9,
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "sidebar default",
+  "key": "task",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar default",
+  "key": "taskdl",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "sidebar default",
+  "key": "tasksc",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "sidebar default",
+  "key": "taskof",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "sidebar default",
+  "key": "taskdone",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar default",
+  "key": "folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar default",
+  "key": "tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 140
+ },
+ {
+  "pl": "sidebar default",
+  "key": "t1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "sidebar default",
+  "key": "t2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 56
+ },
+ {
+  "pl": "sidebar default",
+  "key": "t3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar default",
+  "key": "t1b",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar default",
+  "key": "after",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 172
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "long3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 268
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "link",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "47.5",
+  "note": "0 / 30",
+  "h": 104
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5,23.5",
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 32,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 132
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "cx": -0.5,
+  "cg": 9,
+  "pn": 0,
+  "wp": 32,
+  "nv": 8.1,
+  "nvb": 1,
+  "note": "",
+  "h": 147
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "23.5",
+  "cx": -0.5,
+  "cg": 9,
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "task",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "taskdl",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "tasksc",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "taskof",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "pn": -22,
+  "wp": 8,
+  "nv": 8.1,
+  "nvb": 1,
+  "sg": 4,
+  "note": "",
+  "h": 60
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "taskdone",
+  "dw": 34,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 4,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 164
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "t1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "t2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 56
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "t3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "t1b",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "sidebar narrow",
+  "key": "after",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "0",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-taskdl",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 52
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-task",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-taskdone",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Linked, met Review: Dana",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Electricityvia Linked ga",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "j-tag",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "meet1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "meet3",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "meet0",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "meet2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Review: Garden shed",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Ask Review: Dana Okafor ",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Lunch with Review: Dana ",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Met Review: Dana Okafor ",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Electricity, Octobervia ",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Electricity, Septembervi",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "?Electricity, Novembervia",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "L-filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "corr1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "DPL rows (closed)",
+  "key": "taskof",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-plain (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 6,
+  "nv": 23,
+  "nvb": -1,
+  "note": "",
+  "h": 73
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-tag1 (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 6,
+  "nv": 23,
+  "nvb": -1,
+  "note": "",
+  "h": 73
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-tag2 (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "0",
+  "pn": 0,
+  "wp": 6,
+  "nv": 23,
+  "nvb": -1,
+  "note": "",
+  "h": 73
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-filled (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "cx": 0,
+  "pn": 0,
+  "wp": 6,
+  "nv": 54.2,
+  "nvb": 1,
+  "note": "",
+  "h": 168
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-rows (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "cx": 0,
+  "pn": 0,
+  "wp": 6,
+  "nv": 22.2,
+  "nvb": 1,
+  "note": "",
+  "h": 129
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-empty (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "cx": 0,
+  "pn": 0,
+  "wp": 6,
+  "nv": 23,
+  "nvb": -1,
+  "note": "",
+  "h": 73
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-taskdl (opened)",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 1,
+  "wp": 6,
+  "nv": 38.8,
+  "nvb": 1,
+  "sg": 5,
+  "note": "",
+  "h": 129
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-taskdone (opened)",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 1,
+  "wp": 6,
+  "nv": 23,
+  "nvb": -1,
+  "sg": 5,
+  "note": "",
+  "h": 73
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-folded (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 6,
+  "nv": 23,
+  "nvb": -1,
+  "note": "",
+  "h": 129
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "?Under the folded one (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "?A task under the folded  (opened)",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-tree (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 6,
+  "nv": 23,
+  "nvb": -1,
+  "note": "",
+  "h": 157
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-t1 (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 84
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-t2 (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 56
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-t3 (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "DPL row opened",
+  "key": "L-long2 (opened)",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "pn": 0,
+  "wp": 6,
+  "nv": 23,
+  "nvb": -1,
+  "note": "",
+  "h": 97
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "?Review: Middle",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "0",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-taskdl",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 54
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-task",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "L-taskdone",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived rows (closed)",
+  "key": "?Linked, met Review: Dana",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "?Review: Middle",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 88
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "0",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taskdl",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 54
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-task",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taskdone",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "?Linked, met Review: Dana",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "?Review: Middle",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 88
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "0",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taskdl",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 54
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-task",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taskdone",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "?Linked, met Review: Dana",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "?Review: Middle",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "0",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taskdl",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 88
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 54
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-task",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taskdone",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "?Linked, met Review: Dana",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "?Review: Middle",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-empty",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-filled",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-rows",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tag1",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tag2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "0",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taskdl",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-long2",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 54
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-tree",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-folded",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taglong",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-plain",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 88
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-task",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "L-taskdone",
+  "dw": 36,
+  "dx": -1.5,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Derived band",
+  "key": "?Linked, met Review: Dana",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 30
+ },
+ {
+  "pl": "Mentioned in",
+  "key": "?Ask Review: Dana Okafor ",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Mentioned in",
+  "key": "?Lunch with Review: Dana ",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Mentioned in",
+  "key": "?Met Review: Dana Okafor ",
+  "dw": 12,
+  "dx": -1.5,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "?Parent with childPlugin ",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "L-taskdl",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "taskdl",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "tasksc",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "f2",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "?A task under the folded ",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "?Drag items in the ontolo",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "L-task",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "taskof",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "j-task2",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "task",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo sidebar",
+  "key": "j-task",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Todo page",
+  "key": "?Parent with childPlugin ",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "L-taskdl",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "taskdl",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "tasksc",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "f2",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "?A task under the folded ",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "?Drag items in the ontolo",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "L-task",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "taskof",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "j-task2",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Todo page",
+  "key": "task",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Todo page",
+  "key": "j-task",
+  "dw": 36,
+  "dx": -1,
+  "tb": "",
+  "sg": 5,
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "?Review: Linked kinds",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "L-t1",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "L-t2",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search (Cmd-K)",
+  "key": "L-t3",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search sidebar",
+  "key": "?Review: Linked kinds",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 28
+ },
+ {
+  "pl": "Search sidebar",
+  "key": "L-t1",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search sidebar",
+  "key": "L-t2",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search sidebar",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search sidebar",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search sidebar",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search sidebar",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ },
+ {
+  "pl": "Search sidebar",
+  "key": "?Linked references$$$view",
+  "dw": 12,
+  "dx": -1,
+  "tb": "",
+  "note": "",
+  "h": 46
+ }
+]

@@ -1,0 +1,90 @@
+zoomed-tag1-click-mid-1 | moved 0 | out moved 0 | still 150 | 
+zoomed-tag1-click-mid-2 | moved 0 | out moved 0 | still 152 | 
+zoomed-tag1-click-end-1 | moved 0 | out moved 0 | still 148 | 
+zoomed-tag1-click-end-2 | moved 0 | out moved 0 | still 150 | 
+zoomed-tag1-type-1 | moved 0  | still 2611 | 
+zoomed-tag1-type-2 | moved 0  | still 2364 | 
+zoomed-tag1-leave-down-1 | moved 0  | still 143 | 
+zoomed-tag1-leave-down-2 | moved 0  | still 158 | 
+zoomed-tag1-split-join-1 | moved 1  | still 1157 | 
+zoomed-tag1-split-join-2 | moved 1  | still 1148 | 
+zoomed-filled-click-mid-1 | moved 0 | out moved 0 | still 154 | 
+zoomed-filled-click-mid-2 | moved 0 | out moved 0 | still 143 | 
+zoomed-filled-click-end-1 | moved 0 | out moved 0 | still 145 | 
+zoomed-filled-click-end-2 | moved 0 | out moved 0 | still 144 | 
+zoomed-filled-click-value-1 | moved 0 | out moved 0 | still 141 | 
+zoomed-filled-click-value-2 | moved 0 | out moved 0 | still 153 | 
+zoomed-filled-type-1 | moved 0  | still 2234 | 
+zoomed-filled-type-2 | moved 0  | still 2163 | 
+zoomed-filled-leave-down-1 | moved 0  | still 148 | 
+zoomed-filled-leave-down-2 | moved 0  | still 153 | 
+zoomed-filled-split-join-1 | moved 8  | still 1312 | 
+zoomed-filled-split-join-2 | moved 8  | still 1297 | 
+zoomed-taskdl-click-mid-1 | moved 0 | out moved 0 | still 147 | 
+zoomed-taskdl-click-mid-2 | moved 0 | out moved 0 | still 152 | 
+zoomed-taskdl-click-end-1 | moved 0 | out moved 0 | still 141 | 
+zoomed-taskdl-click-end-2 | moved 0 | out moved 0 | still 140 | 
+zoomed-taskdl-click-value-1 | moved 0 | out moved 0 | still 205 | 
+zoomed-taskdl-click-value-2 | moved 0 | out moved 0 | still 217 | 
+zoomed-taskdl-type-1 | moved 0  | still 2155 | 
+zoomed-taskdl-type-2 | moved 0  | still 2776 | 
+zoomed-taskdl-leave-down-1 | moved 0  | still 143 | 
+zoomed-taskdl-leave-down-2 | moved 0  | still 149 | 
+zoomed-taskdl-split-join-1 | moved 1  | still 1237 | 
+zoomed-taskdl-split-join-2 | moved 1  | still 1208 | 
+journal-tag1-click-mid-1 | moved 0 | out moved 0 | still 144 | 
+journal-tag1-click-mid-2 | moved 0 | out moved 0 | still 145 | 
+journal-tag1-click-end-1 | moved 0 | out moved 0 | still 153 | 
+journal-tag1-click-end-2 | moved 0 | out moved 0 | still 148 | 
+journal-tag1-type-1 | moved 0  | still 2284 | 
+journal-tag1-type-2 | moved 0  | still 2317 | 
+journal-tag1-leave-down-1 | moved 0  | still 149 | 
+journal-tag1-leave-down-2 | moved 0  | still 144 | 
+journal-tag1-split-join-1 | moved 2  | still 1177 | 
+journal-tag1-split-join-2 | moved 2  | still 1196 | 
+journal-taskdl-click-mid-1 | moved 0 | out moved 0 | still 144 | 
+journal-taskdl-click-mid-2 | moved 0 | out moved 0 | still 144 | 
+journal-taskdl-click-end-1 | moved 0 | out moved 0 | still 147 | 
+journal-taskdl-click-end-2 | moved 0 | out moved 0 | still 144 | 
+journal-taskdl-click-value-1 | moved 0 | out moved 0 | still 0 | ACTION FAILED: nothing there to press
+journal-taskdl-click-value-2 | moved 0 | out moved 0 | still 0 | ACTION FAILED: nothing there to press
+journal-taskdl-type-1 | moved 0  | still 2368 | 
+journal-taskdl-type-2 | moved 0  | still 2176 | 
+journal-taskdl-leave-down-1 | moved 0  | still 193 | 
+journal-taskdl-leave-down-2 | moved 0  | still 194 | 
+journal-taskdl-split-join-1 | moved 6  | still 1211 | 
+journal-taskdl-split-join-2 | moved 6  | still 1184 | 
+linkedpage-tag1-click-mid-1 | moved 0 | out moved 0 | still 158 | 
+linkedpage-tag1-click-mid-2 | moved 0 | out moved 0 | still 170 | 
+linkedpage-tag1-click-end-1 | moved 0 | out moved 0 | still 170 | 
+linkedpage-tag1-click-end-2 | moved 0 | out moved 0 | still 187 | 
+linkedpage-tag1-type-1 | moved 0  | still 2464 | 
+linkedpage-tag1-type-2 | moved 0  | still 2449 | 
+linkedpage-tag1-leave-down-1 | moved 0  | still 155 | 
+linkedpage-tag1-leave-down-2 | moved 0  | still 156 | 
+linkedpage-tag1-split-join-1 | moved 25  | still 1298 | 
+linkedpage-tag1-split-join-2 | moved 25  | still 1289 | 
+linkedpage-filled-click-mid-1 | moved 0 | out moved 0 | still 164 | 
+linkedpage-filled-click-mid-2 | moved 0 | out moved 0 | still 170 | 
+linkedpage-filled-click-end-1 | moved 0 | out moved 0 | still 160 | 
+linkedpage-filled-click-end-2 | moved 0 | out moved 0 | still 161 | 
+linkedpage-filled-click-value-1 | moved 0 | out moved 0 | still 155 | 
+linkedpage-filled-click-value-2 | moved 0 | out moved 0 | still 154 | 
+linkedpage-filled-type-1 | moved 0  | still 2763 | 
+linkedpage-filled-type-2 | moved 0  | still 2701 | 
+linkedpage-filled-leave-down-1 | moved 0  | still 183 | 
+linkedpage-filled-leave-down-2 | moved 0  | still 156 | 
+linkedpage-filled-split-join-1 | moved 14  | still 1244 | 
+linkedpage-filled-split-join-2 | moved 14  | still 1247 | 
+linkedpage-taskdl-click-mid-1 | moved 0 | out moved 0 | still 178 | 
+linkedpage-taskdl-click-mid-2 | moved 0 | out moved 0 | still 161 | 
+linkedpage-taskdl-click-end-1 | moved 0 | out moved 0 | still 165 | 
+linkedpage-taskdl-click-end-2 | moved 0 | out moved 0 | still 165 | 
+linkedpage-taskdl-click-value-1 | moved 0 | out moved 0 | still 481 | 
+linkedpage-taskdl-click-value-2 | moved 0 | out moved 0 | still 338 | 
+linkedpage-taskdl-type-1 | moved 0  | still 2665 | 
+linkedpage-taskdl-type-2 | moved 0  | still 2496 | 
+linkedpage-taskdl-leave-down-1 | moved 0  | still 163 | 
+linkedpage-taskdl-leave-down-2 | moved 0  | still 162 | 
+linkedpage-taskdl-split-join-1 | moved 7  | still 1280 | 
+linkedpage-taskdl-split-join-2 | moved 7  | still 1268 | 

@@ -1,0 +1,29 @@
+page-plain-click-start-1 | moved 0 | out moved 0 | still 169 | 
+page-plain-click-start-2 | moved 0 | out moved 0 | still 161 | 
+page-plain-click-mid-1 | moved 0 | out moved 0 | still 160 | 
+page-plain-click-mid-2 | moved 0 | out moved 0 | still 156 | 
+page-plain-click-end-1 | moved 0 | out moved 0 | still 170 | 
+page-plain-click-end-2 | moved 0 | out moved 0 | still 161 | 
+page-plain-click-tag-1 | moved 0 | out moved 0 | still 0 | ACTION FAILED: nothing there to press
+page-plain-click-tag-2 | moved 0 | out moved 0 | still 0 | ACTION FAILED: nothing there to press
+page-plain-click-count-1 | moved 0 | out moved 0 | still 0 | ACTION FAILED: nothing there to press
+page-plain-click-count-2 | moved 0 | out moved 0 | still 0 | ACTION FAILED: nothing there to press
+page-plain-click-value-1 | moved 0 | out moved 0 | still 0 | ACTION FAILED: nothing there to press
+page-plain-click-value-2 | moved 0 | out moved 0 | still 0 | ACTION FAILED: nothing there to press
+page-plain-type-1 | moved 0  | still 2583 | 
+page-plain-type-2 | moved 0  | still 2569 | 
+page-plain-hash-tag-1 | moved 0  | still 2445 | 
+page-plain-hash-tag-2 | moved 0  | still 2483 | 
+page-plain-new-tag-1 | moved 0  | still 3182 | 
+page-plain-new-tag-2 | moved 0  | still 2843 | 
+page-plain-leave-other-1 | moved 0  | still 173 | 
+page-plain-leave-other-2 | moved 0  | still 197 | 
+page-plain-leave-empty-1 | moved 0  | still 137 | 
+page-plain-leave-empty-2 | moved 0  | still 139 | 
+page-plain-leave-down-1 | moved 0  | still 278 | 
+page-plain-leave-down-2 | moved 0  | still 224 | 
+page-plain-split-join-1 | moved 43  | still 1254 | 
+page-plain-split-join-2 | moved 43  | still 1187 | 
+page-plain-tab-1 | moved 0  | still 0 | 
+page-plain-tab-2 | moved 0  | still 0 | 
+page-tag1-click-start-1 | moved 0 | out moved 0 | still 187 | 

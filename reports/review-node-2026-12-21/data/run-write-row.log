@@ -1,0 +1,140 @@
+row-tag1-click-start-1 | moved 19 | out moved 19 | still 177 | 
+row-tag1-click-start-2 | moved 19 | out moved 19 | still 169 | 
+row-tag1-click-mid-1 | moved 19 | out moved 19 | still 159 | 
+row-tag1-click-mid-2 | moved 19 | out moved 19 | still 175 | 
+row-tag1-click-end-1 | moved 19 | out moved 19 | still 163 | 
+row-tag1-click-end-2 | moved 19 | out moved 19 | still 177 | 
+row-tag1-click-tag-1 | moved 0 | out moved 20 | still 0 | ACTION FAILED: nothing there to press
+row-tag1-click-tag-2 | moved 0 | out moved 20 | still 0 | ACTION FAILED: nothing there to press
+row-tag1-type-1 | moved 0  | still 2417 | 
+row-tag1-type-2 | moved 0  | still 2281 | 
+row-tag1-hash-tag-1 | moved 0  | still 2347 | 
+row-tag1-hash-tag-2 | moved 0  | still 2531 | 
+row-tag1-leave-other-1 | moved 19  | still 164 | 
+row-tag1-leave-other-2 | moved 19  | still 160 | 
+row-tag1-leave-empty-1 | moved 19  | still 151 | 
+row-tag1-leave-empty-2 | moved 19  | still 159 | 
+row-tag1-leave-down-1 | moved 19  | still 150 | 
+row-tag1-leave-down-2 | moved 19  | still 165 | 
+row-tag1-split-join-1 | moved 20  | still 1271 | 
+row-tag1-split-join-2 | moved 20  | still 1210 | 
+row-tag1-tab-1 | moved 0  | still 1169 | 
+row-tag1-tab-2 | moved 0  | still 1165 | 
+row-filled-click-start-1 | moved 22 | out moved 22 | still 169 | 
+row-filled-click-start-2 | moved 22 | out moved 22 | still 170 | 
+row-filled-click-mid-1 | moved 22 | out moved 22 | still 171 | 
+row-filled-click-mid-2 | moved 22 | out moved 22 | still 168 | 
+row-filled-click-end-1 | moved 22 | out moved 22 | still 170 | 
+row-filled-click-end-2 | moved 22 | out moved 22 | still 199 | 
+row-filled-click-tag-1 | moved 0 | out moved 21 | still 0 | ACTION FAILED: nothing there to press
+row-filled-click-tag-2 | moved 0 | out moved 21 | still 0 | ACTION FAILED: nothing there to press
+row-filled-click-count-1 | moved 1 | out moved 0 | still 159 | 
+row-filled-click-count-2 | moved 1 | out moved 0 | still 153 | 
+row-filled-click-value-1 | moved 0 | out moved 0 | still 177 | 
+row-filled-click-value-2 | moved 0 | out moved 0 | still 188 | 
+row-filled-type-1 | moved 0  | still 2350 | 
+row-filled-type-2 | moved 0  | still 2466 | 
+row-filled-hash-tag-1 | moved 1  | still 2298 | 
+row-filled-hash-tag-2 | moved 1  | still 2410 | 
+row-filled-leave-other-1 | moved 22  | still 152 | 
+row-filled-leave-other-2 | moved 22  | still 175 | 
+row-filled-leave-empty-1 | moved 22  | still 166 | 
+row-filled-leave-empty-2 | moved 22  | still 157 | 
+row-filled-leave-down-1 | moved 22  | still 175 | 
+row-filled-leave-down-2 | moved 22  | still 179 | 
+row-filled-split-join-1 | moved 23  | still 2515 | 
+row-filled-split-join-2 | moved 23  | still 2317 | 
+row-filled-tab-1 | moved 0  | still 1144 | 
+row-filled-tab-2 | moved 0  | still 1170 | 
+row-taskdl-click-start-1 | moved 0 | out moved 0 | still 165 | 
+row-taskdl-click-start-2 | moved 0 | out moved 0 | still 185 | 
+row-taskdl-click-mid-1 | moved 0 | out moved 0 | still 195 | 
+row-taskdl-click-mid-2 | moved 0 | out moved 0 | still 162 | 
+row-taskdl-click-end-1 | moved 0 | out moved 0 | still 170 | 
+row-taskdl-click-end-2 | moved 0 | out moved 0 | still 165 | 
+row-taskdl-click-value-1 | moved 0 | out moved 0 | still 438 | 
+row-taskdl-click-value-2 | moved 0 | out moved 0 | still 344 | 
+row-taskdl-type-1 | moved 0  | still 2350 | 
+row-taskdl-type-2 | moved 0  | still 2360 | 
+row-taskdl-hash-tag-1 | moved 14  | still 2380 | 
+row-taskdl-hash-tag-2 | moved 14  | still 2962 | 
+row-taskdl-leave-other-1 | moved 0  | still 163 | 
+row-taskdl-leave-other-2 | moved 0  | still 150 | 
+row-taskdl-leave-empty-1 | moved 0  | still 150 | 
+row-taskdl-leave-empty-2 | moved 0  | still 151 | 
+row-taskdl-leave-down-1 | moved 0  | still 158 | 
+row-taskdl-leave-down-2 | moved 0  | still 179 | 
+row-taskdl-split-join-1 | moved 13  | still 1314 | 
+row-taskdl-split-join-2 | moved 13  | still 1244 | 
+row-taskdl-tab-1 | moved 0  | still 1187 | 
+row-taskdl-tab-2 | moved 0  | still 1176 | 
+sidebar-tag1-click-start-1 | moved 0 | out moved 0 | still 180 | 
+sidebar-tag1-click-start-2 | moved 0 | out moved 0 | still 200 | 
+sidebar-tag1-click-mid-1 | moved 0 | out moved 0 | still 183 | 
+sidebar-tag1-click-mid-2 | moved 0 | out moved 0 | still 179 | 
+sidebar-tag1-click-end-1 | moved 0 | out moved 0 | still 178 | 
+sidebar-tag1-click-end-2 | moved 0 | out moved 0 | still 190 | 
+sidebar-tag1-click-tag-1 | moved 0 | out moved 0 | still 143 | 
+sidebar-tag1-click-tag-2 | moved 0 | out moved 0 | still 151 | 
+sidebar-tag1-type-1 | moved 22  | still 2601 | 
+sidebar-tag1-type-2 | moved 22  | still 2641 | 
+sidebar-tag1-hash-tag-1 | moved 0  | still 2970 | 
+sidebar-tag1-hash-tag-2 | moved 0  | still 2892 | 
+sidebar-tag1-leave-other-1 | moved 0  | still 210 | 
+sidebar-tag1-leave-other-2 | moved 0  | still 202 | 
+sidebar-tag1-leave-empty-1 | moved 0  | still 191 | 
+sidebar-tag1-leave-empty-2 | moved 0  | still 168 | 
+sidebar-tag1-leave-down-1 | moved 0  | still 184 | 
+sidebar-tag1-leave-down-2 | moved 0  | still 187 | 
+sidebar-tag1-split-join-1 | moved 19  | still 1276 | 
+sidebar-tag1-split-join-2 | moved 19  | still 1319 | 
+sidebar-tag1-tab-1 | moved 23  | still 1250 | 
+sidebar-tag1-tab-2 | moved 23  | still 1231 | 
+sidebar-filled-click-start-1 | moved 0 | out moved 0 | still 192 | 
+sidebar-filled-click-start-2 | moved 0 | out moved 0 | still 178 | 
+sidebar-filled-click-mid-1 | moved 0 | out moved 0 | still 213 | 
+sidebar-filled-click-mid-2 | moved 0 | out moved 0 | still 198 | 
+sidebar-filled-click-end-1 | moved 0 | out moved 0 | still 195 | 
+sidebar-filled-click-end-2 | moved 0 | out moved 0 | still 186 | 
+sidebar-filled-click-tag-1 | moved 1 | out moved 0 | still 140 | 
+sidebar-filled-click-tag-2 | moved 1 | out moved 0 | still 142 | 
+sidebar-filled-click-count-1 | moved 1 | out moved 0 | still 173 | 
+sidebar-filled-click-count-2 | moved 1 | out moved 0 | still 177 | 
+sidebar-filled-click-value-1 | moved 0 | out moved 0 | still 191 | 
+sidebar-filled-click-value-2 | moved 0 | out moved 0 | still 174 | 
+sidebar-filled-type-1 | moved 0  | still 2810 | 
+sidebar-filled-type-2 | moved 0  | still 2874 | 
+sidebar-filled-hash-tag-1 | moved 1  | still 2725 | 
+sidebar-filled-hash-tag-2 | moved 1  | still 2725 | 
+sidebar-filled-leave-other-1 | moved 0  | still 234 | 
+sidebar-filled-leave-other-2 | moved 0  | still 200 | 
+sidebar-filled-leave-empty-1 | moved 0  | still 170 | 
+sidebar-filled-leave-empty-2 | moved 0  | still 160 | 
+sidebar-filled-leave-down-1 | moved 0  | still 172 | 
+sidebar-filled-leave-down-2 | moved 0  | still 168 | 
+sidebar-filled-split-join-1 | moved 12  | still 2291 | 
+sidebar-filled-split-join-2 | moved 8  | still 1333 | 
+sidebar-filled-tab-1 | moved 12  | still 2035 | 
+sidebar-filled-tab-2 | moved 12  | still 1270 | 
+sidebar-taskdl-click-start-1 | moved 0 | out moved 0 | still 0 | 
+sidebar-taskdl-click-start-2 | moved 0 | out moved 0 | still 0 | 
+sidebar-taskdl-click-mid-1 | moved 0 | out moved 0 | still 0 | 
+sidebar-taskdl-click-mid-2 | moved 0 | out moved 0 | still 0 | 
+sidebar-taskdl-click-end-1 | moved 0 | out moved 0 | still 0 | 
+sidebar-taskdl-click-end-2 | moved 0 | out moved 0 | still 0 | 
+sidebar-taskdl-click-value-1 | moved 0 | out moved 0 | still 0 | 
+sidebar-taskdl-click-value-2 | moved 0 | out moved 0 | still 0 | 
+sidebar-taskdl-type-1 | moved 0  | still 0 | 
+sidebar-taskdl-type-2 | moved 0  | still 0 | 
+sidebar-taskdl-hash-tag-1 | moved 0  | still 1756 | 
+sidebar-taskdl-hash-tag-2 | moved 0  | still 1760 | 
+sidebar-taskdl-leave-other-1 | moved 0  | still 176 | 
+sidebar-taskdl-leave-other-2 | moved 0  | still 193 | 
+sidebar-taskdl-leave-empty-1 | moved 0  | still 0 | 
+sidebar-taskdl-leave-empty-2 | moved 0  | still 0 | 
+sidebar-taskdl-leave-down-1 | moved 49  | still 0 | 
+sidebar-taskdl-leave-down-2 | moved 0  | still 0 | 
+sidebar-taskdl-split-join-1 | moved 0  | still 0 | 
+sidebar-taskdl-split-join-2 | moved 0  | still 0 | 
+sidebar-taskdl-tab-1 | moved 0  | still 0 | 
+sidebar-taskdl-tab-2 | moved 0  | still 0 | 

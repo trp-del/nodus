@@ -1,0 +1,2598 @@
+[
+ {
+  "name": "Organize by: Flat list-1",
+  "note": "",
+  "actAt": 123,
+  "pressAt": 400,
+  "downs": [
+   {
+    "t": 400,
+    "type": "pointerdown"
+   },
+   {
+    "t": 1421,
+    "type": "pointerdown"
+   },
+   {
+    "t": 2197,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 2203,
+  "sampleMs": 16.7,
+  "moved": [
+   {
+    "k": "ls-block|13e5e43a|Review: Dana Okafor",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -28,
+    "maxStep": 0,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|e99102c5|Called the bank about the ",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|eb04d9be|Call about the boundary fe",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|76e29351|Call about the planning le",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0b989b99|Meeting at the cafe about ",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|f802b429|Meeting on site with the b",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|b50047ea|Review: Garden shed",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0961d3d5|Ask Review: Dana Okafor ab",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|bc6ae0c8|Lunch with Review: Dana Ok",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|370afe61|Met Review: Dana Okafor ab",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Made by:",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Mentioned in",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Derived links",
+    "came": 2220,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Projec|Project1",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "ls-page-title||Review: Dana Okafor",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -28,
+    "maxStep": 0,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -28,
+    "maxStep": 0,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Made by:",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|mentions|Mentioned in",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-relwrap|13e5e43a|Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -28,
+    "maxStep": 0,
+    "first": 2220,
+    "lastT": 2220,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call5",
+    "went": 2220,
+    "kind": "went"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 7,
+   "removed": 8,
+   "firstAdds": [
+    "424 + div.lk-menu \"Organize bySort bySelect sever\"",
+    "1166 + div.lk-menu \"TypeFlat list\"",
+    "2203 + div.lk-row \"Dec 21Called the bank about th\"",
+    "2203 + div.lk-row \"Call about the boundary fence\"",
+    "2203 + div.lk-row \"Call about the planning letter\"",
+    "2203 + div.lk-row \"Meeting at the cafe about the \"",
+    "2203 + div.lk-row \"Meeting on site with the build\""
+   ],
+   "firstRems": [
+    "2203 - div.lk-menu \"TypeFlat list\"",
+    "2203 - div.lk-menu \"Organize bySort bySelect sever\"",
+    "2203 - div.lk-group-head \"Call5\"",
+    "2203 - div.lk-row \"Dec 21Called the bank about th\"",
+    "2203 - div.lk-row \"Call about the boundary fence\"",
+    "2203 - div.lk-row \"Call about the planning letter\"",
+    "2203 - div.lk-row \"Meeting at the cafe about the \"",
+    "2203 - div.lk-row \"Meeting on site with the build\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 160,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 161,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 444,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"Organize bySort bySelect sever\""
+   },
+   {
+    "t": 1193,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1193,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1193,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"TypeFlat list\""
+   },
+   {
+    "t": 2243,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 2243,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   }
+  ],
+  "focus": [
+   "button.lk-dots@13e5e43a",
+   "button.lk-item",
+   "body.white-theme"
+  ],
+  "wait": 1820,
+  "dur": 0
+ },
+ {
+  "name": "Organize by: Flat list-2",
+  "note": "",
+  "actAt": 123,
+  "pressAt": 401,
+  "downs": [
+   {
+    "t": 401,
+    "type": "pointerdown"
+   },
+   {
+    "t": 1415,
+    "type": "pointerdown"
+   },
+   {
+    "t": 2182,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 2187,
+  "sampleMs": 16.7,
+  "moved": [
+   {
+    "k": "ls-block|13e5e43a|Review: Dana Okafor",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -28,
+    "maxStep": 0,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|e99102c5|Called the bank about the ",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|eb04d9be|Call about the boundary fe",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|76e29351|Call about the planning le",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0b989b99|Meeting at the cafe about ",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|f802b429|Meeting on site with the b",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|b50047ea|Review: Garden shed",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0961d3d5|Ask Review: Dana Okafor ab",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|bc6ae0c8|Lunch with Review: Dana Ok",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|370afe61|Met Review: Dana Okafor ab",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Made by:",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Mentioned in",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Derived links",
+    "came": 2204,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Projec|Project1",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "ls-page-title||Review: Dana Okafor",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -28,
+    "maxStep": 0,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -28,
+    "maxStep": 0,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Made by:",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|mentions|Mentioned in",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-relwrap|13e5e43a|Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -28,
+    "maxStep": 0,
+    "first": 2204,
+    "lastT": 2204,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call5",
+    "went": 2204,
+    "kind": "went"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 7,
+   "removed": 8,
+   "firstAdds": [
+    "421 + div.lk-menu \"Organize bySort bySelect sever\"",
+    "1161 + div.lk-menu \"TypeFlat list\"",
+    "2187 + div.lk-row \"Dec 21Called the bank about th\"",
+    "2187 + div.lk-row \"Call about the boundary fence\"",
+    "2187 + div.lk-row \"Call about the planning letter\"",
+    "2187 + div.lk-row \"Meeting at the cafe about the \"",
+    "2187 + div.lk-row \"Meeting on site with the build\""
+   ],
+   "firstRems": [
+    "2187 - div.lk-menu \"TypeFlat list\"",
+    "2187 - div.lk-menu \"Organize bySort bySelect sever\"",
+    "2187 - div.lk-group-head \"Call5\"",
+    "2187 - div.lk-row \"Dec 21Called the bank about th\"",
+    "2187 - div.lk-row \"Call about the boundary fence\"",
+    "2187 - div.lk-row \"Call about the planning letter\"",
+    "2187 - div.lk-row \"Meeting at the cafe about the \"",
+    "2187 - div.lk-row \"Meeting on site with the build\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 161,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 161,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 444,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"Organize bySort bySelect sever\""
+   },
+   {
+    "t": 1178,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1178,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1178,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"TypeFlat list\""
+   },
+   {
+    "t": 2227,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 2227,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   }
+  ],
+  "focus": [
+   "body.white-theme",
+   "button.lk-item",
+   "body.white-theme"
+  ],
+  "wait": 1803,
+  "dur": 0
+ },
+ {
+  "name": "Organize by: Type (back)-1",
+  "note": "",
+  "actAt": 124,
+  "pressAt": 408,
+  "downs": [
+   {
+    "t": 408,
+    "type": "pointerdown"
+   },
+   {
+    "t": 1419,
+    "type": "pointerdown"
+   },
+   {
+    "t": 2205,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 2212,
+  "sampleMs": 16.7,
+  "moved": [
+   {
+    "k": "ls-block|13e5e43a|Review: Dana Okafor",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|e99102c5|Called the bank about the ",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|eb04d9be|Call about the boundary fe",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|76e29351|Call about the planning le",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0b989b99|Meeting at the cafe about ",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|f802b429|Meeting on site with the b",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|b50047ea|Review: Garden shed",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0961d3d5|Ask Review: Dana Okafor ab",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|bc6ae0c8|Lunch with Review: Dana Ok",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|370afe61|Met Review: Dana Okafor ab",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Made by:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Mentioned in",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call5",
+    "came": 2234,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Projec|Project1",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "ls-page-title||Review: Dana Okafor",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Made by:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|mentions|Mentioned in",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-relwrap|13e5e43a|Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 2234,
+    "lastT": 2234,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list-head||Derived links",
+    "went": 2234,
+    "kind": "went"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 8,
+   "removed": 7,
+   "firstAdds": [
+    "428 + div.lk-menu \"Organize bySort bySelect sever\"",
+    "1164 + div.lk-menu \"TypeFlat list\"",
+    "2212 + div.lk-group-head \"Call5\"",
+    "2212 + div.lk-row \"Dec 21Called the bank about th\"",
+    "2212 + div.lk-row \"Call about the boundary fence\"",
+    "2212 + div.lk-row \"Call about the planning letter\"",
+    "2212 + div.lk-row \"Meeting at the cafe about the \"",
+    "2212 + div.lk-row \"Meeting on site with the build\""
+   ],
+   "firstRems": [
+    "2212 - div.lk-menu \"TypeFlat list\"",
+    "2212 - div.lk-menu \"Organize bySort bySelect sever\"",
+    "2212 - div.lk-row \"Dec 21Called the bank about th\"",
+    "2212 - div.lk-row \"Call about the boundary fence\"",
+    "2212 - div.lk-row \"Call about the planning letter\"",
+    "2212 - div.lk-row \"Meeting at the cafe about the \"",
+    "2212 - div.lk-row \"Meeting on site with the build\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 165,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 166,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 166,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 166,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 449,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"Organize bySort bySelect sever\""
+   },
+   {
+    "t": 1183,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1183,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1183,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"TypeFlat list\""
+   },
+   {
+    "t": 2248,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s, 0.12s",
+    "delay": "0s, 0s",
+    "ease": "ease, ease",
+    "el": "button.lk-plus"
+   },
+   {
+    "t": 2248,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s, 0.12s",
+    "delay": "0s, 0s",
+    "ease": "ease, ease",
+    "el": "button.lk-plus"
+   }
+  ],
+  "focus": [
+   "body.white-theme",
+   "button.lk-item",
+   "body.white-theme"
+  ],
+  "wait": 1826,
+  "dur": 0
+ },
+ {
+  "name": "Organize by: Type (back)-2",
+  "note": "",
+  "actAt": 123,
+  "pressAt": 401,
+  "downs": [
+   {
+    "t": 401,
+    "type": "pointerdown"
+   },
+   {
+    "t": 1411,
+    "type": "pointerdown"
+   },
+   {
+    "t": 2178,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 2183,
+  "sampleMs": 16.7,
+  "moved": [
+   {
+    "k": "ls-block|13e5e43a|Review: Dana Okafor",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|e99102c5|Called the bank about the ",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|eb04d9be|Call about the boundary fe",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|76e29351|Call about the planning le",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0b989b99|Meeting at the cafe about ",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|f802b429|Meeting on site with the b",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|b50047ea|Review: Garden shed",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0961d3d5|Ask Review: Dana Okafor ab",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|bc6ae0c8|Lunch with Review: Dana Ok",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|370afe61|Met Review: Dana Okafor ab",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Made by:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Mentioned in",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call5",
+    "came": 2196,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Projec|Project1",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "ls-page-title||Review: Dana Okafor",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Made by:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|mentions|Mentioned in",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "steps": 1,
+    "dx": 0,
+    "dy": 28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-relwrap|13e5e43a|Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 2196,
+    "lastT": 2196,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list-head||Derived links",
+    "went": 2196,
+    "kind": "went"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 8,
+   "removed": 7,
+   "firstAdds": [
+    "422 + div.lk-menu \"Organize bySort bySelect sever\"",
+    "1156 + div.lk-menu \"TypeFlat list\"",
+    "2183 + div.lk-group-head \"Call5\"",
+    "2183 + div.lk-row \"Dec 21Called the bank about th\"",
+    "2183 + div.lk-row \"Call about the boundary fence\"",
+    "2183 + div.lk-row \"Call about the planning letter\"",
+    "2183 + div.lk-row \"Meeting at the cafe about the \"",
+    "2183 + div.lk-row \"Meeting on site with the build\""
+   ],
+   "firstRems": [
+    "2183 - div.lk-menu \"TypeFlat list\"",
+    "2183 - div.lk-menu \"Organize bySort bySelect sever\"",
+    "2183 - div.lk-row \"Dec 21Called the bank about th\"",
+    "2183 - div.lk-row \"Call about the boundary fence\"",
+    "2183 - div.lk-row \"Call about the planning letter\"",
+    "2183 - div.lk-row \"Meeting at the cafe about the \"",
+    "2183 - div.lk-row \"Meeting on site with the build\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 159,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 159,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 159,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 159,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 443,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"Organize bySort bySelect sever\""
+   },
+   {
+    "t": 1176,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1176,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1176,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"TypeFlat list\""
+   },
+   {
+    "t": 2209,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s, 0.12s",
+    "delay": "0s, 0s",
+    "ease": "ease, ease",
+    "el": "button.lk-plus"
+   },
+   {
+    "t": 2209,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s, 0.12s",
+    "delay": "0s, 0s",
+    "ease": "ease, ease",
+    "el": "button.lk-plus"
+   }
+  ],
+  "focus": [
+   "body.white-theme",
+   "button.lk-item",
+   "body.white-theme"
+  ],
+  "wait": 1795,
+  "dur": 0
+ },
+ {
+  "name": "Sort by: Name-1",
+  "note": "",
+  "actAt": 123,
+  "pressAt": 390,
+  "downs": [
+   {
+    "t": 390,
+    "type": "pointerdown"
+   },
+   {
+    "t": 1387,
+    "type": "pointerdown"
+   },
+   {
+    "t": 2155,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 2160,
+  "sampleMs": 16.7,
+  "moved": [
+   {
+    "k": "lk-row|eb04d9be|Call about the boundary fe",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2176,
+    "lastT": 2176,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|76e29351|Call about the planning le",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2176,
+    "lastT": 2176,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|e99102c5|Called the bank about the ",
+    "steps": 1,
+    "dx": 0,
+    "dy": 56,
+    "dh": 0,
+    "maxStep": 56,
+    "first": 2176,
+    "lastT": 2176,
+    "op": [],
+    "kind": "jump"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 8,
+   "removed": 7,
+   "firstAdds": [
+    "406 + div.lk-menu \"Organize bySort bySelect sever\"",
+    "1132 + div.lk-menu \"DateLast changedName\"",
+    "2160 + span.lk-pill \"Related to:\"",
+    "2160 + button.lk-plus",
+    "2160 + button.lk-dots",
+    "2160 + span.lk-head-end \"By name\"",
+    "2160 + div.lk-row \"Call about the boundary fence\"",
+    "2160 + div.lk-row \"Call about the planning letter\""
+   ],
+   "firstRems": [
+    "2160 - div.lk-menu \"DateLast changedName\"",
+    "2160 - div.lk-menu \"Organize bySort bySelect sever\"",
+    "2160 - span.lk-pill \"Related to:\"",
+    "2160 - button.lk-plus",
+    "2160 - button.lk-dots",
+    "2160 - div.lk-row \"Call about the boundary fence\"",
+    "2160 - div.lk-row \"Call about the planning letter\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 152,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 152,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 152,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 152,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 418,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"Organize bySort bySelect sever\""
+   },
+   {
+    "t": 1152,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1152,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1152,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"DateLast changedName\""
+   },
+   {
+    "t": 2185,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 2185,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   }
+  ],
+  "focus": [
+   "body.white-theme",
+   "button.lk-item",
+   "body.white-theme"
+  ],
+  "wait": 1786,
+  "dur": 0
+ },
+ {
+  "name": "Sort by: Name-2",
+  "note": "",
+  "actAt": 122,
+  "pressAt": 397,
+  "downs": [
+   {
+    "t": 397,
+    "type": "pointerdown"
+   },
+   {
+    "t": 1394,
+    "type": "pointerdown"
+   },
+   {
+    "t": 2161,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 2165,
+  "sampleMs": 16.7,
+  "moved": [
+   {
+    "k": "lk-row|eb04d9be|Call about the boundary fe",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2179,
+    "lastT": 2179,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|76e29351|Call about the planning le",
+    "steps": 1,
+    "dx": 0,
+    "dy": -28,
+    "dh": 0,
+    "maxStep": 28,
+    "first": 2179,
+    "lastT": 2179,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|e99102c5|Called the bank about the ",
+    "steps": 1,
+    "dx": 0,
+    "dy": 56,
+    "dh": 0,
+    "maxStep": 56,
+    "first": 2179,
+    "lastT": 2179,
+    "op": [],
+    "kind": "jump"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 8,
+   "removed": 7,
+   "firstAdds": [
+    "415 + div.lk-menu \"Organize bySort bySelect sever\"",
+    "1140 + div.lk-menu \"DateLast changedName\"",
+    "2165 + span.lk-pill \"Related to:\"",
+    "2165 + button.lk-plus",
+    "2165 + button.lk-dots",
+    "2165 + span.lk-head-end \"By name\"",
+    "2165 + div.lk-row \"Call about the boundary fence\"",
+    "2165 + div.lk-row \"Call about the planning letter\""
+   ],
+   "firstRems": [
+    "2165 - div.lk-menu \"DateLast changedName\"",
+    "2165 - div.lk-menu \"Organize bySort bySelect sever\"",
+    "2165 - span.lk-pill \"Related to:\"",
+    "2165 - button.lk-plus",
+    "2165 - button.lk-dots",
+    "2165 - div.lk-row \"Call about the boundary fence\"",
+    "2165 - div.lk-row \"Call about the planning letter\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 158,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 158,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 158,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 158,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 425,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"Organize bySort bySelect sever\""
+   },
+   {
+    "t": 1159,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1159,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1159,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"DateLast changedName\""
+   },
+   {
+    "t": 2192,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 2192,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   }
+  ],
+  "focus": [
+   "body.white-theme",
+   "button.lk-item",
+   "body.white-theme"
+  ],
+  "wait": 1782,
+  "dur": 0
+ },
+ {
+  "name": "Select several-1",
+  "note": "",
+  "actAt": 123,
+  "pressAt": 402,
+  "downs": [
+   {
+    "t": 402,
+    "type": "pointerdown"
+   },
+   {
+    "t": 1401,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 1447,
+  "sampleMs": 16.9,
+  "moved": [
+   {
+    "k": "ls-block|13e5e43a|Review: Dana Okafor",
+    "steps": 9,
+    "dx": 0,
+    "dy": 0,
+    "dh": 63,
+    "maxStep": 0,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|e99102c5|Called the bank about the ",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|eb04d9be|Call about the boundary fe",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|76e29351|Call about the planning le",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|0b989b99|Meeting at the cafe about ",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|f802b429|Meeting on site with the b",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|b50047ea|Review: Garden shed",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|0961d3d5|Ask Review: Dana Okafor ab",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|bc6ae0c8|Lunch with Review: Dana Ok",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|370afe61|Met Review: Dana Okafor ab",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list-head||Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 18,
+    "maxStep": 0,
+    "first": 1452,
+    "lastT": 1452,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list-head||Made by:",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list-head||Mentioned in",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call5",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-group-head|g:Projec|Project1",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-page-title||Review: Dana Okafor",
+    "steps": 9,
+    "dx": 0,
+    "dy": 0,
+    "dh": 63,
+    "maxStep": 0,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 9,
+    "dx": 0,
+    "dy": 0,
+    "dh": 63,
+    "maxStep": 0,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|prop:use|Made by:",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|mentions|Mentioned in",
+    "steps": 9,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-relwrap|13e5e43a|Related to:",
+    "steps": 9,
+    "dx": 0,
+    "dy": 0,
+    "dh": 63,
+    "maxStep": 0,
+    "first": 1452,
+    "lastT": 1613,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "went": 1452,
+    "kind": "went"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 16,
+   "removed": 1,
+   "firstAdds": [
+    "423 + div.lk-menu \"Organize bySort bySelect sever\"",
+    "1447 + input.lk-tick.lk-tick-all",
+    "1447 + span.lk-tabs",
+    "1447 + input.lk-tick",
+    "1447 + input.lk-tick",
+    "1447 + input.lk-tick",
+    "1447 + input.lk-tick",
+    "1447 + input.lk-tick",
+    "1447 + div.lk-pickbar \"0\nOpen in sidebarSet tagSet pr\"",
+    "1447 + b.lk-pick-n \"0\"",
+    "1447 + button.lk-btn.lk-low.lk-pick-x",
+    "1447 + button.lk-btn.lk-low.lk-i-side \"Open in sidebar\""
+   ],
+   "firstRems": [
+    "1447 - div.lk-menu \"Organize bySort bySelect sever\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 162,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 162,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 445,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"Organize bySort bySelect sever\""
+   },
+   {
+    "t": 1161,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1161,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1497,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div..r.flex"
+   },
+   {
+    "t": 1497,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div..r.flex"
+   }
+  ],
+  "focus": [
+   "body.white-theme",
+   "button.lk-item",
+   "input.lk-tick@13e5e43a"
+  ],
+  "wait": 1050,
+  "dur": 161
+ },
+ {
+  "name": "Select several-2",
+  "note": "",
+  "actAt": 123,
+  "pressAt": 384,
+  "downs": [
+   {
+    "t": 384,
+    "type": "pointerdown"
+   },
+   {
+    "t": 1367,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 1395,
+  "sampleMs": 16.8,
+  "moved": [
+   {
+    "k": "ls-block|13e5e43a|Review: Dana Okafor",
+    "steps": 10,
+    "dx": 0,
+    "dy": 0,
+    "dh": 63,
+    "maxStep": 0,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|e99102c5|Called the bank about the ",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|eb04d9be|Call about the boundary fe",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|76e29351|Call about the planning le",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|0b989b99|Meeting at the cafe about ",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|f802b429|Meeting on site with the b",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|b50047ea|Review: Garden shed",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|0961d3d5|Ask Review: Dana Okafor ab",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|bc6ae0c8|Lunch with Review: Dana Ok",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|370afe61|Met Review: Dana Okafor ab",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list-head||Related to:",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 18,
+    "maxStep": 0,
+    "first": 1397,
+    "lastT": 1397,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list-head||Made by:",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list-head||Mentioned in",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call5",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-group-head|g:Projec|Project1",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-page-title||Review: Dana Okafor",
+    "steps": 10,
+    "dx": 0,
+    "dy": 0,
+    "dh": 63,
+    "maxStep": 0,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 10,
+    "dx": 0,
+    "dy": 0,
+    "dh": 63,
+    "maxStep": 0,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|prop:use|Made by:",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|mentions|Mentioned in",
+    "steps": 10,
+    "dx": 0,
+    "dy": 63,
+    "dh": 0,
+    "maxStep": 18,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-relwrap|13e5e43a|Related to:",
+    "steps": 10,
+    "dx": 0,
+    "dy": 0,
+    "dh": 63,
+    "maxStep": 0,
+    "first": 1397,
+    "lastT": 1563,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "went": 1397,
+    "kind": "went"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 16,
+   "removed": 1,
+   "firstAdds": [
+    "402 + div.lk-menu \"Organize bySort bySelect sever\"",
+    "1395 + input.lk-tick.lk-tick-all",
+    "1395 + span.lk-tabs",
+    "1395 + input.lk-tick",
+    "1395 + input.lk-tick",
+    "1395 + input.lk-tick",
+    "1395 + input.lk-tick",
+    "1395 + input.lk-tick",
+    "1395 + div.lk-pickbar \"0\nOpen in sidebarSet tagSet pr\"",
+    "1395 + b.lk-pick-n \"0\"",
+    "1395 + button.lk-btn.lk-low.lk-pick-x",
+    "1395 + button.lk-btn.lk-low.lk-i-side \"Open in sidebar\""
+   ],
+   "firstRems": [
+    "1395 - div.lk-menu \"Organize bySort bySelect sever\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 146,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 146,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 413,
+    "type": "animationstart",
+    "prop": "lk-menu-in",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div.lk-menu \"Organize bySort bySelect sever\""
+   },
+   {
+    "t": 1129,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1129,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "span.lk-fold"
+   },
+   {
+    "t": 1429,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div..r.flex"
+   },
+   {
+    "t": 1429,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "div..r.flex"
+   }
+  ],
+  "focus": [
+   "body.white-theme",
+   "button.lk-item",
+   "input.lk-tick@13e5e43a"
+  ],
+  "wait": 1013,
+  "dur": 166
+ }
+]

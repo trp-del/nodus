@@ -1,0 +1,2191 @@
+[
+ {
+  "name": "open a value by its arrow-1",
+  "note": "",
+  "actAt": 126,
+  "pressAt": 344,
+  "downs": [
+   {
+    "t": 344,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 16,
+  "still": 1789,
+  "sampleMs": 21.6,
+  "moved": [
+   {
+    "k": "lk-open||Direct Page Links",
+    "came": 388,
+    "steps": 5,
+    "dx": 0,
+    "dy": 0,
+    "dh": 246,
+    "maxStep": 0,
+    "first": 505,
+    "lastT": 1784,
+    "went": 1594,
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|0a000003|Electricity",
+    "came": 505,
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 140,
+    "maxStep": 0,
+    "first": 810,
+    "lastT": 810,
+    "kind": "small"
+   },
+   {
+    "k": "ls-page-title||Electricity",
+    "came": 505,
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 140,
+    "maxStep": 0,
+    "first": 810,
+    "lastT": 810,
+    "kind": "small"
+   },
+   {
+    "k": "ls-block|6b28e9ea|12",
+    "came": 810,
+    "steps": 1,
+    "dx": 23,
+    "dy": 0,
+    "dh": 0,
+    "maxStep": 23,
+    "first": 851,
+    "lastT": 851,
+    "kind": "jump"
+   },
+   {
+    "k": "ls-block|8e21fe85|Review: Middle",
+    "steps": 4,
+    "dx": 0,
+    "dy": 0,
+    "dh": 150,
+    "maxStep": 0,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|544a5309|Linked gas bill paid",
+    "steps": 4,
+    "dx": 0,
+    "dy": 0,
+    "dh": 150,
+    "maxStep": 0,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|6b28eb33|first",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|6b28ff7b|G-77",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|544a5309|Linked gas bill paid",
+    "steps": 4,
+    "dx": 0,
+    "dy": 0,
+    "dh": 150,
+    "maxStep": 0,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Octobervia El",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Septembervia ",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Novembervia E",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|3e5d371b|Linked council bill paidvi",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|618227df|Linked phone bill paid lat",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|308fa6a0|Paid the electricity billv",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|d6bd1a49|Linked call with the roofe",
+    "steps": 1,
+    "dx": 0,
+    "dy": 48,
+    "dh": 0,
+    "maxStep": 48,
+    "first": 1665,
+    "lastT": 1665,
+    "op": [],
+    "went": 1725,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|cac09959|Linked planning call Proje",
+    "steps": 1,
+    "dx": 0,
+    "dy": 48,
+    "dh": 0,
+    "maxStep": 48,
+    "first": 1665,
+    "lastT": 1665,
+    "op": [],
+    "went": 1725,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Derived links",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-group-head|g:Bill p|Bill payment6",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call2",
+    "steps": 2,
+    "dx": 0,
+    "dy": 121,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1725,
+    "op": [],
+    "went": 1784,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-relhead||Direct Page Links",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-open||Linked gas bill paid",
+    "steps": 4,
+    "dx": 0,
+    "dy": 0,
+    "dh": 150,
+    "maxStep": 0,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-page-title||Review: Middle",
+    "steps": 4,
+    "dx": 0,
+    "dy": 0,
+    "dh": 150,
+    "maxStep": 0,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "positioned-properties||Dollar Amount:88Bill Occur",
+    "steps": 4,
+    "dx": 0,
+    "dy": 0,
+    "dh": 150,
+    "maxStep": 0,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block-properties||first",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 4,
+    "dx": 0,
+    "dy": 0,
+    "dh": 150,
+    "maxStep": 0,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "steps": 4,
+    "dx": 0,
+    "dy": 150,
+    "dh": 0,
+    "maxStep": 73,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-relwrap|8e21fe85|Related to:",
+    "steps": 4,
+    "dx": 0,
+    "dy": 0,
+    "dh": 150,
+    "maxStep": 0,
+    "first": 1665,
+    "lastT": 1842,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|7013d6d6|Linked task: renew the per",
+    "went": 1665,
+    "kind": "went"
+   },
+   {
+    "k": "lk-group-head|g:Task|Task1",
+    "went": 1665,
+    "kind": "went"
+   }
+  ],
+  "flashes": [
+   {
+    "t": 1553,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   },
+   {
+    "t": 1610,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   },
+   {
+    "t": 1670,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   },
+   {
+    "t": 1730,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   }
+  ],
+  "mut": {
+   "added": 26,
+   "removed": 12,
+   "firstAdds": [
+    "382 + div.lk-open.lk-dugopen \"Direct Page Links\"",
+    "382 + style.",
+    "382 + div.lk-editor",
+    "382 + div.lk-relhead \"Direct Page Links\"",
+    "382 + div.lk-rel",
+    "382 + #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "437 + div..flex-1.page \"Add iconSet propertyElectricit\"",
+    "550 + div.ls-page-properties..ls-properties-area \"Day of the MonthAdd property\"",
+    "550 + div..references",
+    "610 + button.lk-empty-count \"1\"",
+    "610 + #text \"1\"",
+    "615 + div. \"To pick up a draggable item, p\""
+   ],
+   "firstRems": [
+    "722 - div.ui__skeleton.animate-pulse.rounded-md",
+    "722 - div.ui__skeleton.animate-pulse.rounded-md",
+    "722 - div.ui__skeleton.animate-pulse.rounded-md",
+    "771 - div.property-pair.property-panel-row.property-panel-row-empty",
+    "771 - div..property-panel-bullet",
+    "771 - span..inline-block.w-8",
+    "838 - button.lk-empty-count \"1\"",
+    "1553 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "1610 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "1670 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "1730 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "1789 - #text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 405,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 406,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 406,
+    "type": "transitionrun",
+    "prop": "transform",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "a.page-ref.relative \"Electricity\""
+   },
+   {
+    "t": 406,
+    "type": "transitionstart",
+    "prop": "transform",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "a.page-ref.relative \"Electricity\""
+   },
+   {
+    "t": 523,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 523,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1606,
+    "type": "transitionrun",
+    "prop": "height",
+    "dur": "0.16s, 0.16s",
+    "delay": "0s, 0s",
+    "ease": "ease-out, ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 1606,
+    "type": "transitionstart",
+    "prop": "height",
+    "dur": "0.16s, 0.16s",
+    "delay": "0s, 0s",
+    "ease": "ease-out, ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 1606,
+    "type": "transitionrun",
+    "prop": "padding-bottom",
+    "dur": "0.16s, 0.16s",
+    "delay": "0s, 0s",
+    "ease": "ease-out, ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 1606,
+    "type": "transitionstart",
+    "prop": "padding-bottom",
+    "dur": "0.16s, 0.16s",
+    "delay": "0s, 0s",
+    "ease": "ease-out, ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 1606,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1607,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1663,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1663,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1723,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1723,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1781,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1781,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1840,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1840,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   }
+  ],
+  "focus": [
+   "button.lk-fold@8e21fe85"
+  ],
+  "wait": 161,
+  "dur": 1337
+ },
+ {
+  "name": "open a value by its arrow-2",
+  "note": "",
+  "actAt": 124,
+  "pressAt": 360,
+  "downs": [
+   {
+    "t": 360,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 16,
+  "still": 1316,
+  "sampleMs": 20.2,
+  "moved": [
+   {
+    "k": "lk-open||Direct Page Links",
+    "came": 400,
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": 255.5,
+    "maxStep": 0,
+    "first": 473,
+    "lastT": 1309,
+    "went": 1214,
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|0a000003|Electricity",
+    "came": 473,
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 140,
+    "maxStep": 0,
+    "first": 526,
+    "lastT": 526,
+    "kind": "small"
+   },
+   {
+    "k": "ls-page-title||Electricity",
+    "came": 473,
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 140,
+    "maxStep": 0,
+    "first": 526,
+    "lastT": 526,
+    "kind": "small"
+   },
+   {
+    "k": "ls-block|6b28e9ea|12",
+    "came": 526,
+    "steps": 1,
+    "dx": 23,
+    "dy": 0,
+    "dh": 0,
+    "maxStep": 23,
+    "first": 558,
+    "lastT": 558,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, October Dolla",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, September Dol",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, November Doll",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|308fa6a0|Paid the electricity bill ",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|13e5e43a|Review: Dana Okafor",
+    "came": 1214,
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 1252,
+    "lastT": 1252,
+    "kind": "small"
+   },
+   {
+    "k": "lk-list-head||Bill Occurence of:Sep 12 t",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-list-head||Location:",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Bill p|Bill payment4",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Person|Person1",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-list|prop:use|Bill Occurence of:Sep 12 t",
+    "came": 1214,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-list|prop:use|Location:",
+    "came": 1214,
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 28,
+    "maxStep": 0,
+    "first": 1252,
+    "lastT": 1252,
+    "kind": "small"
+   },
+   {
+    "k": "lk-note-line||Landlord of the flat on Mi",
+    "came": 1252,
+    "kind": "appeared"
+   },
+   {
+    "k": "ls-block|8e21fe85|Review: Middle",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 801,
+    "maxStep": 0,
+    "first": 1309,
+    "lastT": 1378,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "ls-block|544a5309|Linked gas bill paid",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 801,
+    "maxStep": 0,
+    "first": 1309,
+    "lastT": 1378,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|544a5309|Linked gas bill paid",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 801,
+    "maxStep": 0,
+    "first": 1309,
+    "lastT": 1378,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-relhead||Direct Page Links",
+    "steps": 1,
+    "dx": 171,
+    "dy": 58,
+    "dh": 0,
+    "maxStep": 171,
+    "first": 1309,
+    "lastT": 1309,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-open||Linked gas bill paid",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 801,
+    "maxStep": 0,
+    "first": 1309,
+    "lastT": 1378,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "ls-page-title||Review: Middle",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 801,
+    "maxStep": 0,
+    "first": 1309,
+    "lastT": 1378,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "positioned-properties||Dollar Amount:88Bill Occur",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 801,
+    "maxStep": 0,
+    "first": 1309,
+    "lastT": 1378,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 801,
+    "maxStep": 0,
+    "first": 1309,
+    "lastT": 1378,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "steps": 1,
+    "dx": 171,
+    "dy": 378,
+    "dh": -414,
+    "maxStep": 378,
+    "first": 1309,
+    "lastT": 1309,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-relwrap|8e21fe85|Related to:",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 801,
+    "maxStep": 0,
+    "first": 1309,
+    "lastT": 1378,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "ls-block|6b28eb33|first",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "ls-block|6b28ff7b|G-77",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Octobervia El",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Septembervia ",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Novembervia E",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|3e5d371b|Linked council bill paidvi",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|618227df|Linked phone bill paid lat",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|308fa6a0|Paid the electricity billv",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|d6bd1a49|Linked call with the roofe",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|cac09959|Linked planning call Proje",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|7013d6d6|Linked task: renew the per",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list-head||Derived links",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-group-head|g:Bill p|Bill payment6",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call2",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "lk-group-head|g:Task|Task1",
+    "went": 1309,
+    "kind": "went"
+   },
+   {
+    "k": "ls-block-properties||first",
+    "went": 1309,
+    "kind": "went"
+   }
+  ],
+  "flashes": [
+   {
+    "t": 1167,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   },
+   {
+    "t": 1257,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   }
+  ],
+  "mut": {
+   "added": 20,
+   "removed": 6,
+   "firstAdds": [
+    "392 + div.lk-open.lk-dugopen \"Direct Page Links\"",
+    "392 + style.",
+    "392 + div.lk-editor",
+    "392 + div.lk-relhead \"Direct Page Links\"",
+    "392 + div.lk-rel",
+    "392 + #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "438 + div..flex-1.page \"Add iconSet propertyElectricit\"",
+    "499 + div.ls-page-properties..ls-properties-area \"Payment SourceEveryday Checkin\"",
+    "499 + div..references",
+    "536 + div. \"To pick up a draggable item, p\"",
+    "536 + div.",
+    "572 + div..flex.flex-col"
+   ],
+   "firstRems": [
+    "655 - div.ui__skeleton.animate-pulse.rounded-md",
+    "655 - div.ui__skeleton.animate-pulse.rounded-md",
+    "655 - div.ui__skeleton.animate-pulse.rounded-md",
+    "1167 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "1257 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "1316 - #text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 422,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 422,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 422,
+    "type": "transitionrun",
+    "prop": "transform",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "a.page-ref.relative \"Electricity\""
+   },
+   {
+    "t": 422,
+    "type": "transitionstart",
+    "prop": "transform",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "a.page-ref.relative \"Electricity\""
+   },
+   {
+    "t": 480,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 480,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1249,
+    "type": "transitionrun",
+    "prop": "height",
+    "dur": "0.16s, 0.16s",
+    "delay": "0s, 0s",
+    "ease": "ease-out, ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 1249,
+    "type": "transitionstart",
+    "prop": "height",
+    "dur": "0.16s, 0.16s",
+    "delay": "0s, 0s",
+    "ease": "ease-out, ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 1249,
+    "type": "transitionrun",
+    "prop": "padding-bottom",
+    "dur": "0.16s, 0.16s",
+    "delay": "0s, 0s",
+    "ease": "ease-out, ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 1249,
+    "type": "transitionstart",
+    "prop": "padding-bottom",
+    "dur": "0.16s, 0.16s",
+    "delay": "0s, 0s",
+    "ease": "ease-out, ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 1249,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1249,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1306,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1306,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1376,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1376,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   }
+  ],
+  "focus": [
+   "div."
+  ],
+  "wait": 113,
+  "dur": 905
+ },
+ {
+  "name": "close a value by its arrow-1",
+  "note": "",
+  "actAt": 128,
+  "pressAt": 348,
+  "downs": [
+   {
+    "t": 348,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 16,
+  "still": 981,
+  "sampleMs": 19.2,
+  "moved": [
+   {
+    "k": "lk-open||Electricity",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -795.5,
+    "maxStep": 0,
+    "first": 384,
+    "lastT": 515,
+    "op": [],
+    "went": 656,
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|8e21fe85|Review: Middle",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 448,
+    "lastT": 656,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|544a5309|Linked gas bill paid",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 448,
+    "lastT": 656,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|544a5309|Linked gas bill paid",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 448,
+    "lastT": 656,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-open||Linked gas bill paid",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 448,
+    "lastT": 656,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-page-title||Review: Middle",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 448,
+    "lastT": 656,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "positioned-properties||Dollar Amount:88Bill Occur",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 448,
+    "lastT": 656,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 448,
+    "lastT": 656,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-relwrap|8e21fe85|Related to:",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 448,
+    "lastT": 656,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|6b28eb33|first",
+    "came": 515,
+    "steps": 1,
+    "dx": 0,
+    "dy": -235,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 656,
+    "lastT": 656,
+    "kind": "jump"
+   },
+   {
+    "k": "ls-block|6b28ff7b|G-77",
+    "came": 515,
+    "steps": 1,
+    "dx": 0,
+    "dy": -235,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 656,
+    "lastT": 656,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Octobervia El",
+    "came": 515,
+    "steps": 1,
+    "dx": 0,
+    "dy": -235,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 656,
+    "lastT": 656,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Septembervia ",
+    "came": 515,
+    "steps": 1,
+    "dx": 0,
+    "dy": -235,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 656,
+    "lastT": 656,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Novembervia E",
+    "came": 515,
+    "steps": 1,
+    "dx": 0,
+    "dy": -235,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 656,
+    "lastT": 656,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Derived links",
+    "came": 515,
+    "steps": 1,
+    "dx": 0,
+    "dy": -235,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 656,
+    "lastT": 656,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Bill p|Bill payment6",
+    "came": 515,
+    "steps": 1,
+    "dx": 0,
+    "dy": -235,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 656,
+    "lastT": 656,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-relhead||Direct Page Links",
+    "steps": 2,
+    "dx": -171,
+    "dy": -58,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 515,
+    "lastT": 656,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "ls-block-properties||first",
+    "came": 515,
+    "steps": 1,
+    "dx": 0,
+    "dy": -235,
+    "dh": 0,
+    "maxStep": 235,
+    "first": 656,
+    "lastT": 656,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "steps": 2,
+    "dx": -171,
+    "dy": -378,
+    "dh": 414,
+    "maxStep": 235,
+    "first": 515,
+    "lastT": 656,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|3e5d371b|Linked council bill paidvi",
+    "came": 656,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|618227df|Linked phone bill paid lat",
+    "came": 656,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|308fa6a0|Paid the electricity billv",
+    "came": 656,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|d6bd1a49|Linked call with the roofe",
+    "came": 656,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|cac09959|Linked planning call Proje",
+    "came": 656,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|7013d6d6|Linked task: renew the per",
+    "came": 656,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call2",
+    "came": 656,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Task|Task1",
+    "came": 656,
+    "kind": "appeared"
+   },
+   {
+    "k": "ls-block|0a000003|Electricity",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "ls-block|6b28e9ea|12",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, October Dolla",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, September Dol",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, November Doll",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|308fa6a0|Paid the electricity bill ",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|13e5e43a|Review: Dana OkaforLandlor",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list-head||Bill Occurence of:Sep 12 t",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list-head||Location:",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-group-head|g:Bill p|Bill payment4",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-group-head|g:Person|Person1",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "ls-page-title||Electricity",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-note-line||Landlord of the flat on Mi",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list|prop:use|Bill Occurence of:Sep 12 t",
+    "went": 656,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list|prop:use|Location:",
+    "went": 656,
+    "kind": "went"
+   }
+  ],
+  "flashes": [
+   {
+    "t": 386,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   },
+   {
+    "t": 454,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   },
+   {
+    "t": 521,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   }
+  ],
+  "mut": {
+   "added": 4,
+   "removed": 9,
+   "firstAdds": [
+    "386 + #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "454 + #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "521 + #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "618 + #text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   ],
+   "firstRems": [
+    "386 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "454 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "521 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "618 - div.lk-list.lk-day-end \"Bill Occurence of:Sep 12 to Oc\"",
+    "618 - div.lk-list.lk-day-end \"Location:Person1Review: Dana O\"",
+    "618 - div.lk-list.lk-day-end \"Derived linksBank1Northwind Ba\"",
+    "618 - div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\"",
+    "618 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "981 - #text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 381,
+    "type": "transitionrun",
+    "prop": "height",
+    "dur": "0.16s",
+    "delay": "0s",
+    "ease": "ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 381,
+    "type": "transitionstart",
+    "prop": "height",
+    "dur": "0.16s",
+    "delay": "0s",
+    "ease": "ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 446,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 446,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 512,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 512,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 654,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 654,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 691,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 692,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 692,
+    "type": "transitionrun",
+    "prop": "transform",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "a.page-ref.relative \"Electricity\""
+   },
+   {
+    "t": 692,
+    "type": "transitionstart",
+    "prop": "transform",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "a.page-ref.relative \"Electricity\""
+   },
+   {
+    "t": 1021,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1021,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   }
+  ],
+  "focus": [
+   "div."
+  ],
+  "wait": 36,
+  "dur": 272
+ },
+ {
+  "name": "close a value by its arrow-2",
+  "note": "",
+  "actAt": 128,
+  "pressAt": 346,
+  "downs": [
+   {
+    "t": 346,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 16,
+  "still": 978,
+  "sampleMs": 19.1,
+  "moved": [
+   {
+    "k": "lk-open||Electricity",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -795.5,
+    "maxStep": 0,
+    "first": 384,
+    "lastT": 514,
+    "op": [],
+    "went": 650,
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|8e21fe85|Review: Middle",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 449,
+    "lastT": 650,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|544a5309|Linked gas bill paid",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 449,
+    "lastT": 650,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-row|544a5309|Linked gas bill paid",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 449,
+    "lastT": 650,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-open||Linked gas bill paid",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 449,
+    "lastT": 650,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-page-title||Review: Middle",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 449,
+    "lastT": 650,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "positioned-properties||Dollar Amount:88Bill Occur",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 449,
+    "lastT": 650,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-list|prop:use|Related to:",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 449,
+    "lastT": 650,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "lk-relwrap|8e21fe85|Related to:",
+    "steps": 3,
+    "dx": 0,
+    "dy": 0,
+    "dh": -801,
+    "maxStep": 0,
+    "first": 449,
+    "lastT": 650,
+    "op": [],
+    "kind": "eased/several frames"
+   },
+   {
+    "k": "ls-block|6b28eb33|first",
+    "came": 514,
+    "steps": 1,
+    "dx": 0,
+    "dy": -236,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 650,
+    "lastT": 650,
+    "kind": "jump"
+   },
+   {
+    "k": "ls-block|6b28ff7b|G-77",
+    "came": 514,
+    "steps": 1,
+    "dx": 0,
+    "dy": -236,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 650,
+    "lastT": 650,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Octobervia El",
+    "came": 514,
+    "steps": 1,
+    "dx": 0,
+    "dy": -236,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 650,
+    "lastT": 650,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Septembervia ",
+    "came": 514,
+    "steps": 1,
+    "dx": 0,
+    "dy": -236,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 650,
+    "lastT": 650,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, Novembervia E",
+    "came": 514,
+    "steps": 1,
+    "dx": 0,
+    "dy": -236,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 650,
+    "lastT": 650,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list-head||Derived links",
+    "came": 514,
+    "steps": 1,
+    "dx": 0,
+    "dy": -236,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 650,
+    "lastT": 650,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Bill p|Bill payment6",
+    "came": 514,
+    "steps": 1,
+    "dx": 0,
+    "dy": -236,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 650,
+    "lastT": 650,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-relhead||Direct Page Links",
+    "steps": 2,
+    "dx": -171,
+    "dy": -58,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 514,
+    "lastT": 650,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "ls-block-properties||first",
+    "came": 514,
+    "steps": 1,
+    "dx": 0,
+    "dy": -236,
+    "dh": 0,
+    "maxStep": 236,
+    "first": 650,
+    "lastT": 650,
+    "kind": "jump"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived links",
+    "steps": 2,
+    "dx": -171,
+    "dy": -378,
+    "dh": 414,
+    "maxStep": 236,
+    "first": 514,
+    "lastT": 650,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|3e5d371b|Linked council bill paidvi",
+    "came": 650,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|618227df|Linked phone bill paid lat",
+    "came": 650,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|308fa6a0|Paid the electricity billv",
+    "came": 650,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|d6bd1a49|Linked call with the roofe",
+    "came": 650,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|cac09959|Linked planning call Proje",
+    "came": 650,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-row|7013d6d6|Linked task: renew the per",
+    "came": 650,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call2",
+    "came": 650,
+    "kind": "appeared"
+   },
+   {
+    "k": "lk-group-head|g:Task|Task1",
+    "came": 650,
+    "kind": "appeared"
+   },
+   {
+    "k": "ls-block|0a000003|Electricity",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "ls-block|6b28e9ea|12",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, October Dolla",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, September Dol",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|0a000003|Electricity, November Doll",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|308fa6a0|Paid the electricity bill ",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-row|13e5e43a|Review: Dana OkaforLandlor",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list-head||Bill Occurence of:Sep 12 t",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list-head||Location:",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-group-head|g:Bill p|Bill payment4",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-group-head|g:Person|Person1",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "ls-page-title||Electricity",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-note-line||Landlord of the flat on Mi",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list|prop:use|Bill Occurence of:Sep 12 t",
+    "went": 650,
+    "kind": "went"
+   },
+   {
+    "k": "lk-list|prop:use|Location:",
+    "went": 650,
+    "kind": "went"
+   }
+  ],
+  "flashes": [
+   {
+    "t": 386,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   },
+   {
+    "t": 455,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   },
+   {
+    "t": 520,
+    "what": "#text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   }
+  ],
+  "mut": {
+   "added": 4,
+   "removed": 9,
+   "firstAdds": [
+    "386 + #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "455 + #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "520 + #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "614 + #text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   ],
+   "firstRems": [
+    "386 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "455 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "520 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "614 - div.lk-list.lk-day-end \"Bill Occurence of:Sep 12 to Oc\"",
+    "614 - div.lk-list.lk-day-end \"Location:Person1Review: Dana O\"",
+    "614 - div.lk-list.lk-day-end \"Derived linksBank1Northwind Ba\"",
+    "614 - div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\"",
+    "614 - #text \".lk-open[data-k=\"36\"] > .lk-ed\"",
+    "978 - #text \".lk-open[data-k=\"36\"] > .lk-ed\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 381,
+    "type": "transitionrun",
+    "prop": "height",
+    "dur": "0.16s",
+    "delay": "0s",
+    "ease": "ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 381,
+    "type": "transitionstart",
+    "prop": "height",
+    "dur": "0.16s",
+    "delay": "0s",
+    "ease": "ease-out",
+    "el": "div.lk-open.lk-dugopen \"Add iconSet propertyElectricit\""
+   },
+   {
+    "t": 446,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 447,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 511,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 511,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 647,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 647,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 677,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 677,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 677,
+    "type": "transitionrun",
+    "prop": "transform",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "a.page-ref.relative \"Electricity\""
+   },
+   {
+    "t": 677,
+    "type": "transitionstart",
+    "prop": "transform",
+    "dur": "0s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "a.page-ref.relative \"Electricity\""
+   },
+   {
+    "t": 1027,
+    "type": "transitionrun",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   },
+   {
+    "t": 1027,
+    "type": "transitionstart",
+    "prop": "scrollbar-color",
+    "dur": "0.1s",
+    "delay": "0s",
+    "ease": "ease-in",
+    "el": "svg..h-4.w-4"
+   }
+  ],
+  "focus": [
+   "div."
+  ],
+  "wait": 38,
+  "dur": 266
+ }
+]

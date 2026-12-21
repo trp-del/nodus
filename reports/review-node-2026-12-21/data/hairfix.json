@@ -1,0 +1,32 @@
+[
+ {
+  "where": "main",
+  "padL": "18px",
+  "afterMarginL": "-8px",
+  "afterWidth": "681.25px",
+  "lineLeft": 50,
+  "lineRight": 731.3,
+  "headingWordsLeft": 50,
+  "headingRight": 731.3,
+  "rowLinesLeft": [
+   59,
+   59,
+   59
+  ]
+ },
+ {
+  "where": "sidebar",
+  "padL": "0px",
+  "afterMarginL": "-8px",
+  "afterWidth": "436.75px",
+  "lineLeft": 800.3,
+  "lineRight": 1237,
+  "headingWordsLeft": 800.3,
+  "headingRight": 1237,
+  "rowLinesLeft": [
+   809.3,
+   809.3,
+   809.3
+  ]
+ }
+]

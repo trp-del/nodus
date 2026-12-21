@@ -1,0 +1,6953 @@
+[
+ {
+  "name": "linkedpage-tag1-click-mid-1",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": true,
+   "raw": "Linked call with the roofer",
+   "caret": 13,
+   "wordsLeft": 190.5,
+   "wordsTop": 377,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-click-mid-1",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 158,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "158 + div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ],
+    "firstRems": [
+     "158 - div..block-content.inline \"Linked call with the roofer\"",
+     "158 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 202,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 202,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@d6bd1a49 caret 13/27"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-tag1-click-mid-1-escape",
+   "note": "",
+   "actAt": 125,
+   "frames": 0,
+   "still": 155,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "155 + div..block-content.inline \"Linked call with the roofer\"",
+     "155 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "155 - div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 223,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 223,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 223,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked call with the roofe"
+    },
+    {
+     "t": 223,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked call with the roofe"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 13/27",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-tag1-click-mid-2",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": true,
+   "raw": "Linked call with the roofer",
+   "caret": 13,
+   "wordsLeft": 190.5,
+   "wordsTop": 377,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-click-mid-2",
+   "note": "",
+   "actAt": 127,
+   "frames": 0,
+   "still": 170,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "170 + div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ],
+    "firstRems": [
+     "170 - div..block-content.inline \"Linked call with the roofer\"",
+     "170 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 206,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 206,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@d6bd1a49 caret 13/27"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-tag1-click-mid-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 151,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "151 + div..block-content.inline \"Linked call with the roofer\"",
+     "151 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "151 - div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 198,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 198,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 199,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked call with the roofe"
+    },
+    {
+     "t": 199,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked call with the roofe"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 13/27",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-tag1-click-end-1",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": true,
+   "raw": "Linked call with the roofer",
+   "caret": 27,
+   "wordsLeft": 190.5,
+   "wordsTop": 377,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-click-end-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 170,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "170 + div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ],
+    "firstRems": [
+     "170 - div..block-content.inline \"Linked call with the roofer\"",
+     "170 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 220,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 220,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@d6bd1a49 caret 27/27"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-tag1-click-end-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 153,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "153 + div..block-content.inline \"Linked call with the roofer\"",
+     "153 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "153 - div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 226,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 226,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 226,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked call with the roofe"
+    },
+    {
+     "t": 226,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked call with the roofe"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 27/27",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-tag1-click-end-2",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": true,
+   "raw": "Linked call with the roofer",
+   "caret": 27,
+   "wordsLeft": 190.5,
+   "wordsTop": 377,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-click-end-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 187,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "187 + div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ],
+    "firstRems": [
+     "187 - div..block-content.inline \"Linked call with the roofer\"",
+     "187 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 219,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 219,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@d6bd1a49 caret 27/27"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-tag1-click-end-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 156,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "156 + div..block-content.inline \"Linked call with the roofer\"",
+     "156 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "156 - div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 219,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 219,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 219,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked call with the roofe"
+    },
+    {
+     "t": 219,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked call with the roofe"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 27/27",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-tag1-type-1",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": true,
+   "raw": "Linked call with the roofer and a few more words",
+   "caret": 48,
+   "wordsLeft": 190.5,
+   "wordsTop": 377,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-type-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 2464,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 130,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 222,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 312,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 403,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 493,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 581,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 757,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 846,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 933,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1021,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1109,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1199,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1293,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1401,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1506,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1599,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1687,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1777,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1865,
+     "what": "#text \"Linked call with the roofer\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "130 + #text \"Linked call with the roofer\"",
+     "222 + #text \"Linked call with the roofer\"",
+     "312 + #text \"Linked call with the roofer\"",
+     "403 + #text \"Linked call with the roofer\"",
+     "493 + #text \"Linked call with the roofer\"",
+     "581 + #text \"Linked call with the roofer\"",
+     "668 + #text \"Linked call with the roofer\"",
+     "757 + #text \"Linked call with the roofer\"",
+     "846 + #text \"Linked call with the roofer\"",
+     "933 + #text \"Linked call with the roofer\"",
+     "1021 + #text \"Linked call with the roofer\"",
+     "1109 + #text \"Linked call with the roofer\""
+    ],
+    "firstRems": [
+     "130 - #text \"Linked call with the roofer\"",
+     "222 - #text \"Linked call with the roofer\"",
+     "312 - #text \"Linked call with the roofer\"",
+     "403 - #text \"Linked call with the roofer\"",
+     "493 - #text \"Linked call with the roofer\"",
+     "581 - #text \"Linked call with the roofer\"",
+     "668 - #text \"Linked call with the roofer\"",
+     "757 - #text \"Linked call with the roofer\"",
+     "846 - #text \"Linked call with the roofer\"",
+     "933 - #text \"Linked call with the roofer\"",
+     "1021 - #text \"Linked call with the roofer\"",
+     "1109 - #text \"Linked call with the roofer\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 27/27",
+    "textarea.uniline-block@d6bd1a49 caret 28/28",
+    "textarea.uniline-block@d6bd1a49 caret 29/29",
+    "textarea.uniline-block@d6bd1a49 caret 30/30",
+    "textarea.uniline-block@d6bd1a49 caret 31/31",
+    "textarea.uniline-block@d6bd1a49 caret 32/32",
+    "textarea.uniline-block@d6bd1a49 caret 33/33",
+    "textarea.uniline-block@d6bd1a49 caret 34/34",
+    "textarea.uniline-block@d6bd1a49 caret 35/35",
+    "textarea.uniline-block@d6bd1a49 caret 36/36",
+    "textarea.uniline-block@d6bd1a49 caret 37/37",
+    "textarea.uniline-block@d6bd1a49 caret 38/38",
+    "textarea.uniline-block@d6bd1a49 caret 39/39",
+    "textarea.uniline-block@d6bd1a49 caret 40/40",
+    "textarea.uniline-block@d6bd1a49 caret 41/41",
+    "textarea.uniline-block@d6bd1a49 caret 42/42",
+    "textarea.uniline-block@d6bd1a49 caret 43/43",
+    "textarea.uniline-block@d6bd1a49 caret 44/44",
+    "textarea.uniline-block@d6bd1a49 caret 45/45",
+    "textarea.uniline-block@d6bd1a49 caret 46/46",
+    "textarea.uniline-block@d6bd1a49 caret 47/47",
+    "textarea.uniline-block@d6bd1a49 caret 48/48"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-tag1-type-2",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": true,
+   "raw": "Linked call with the roofer and a few more words",
+   "caret": 48,
+   "wordsLeft": 190.5,
+   "wordsTop": 377,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-type-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 2449,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 129,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 219,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 311,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 400,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 494,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 584,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 673,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 763,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 856,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 947,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1035,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1128,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1223,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1317,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1406,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1497,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1587,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1678,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1766,
+     "what": "#text \"Linked call with the roofer\""
+    },
+    {
+     "t": 1854,
+     "what": "#text \"Linked call with the roofer\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "129 + #text \"Linked call with the roofer\"",
+     "219 + #text \"Linked call with the roofer\"",
+     "311 + #text \"Linked call with the roofer\"",
+     "400 + #text \"Linked call with the roofer\"",
+     "494 + #text \"Linked call with the roofer\"",
+     "584 + #text \"Linked call with the roofer\"",
+     "673 + #text \"Linked call with the roofer\"",
+     "763 + #text \"Linked call with the roofer\"",
+     "856 + #text \"Linked call with the roofer\"",
+     "947 + #text \"Linked call with the roofer\"",
+     "1035 + #text \"Linked call with the roofer\"",
+     "1128 + #text \"Linked call with the roofer\""
+    ],
+    "firstRems": [
+     "129 - #text \"Linked call with the roofer\"",
+     "219 - #text \"Linked call with the roofer\"",
+     "311 - #text \"Linked call with the roofer\"",
+     "400 - #text \"Linked call with the roofer\"",
+     "494 - #text \"Linked call with the roofer\"",
+     "584 - #text \"Linked call with the roofer\"",
+     "673 - #text \"Linked call with the roofer\"",
+     "763 - #text \"Linked call with the roofer\"",
+     "856 - #text \"Linked call with the roofer\"",
+     "947 - #text \"Linked call with the roofer\"",
+     "1035 - #text \"Linked call with the roofer\"",
+     "1128 - #text \"Linked call with the roofer\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 27/27",
+    "textarea.uniline-block@d6bd1a49 caret 28/28",
+    "textarea.uniline-block@d6bd1a49 caret 29/29",
+    "textarea.uniline-block@d6bd1a49 caret 30/30",
+    "textarea.uniline-block@d6bd1a49 caret 31/31",
+    "textarea.uniline-block@d6bd1a49 caret 32/32",
+    "textarea.uniline-block@d6bd1a49 caret 33/33",
+    "textarea.uniline-block@d6bd1a49 caret 34/34",
+    "textarea.uniline-block@d6bd1a49 caret 35/35",
+    "textarea.uniline-block@d6bd1a49 caret 36/36",
+    "textarea.uniline-block@d6bd1a49 caret 37/37",
+    "textarea.uniline-block@d6bd1a49 caret 38/38",
+    "textarea.uniline-block@d6bd1a49 caret 39/39",
+    "textarea.uniline-block@d6bd1a49 caret 40/40",
+    "textarea.uniline-block@d6bd1a49 caret 41/41",
+    "textarea.uniline-block@d6bd1a49 caret 42/42",
+    "textarea.uniline-block@d6bd1a49 caret 43/43",
+    "textarea.uniline-block@d6bd1a49 caret 44/44",
+    "textarea.uniline-block@d6bd1a49 caret 45/45",
+    "textarea.uniline-block@d6bd1a49 caret 46/46",
+    "textarea.uniline-block@d6bd1a49 caret 47/47",
+    "textarea.uniline-block@d6bd1a49 caret 48/48"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-tag1-leave-down-1",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-leave-down-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 155,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 30,
+    "removed": 1,
+    "firstAdds": [
+     "150 + span. \"L\"",
+     "150 + span. \"i\"",
+     "150 + span. \"n\"",
+     "150 + span. \"k\"",
+     "150 + span. \"e\"",
+     "150 + span. \"d\"",
+     "150 + span. \"\"",
+     "150 + span. \"c\"",
+     "150 + span. \"a\"",
+     "150 + span. \"l\"",
+     "150 + span. \"l\"",
+     "150 + span. \"\""
+    ],
+    "firstRems": [
+     "155 - div.block-editor.editor-inner.flex \"Linked call with the rooferLin\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 202,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 202,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 27/27",
+    "body.white-theme"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-tag1-leave-down-2",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-leave-down-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 156,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 30,
+    "removed": 1,
+    "firstAdds": [
+     "150 + span. \"L\"",
+     "150 + span. \"i\"",
+     "150 + span. \"n\"",
+     "150 + span. \"k\"",
+     "150 + span. \"e\"",
+     "150 + span. \"d\"",
+     "150 + span. \"\"",
+     "150 + span. \"c\"",
+     "150 + span. \"a\"",
+     "150 + span. \"l\"",
+     "150 + span. \"l\"",
+     "150 + span. \"\""
+    ],
+    "firstRems": [
+     "156 - div.block-editor.editor-inner.flex \"Linked call with the rooferLin\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 217,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 217,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 27/27",
+    "body.white-theme"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-tag1-split-join-1",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": true,
+   "raw": "Linked call with the roofer",
+   "caret": 13,
+   "wordsLeft": 190.5,
+   "wordsTop": 377,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-split-join-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1298,
+   "sampleMs": 18.1,
+   "moved": [
+    {
+     "k": "ls-block|6b28fe0d|ith the roofer",
+     "came": 249,
+     "went": 1228,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|cac09959|Linked planning call",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b6ecce5|Linked letter about the he",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|544a5309|Linked gas bill paid",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b28eb33|first",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b28eb33|G-77bill paidbill paid",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|618227df|Linked phone bill paid lat",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b28eb34|paid late, call them about",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|3e5d371b|Linked council bill paid",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|138e3c46|Linked task: fix the gate",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|7013d6d6|Linked task: renew the per",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|93861141|Linked task: sent the plan",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||2",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||5",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||6",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Project#Call",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Correspondence with the r",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Bill payment",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Related to:Review: Middle",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 92,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Topic:Related to:Review: M",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:88Bill Occur",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:41Bill Occur",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:Bill Occuren",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Deadline:TomorrowRelated t",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block-properties||first",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block-properties||paid late, call them about",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 249,
+     "lastT": 1228,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "242 + #text \"Linked call with the roofer\"",
+     "242 + div..ls-block.swipe-item \"ith the roofer\"",
+     "316 + div..block-content.inline \"Linked call w\"",
+     "316 + div..flex.flex-row",
+     "316 + div.block-editor.editor-inner.flex \"ith the roofer\"",
+     "334 + #text \"ith the roofer\"",
+     "1298 + div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ],
+    "firstRems": [
+     "242 - #text \"Linked call with the roofer\"",
+     "316 - div.block-editor.editor-inner.flex \"Linked call with the roofer\"",
+     "316 - div..block-content.inline \"ith the roofer\"",
+     "316 - div..flex.flex-row",
+     "334 - #text \"ith the roofer\"",
+     "1207 - div..ls-block.swipe-item \"ith the roofer\"",
+     "1298 - div..block-content.inline \"Linked call with the roofer\"",
+     "1298 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1301,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1301,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1327,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1327,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 13/27",
+    "textarea.uniline-block@6b28fe0d caret 0/14",
+    "body.white-theme",
+    "textarea.uniline-block@d6bd1a49 caret 13/27"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-tag1-split-join-2",
+  "place": "linkedpage",
+  "kind": "tag1",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 389
+   },
+   "mid": {
+    "x": 289.546875,
+    "y": 389,
+    "index": 13,
+    "letter": "i"
+   },
+   "end": {
+    "x": 384.890625,
+    "y": 389
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 375,
+   "editing": true,
+   "raw": "Linked call with the roofer",
+   "caret": 13,
+   "wordsLeft": 190.5,
+   "wordsTop": 377,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 375,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 379,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-tag1-split-join-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 1289,
+   "sampleMs": 18,
+   "moved": [
+    {
+     "k": "ls-block|6b28fe16|ith the roofer",
+     "came": 252,
+     "went": 1208,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|cac09959|Linked planning call",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b6ecce5|Linked letter about the he",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|544a5309|Linked gas bill paid",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b28eb33|first",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b28eb33|G-77bill paidbill paid",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|618227df|Linked phone bill paid lat",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b28eb34|paid late, call them about",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|3e5d371b|Linked council bill paid",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|138e3c46|Linked task: fix the gate",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|7013d6d6|Linked task: renew the per",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|93861141|Linked task: sent the plan",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||2",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||5",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||6",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Project#Call",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Correspondence with the r",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Bill payment",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Related to:Review: Middle",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 92,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Topic:Related to:Review: M",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:88Bill Occur",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:41Bill Occur",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:Bill Occuren",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Deadline:TomorrowRelated t",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block-properties||first",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block-properties||paid late, call them about",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1208,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "246 + #text \"Linked call with the roofer\"",
+     "246 + div..ls-block.swipe-item \"ith the roofer\"",
+     "308 + div..block-content.inline \"Linked call w\"",
+     "308 + div..flex.flex-row",
+     "308 + div.block-editor.editor-inner.flex \"ith the roofer\"",
+     "329 + #text \"ith the roofer\"",
+     "1289 + div.block-editor.editor-inner.flex \"Linked call with the roofer\""
+    ],
+    "firstRems": [
+     "246 - #text \"Linked call with the roofer\"",
+     "308 - div.block-editor.editor-inner.flex \"Linked call with the roofer\"",
+     "308 - div..block-content.inline \"ith the roofer\"",
+     "308 - div..flex.flex-row",
+     "329 - #text \"ith the roofer\"",
+     "1199 - div..ls-block.swipe-item \"ith the roofer\"",
+     "1289 - div..block-content.inline \"Linked call with the roofer\"",
+     "1289 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1295,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1295,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1328,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1328,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@d6bd1a49 caret 13/27",
+    "textarea.uniline-block@6b28fe16 caret 0/14",
+    "body.white-theme",
+    "textarea.uniline-block@d6bd1a49 caret 13/27"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-filled-click-mid-1",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": true,
+   "raw": "Linked gas bill paid",
+   "caret": 10,
+   "wordsLeft": 190.5,
+   "wordsTop": 557,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-click-mid-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 164,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "164 + div.block-editor.editor-inner.flex \"Linked gas bill paid\""
+    ],
+    "firstRems": [
+     "164 - div..block-content.inline \"Linked gas bill paid\"",
+     "164 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 208,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 209,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@544a5309 caret 10/20"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-filled-click-mid-1-escape",
+   "note": "",
+   "actAt": 127,
+   "frames": 0,
+   "still": 177,
+   "sampleMs": 17.5,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "177 + div..block-content.inline \"Linked gas bill paid\"",
+     "177 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "177 - div.block-editor.editor-inner.flex \"Linked gas bill paid\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 258,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 258,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 258,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked gas bill paid#Bill "
+    },
+    {
+     "t": 258,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked gas bill paid#Bill "
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 10/20",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-filled-click-mid-2",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": true,
+   "raw": "Linked gas bill paid",
+   "caret": 10,
+   "wordsLeft": 190.5,
+   "wordsTop": 557,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-click-mid-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 170,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "170 + div.block-editor.editor-inner.flex \"Linked gas bill paid\""
+    ],
+    "firstRems": [
+     "170 - div..block-content.inline \"Linked gas bill paid\"",
+     "170 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 206,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 206,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@544a5309 caret 10/20"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-filled-click-mid-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 172,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "172 + div..block-content.inline \"Linked gas bill paid\"",
+     "172 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "172 - div.block-editor.editor-inner.flex \"Linked gas bill paid\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 226,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 226,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 226,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked gas bill paid#Bill "
+    },
+    {
+     "t": 226,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked gas bill paid#Bill "
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 10/20",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-filled-click-end-1",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": true,
+   "raw": "Linked gas bill paid",
+   "caret": 20,
+   "wordsLeft": 190.5,
+   "wordsTop": 557,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-click-end-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 160,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "160 + div.block-editor.editor-inner.flex \"Linked gas bill paid\""
+    ],
+    "firstRems": [
+     "160 - div..block-content.inline \"Linked gas bill paid\"",
+     "160 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 190,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 190,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@544a5309 caret 20/20"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-filled-click-end-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 161,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "161 + div..block-content.inline \"Linked gas bill paid\"",
+     "161 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "161 - div.block-editor.editor-inner.flex \"Linked gas bill paid\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 220,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 220,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 220,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked gas bill paid#Bill "
+    },
+    {
+     "t": 220,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked gas bill paid#Bill "
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 20/20",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-filled-click-end-2",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": true,
+   "raw": "Linked gas bill paid",
+   "caret": 20,
+   "wordsLeft": 190.5,
+   "wordsTop": 557,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-click-end-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 161,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "161 + div.block-editor.editor-inner.flex \"Linked gas bill paid\""
+    ],
+    "firstRems": [
+     "161 - div..block-content.inline \"Linked gas bill paid\"",
+     "161 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 202,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 203,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@544a5309 caret 20/20"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-filled-click-end-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 171,
+   "sampleMs": 17.5,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "171 + div..block-content.inline \"Linked gas bill paid\"",
+     "171 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "171 - div.block-editor.editor-inner.flex \"Linked gas bill paid\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 247,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 247,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 247,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked gas bill paid#Bill "
+    },
+    {
+     "t": 247,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked gas bill paid#Bill "
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 20/20",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-filled-click-value-1",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "click-value",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-click-value-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 155,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 1,
+    "firstAdds": [
+     "155 + input.ui__input.flex.w-full"
+    ],
+    "firstRems": [
+     "155 - #text \"88\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 189,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 189,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "input.ui__input@544a5309"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-filled-click-value-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 159,
+   "sampleMs": 17.1,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 1,
+    "firstAdds": [
+     "159 + #text \"88\""
+    ],
+    "firstRems": [
+     "159 - input.ui__input.flex.w-full"
+    ]
+   },
+   "anims": [
+    {
+     "t": 210,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 211,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "input.ui__input@544a5309",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-filled-click-value-2",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "click-value",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-click-value-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 154,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 1,
+    "firstAdds": [
+     "154 + input.ui__input.flex.w-full"
+    ],
+    "firstRems": [
+     "154 - #text \"88\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 190,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 191,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "input.ui__input@544a5309"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-filled-click-value-2-escape",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 156,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 1,
+    "firstAdds": [
+     "156 + #text \"88\""
+    ],
+    "firstRems": [
+     "156 - input.ui__input.flex.w-full"
+    ]
+   },
+   "anims": [
+    {
+     "t": 208,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 208,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "input.ui__input@544a5309",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-filled-type-1",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": true,
+   "raw": "Linked gas bill paid and a few more words",
+   "caret": 41,
+   "wordsLeft": 190.5,
+   "wordsTop": 557,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-type-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2763,
+   "sampleMs": 18.3,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 131,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 230,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 321,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 419,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 529,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 637,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 737,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 832,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 934,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1040,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1145,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1243,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1342,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1441,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1549,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1669,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1785,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1892,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1997,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 2104,
+     "what": "#text \"Linked gas bill paid\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "131 + #text \"Linked gas bill paid\"",
+     "230 + #text \"Linked gas bill paid\"",
+     "321 + #text \"Linked gas bill paid\"",
+     "419 + #text \"Linked gas bill paid\"",
+     "529 + #text \"Linked gas bill paid\"",
+     "637 + #text \"Linked gas bill paid\"",
+     "737 + #text \"Linked gas bill paid\"",
+     "832 + #text \"Linked gas bill paid\"",
+     "934 + #text \"Linked gas bill paid\"",
+     "1040 + #text \"Linked gas bill paid\"",
+     "1145 + #text \"Linked gas bill paid\"",
+     "1243 + #text \"Linked gas bill paid\""
+    ],
+    "firstRems": [
+     "131 - #text \"Linked gas bill paid\"",
+     "230 - #text \"Linked gas bill paid\"",
+     "321 - #text \"Linked gas bill paid\"",
+     "419 - #text \"Linked gas bill paid\"",
+     "529 - #text \"Linked gas bill paid\"",
+     "637 - #text \"Linked gas bill paid\"",
+     "737 - #text \"Linked gas bill paid\"",
+     "832 - #text \"Linked gas bill paid\"",
+     "934 - #text \"Linked gas bill paid\"",
+     "1040 - #text \"Linked gas bill paid\"",
+     "1145 - #text \"Linked gas bill paid\"",
+     "1243 - #text \"Linked gas bill paid\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 20/20",
+    "textarea.uniline-block@544a5309 caret 21/21",
+    "textarea.uniline-block@544a5309 caret 22/22",
+    "textarea.uniline-block@544a5309 caret 23/23",
+    "textarea.uniline-block@544a5309 caret 24/24",
+    "textarea.uniline-block@544a5309 caret 25/25",
+    "textarea.uniline-block@544a5309 caret 26/26",
+    "textarea.uniline-block@544a5309 caret 27/27",
+    "textarea.uniline-block@544a5309 caret 28/28",
+    "textarea.uniline-block@544a5309 caret 29/29",
+    "textarea.uniline-block@544a5309 caret 30/30",
+    "textarea.uniline-block@544a5309 caret 31/31",
+    "textarea.uniline-block@544a5309 caret 32/32",
+    "textarea.uniline-block@544a5309 caret 33/33",
+    "textarea.uniline-block@544a5309 caret 34/34",
+    "textarea.uniline-block@544a5309 caret 35/35",
+    "textarea.uniline-block@544a5309 caret 36/36",
+    "textarea.uniline-block@544a5309 caret 37/37",
+    "textarea.uniline-block@544a5309 caret 38/38",
+    "textarea.uniline-block@544a5309 caret 39/39",
+    "textarea.uniline-block@544a5309 caret 40/40",
+    "textarea.uniline-block@544a5309 caret 41/41"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-filled-type-2",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": true,
+   "raw": "Linked gas bill paid and a few more words",
+   "caret": 41,
+   "wordsLeft": 190.5,
+   "wordsTop": 557,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-type-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2701,
+   "sampleMs": 17.8,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 136,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 240,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 335,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 424,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 518,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 620,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 723,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 828,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 935,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1038,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1137,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1243,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1342,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1456,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1571,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1681,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1772,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1868,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 1973,
+     "what": "#text \"Linked gas bill paid\""
+    },
+    {
+     "t": 2075,
+     "what": "#text \"Linked gas bill paid\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "136 + #text \"Linked gas bill paid\"",
+     "240 + #text \"Linked gas bill paid\"",
+     "335 + #text \"Linked gas bill paid\"",
+     "424 + #text \"Linked gas bill paid\"",
+     "518 + #text \"Linked gas bill paid\"",
+     "620 + #text \"Linked gas bill paid\"",
+     "723 + #text \"Linked gas bill paid\"",
+     "828 + #text \"Linked gas bill paid\"",
+     "935 + #text \"Linked gas bill paid\"",
+     "1038 + #text \"Linked gas bill paid\"",
+     "1137 + #text \"Linked gas bill paid\"",
+     "1243 + #text \"Linked gas bill paid\""
+    ],
+    "firstRems": [
+     "136 - #text \"Linked gas bill paid\"",
+     "240 - #text \"Linked gas bill paid\"",
+     "335 - #text \"Linked gas bill paid\"",
+     "424 - #text \"Linked gas bill paid\"",
+     "518 - #text \"Linked gas bill paid\"",
+     "620 - #text \"Linked gas bill paid\"",
+     "723 - #text \"Linked gas bill paid\"",
+     "828 - #text \"Linked gas bill paid\"",
+     "935 - #text \"Linked gas bill paid\"",
+     "1038 - #text \"Linked gas bill paid\"",
+     "1137 - #text \"Linked gas bill paid\"",
+     "1243 - #text \"Linked gas bill paid\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 20/20",
+    "textarea.uniline-block@544a5309 caret 21/21",
+    "textarea.uniline-block@544a5309 caret 22/22",
+    "textarea.uniline-block@544a5309 caret 23/23",
+    "textarea.uniline-block@544a5309 caret 24/24",
+    "textarea.uniline-block@544a5309 caret 25/25",
+    "textarea.uniline-block@544a5309 caret 26/26",
+    "textarea.uniline-block@544a5309 caret 27/27",
+    "textarea.uniline-block@544a5309 caret 28/28",
+    "textarea.uniline-block@544a5309 caret 29/29",
+    "textarea.uniline-block@544a5309 caret 30/30",
+    "textarea.uniline-block@544a5309 caret 31/31",
+    "textarea.uniline-block@544a5309 caret 32/32",
+    "textarea.uniline-block@544a5309 caret 33/33",
+    "textarea.uniline-block@544a5309 caret 34/34",
+    "textarea.uniline-block@544a5309 caret 35/35",
+    "textarea.uniline-block@544a5309 caret 36/36",
+    "textarea.uniline-block@544a5309 caret 37/37",
+    "textarea.uniline-block@544a5309 caret 38/38",
+    "textarea.uniline-block@544a5309 caret 39/39",
+    "textarea.uniline-block@544a5309 caret 40/40",
+    "textarea.uniline-block@544a5309 caret 41/41"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-filled-leave-down-1",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-leave-down-1",
+   "note": "",
+   "actAt": 125,
+   "frames": 0,
+   "still": 183,
+   "sampleMs": 18.3,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 23,
+    "removed": 1,
+    "firstAdds": [
+     "172 + span. \"L\"",
+     "172 + span. \"i\"",
+     "172 + span. \"n\"",
+     "172 + span. \"k\"",
+     "172 + span. \"e\"",
+     "172 + span. \"d\"",
+     "172 + span. \"\"",
+     "172 + span. \"g\"",
+     "172 + span. \"a\"",
+     "172 + span. \"s\"",
+     "172 + span. \"\"",
+     "172 + span. \"b\""
+    ],
+    "firstRems": [
+     "183 - div.block-editor.editor-inner.flex \"Linked gas bill paidLinked gas\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 270,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 270,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 20/20",
+    "div.@544a5309"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-filled-leave-down-2",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-leave-down-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 156,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 23,
+    "removed": 1,
+    "firstAdds": [
+     "150 + span. \"L\"",
+     "150 + span. \"i\"",
+     "150 + span. \"n\"",
+     "150 + span. \"k\"",
+     "150 + span. \"e\"",
+     "150 + span. \"d\"",
+     "150 + span. \"\"",
+     "150 + span. \"g\"",
+     "150 + span. \"a\"",
+     "150 + span. \"s\"",
+     "150 + span. \"\"",
+     "150 + span. \"b\""
+    ],
+    "firstRems": [
+     "156 - div.block-editor.editor-inner.flex \"Linked gas bill paidLinked gas\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 212,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 212,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 20/20",
+    "div.@544a5309"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-filled-split-join-1",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": true,
+   "raw": "G-77bill paidbill paidbill paid",
+   "caret": 22,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-split-join-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1244,
+   "sampleMs": 17.4,
+   "moved": [
+    {
+     "k": "ls-block|6b28fe6e|bill paid",
+     "came": 252,
+     "went": 1177,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|618227df|Linked phone bill paid lat",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b28eb34|paid late, call them about",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|3e5d371b|Linked council bill paid",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|138e3c46|Linked task: fix the gate",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|7013d6d6|Linked task: renew the per",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|93861141|Linked task: sent the plan",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||5",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||6",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Bill payment",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Related to:Review: Middle",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 92,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:41Bill Occur",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:Bill Occuren",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Deadline:TomorrowRelated t",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block-properties||paid late, call them about",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1177,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "247 + #text \"Linked gas bill paid\"",
+     "247 + div..ls-block.swipe-item \"bill paid\"",
+     "299 + div..block-content.inline \"Linked gas\"",
+     "299 + div..flex.flex-row",
+     "299 + div.block-editor.editor-inner.flex \"bill paid\"",
+     "313 + #text \"bill paid\"",
+     "1244 + div.block-editor.editor-inner.flex \"G-77bill paidbill paidbill pai\""
+    ],
+    "firstRems": [
+     "247 - #text \"Linked gas bill paid\"",
+     "299 - div.block-editor.editor-inner.flex \"Linked gas bill paid\"",
+     "299 - div..block-content.inline \"bill paid\"",
+     "299 - div..flex.flex-row",
+     "313 - #text \"bill paid\"",
+     "1156 - div..ls-block.swipe-item \"bill paid\"",
+     "1244 - div.jtrigger..block-content \"G-77bill paidbill paidbill pai\"",
+     "1244 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1246,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1246,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1273,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1273,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 10/20",
+    "textarea.uniline-block@6b28fe6e caret 0/9",
+    "body.white-theme",
+    "textarea.uniline-block@6b28eb33 caret 22/31"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-filled-split-join-2",
+  "place": "linkedpage",
+  "kind": "filled",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 569
+   },
+   "mid": {
+    "x": 273.15625,
+    "y": 569,
+    "index": 10,
+    "letter": " "
+   },
+   "end": {
+    "x": 334.203125,
+    "y": 569
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 555,
+   "editing": true,
+   "raw": "G-77bill paidbill paidbill paidbill paid",
+   "caret": 31,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 555,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 559,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Related to,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-filled-split-join-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1247,
+   "sampleMs": 17.7,
+   "moved": [
+    {
+     "k": "ls-block|6b28fe76|bill paid",
+     "came": 253,
+     "went": 1188,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|618227df|Linked phone bill paid lat",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6b28eb34|paid late, call them about",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|3e5d371b|Linked council bill paid",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|138e3c46|Linked task: fix the gate",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|7013d6d6|Linked task: renew the per",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|93861141|Linked task: sent the plan",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||5",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-empty-count||6",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Bill payment",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Related to:Review: Middle",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 92,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:41Bill Occur",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:Bill Occuren",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Deadline:TomorrowRelated t",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block-properties||paid late, call them about",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 253,
+     "lastT": 1188,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "250 + #text \"Linked gas bill paid\"",
+     "250 + div..ls-block.swipe-item \"bill paid\"",
+     "301 + div..block-content.inline \"Linked gas\"",
+     "301 + div..flex.flex-row",
+     "301 + div.block-editor.editor-inner.flex \"bill paid\"",
+     "316 + #text \"bill paid\"",
+     "1247 + div.block-editor.editor-inner.flex \"G-77bill paidbill paidbill pai\""
+    ],
+    "firstRems": [
+     "250 - #text \"Linked gas bill paid\"",
+     "301 - div.block-editor.editor-inner.flex \"Linked gas bill paid\"",
+     "301 - div..block-content.inline \"bill paid\"",
+     "301 - div..flex.flex-row",
+     "316 - #text \"bill paid\"",
+     "1153 - div..ls-block.swipe-item \"bill paid\"",
+     "1247 - div.jtrigger..block-content \"G-77bill paidbill paidbill pai\"",
+     "1247 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1249,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1250,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1274,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1274,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@544a5309 caret 10/20",
+    "textarea.uniline-block@6b28fe76 caret 0/9",
+    "body.white-theme",
+    "textarea.uniline-block@6b28eb33 caret 31/40"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-taskdl-click-mid-1",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": true,
+   "raw": "Linked task: renew the permit",
+   "caret": 14,
+   "wordsLeft": 212.5,
+   "wordsTop": 422,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-click-mid-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 178,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "178 + div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ],
+    "firstRems": [
+     "178 - div..block-content.inline \"Linked task: renew the permit\"",
+     "178 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 235,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 236,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@7013d6d6 caret 14/29"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-taskdl-click-mid-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 153,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "153 + div..block-content.inline \"Linked task: renew the permit\"",
+     "153 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "153 - div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 208,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 208,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 208,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked task: renew the per"
+    },
+    {
+     "t": 208,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked task: renew the per"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 14/29",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-taskdl-click-mid-2",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": true,
+   "raw": "Linked task: renew the permit",
+   "caret": 14,
+   "wordsLeft": 212.5,
+   "wordsTop": 422,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-click-mid-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 161,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "161 + div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ],
+    "firstRems": [
+     "161 - div..block-content.inline \"Linked task: renew the permit\"",
+     "161 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 204,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 204,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@7013d6d6 caret 14/29"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-taskdl-click-mid-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 164,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "164 + div..block-content.inline \"Linked task: renew the permit\"",
+     "164 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "164 - div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 227,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 227,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 227,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked task: renew the per"
+    },
+    {
+     "t": 227,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked task: renew the per"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 14/29",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-taskdl-click-end-1",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": true,
+   "raw": "Linked task: renew the permit",
+   "caret": 29,
+   "wordsLeft": 212.5,
+   "wordsTop": 422,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-click-end-1",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 165,
+   "sampleMs": 17.1,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "165 + div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ],
+    "firstRems": [
+     "165 - div..block-content.inline \"Linked task: renew the permit\"",
+     "165 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 205,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 205,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@7013d6d6 caret 29/29"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-taskdl-click-end-1-escape",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 157,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "157 + div..block-content.inline \"Linked task: renew the permit\"",
+     "157 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "157 - div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 215,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 215,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 215,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked task: renew the per"
+    },
+    {
+     "t": 215,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked task: renew the per"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 29/29",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-taskdl-click-end-2",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": true,
+   "raw": "Linked task: renew the permit",
+   "caret": 29,
+   "wordsLeft": 212.5,
+   "wordsTop": 422,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-click-end-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 165,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "165 + div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ],
+    "firstRems": [
+     "165 - div..block-content.inline \"Linked task: renew the permit\"",
+     "165 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 204,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 204,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@7013d6d6 caret 29/29"
+   ]
+  },
+  "out": {
+   "name": "linkedpage-taskdl-click-end-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 159,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "159 + div..block-content.inline \"Linked task: renew the permit\"",
+     "159 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "159 - div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 218,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 218,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 218,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked task: renew the per"
+    },
+    {
+     "t": 218,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Linked task: renew the per"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 29/29",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-taskdl-click-value-1",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "click-value",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": null,
+  "after": null,
+  "enter": {
+   "name": "linkedpage-taskdl-click-value-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 481,
+   "sampleMs": 19.1,
+   "moved": [
+    {
+     "k": "ls-block|d6bd1a49|Linked call with the roofe",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|cac09959|Linked planning call",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b6ecce5|Linked letter about the he",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|544a5309|Linked gas bill paid",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eb33|first",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eb33|G-77bill paidbill paidbill",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|618227df|Linked phone bill paid lat",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eb34|paid late, call them about",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|3e5d371b|Linked council bill paid",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|138e3c46|Linked task: fix the gate",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|7013d6d6|Linked task: renew the per",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|93861141|Linked task: sent the plan",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|98b3a56e|Linked folded bullet1",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|740fc8af|Linked bullet with levels",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|525ee344|Linked level one",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6e70ba18|Linked level two",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6223eba9|Linked level three",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "lk-empty-count||2",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "lk-empty-count||5",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "lk-empty-count||6",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "block-tags||#Call",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "block-tags||#Project#Call",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "block-tags||#Correspondence with the r",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "block-tags||#Bill payment",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Topic:Related to:Review: M",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Related to:Review: Middle",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:88Bill Occur",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:41Bill Occur",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:Bill Occuren",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Deadline:TomorrowRelated t",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block-properties||first",
+     "went": 495,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block-properties||paid late, call them about",
+     "went": 495,
+     "kind": "went"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 294,
+     "what": "div.lk-ghost \"Linked, met [[Review: Dana Oka\""
+    }
+   ],
+   "mut": {
+    "added": 3,
+    "removed": 3,
+    "firstAdds": [
+     "294 + div.lk-ghost \"Linked, met [[Review: Dana Oka\"",
+     "302 + button.ui__button.inline-flex.cursor-pointer",
+     "481 + div..opacity-75 \"Page not found\""
+    ],
+    "firstRems": [
+     "302 - button.ui__button.inline-flex.cursor-pointer",
+     "481 - div..flex-1.page \"Add iconSet propertyReview: Li\"",
+     "481 - div.lk-ghost \"Linked, met [[Review: Dana Oka\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 210,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 210,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 361,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 361,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 438,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 438,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "div."
+   ]
+  },
+  "out": {
+   "name": "linkedpage-taskdl-click-value-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [],
+   "focus": [
+    "div."
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-taskdl-click-value-2",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "click-value",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": null,
+  "after": null,
+  "enter": {
+   "name": "linkedpage-taskdl-click-value-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 338,
+   "sampleMs": 17.7,
+   "moved": [
+    {
+     "k": "ls-block|d6bd1a49|Linked call with the roofe",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|cac09959|Linked planning call",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b6ecce5|Linked letter about the he",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|544a5309|Linked gas bill paid",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eb33|first",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eb33|G-77bill paidbill paidbill",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|618227df|Linked phone bill paid lat",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eb34|paid late, call them about",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|3e5d371b|Linked council bill paid",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|138e3c46|Linked task: fix the gate",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|7013d6d6|Linked task: renew the per",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|93861141|Linked task: sent the plan",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|98b3a56e|Linked folded bullet1",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|740fc8af|Linked bullet with levels",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|525ee344|Linked level one",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6e70ba18|Linked level two",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6223eba9|Linked level three",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "lk-empty-count||2",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "lk-empty-count||5",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "lk-empty-count||6",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "block-tags||#Call",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "block-tags||#Project#Call",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "block-tags||#Correspondence with the r",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "block-tags||#Bill payment",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Topic:Related to:Review: M",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Related to:Review: Middle",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:88Bill Occur",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:41Bill Occur",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Dollar Amount:Bill Occuren",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Deadline:TomorrowRelated t",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block-properties||first",
+     "went": 347,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block-properties||paid late, call them about",
+     "went": 347,
+     "kind": "went"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 219,
+     "what": "div.lk-ghost \"Linked, met [[Review: Dana Oka\""
+    }
+   ],
+   "mut": {
+    "added": 3,
+    "removed": 3,
+    "firstAdds": [
+     "219 + div.lk-ghost \"Linked, met [[Review: Dana Oka\"",
+     "227 + button.ui__button.inline-flex.cursor-pointer",
+     "338 + div..opacity-75 \"Page not found\""
+    ],
+    "firstRems": [
+     "227 - button.ui__button.inline-flex.cursor-pointer",
+     "338 - div..flex-1.page \"Add iconSet propertyReview: Li\"",
+     "338 - div.lk-ghost \"Linked, met [[Review: Dana Oka\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 170,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 170,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 266,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 266,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 316,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 316,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "div."
+   ]
+  },
+  "out": {
+   "name": "linkedpage-taskdl-click-value-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [],
+   "focus": [
+    "div."
+   ]
+  }
+ },
+ {
+  "name": "linkedpage-taskdl-type-1",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": true,
+   "raw": "Linked task: renew the permit and a few more words",
+   "caret": 50,
+   "wordsLeft": 212.5,
+   "wordsTop": 422,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-type-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2665,
+   "sampleMs": 17.5,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 139,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 258,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 360,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 454,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 558,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 664,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 766,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 862,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 951,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1043,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1133,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1225,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1317,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1410,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1498,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1596,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1702,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1808,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1913,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 2015,
+     "what": "#text \"Linked task: renew the permit\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "139 + #text \"Linked task: renew the permit\"",
+     "258 + #text \"Linked task: renew the permit\"",
+     "360 + #text \"Linked task: renew the permit\"",
+     "454 + #text \"Linked task: renew the permit\"",
+     "558 + #text \"Linked task: renew the permit\"",
+     "664 + #text \"Linked task: renew the permit\"",
+     "766 + #text \"Linked task: renew the permit\"",
+     "862 + #text \"Linked task: renew the permit\"",
+     "951 + #text \"Linked task: renew the permit\"",
+     "1043 + #text \"Linked task: renew the permit\"",
+     "1133 + #text \"Linked task: renew the permit\"",
+     "1225 + #text \"Linked task: renew the permit\""
+    ],
+    "firstRems": [
+     "139 - #text \"Linked task: renew the permit\"",
+     "258 - #text \"Linked task: renew the permit\"",
+     "360 - #text \"Linked task: renew the permit\"",
+     "454 - #text \"Linked task: renew the permit\"",
+     "558 - #text \"Linked task: renew the permit\"",
+     "664 - #text \"Linked task: renew the permit\"",
+     "766 - #text \"Linked task: renew the permit\"",
+     "862 - #text \"Linked task: renew the permit\"",
+     "951 - #text \"Linked task: renew the permit\"",
+     "1043 - #text \"Linked task: renew the permit\"",
+     "1133 - #text \"Linked task: renew the permit\"",
+     "1225 - #text \"Linked task: renew the permit\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 29/29",
+    "textarea.uniline-block@7013d6d6 caret 30/30",
+    "textarea.uniline-block@7013d6d6 caret 31/31",
+    "textarea.uniline-block@7013d6d6 caret 32/32",
+    "textarea.uniline-block@7013d6d6 caret 33/33",
+    "textarea.uniline-block@7013d6d6 caret 34/34",
+    "textarea.uniline-block@7013d6d6 caret 35/35",
+    "textarea.uniline-block@7013d6d6 caret 36/36",
+    "textarea.uniline-block@7013d6d6 caret 37/37",
+    "textarea.uniline-block@7013d6d6 caret 38/38",
+    "textarea.uniline-block@7013d6d6 caret 39/39",
+    "textarea.uniline-block@7013d6d6 caret 40/40",
+    "textarea.uniline-block@7013d6d6 caret 41/41",
+    "textarea.uniline-block@7013d6d6 caret 42/42",
+    "textarea.uniline-block@7013d6d6 caret 43/43",
+    "textarea.uniline-block@7013d6d6 caret 44/44",
+    "textarea.uniline-block@7013d6d6 caret 45/45",
+    "textarea.uniline-block@7013d6d6 caret 46/46",
+    "textarea.uniline-block@7013d6d6 caret 47/47",
+    "textarea.uniline-block@7013d6d6 caret 48/48",
+    "textarea.uniline-block@7013d6d6 caret 49/49",
+    "textarea.uniline-block@7013d6d6 caret 50/50"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-taskdl-type-2",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": true,
+   "raw": "Linked task: renew the permit and a few more words",
+   "caret": 50,
+   "wordsLeft": 212.5,
+   "wordsTop": 422,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-type-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 2496,
+   "sampleMs": 16.9,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 136,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 244,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 333,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 422,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 515,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 605,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 695,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 785,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 875,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 968,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1057,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1149,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1238,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1331,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1418,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1506,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1594,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1684,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1773,
+     "what": "#text \"Linked task: renew the permit\""
+    },
+    {
+     "t": 1876,
+     "what": "#text \"Linked task: renew the permit\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "136 + #text \"Linked task: renew the permit\"",
+     "244 + #text \"Linked task: renew the permit\"",
+     "333 + #text \"Linked task: renew the permit\"",
+     "422 + #text \"Linked task: renew the permit\"",
+     "515 + #text \"Linked task: renew the permit\"",
+     "605 + #text \"Linked task: renew the permit\"",
+     "695 + #text \"Linked task: renew the permit\"",
+     "785 + #text \"Linked task: renew the permit\"",
+     "875 + #text \"Linked task: renew the permit\"",
+     "968 + #text \"Linked task: renew the permit\"",
+     "1057 + #text \"Linked task: renew the permit\"",
+     "1149 + #text \"Linked task: renew the permit\""
+    ],
+    "firstRems": [
+     "136 - #text \"Linked task: renew the permit\"",
+     "244 - #text \"Linked task: renew the permit\"",
+     "333 - #text \"Linked task: renew the permit\"",
+     "422 - #text \"Linked task: renew the permit\"",
+     "515 - #text \"Linked task: renew the permit\"",
+     "605 - #text \"Linked task: renew the permit\"",
+     "695 - #text \"Linked task: renew the permit\"",
+     "785 - #text \"Linked task: renew the permit\"",
+     "875 - #text \"Linked task: renew the permit\"",
+     "968 - #text \"Linked task: renew the permit\"",
+     "1057 - #text \"Linked task: renew the permit\"",
+     "1149 - #text \"Linked task: renew the permit\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 29/29",
+    "textarea.uniline-block@7013d6d6 caret 30/30",
+    "textarea.uniline-block@7013d6d6 caret 31/31",
+    "textarea.uniline-block@7013d6d6 caret 32/32",
+    "textarea.uniline-block@7013d6d6 caret 33/33",
+    "textarea.uniline-block@7013d6d6 caret 34/34",
+    "textarea.uniline-block@7013d6d6 caret 35/35",
+    "textarea.uniline-block@7013d6d6 caret 36/36",
+    "textarea.uniline-block@7013d6d6 caret 37/37",
+    "textarea.uniline-block@7013d6d6 caret 38/38",
+    "textarea.uniline-block@7013d6d6 caret 39/39",
+    "textarea.uniline-block@7013d6d6 caret 40/40",
+    "textarea.uniline-block@7013d6d6 caret 41/41",
+    "textarea.uniline-block@7013d6d6 caret 42/42",
+    "textarea.uniline-block@7013d6d6 caret 43/43",
+    "textarea.uniline-block@7013d6d6 caret 44/44",
+    "textarea.uniline-block@7013d6d6 caret 45/45",
+    "textarea.uniline-block@7013d6d6 caret 46/46",
+    "textarea.uniline-block@7013d6d6 caret 47/47",
+    "textarea.uniline-block@7013d6d6 caret 48/48",
+    "textarea.uniline-block@7013d6d6 caret 49/49",
+    "textarea.uniline-block@7013d6d6 caret 50/50"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-taskdl-leave-down-1",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-leave-down-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 163,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 32,
+    "removed": 1,
+    "firstAdds": [
+     "157 + span. \"L\"",
+     "157 + span. \"i\"",
+     "157 + span. \"n\"",
+     "157 + span. \"k\"",
+     "157 + span. \"e\"",
+     "157 + span. \"d\"",
+     "157 + span. \"\"",
+     "157 + span. \"t\"",
+     "157 + span. \"a\"",
+     "157 + span. \"s\"",
+     "157 + span. \"k\"",
+     "157 + span. \":\""
+    ],
+    "firstRems": [
+     "163 - div.block-editor.editor-inner.flex \"Linked task: renew the permitL\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 226,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 226,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 226,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 226,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 29/29",
+    "div.@7013d6d6"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-taskdl-leave-down-2",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-leave-down-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 162,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 32,
+    "removed": 1,
+    "firstAdds": [
+     "157 + span. \"L\"",
+     "157 + span. \"i\"",
+     "157 + span. \"n\"",
+     "157 + span. \"k\"",
+     "157 + span. \"e\"",
+     "157 + span. \"d\"",
+     "157 + span. \"\"",
+     "157 + span. \"t\"",
+     "157 + span. \"a\"",
+     "157 + span. \"s\"",
+     "157 + span. \"k\"",
+     "157 + span. \":\""
+    ],
+    "firstRems": [
+     "162 - div.block-editor.editor-inner.flex \"Linked task: renew the permitL\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 217,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 217,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 217,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 217,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 29/29",
+    "div.@7013d6d6"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-taskdl-split-join-1",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": true,
+   "raw": "Linked task: renew the permit",
+   "caret": 14,
+   "wordsLeft": 212.5,
+   "wordsTop": 422,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-split-join-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 1280,
+   "sampleMs": 18.1,
+   "moved": [
+    {
+     "k": "ls-block|6b28fecd|enew the permit",
+     "came": 251,
+     "went": 1187,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|93861141|Linked task: sent the plan",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1187,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|98b3a56e|Linked folded bullet1",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1187,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|740fc8af|Linked bullet with levels",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1187,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|525ee344|Linked level one",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1187,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6e70ba18|Linked level two",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1187,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6223eba9|Linked level three",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1187,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Related to:Review: Middle",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1187,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "245 + #text \"Linked task: renew the permit\"",
+     "245 + div..ls-block.swipe-item \"enew the permit\"",
+     "316 + div..block-content.inline \"Linked task: r\"",
+     "316 + div..flex.flex-row",
+     "316 + div.block-editor.editor-inner.flex \"enew the permit\"",
+     "335 + #text \"enew the permit\"",
+     "1280 + div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ],
+    "firstRems": [
+     "245 - #text \"Linked task: renew the permit\"",
+     "316 - div.block-editor.editor-inner.flex \"Linked task: renew the permit\"",
+     "316 - div..block-content.inline \"enew the permit\"",
+     "316 - div..flex.flex-row",
+     "335 - #text \"enew the permit\"",
+     "1181 - div..ls-block.swipe-item \"enew the permit\"",
+     "1280 - div..block-content.inline \"Linked task: renew the permit\"",
+     "1280 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1282,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1283,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1321,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1321,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 14/29",
+    "textarea.uniline-block@6b28fecd caret 0/15",
+    "body.white-theme",
+    "textarea.uniline-block@7013d6d6 caret 14/29"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "linkedpage-taskdl-split-join-2",
+  "place": "linkedpage",
+  "kind": "taskdl",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 434
+   },
+   "mid": {
+    "x": 314.3125,
+    "y": 434,
+    "index": 14,
+    "letter": "e"
+   },
+   "end": {
+    "x": 434.78125,
+    "y": 434
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 420,
+   "editing": true,
+   "raw": "Linked task: renew the permit",
+   "caret": 14,
+   "wordsLeft": 212.5,
+   "wordsTop": 422,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 420,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 424,
+   "tags": "",
+   "count": "",
+   "props": "Deadline,Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "linkedpage-taskdl-split-join-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 1268,
+   "sampleMs": 17.6,
+   "moved": [
+    {
+     "k": "ls-block|6b28fed6|enew the permit",
+     "came": 244,
+     "went": 1182,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|93861141|Linked task: sent the plan",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 244,
+     "lastT": 1182,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|98b3a56e|Linked folded bullet1",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 244,
+     "lastT": 1182,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|740fc8af|Linked bullet with levels",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 244,
+     "lastT": 1182,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|525ee344|Linked level one",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 244,
+     "lastT": 1182,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6e70ba18|Linked level two",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 244,
+     "lastT": 1182,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|6223eba9|Linked level three",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 244,
+     "lastT": 1182,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Related to:Review: Middle",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 244,
+     "lastT": 1182,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "240 + #text \"Linked task: renew the permit\"",
+     "240 + div..ls-block.swipe-item \"enew the permit\"",
+     "283 + div..block-content.inline \"Linked task: r\"",
+     "283 + div..flex.flex-row",
+     "283 + div.block-editor.editor-inner.flex \"enew the permit\"",
+     "296 + #text \"enew the permit\"",
+     "1268 + div.block-editor.editor-inner.flex \"Linked task: renew the permit\""
+    ],
+    "firstRems": [
+     "240 - #text \"Linked task: renew the permit\"",
+     "283 - div.block-editor.editor-inner.flex \"Linked task: renew the permit\"",
+     "283 - div..block-content.inline \"enew the permit\"",
+     "283 - div..flex.flex-row",
+     "296 - #text \"enew the permit\"",
+     "1177 - div..ls-block.swipe-item \"enew the permit\"",
+     "1268 - div..block-content.inline \"Linked task: renew the permit\"",
+     "1268 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1271,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1271,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1307,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1307,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@7013d6d6 caret 14/29",
+    "textarea.uniline-block@6b28fed6 caret 0/15",
+    "body.white-theme",
+    "textarea.uniline-block@7013d6d6 caret 14/29"
+   ]
+  },
+  "out": null
+ }
+]

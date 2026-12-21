@@ -1,0 +1,49 @@
+[
+ {
+  "kind": "assoc",
+  "arrow": {
+   "x": 166.5,
+   "y": 265,
+   "w": 16,
+   "h": 24
+  },
+  "opacityPointed": "1",
+  "visibility": "hidden",
+  "underMiddle": "div.lk-list-head",
+  "underIsArrow": false,
+  "rows": 7,
+  "heading": "Derived links",
+  "rowsAfter": 7
+ },
+ {
+  "kind": "mentions",
+  "arrow": {
+   "x": 166.5,
+   "y": 325,
+   "w": 16,
+   "h": 24
+  },
+  "opacityPointed": "1",
+  "visibility": "visible",
+  "underMiddle": "span.lk-fold",
+  "underIsArrow": true,
+  "rows": 3,
+  "heading": "Mentioned in",
+  "rowsAfter": 0
+ },
+ {
+  "kind": "property",
+  "arrow": {
+   "x": 166.5,
+   "y": 323,
+   "w": 16,
+   "h": 24
+  },
+  "opacityPointed": "1",
+  "visibility": "visible",
+  "underMiddle": "span.lk-fold",
+  "underIsArrow": true,
+  "rows": 5,
+  "rowsAfter": 0
+ }
+]

@@ -1,0 +1,4642 @@
+[
+ {
+  "name": "sidebar-taskdl-click-start-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "click-start",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 0,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-click-start-1",
+   "note": "",
+   "actAt": 126,
+   "frames": 0,
+   "still": 182,
+   "sampleMs": 18.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "182 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "182 - div..block-content.inline \"Renew the car insurance\"",
+     "182 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 256,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 256,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 257,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 257,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    }
+   ],
+   "focus": [
+    "div.",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 0/23"
+   ]
+  },
+  "out": {
+   "name": "sidebar-taskdl-click-start-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 167,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "167 + div..block-content.inline \"Renew the car insurance\"",
+     "167 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "167 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 226,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 226,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 226,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 226,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 0/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "sidebar-taskdl-click-start-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "click-start",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 0,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-click-start-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 182,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "182 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "182 - div..block-content.inline \"Renew the car insurance\"",
+     "182 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 240,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 240,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 240,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 240,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 0/23"
+   ]
+  },
+  "out": {
+   "name": "sidebar-taskdl-click-start-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 162,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "162 + div..block-content.inline \"Renew the car insurance\"",
+     "162 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "162 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 224,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 224,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 224,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 224,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 0/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "sidebar-taskdl-click-mid-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 11,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-click-mid-1",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 179,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "179 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "179 - div..block-content.inline \"Renew the car insurance\"",
+     "179 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 222,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 222,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 222,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 222,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23"
+   ]
+  },
+  "out": {
+   "name": "sidebar-taskdl-click-mid-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 158,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "158 + div..block-content.inline \"Renew the car insurance\"",
+     "158 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "158 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 220,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 220,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 220,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 221,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "sidebar-taskdl-click-mid-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 11,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-click-mid-2",
+   "note": "",
+   "actAt": 126,
+   "frames": 0,
+   "still": 186,
+   "sampleMs": 17.3,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "186 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "186 - div..block-content.inline \"Renew the car insurance\"",
+     "186 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 240,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 240,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 240,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 240,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23"
+   ]
+  },
+  "out": {
+   "name": "sidebar-taskdl-click-mid-2-escape",
+   "note": "",
+   "actAt": 127,
+   "frames": 0,
+   "still": 184,
+   "sampleMs": 17.9,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "184 + div..block-content.inline \"Renew the car insurance\"",
+     "184 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "184 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 289,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 289,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 289,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 290,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "sidebar-taskdl-click-end-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 23,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-click-end-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 180,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "180 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "180 - div..block-content.inline \"Renew the car insurance\"",
+     "180 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 230,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 230,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 230,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 230,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23"
+   ]
+  },
+  "out": {
+   "name": "sidebar-taskdl-click-end-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 165,
+   "sampleMs": 17.4,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "165 + div..block-content.inline \"Renew the car insurance\"",
+     "165 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "165 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 231,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 232,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 232,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 232,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "sidebar-taskdl-click-end-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 23,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-click-end-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 193,
+   "sampleMs": 17.5,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "193 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "193 - div..block-content.inline \"Renew the car insurance\"",
+     "193 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 259,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 259,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 259,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 259,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23"
+   ]
+  },
+  "out": {
+   "name": "sidebar-taskdl-click-end-2-escape",
+   "note": "",
+   "actAt": 126,
+   "frames": 0,
+   "still": 465,
+   "sampleMs": 22.6,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "465 + div..block-content.inline \"Renew the car insurance\"",
+     "465 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "465 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 706,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 706,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 706,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 706,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "sidebar-taskdl-click-value-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "click-value",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-click-value-1",
+   "note": "",
+   "actAt": 126,
+   "frames": 0,
+   "still": 334,
+   "sampleMs": 18.3,
+   "moved": [
+    {
+     "k": "ls-block|13e5e43a|Review: Dana Okafor",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eab3|DO-5531",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eab3|14",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|e99102c5|Called the bank about the ",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|eb04d9be|Call about the boundary fe",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|76e29351|Call about the planning le",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|0b989b99|Meeting at the cafe about ",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|f802b429|Meeting on site with the b",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|b50047ea|Review: Garden shed",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|0961d3d5|Ask Review: Dana Okafor ab",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|bc6ae0c8|Lunch with Review: Dana Ok",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|370afe61|Met Review: Dana Okafor ab",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list-head||Related to:",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list-head||Made by:",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list-head||Mentioned in",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-group-head|g:Call|Call5",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-group-head|g:Projec|Project1",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-relhead||Direct Page Links",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "ls-page-title||Review: Dana Okafor",
+     "went": 357,
+     "kind": "went"
+    },
+    {
+     "k": "lk-note-line||Landlord of the flat on Mi",
+     "went": 357,
+     "kind": "went"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 255,
+     "what": "div.lk-ghost \"Add iconSet propertyReview: Da\""
+    }
+   ],
+   "mut": {
+    "added": 4,
+    "removed": 4,
+    "firstAdds": [
+     "255 + div.lk-ghost \"Add iconSet propertyReview: Da\"",
+     "266 + button.ui__button.inline-flex.cursor-pointer",
+     "308 + #text \"Landlord of the flat on Mill L\"",
+     "334 + div..opacity-75 \"Page not found\""
+    ],
+    "firstRems": [
+     "266 - button.ui__button.inline-flex.cursor-pointer",
+     "308 - #text \"Landlord of the flat on Mill L\"",
+     "334 - div..flex-1.page \"Add iconSet propertyReview: Da\"",
+     "334 - div.lk-ghost \"Add iconSet propertyReview: Da\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 299,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 300,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 300,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 300,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 300,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay \"Linked references9\""
+    },
+    {
+     "t": 300,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 393,
+     "type": "transitionrun",
+     "prop": "scrollbar-color",
+     "dur": "0.1s",
+     "delay": "0s",
+     "ease": "ease-in",
+     "el": "svg..h-4.w-4"
+    },
+    {
+     "t": 394,
+     "type": "transitionstart",
+     "prop": "scrollbar-color",
+     "dur": "0.1s",
+     "delay": "0s",
+     "ease": "ease-in",
+     "el": "svg..h-4.w-4"
+    },
+    {
+     "t": 394,
+     "type": "transitionrun",
+     "prop": "scrollbar-color",
+     "dur": "0.1s",
+     "delay": "0s",
+     "ease": "ease-in",
+     "el": "svg..h-4.w-4"
+    },
+    {
+     "t": 394,
+     "type": "transitionstart",
+     "prop": "scrollbar-color",
+     "dur": "0.1s",
+     "delay": "0s",
+     "ease": "ease-in",
+     "el": "svg..h-4.w-4"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "div."
+   ]
+  },
+  "out": {
+   "name": "sidebar-taskdl-click-value-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [],
+   "focus": [
+    "div."
+   ]
+  }
+ },
+ {
+  "name": "sidebar-taskdl-click-value-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "click-value",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-click-value-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 330,
+   "sampleMs": 18.1,
+   "moved": [
+    {
+     "k": "ls-block|13e5e43a|Review: Dana Okafor",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eab3|DO-5531",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "ls-block|6b28eab3|14",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|e99102c5|Called the bank about the ",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|eb04d9be|Call about the boundary fe",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|76e29351|Call about the planning le",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|0b989b99|Meeting at the cafe about ",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|f802b429|Meeting on site with the b",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|b50047ea|Review: Garden shed",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|0961d3d5|Ask Review: Dana Okafor ab",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|bc6ae0c8|Lunch with Review: Dana Ok",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-row|370afe61|Met Review: Dana Okafor ab",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list-head||Related to:",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list-head||Made by:",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-list-head||Mentioned in",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-group-head|g:Call|Call5",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-group-head|g:Projec|Project1",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-relhead||Direct Page Links",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "ls-page-title||Review: Dana Okafor",
+     "went": 349,
+     "kind": "went"
+    },
+    {
+     "k": "lk-note-line||Landlord of the flat on Mi",
+     "went": 349,
+     "kind": "went"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 264,
+     "what": "div.lk-ghost \"Add iconSet propertyReview: Da\""
+    }
+   ],
+   "mut": {
+    "added": 4,
+    "removed": 4,
+    "firstAdds": [
+     "264 + div.lk-ghost \"Add iconSet propertyReview: Da\"",
+     "270 + button.ui__button.inline-flex.cursor-pointer",
+     "309 + #text \"Landlord of the flat on Mill L\"",
+     "330 + div..opacity-75 \"Page not found\""
+    ],
+    "firstRems": [
+     "270 - button.ui__button.inline-flex.cursor-pointer",
+     "309 - #text \"Landlord of the flat on Mill L\"",
+     "330 - div..flex-1.page \"Add iconSet propertyReview: Da\"",
+     "330 - div.lk-ghost \"Add iconSet propertyReview: Da\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 212,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 212,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.28s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div. \"Hide properties\""
+    },
+    {
+     "t": 212,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 212,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 302,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay \"Linked references9\""
+    },
+    {
+     "t": 302,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 396,
+     "type": "transitionrun",
+     "prop": "scrollbar-color",
+     "dur": "0.1s",
+     "delay": "0s",
+     "ease": "ease-in",
+     "el": "svg..h-4.w-4"
+    },
+    {
+     "t": 396,
+     "type": "transitionstart",
+     "prop": "scrollbar-color",
+     "dur": "0.1s",
+     "delay": "0s",
+     "ease": "ease-in",
+     "el": "svg..h-4.w-4"
+    },
+    {
+     "t": 396,
+     "type": "transitionrun",
+     "prop": "scrollbar-color",
+     "dur": "0.1s",
+     "delay": "0s",
+     "ease": "ease-in",
+     "el": "svg..h-4.w-4"
+    },
+    {
+     "t": 396,
+     "type": "transitionstart",
+     "prop": "scrollbar-color",
+     "dur": "0.1s",
+     "delay": "0s",
+     "ease": "ease-in",
+     "el": "svg..h-4.w-4"
+    }
+   ],
+   "focus": [
+    "div."
+   ]
+  },
+  "out": {
+   "name": "sidebar-taskdl-click-value-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [],
+   "focus": [
+    "div."
+   ]
+  }
+ },
+ {
+  "name": "sidebar-taskdl-type-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance and a few more words",
+   "caret": 44,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-type-1",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 2876,
+   "sampleMs": 19.3,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 140,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 258,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 372,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 486,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 594,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 711,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 829,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 941,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1054,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1169,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1271,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1368,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1473,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1591,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1704,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1810,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1904,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 2006,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 2109,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 2217,
+     "what": "#text \"Renew the car insurance\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "140 + #text \"Renew the car insurance\"",
+     "258 + #text \"Renew the car insurance\"",
+     "372 + #text \"Renew the car insurance\"",
+     "486 + #text \"Renew the car insurance\"",
+     "594 + #text \"Renew the car insurance\"",
+     "711 + #text \"Renew the car insurance\"",
+     "829 + #text \"Renew the car insurance\"",
+     "941 + #text \"Renew the car insurance\"",
+     "1054 + #text \"Renew the car insurance\"",
+     "1169 + #text \"Renew the car insurance\"",
+     "1271 + #text \"Renew the car insurance\"",
+     "1368 + #text \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "140 - #text \"Renew the car insurance\"",
+     "258 - #text \"Renew the car insurance\"",
+     "372 - #text \"Renew the car insurance\"",
+     "486 - #text \"Renew the car insurance\"",
+     "594 - #text \"Renew the car insurance\"",
+     "711 - #text \"Renew the car insurance\"",
+     "829 - #text \"Renew the car insurance\"",
+     "941 - #text \"Renew the car insurance\"",
+     "1054 - #text \"Renew the car insurance\"",
+     "1169 - #text \"Renew the car insurance\"",
+     "1271 - #text \"Renew the car insurance\"",
+     "1368 - #text \"Renew the car insurance\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 24/24",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 25/25",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 26/26",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 27/27",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 28/28",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 29/29",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 30/30",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 31/31",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 32/32",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 33/33",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 34/34",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 35/35",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 36/36",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 37/37",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 38/38",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 39/39",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 40/40",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 41/41",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 42/42",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 43/43",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 44/44"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-type-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance and a few more words",
+   "caret": 44,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-type-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2870,
+   "sampleMs": 19.5,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 134,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 241,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 350,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 473,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 590,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 688,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 799,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 923,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1040,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1157,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1269,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1389,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1507,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1620,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1719,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1818,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1915,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 2013,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 2117,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 2218,
+     "what": "#text \"Renew the car insurance\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "134 + #text \"Renew the car insurance\"",
+     "241 + #text \"Renew the car insurance\"",
+     "350 + #text \"Renew the car insurance\"",
+     "473 + #text \"Renew the car insurance\"",
+     "590 + #text \"Renew the car insurance\"",
+     "688 + #text \"Renew the car insurance\"",
+     "799 + #text \"Renew the car insurance\"",
+     "923 + #text \"Renew the car insurance\"",
+     "1040 + #text \"Renew the car insurance\"",
+     "1157 + #text \"Renew the car insurance\"",
+     "1269 + #text \"Renew the car insurance\"",
+     "1389 + #text \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "134 - #text \"Renew the car insurance\"",
+     "241 - #text \"Renew the car insurance\"",
+     "350 - #text \"Renew the car insurance\"",
+     "473 - #text \"Renew the car insurance\"",
+     "590 - #text \"Renew the car insurance\"",
+     "688 - #text \"Renew the car insurance\"",
+     "799 - #text \"Renew the car insurance\"",
+     "923 - #text \"Renew the car insurance\"",
+     "1040 - #text \"Renew the car insurance\"",
+     "1157 - #text \"Renew the car insurance\"",
+     "1269 - #text \"Renew the car insurance\"",
+     "1389 - #text \"Renew the car insurance\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 24/24",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 25/25",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 26/26",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 27/27",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 28/28",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 29/29",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 30/30",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 31/31",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 32/32",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 33/33",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 34/34",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 35/35",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 36/36",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 37/37",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 38/38",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 39/39",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 40/40",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 41/41",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 42/42",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 43/43",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 44/44"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-hash-tag-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "hash-tag",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance ",
+   "caret": 24,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "Waiting",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "Waiting",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-hash-tag-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2921,
+   "sampleMs": 26.6,
+   "moved": [
+    {
+     "k": "ls-block|3f56fad2|Renew the car insurance#Ta",
+     "steps": 1,
+     "dx": 0,
+     "dy": 0,
+     "dh": 24,
+     "maxStep": 0,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|a5f4eac1|Book the boiler service",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|8918eec6|Order timber for the shed",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|86c6afab|Send the signed lease back",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|89138e5d|A folded bullet with thing",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|22fdd7e7|An unfolded bullet with th",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|7fffb4e4|Level one",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|bd502099|Level two",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|b27f69eb|Level three",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|54178b5c|Level one, second",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|a622e213|The last bullet on the pag",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Task#Waiting",
+     "came": 2966,
+     "kind": "appeared"
+    },
+    {
+     "k": "positioned-properties||Deadline:Tomorrow",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dec 28th, 2026",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Task of:Review: Garden she",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 2966,
+     "lastT": 2966,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 138,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 327,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 327,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"W\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"W\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 668,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 728,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 872,
+     "what": "#text \"Wa\""
+    },
+    {
+     "t": 872,
+     "what": "#text \"Wa\""
+    },
+    {
+     "t": 872,
+     "what": "#text \"Wa\""
+    },
+    {
+     "t": 872,
+     "what": "#text \"Wa\""
+    },
+    {
+     "t": 1101,
+     "what": "div.lk-menu.lk-tagging.lk-swapped \"ContinuantCommercial ServiceEn\""
+    },
+    {
+     "t": 1101,
+     "what": "#text \"Wai\""
+    },
+    {
+     "t": 1101,
+     "what": "#text \"Wai\""
+    },
+    {
+     "t": 1101,
+     "what": "#text \"Wai\""
+    },
+    {
+     "t": 1101,
+     "what": "#text \"Wai\""
+    },
+    {
+     "t": 1148,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1296,
+     "what": "div.lk-menu.lk-tagging.lk-swapped \"ContinuantCommercial ServiceEn\""
+    },
+    {
+     "t": 1296,
+     "what": "#text \"Wait\""
+    },
+    {
+     "t": 1296,
+     "what": "#text \"Wait\""
+    },
+    {
+     "t": 1296,
+     "what": "#text \"Wait\""
+    },
+    {
+     "t": 1296,
+     "what": "#text \"Wait\""
+    },
+    {
+     "t": 1331,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1471,
+     "what": "div.lk-menu.lk-tagging.lk-swapped \"ContinuantCommercial ServiceEn\""
+    },
+    {
+     "t": 1471,
+     "what": "#text \"Waiti\""
+    },
+    {
+     "t": 1471,
+     "what": "#text \"Waiti\""
+    },
+    {
+     "t": 1471,
+     "what": "#text \"Waiti\""
+    },
+    {
+     "t": 1471,
+     "what": "#text \"Waiti\""
+    },
+    {
+     "t": 1666,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1666,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1666,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1666,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1964,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1964,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1964,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1964,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 2704,
+     "what": "div.lk-menu.lk-tagging \"TodayTomorrowYesterdayNext wee\""
+    },
+    {
+     "t": 2810,
+     "what": "#text \"Renew the car insurance\""
+    }
+   ],
+   "mut": {
+    "added": 183,
+    "removed": 101,
+    "firstAdds": [
+     "138 + #text \"Renew the car insurance\"",
+     "327 + span. \"R\"",
+     "327 + span. \"e\"",
+     "327 + span. \"n\"",
+     "327 + span. \"e\"",
+     "327 + span. \"w\"",
+     "327 + span. \"\"",
+     "327 + span. \"t\"",
+     "327 + span. \"h\"",
+     "327 + span. \"e\"",
+     "327 + span. \"\"",
+     "327 + span. \"c\""
+    ],
+    "firstRems": [
+     "138 - #text \"Renew the car insurance\"",
+     "327 - #text \"Renew the car insurance\"",
+     "327 - #text \"Renew the car insurance\"",
+     "450 - #text \"Renew the car insurance\"",
+     "510 - #text \"Search for a tag\"",
+     "668 - #text \"W\"",
+     "668 - #text \"w\"",
+     "668 - #text \"w\"",
+     "668 - #text \"w\"",
+     "728 - mark. \"w\"",
+     "728 - span. \"ith the regional planning offi\"",
+     "728 - mark. \"w\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 437,
+     "type": "animationstart",
+     "prop": "enter",
+     "dur": "0.15s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div.ui__popover-content.z-50.rounded-md \"Search for a tag\""
+    },
+    {
+     "t": 765,
+     "type": "animationstart",
+     "prop": "lk-menu-in",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div.lk-menu.lk-tagging.lk-menu-tree \"ContinuantCommercial Se"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 24/24",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 25/25",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 26/26",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 27/27",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 28/28",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 29/29",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 30/30",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 31/31",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 24/24"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-hash-tag-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "hash-tag",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance ",
+   "caret": 24,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "Waiting",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "Waiting",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-hash-tag-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 3118,
+   "sampleMs": 30.8,
+   "moved": [
+    {
+     "k": "ls-block|3f56fad2|Renew the car insurance#Ta",
+     "steps": 1,
+     "dx": 0,
+     "dy": 0,
+     "dh": 24,
+     "maxStep": 0,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|a5f4eac1|Book the boiler service",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|8918eec6|Order timber for the shed",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|86c6afab|Send the signed lease back",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|89138e5d|A folded bullet with thing",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|22fdd7e7|An unfolded bullet with th",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|7fffb4e4|Level one",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|bd502099|Level two",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|b27f69eb|Level three",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|54178b5c|Level one, second",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|a622e213|The last bullet on the pag",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Task#Waiting",
+     "came": 3163,
+     "kind": "appeared"
+    },
+    {
+     "k": "positioned-properties||Deadline:Tomorrow",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dec 28th, 2026",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Task of:Review: Garden she",
+     "steps": 1,
+     "dx": 0,
+     "dy": 24,
+     "dh": 0,
+     "maxStep": 24,
+     "first": 3163,
+     "lastT": 3163,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 401,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 961,
+     "what": "div.lk-menu.lk-tagging.lk-menu-tree \"ContinuantCommercial ServiceEn\""
+    },
+    {
+     "t": 961,
+     "what": "#text \"W\""
+    },
+    {
+     "t": 961,
+     "what": "#text \"W\""
+    },
+    {
+     "t": 961,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 961,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 961,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 961,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 961,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 961,
+     "what": "#text \"w\""
+    },
+    {
+     "t": 988,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1126,
+     "what": "div.lk-menu.lk-tagging.lk-swapped \"ContinuantCommercial ServiceEn\""
+    },
+    {
+     "t": 1126,
+     "what": "#text \"Wa\""
+    },
+    {
+     "t": 1126,
+     "what": "#text \"Wa\""
+    },
+    {
+     "t": 1126,
+     "what": "#text \"Wa\""
+    },
+    {
+     "t": 1126,
+     "what": "#text \"Wa\""
+    },
+    {
+     "t": 1157,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1294,
+     "what": "div.lk-menu.lk-tagging.lk-swapped \"ContinuantCommercial ServiceEn\""
+    },
+    {
+     "t": 1294,
+     "what": "#text \"Wai\""
+    },
+    {
+     "t": 1294,
+     "what": "#text \"Wai\""
+    },
+    {
+     "t": 1294,
+     "what": "#text \"Wai\""
+    },
+    {
+     "t": 1294,
+     "what": "#text \"Wai\""
+    },
+    {
+     "t": 1329,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1459,
+     "what": "div.lk-menu.lk-tagging.lk-swapped \"ContinuantCommercial ServiceEn\""
+    },
+    {
+     "t": 1459,
+     "what": "#text \"Wait\""
+    },
+    {
+     "t": 1459,
+     "what": "#text \"Wait\""
+    },
+    {
+     "t": 1459,
+     "what": "#text \"Wait\""
+    },
+    {
+     "t": 1459,
+     "what": "#text \"Wait\""
+    },
+    {
+     "t": 1487,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1619,
+     "what": "#text \"Waiti\""
+    },
+    {
+     "t": 1619,
+     "what": "#text \"Waiti\""
+    },
+    {
+     "t": 1619,
+     "what": "#text \"Waiti\""
+    },
+    {
+     "t": 1619,
+     "what": "#text \"Waiti\""
+    },
+    {
+     "t": 1861,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1861,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1861,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 1861,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 2122,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 2122,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 2122,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 2122,
+     "what": "#text \"Waitin\""
+    },
+    {
+     "t": 2920,
+     "what": "div.lk-menu.lk-tagging \"TodayTomorrowYesterdayNext wee\""
+    },
+    {
+     "t": 3015,
+     "what": "#text \"Renew the car insurance\""
+    }
+   ],
+   "mut": {
+    "added": 183,
+    "removed": 101,
+    "firstAdds": [
+     "133 + #text \"Renew the car insurance\"",
+     "401 + span. \"R\"",
+     "401 + span. \"e\"",
+     "401 + span. \"n\"",
+     "401 + span. \"e\"",
+     "401 + span. \"w\"",
+     "401 + span. \"\"",
+     "401 + span. \"t\"",
+     "401 + span. \"h\"",
+     "401 + span. \"e\"",
+     "401 + span. \"\"",
+     "401 + span. \"c\""
+    ],
+    "firstRems": [
+     "133 - #text \"Renew the car insurance\"",
+     "401 - #text \"Renew the car insurance\"",
+     "401 - #text \"Renew the car insurance\"",
+     "670 - #text \"Renew the car insurance\"",
+     "790 - #text \"Search for a tag\"",
+     "961 - #text \"W\"",
+     "961 - #text \"w\"",
+     "961 - #text \"w\"",
+     "961 - #text \"w\"",
+     "988 - mark. \"w\"",
+     "988 - span. \"ith the regional planning offi\"",
+     "988 - mark. \"w\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 732,
+     "type": "animationstart",
+     "prop": "enter",
+     "dur": "0.15s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div.ui__popover-content.z-50.rounded-md \"Search for a tagCtr"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 24/24",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 25/25",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 26/26",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 27/27",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 28/28",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 29/29",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 30/30",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 31/31",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 24/24"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-leave-other-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "leave-other",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-leave-other-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 191,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 3,
+    "removed": 3,
+    "firstAdds": [
+     "191 + div.block-editor.editor-inner.flex \"Paid the electricity bill\"",
+     "191 + div..block-content.inline \"Renew the car insurance\"",
+     "191 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "191 - div..block-content.inline \"Paid the electricity bill\"",
+     "191 - div..flex.flex-row",
+     "191 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23",
+    "textarea.uniline-block@308fa6a0 (sidebar) caret 24/25"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-leave-other-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "leave-other",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-leave-other-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 195,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 3,
+    "removed": 3,
+    "firstAdds": [
+     "195 + div.block-editor.editor-inner.flex \"Paid the electricity bill\"",
+     "195 + div..block-content.inline \"Renew the car insurance\"",
+     "195 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "195 - div..block-content.inline \"Paid the electricity bill\"",
+     "195 - div..flex.flex-row",
+     "195 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23",
+    "textarea.uniline-block@308fa6a0 (sidebar) caret 24/25"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-leave-empty-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "leave-empty",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-leave-empty-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 165,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "165 + div..block-content.inline \"Renew the car insurance\"",
+     "165 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "165 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 228,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 228,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23",
+    "body.white-theme",
+    "div."
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-leave-empty-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "leave-empty",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-leave-empty-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 157,
+   "sampleMs": 17.2,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "157 + div..block-content.inline \"Renew the car insurance\"",
+     "157 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "157 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 215,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 215,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23",
+    "body.white-theme",
+    "div."
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-leave-down-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-leave-down-1",
+   "note": "",
+   "actAt": 126,
+   "frames": 0,
+   "still": 196,
+   "sampleMs": 18.1,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 26,
+    "removed": 1,
+    "firstAdds": [
+     "187 + span. \"R\"",
+     "187 + span. \"e\"",
+     "187 + span. \"n\"",
+     "187 + span. \"e\"",
+     "187 + span. \"w\"",
+     "187 + span. \"\"",
+     "187 + span. \"t\"",
+     "187 + span. \"h\"",
+     "187 + span. \"e\"",
+     "187 + span. \"\"",
+     "187 + span. \"c\"",
+     "187 + span. \"a\""
+    ],
+    "firstRems": [
+     "196 - div.block-editor.editor-inner.flex \"Renew the car insuranceRenew t\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 305,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 305,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 305,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 305,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23",
+    "div.@3f56fad2 (sidebar)"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-leave-down-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-leave-down-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 181,
+   "sampleMs": 17.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 26,
+    "removed": 1,
+    "firstAdds": [
+     "172 + span. \"R\"",
+     "172 + span. \"e\"",
+     "172 + span. \"n\"",
+     "172 + span. \"e\"",
+     "172 + span. \"w\"",
+     "172 + span. \"\"",
+     "172 + span. \"t\"",
+     "172 + span. \"h\"",
+     "172 + span. \"e\"",
+     "172 + span. \"\"",
+     "172 + span. \"c\"",
+     "172 + span. \"a\""
+    ],
+    "firstRems": [
+     "181 - div.block-editor.editor-inner.flex \"Renew the car insuranceRenew t\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 269,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 269,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 269,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 269,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23",
+    "div.@3f56fad2 (sidebar)"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-split-join-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 11,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-split-join-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1409,
+   "sampleMs": 19.3,
+   "moved": [
+    {
+     "k": "ls-block|6b28fbed|ar insurance",
+     "came": 299,
+     "went": 1270,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|a5f4eac1|Book the boiler service",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|8918eec6|Order timber for the shed",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|86c6afab|Send the signed lease back",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|89138e5d|A folded bullet with thing",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|22fdd7e7|An unfolded bullet with th",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|7fffb4e4|Level one",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|bd502099|Level two",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|b27f69eb|Level three",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|54178b5c|Level one, second",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|a622e213|The last bullet on the pag",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dec 28th, 2026",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Task of:Review: Garden she",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 299,
+     "lastT": 1270,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "292 + #text \"Renew the car insurance\"",
+     "292 + div..ls-block.swipe-item \"ar insurance\"",
+     "379 + div..block-content.inline \"Renew the c\"",
+     "379 + div..flex.flex-row",
+     "379 + div.block-editor.editor-inner.flex \"ar insurance\"",
+     "403 + #text \"ar insurance\"",
+     "1409 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "292 - #text \"Renew the car insurance\"",
+     "379 - div.block-editor.editor-inner.flex \"Renew the car insurance\"",
+     "379 - div..block-content.inline \"ar insurance\"",
+     "379 - div..flex.flex-row",
+     "403 - #text \"ar insurance\"",
+     "1260 - div..ls-block.swipe-item \"ar insurance\"",
+     "1409 - div..block-content.inline \"Renew the car insurance\"",
+     "1409 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1420,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1420,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1486,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1486,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23",
+    "textarea.uniline-block@6b28fbed (sidebar) caret 0/12",
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-split-join-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 11,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-split-join-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1282,
+   "sampleMs": 18.1,
+   "moved": [
+    {
+     "k": "ls-block|6b28fbf8|ar insurance",
+     "came": 252,
+     "went": 1207,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|a5f4eac1|Book the boiler service",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|8918eec6|Order timber for the shed",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|86c6afab|Send the signed lease back",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|89138e5d|A folded bullet with thing",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|22fdd7e7|An unfolded bullet with th",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|7fffb4e4|Level one",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|bd502099|Level two",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|b27f69eb|Level three",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|54178b5c|Level one, second",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|a622e213|The last bullet on the pag",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Dec 28th, 2026",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Task of:Review: Garden she",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 252,
+     "lastT": 1207,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "247 + #text \"Renew the car insurance\"",
+     "247 + div..ls-block.swipe-item \"ar insurance\"",
+     "321 + div..block-content.inline \"Renew the c\"",
+     "321 + div..flex.flex-row",
+     "321 + div.block-editor.editor-inner.flex \"ar insurance\"",
+     "339 + #text \"ar insurance\"",
+     "1282 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "247 - #text \"Renew the car insurance\"",
+     "321 - div.block-editor.editor-inner.flex \"Renew the car insurance\"",
+     "321 - div..block-content.inline \"ar insurance\"",
+     "321 - div..flex.flex-row",
+     "339 - #text \"ar insurance\"",
+     "1201 - div..ls-block.swipe-item \"ar insurance\"",
+     "1282 - div..block-content.inline \"Renew the car insurance\"",
+     "1282 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1284,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1284,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1319,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1319,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23",
+    "textarea.uniline-block@6b28fbf8 (sidebar) caret 0/12",
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 11/23"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-tab-1",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "tab",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 23,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-tab-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 1221,
+   "sampleMs": 18,
+   "moved": [
+    {
+     "k": "ls-block|770af6bf|Return the library books",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 0,
+     "first": 211,
+     "lastT": 1213,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|3f56fad2|Renew the car insurance#Ta",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 30,
+     "first": 211,
+     "lastT": 1213,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Deadline:Tomorrow",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 30,
+     "first": 211,
+     "lastT": 1213,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 4,
+    "removed": 2,
+    "firstAdds": [
+     "207 + div..block-children-container.flex \"Renew the car insurance#TaskDe\"",
+     "216 + button.lk-edit",
+     "1205 + div..ls-block.swipe-item \"Renew the car insurance#TaskDe\"",
+     "1221 + button.lk-edit"
+    ],
+    "firstRems": [
+     "207 - div..ls-block.swipe-item \"Renew the car insurance#TaskDe\"",
+     "1205 - div..block-children-container.flex \"Renew the car insurance#TaskDe\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "sidebar-taskdl-tab-2",
+  "place": "sidebar",
+  "kind": "taskdl",
+  "act": "tab",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 835.25,
+    "y": 430
+   },
+   "mid": {
+    "x": 928.546875,
+    "y": 430,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 1020.21875,
+    "y": 430
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 416,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 23,
+   "wordsLeft": 834.3,
+   "wordsTop": 418,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 416,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 834.3,
+   "wordsTop": 420,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "sidebar-taskdl-tab-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 1234,
+   "sampleMs": 21.2,
+   "moved": [
+    {
+     "k": "ls-block|770af6bf|Return the library books",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 0,
+     "first": 222,
+     "lastT": 1224,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|3f56fad2|Renew the car insurance#Ta",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 30,
+     "first": 222,
+     "lastT": 1224,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Deadline:Tomorrow",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 30,
+     "first": 222,
+     "lastT": 1224,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 4,
+    "removed": 2,
+    "firstAdds": [
+     "216 + div..block-children-container.flex \"Renew the car insurance#TaskDe\"",
+     "226 + button.lk-edit",
+     "1215 + div..ls-block.swipe-item \"Renew the car insurance#TaskDe\"",
+     "1234 + button.lk-edit"
+    ],
+    "firstRems": [
+     "216 - div..ls-block.swipe-item \"Renew the car insurance#TaskDe\"",
+     "1215 - div..block-children-container.flex \"Renew the car insurance#TaskDe\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 (sidebar) caret 23/23"
+   ]
+  },
+  "out": null
+ }
+]

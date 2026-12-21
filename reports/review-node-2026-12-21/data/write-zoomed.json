@@ -1,0 +1,5803 @@
+[
+ {
+  "name": "zoomed-tag1-click-mid-1",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": true,
+   "raw": "Called the garage about the brakes",
+   "caret": 17,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-click-mid-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 150,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "150 + div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ],
+    "firstRems": [
+     "150 - div..block-content.inline \"Called the garage about the br\"",
+     "150 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 181,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 181,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@8afa8f01 caret 17/34"
+   ]
+  },
+  "out": {
+   "name": "zoomed-tag1-click-mid-1-escape",
+   "note": "",
+   "actAt": 128,
+   "frames": 0,
+   "still": 145,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "145 + div..block-content.inline \"Called the garage about the br\"",
+     "145 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "145 - div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 172,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 172,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 173,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the garage about th"
+    },
+    {
+     "t": 173,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the garage about th"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 17/34",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-tag1-click-mid-2",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": true,
+   "raw": "Called the garage about the brakes",
+   "caret": 17,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-click-mid-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 152,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "152 + div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ],
+    "firstRems": [
+     "152 - div..block-content.inline \"Called the garage about the br\"",
+     "152 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 172,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 172,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@8afa8f01 caret 17/34"
+   ]
+  },
+  "out": {
+   "name": "zoomed-tag1-click-mid-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 148,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "148 + div..block-content.inline \"Called the garage about the br\"",
+     "148 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "148 - div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 187,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 187,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 187,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the garage about th"
+    },
+    {
+     "t": 188,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the garage about th"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 17/34",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-tag1-click-end-1",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": true,
+   "raw": "Called the garage about the brakes",
+   "caret": 34,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-click-end-1",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 148,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "148 + div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ],
+    "firstRems": [
+     "148 - div..block-content.inline \"Called the garage about the br\"",
+     "148 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 169,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 169,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@8afa8f01 caret 34/34"
+   ]
+  },
+  "out": {
+   "name": "zoomed-tag1-click-end-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 139,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "139 + div..block-content.inline \"Called the garage about the br\"",
+     "139 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "139 - div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 168,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 168,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 168,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the garage about th"
+    },
+    {
+     "t": 168,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the garage about th"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 34/34",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-tag1-click-end-2",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": true,
+   "raw": "Called the garage about the brakes",
+   "caret": 34,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-click-end-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 150,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "150 + div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ],
+    "firstRems": [
+     "150 - div..block-content.inline \"Called the garage about the br\"",
+     "150 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 172,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 172,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@8afa8f01 caret 34/34"
+   ]
+  },
+  "out": {
+   "name": "zoomed-tag1-click-end-2-escape",
+   "note": "",
+   "actAt": 125,
+   "frames": 0,
+   "still": 151,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "151 + div..block-content.inline \"Called the garage about the br\"",
+     "151 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "151 - div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 190,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 190,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 190,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the garage about th"
+    },
+    {
+     "t": 190,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the garage about th"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 34/34",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-tag1-type-1",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": true,
+   "raw": "Called the garage about the brakes and a few more words",
+   "caret": 55,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-type-1",
+   "note": "",
+   "actAt": 294,
+   "frames": 0,
+   "still": 2611,
+   "sampleMs": 18,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 307,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 401,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 508,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 618,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 709,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 811,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 921,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1018,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1097,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1179,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1263,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1347,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1435,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1524,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1603,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1687,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1770,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1852,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1938,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 2023,
+     "what": "#text \"Called the garage about the br\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "307 + #text \"Called the garage about the br\"",
+     "401 + #text \"Called the garage about the br\"",
+     "508 + #text \"Called the garage about the br\"",
+     "618 + #text \"Called the garage about the br\"",
+     "709 + #text \"Called the garage about the br\"",
+     "811 + #text \"Called the garage about the br\"",
+     "921 + #text \"Called the garage about the br\"",
+     "1018 + #text \"Called the garage about the br\"",
+     "1097 + #text \"Called the garage about the br\"",
+     "1179 + #text \"Called the garage about the br\"",
+     "1263 + #text \"Called the garage about the br\"",
+     "1347 + #text \"Called the garage about the br\""
+    ],
+    "firstRems": [
+     "307 - #text \"Called the garage about the br\"",
+     "401 - #text \"Called the garage about the br\"",
+     "508 - #text \"Called the garage about the br\"",
+     "618 - #text \"Called the garage about the br\"",
+     "709 - #text \"Called the garage about the br\"",
+     "811 - #text \"Called the garage about the br\"",
+     "921 - #text \"Called the garage about the br\"",
+     "1018 - #text \"Called the garage about the br\"",
+     "1097 - #text \"Called the garage about the br\"",
+     "1179 - #text \"Called the garage about the br\"",
+     "1263 - #text \"Called the garage about the br\"",
+     "1347 - #text \"Called the garage about the br\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 34/34",
+    "textarea.uniline-block@8afa8f01 caret 35/35",
+    "textarea.uniline-block@8afa8f01 caret 36/36",
+    "textarea.uniline-block@8afa8f01 caret 37/37",
+    "textarea.uniline-block@8afa8f01 caret 38/38",
+    "textarea.uniline-block@8afa8f01 caret 39/39",
+    "textarea.uniline-block@8afa8f01 caret 40/40",
+    "textarea.uniline-block@8afa8f01 caret 41/41",
+    "textarea.uniline-block@8afa8f01 caret 42/42",
+    "textarea.uniline-block@8afa8f01 caret 43/43",
+    "textarea.uniline-block@8afa8f01 caret 44/44",
+    "textarea.uniline-block@8afa8f01 caret 45/45",
+    "textarea.uniline-block@8afa8f01 caret 46/46",
+    "textarea.uniline-block@8afa8f01 caret 47/47",
+    "textarea.uniline-block@8afa8f01 caret 48/48",
+    "textarea.uniline-block@8afa8f01 caret 49/49",
+    "textarea.uniline-block@8afa8f01 caret 50/50",
+    "textarea.uniline-block@8afa8f01 caret 51/51",
+    "textarea.uniline-block@8afa8f01 caret 52/52",
+    "textarea.uniline-block@8afa8f01 caret 53/53",
+    "textarea.uniline-block@8afa8f01 caret 54/54",
+    "textarea.uniline-block@8afa8f01 caret 55/55"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-tag1-type-2",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": true,
+   "raw": "Called the garage about the brakes and a few more words",
+   "caret": 55,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-type-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 2364,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 137,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 231,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 329,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 428,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 517,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 602,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 689,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 776,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 858,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 940,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1020,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1103,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1188,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1272,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1355,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1440,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1523,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1607,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1691,
+     "what": "#text \"Called the garage about the br\""
+    },
+    {
+     "t": 1774,
+     "what": "#text \"Called the garage about the br\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "137 + #text \"Called the garage about the br\"",
+     "231 + #text \"Called the garage about the br\"",
+     "329 + #text \"Called the garage about the br\"",
+     "428 + #text \"Called the garage about the br\"",
+     "517 + #text \"Called the garage about the br\"",
+     "602 + #text \"Called the garage about the br\"",
+     "689 + #text \"Called the garage about the br\"",
+     "776 + #text \"Called the garage about the br\"",
+     "858 + #text \"Called the garage about the br\"",
+     "940 + #text \"Called the garage about the br\"",
+     "1020 + #text \"Called the garage about the br\"",
+     "1103 + #text \"Called the garage about the br\""
+    ],
+    "firstRems": [
+     "137 - #text \"Called the garage about the br\"",
+     "231 - #text \"Called the garage about the br\"",
+     "329 - #text \"Called the garage about the br\"",
+     "428 - #text \"Called the garage about the br\"",
+     "517 - #text \"Called the garage about the br\"",
+     "602 - #text \"Called the garage about the br\"",
+     "689 - #text \"Called the garage about the br\"",
+     "776 - #text \"Called the garage about the br\"",
+     "858 - #text \"Called the garage about the br\"",
+     "940 - #text \"Called the garage about the br\"",
+     "1020 - #text \"Called the garage about the br\"",
+     "1103 - #text \"Called the garage about the br\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 34/34",
+    "textarea.uniline-block@8afa8f01 caret 35/35",
+    "textarea.uniline-block@8afa8f01 caret 36/36",
+    "textarea.uniline-block@8afa8f01 caret 37/37",
+    "textarea.uniline-block@8afa8f01 caret 38/38",
+    "textarea.uniline-block@8afa8f01 caret 39/39",
+    "textarea.uniline-block@8afa8f01 caret 40/40",
+    "textarea.uniline-block@8afa8f01 caret 41/41",
+    "textarea.uniline-block@8afa8f01 caret 42/42",
+    "textarea.uniline-block@8afa8f01 caret 43/43",
+    "textarea.uniline-block@8afa8f01 caret 44/44",
+    "textarea.uniline-block@8afa8f01 caret 45/45",
+    "textarea.uniline-block@8afa8f01 caret 46/46",
+    "textarea.uniline-block@8afa8f01 caret 47/47",
+    "textarea.uniline-block@8afa8f01 caret 48/48",
+    "textarea.uniline-block@8afa8f01 caret 49/49",
+    "textarea.uniline-block@8afa8f01 caret 50/50",
+    "textarea.uniline-block@8afa8f01 caret 51/51",
+    "textarea.uniline-block@8afa8f01 caret 52/52",
+    "textarea.uniline-block@8afa8f01 caret 53/53",
+    "textarea.uniline-block@8afa8f01 caret 54/54",
+    "textarea.uniline-block@8afa8f01 caret 55/55"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-tag1-leave-down-1",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-leave-down-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 143,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 37,
+    "removed": 1,
+    "firstAdds": [
+     "138 + span. \"C\"",
+     "138 + span. \"a\"",
+     "138 + span. \"l\"",
+     "138 + span. \"l\"",
+     "138 + span. \"e\"",
+     "138 + span. \"d\"",
+     "138 + span. \"\"",
+     "138 + span. \"t\"",
+     "138 + span. \"h\"",
+     "138 + span. \"e\"",
+     "138 + span. \"\"",
+     "138 + span. \"g\""
+    ],
+    "firstRems": [
+     "143 - div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 175,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 175,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 34/34",
+    "body.white-theme"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-tag1-leave-down-2",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-leave-down-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 158,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 37,
+    "removed": 1,
+    "firstAdds": [
+     "149 + span. \"C\"",
+     "149 + span. \"a\"",
+     "149 + span. \"l\"",
+     "149 + span. \"l\"",
+     "149 + span. \"e\"",
+     "149 + span. \"d\"",
+     "149 + span. \"\"",
+     "149 + span. \"t\"",
+     "149 + span. \"h\"",
+     "149 + span. \"e\"",
+     "149 + span. \"\"",
+     "149 + span. \"g\""
+    ],
+    "firstRems": [
+     "158 - div.block-editor.editor-inner.flex \"Called the garage about the br\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 210,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 210,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 34/34",
+    "body.white-theme"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-tag1-split-join-1",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": true,
+   "raw": "Called the garageabout the brakes",
+   "caret": 17,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-split-join-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 1157,
+   "sampleMs": 16.8,
+   "moved": [
+    {
+     "k": "ls-block|8afa8f01|They said Thursday at the ",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 0,
+     "first": 220,
+     "lastT": 1120,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|6b28fc57|about the brakes",
+     "came": 220,
+     "went": 1120,
+     "kind": "appeared"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 8,
+    "removed": 8,
+    "firstAdds": [
+     "208 + #text \"Called the garage about the br\"",
+     "208 + div..block-children-container.flex \"about the brakes\"",
+     "208 + div..blocks-list-wrap \"about the brakes\"",
+     "248 + div..block-content.inline \"Called the garage\"",
+     "248 + div..flex.flex-row",
+     "248 + div.block-editor.editor-inner.flex \"about the brakes\"",
+     "258 + #text \"about the brakes\"",
+     "1157 + div.block-editor.editor-inner.flex \"Called the garageabout the bra\""
+    ],
+    "firstRems": [
+     "208 - #text \"Called the garage about the br\"",
+     "248 - div.block-editor.editor-inner.flex \"Called the garage about the br\"",
+     "248 - div..block-content.inline \"about the brakes\"",
+     "248 - div..flex.flex-row",
+     "258 - #text \"about the brakes\"",
+     "1117 - div..block-children-container.flex \"about the brakes\"",
+     "1157 - div..block-content.inline \"Called the garageabout the bra\"",
+     "1157 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1159,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1159,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1170,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1170,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 17/34",
+    "textarea.uniline-block@6b28fc57 caret 0/16",
+    "body.white-theme",
+    "textarea.uniline-block@8afa8f01 caret 17/33"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-tag1-split-join-2",
+  "place": "zoomed",
+  "kind": "tag1",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 325.015625,
+    "y": 183.625,
+    "index": 17,
+    "letter": " "
+   },
+   "end": {
+    "x": 454.609375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "during": {
+   "h": 56,
+   "top": 170,
+   "editing": true,
+   "raw": "Called the garageabout the brakes",
+   "caret": 17,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "after": {
+   "h": 56,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Call",
+   "count": "",
+   "props": "",
+   "note": "note"
+  },
+  "enter": {
+   "name": "zoomed-tag1-split-join-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 1148,
+   "sampleMs": 16.9,
+   "moved": [
+    {
+     "k": "ls-block|8afa8f01|They said Thursday at the ",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 0,
+     "first": 237,
+     "lastT": 1121,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|6b28fc60|about the brakes",
+     "came": 237,
+     "went": 1121,
+     "kind": "appeared"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 8,
+    "removed": 8,
+    "firstAdds": [
+     "220 + #text \"Called the garage about the br\"",
+     "220 + div..block-children-container.flex \"about the brakes\"",
+     "220 + div..blocks-list-wrap \"about the brakes\"",
+     "278 + div..block-content.inline \"Called the garage\"",
+     "278 + div..flex.flex-row",
+     "278 + div.block-editor.editor-inner.flex \"about the brakes\"",
+     "283 + #text \"about the brakes\"",
+     "1148 + div.block-editor.editor-inner.flex \"Called the garageabout the bra\""
+    ],
+    "firstRems": [
+     "220 - #text \"Called the garage about the br\"",
+     "278 - div.block-editor.editor-inner.flex \"Called the garage about the br\"",
+     "278 - div..block-content.inline \"about the brakes\"",
+     "278 - div..flex.flex-row",
+     "283 - #text \"about the brakes\"",
+     "1118 - div..block-children-container.flex \"about the brakes\"",
+     "1148 - div..block-content.inline \"Called the garageabout the bra\"",
+     "1148 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1149,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1149,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1161,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1161,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@8afa8f01 caret 17/34",
+    "textarea.uniline-block@6b28fc60 caret 0/16",
+    "body.white-theme",
+    "textarea.uniline-block@8afa8f01 caret 17/33"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-filled-click-mid-1",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": true,
+   "raw": "Paid the electricity bill",
+   "caret": 12,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-click-mid-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 154,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "154 + div.block-editor.editor-inner.flex \"Paid the electricity bill\""
+    ],
+    "firstRems": [
+     "154 - div..block-content.inline \"Paid the electricity bill\"",
+     "154 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 187,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 187,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@308fa6a0 caret 12/25"
+   ]
+  },
+  "out": {
+   "name": "zoomed-filled-click-mid-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 146,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "146 + div..block-content.inline \"Paid the electricity bill\"",
+     "146 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "146 - div.block-editor.editor-inner.flex \"Paid the electricity bill\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 192,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 193,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 193,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Paid the electricity bill#"
+    },
+    {
+     "t": 193,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Paid the electricity bill#"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 12/25",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-filled-click-mid-2",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": true,
+   "raw": "Paid the electricity bill",
+   "caret": 12,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-click-mid-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 143,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "143 + div.block-editor.editor-inner.flex \"Paid the electricity bill\""
+    ],
+    "firstRems": [
+     "143 - div..block-content.inline \"Paid the electricity bill\"",
+     "143 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 175,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 175,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@308fa6a0 caret 12/25"
+   ]
+  },
+  "out": {
+   "name": "zoomed-filled-click-mid-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 141,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "141 + div..block-content.inline \"Paid the electricity bill\"",
+     "141 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "141 - div.block-editor.editor-inner.flex \"Paid the electricity bill\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 171,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 172,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 172,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Paid the electricity bill#"
+    },
+    {
+     "t": 172,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Paid the electricity bill#"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 12/25",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-filled-click-end-1",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": true,
+   "raw": "Paid the electricity bill",
+   "caret": 24,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-click-end-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 145,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "145 + div.block-editor.editor-inner.flex \"Paid the electricity bill\""
+    ],
+    "firstRems": [
+     "145 - div..block-content.inline \"Paid the electricity bill\"",
+     "145 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 173,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 174,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@308fa6a0 caret 24/25"
+   ]
+  },
+  "out": {
+   "name": "zoomed-filled-click-end-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 140,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "140 + div..block-content.inline \"Paid the electricity bill\"",
+     "140 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "140 - div.block-editor.editor-inner.flex \"Paid the electricity bill\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 178,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 178,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 178,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Paid the electricity bill#"
+    },
+    {
+     "t": 179,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Paid the electricity bill#"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 24/25",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-filled-click-end-2",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": true,
+   "raw": "Paid the electricity bill",
+   "caret": 24,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-click-end-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "144 + div.block-editor.editor-inner.flex \"Paid the electricity bill\""
+    ],
+    "firstRems": [
+     "144 - div..block-content.inline \"Paid the electricity bill\"",
+     "144 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 176,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 176,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@308fa6a0 caret 24/25"
+   ]
+  },
+  "out": {
+   "name": "zoomed-filled-click-end-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "144 + div..block-content.inline \"Paid the electricity bill\"",
+     "144 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "144 - div.block-editor.editor-inner.flex \"Paid the electricity bill\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 183,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 184,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 184,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Paid the electricity bill#"
+    },
+    {
+     "t": 184,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Paid the electricity bill#"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 24/25",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-filled-click-value-1",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "click-value",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-click-value-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 141,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 1,
+    "firstAdds": [
+     "141 + input.ui__input.flex.w-full"
+    ],
+    "firstRems": [
+     "141 - #text \"120\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 157,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 157,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "input.ui__input@308fa6a0"
+   ]
+  },
+  "out": {
+   "name": "zoomed-filled-click-value-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 135,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 1,
+    "firstAdds": [
+     "135 + #text \"120\""
+    ],
+    "firstRems": [
+     "135 - input.ui__input.flex.w-full"
+    ]
+   },
+   "anims": [
+    {
+     "t": 154,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 154,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "input.ui__input@308fa6a0",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-filled-click-value-2",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "click-value",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-click-value-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 153,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 1,
+    "firstAdds": [
+     "153 + input.ui__input.flex.w-full"
+    ],
+    "firstRems": [
+     "153 - #text \"120\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 186,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 186,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "input.ui__input@308fa6a0"
+   ]
+  },
+  "out": {
+   "name": "zoomed-filled-click-value-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 145,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 1,
+    "firstAdds": [
+     "145 + #text \"120\""
+    ],
+    "firstRems": [
+     "145 - input.ui__input.flex.w-full"
+    ]
+   },
+   "anims": [
+    {
+     "t": 176,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 177,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "input.ui__input@308fa6a0",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-filled-type-1",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": true,
+   "raw": "Paid the electricity bill and a few more words",
+   "caret": 46,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-type-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2234,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 129,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 206,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 283,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 360,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 437,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 515,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 593,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 670,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 750,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 834,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 911,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 993,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1074,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1159,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1243,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1328,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1410,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1487,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1566,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1653,
+     "what": "#text \"Paid the electricity bill\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "129 + #text \"Paid the electricity bill\"",
+     "206 + #text \"Paid the electricity bill\"",
+     "283 + #text \"Paid the electricity bill\"",
+     "360 + #text \"Paid the electricity bill\"",
+     "437 + #text \"Paid the electricity bill\"",
+     "515 + #text \"Paid the electricity bill\"",
+     "593 + #text \"Paid the electricity bill\"",
+     "670 + #text \"Paid the electricity bill\"",
+     "750 + #text \"Paid the electricity bill\"",
+     "834 + #text \"Paid the electricity bill\"",
+     "911 + #text \"Paid the electricity bill\"",
+     "993 + #text \"Paid the electricity bill\""
+    ],
+    "firstRems": [
+     "129 - #text \"Paid the electricity bill\"",
+     "206 - #text \"Paid the electricity bill\"",
+     "283 - #text \"Paid the electricity bill\"",
+     "360 - #text \"Paid the electricity bill\"",
+     "437 - #text \"Paid the electricity bill\"",
+     "515 - #text \"Paid the electricity bill\"",
+     "593 - #text \"Paid the electricity bill\"",
+     "670 - #text \"Paid the electricity bill\"",
+     "750 - #text \"Paid the electricity bill\"",
+     "834 - #text \"Paid the electricity bill\"",
+     "911 - #text \"Paid the electricity bill\"",
+     "993 - #text \"Paid the electricity bill\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 25/25",
+    "textarea.uniline-block@308fa6a0 caret 26/26",
+    "textarea.uniline-block@308fa6a0 caret 27/27",
+    "textarea.uniline-block@308fa6a0 caret 28/28",
+    "textarea.uniline-block@308fa6a0 caret 29/29",
+    "textarea.uniline-block@308fa6a0 caret 30/30",
+    "textarea.uniline-block@308fa6a0 caret 31/31",
+    "textarea.uniline-block@308fa6a0 caret 32/32",
+    "textarea.uniline-block@308fa6a0 caret 33/33",
+    "textarea.uniline-block@308fa6a0 caret 34/34",
+    "textarea.uniline-block@308fa6a0 caret 35/35",
+    "textarea.uniline-block@308fa6a0 caret 36/36",
+    "textarea.uniline-block@308fa6a0 caret 37/37",
+    "textarea.uniline-block@308fa6a0 caret 38/38",
+    "textarea.uniline-block@308fa6a0 caret 39/39",
+    "textarea.uniline-block@308fa6a0 caret 40/40",
+    "textarea.uniline-block@308fa6a0 caret 41/41",
+    "textarea.uniline-block@308fa6a0 caret 42/42",
+    "textarea.uniline-block@308fa6a0 caret 43/43",
+    "textarea.uniline-block@308fa6a0 caret 44/44",
+    "textarea.uniline-block@308fa6a0 caret 45/45",
+    "textarea.uniline-block@308fa6a0 caret 46/46"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-filled-type-2",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": true,
+   "raw": "Paid the electricity bill and a few more words",
+   "caret": 46,
+   "wordsLeft": 190.5,
+   "wordsTop": 171.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-type-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 2163,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 127,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 205,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 286,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 363,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 440,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 517,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 595,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 676,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 757,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 836,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 914,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 990,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1066,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1142,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1217,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1292,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1368,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1444,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1519,
+     "what": "#text \"Paid the electricity bill\""
+    },
+    {
+     "t": 1594,
+     "what": "#text \"Paid the electricity bill\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "127 + #text \"Paid the electricity bill\"",
+     "205 + #text \"Paid the electricity bill\"",
+     "286 + #text \"Paid the electricity bill\"",
+     "363 + #text \"Paid the electricity bill\"",
+     "440 + #text \"Paid the electricity bill\"",
+     "517 + #text \"Paid the electricity bill\"",
+     "595 + #text \"Paid the electricity bill\"",
+     "676 + #text \"Paid the electricity bill\"",
+     "757 + #text \"Paid the electricity bill\"",
+     "836 + #text \"Paid the electricity bill\"",
+     "914 + #text \"Paid the electricity bill\"",
+     "990 + #text \"Paid the electricity bill\""
+    ],
+    "firstRems": [
+     "127 - #text \"Paid the electricity bill\"",
+     "205 - #text \"Paid the electricity bill\"",
+     "286 - #text \"Paid the electricity bill\"",
+     "363 - #text \"Paid the electricity bill\"",
+     "440 - #text \"Paid the electricity bill\"",
+     "517 - #text \"Paid the electricity bill\"",
+     "595 - #text \"Paid the electricity bill\"",
+     "676 - #text \"Paid the electricity bill\"",
+     "757 - #text \"Paid the electricity bill\"",
+     "836 - #text \"Paid the electricity bill\"",
+     "914 - #text \"Paid the electricity bill\"",
+     "990 - #text \"Paid the electricity bill\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 25/25",
+    "textarea.uniline-block@308fa6a0 caret 26/26",
+    "textarea.uniline-block@308fa6a0 caret 27/27",
+    "textarea.uniline-block@308fa6a0 caret 28/28",
+    "textarea.uniline-block@308fa6a0 caret 29/29",
+    "textarea.uniline-block@308fa6a0 caret 30/30",
+    "textarea.uniline-block@308fa6a0 caret 31/31",
+    "textarea.uniline-block@308fa6a0 caret 32/32",
+    "textarea.uniline-block@308fa6a0 caret 33/33",
+    "textarea.uniline-block@308fa6a0 caret 34/34",
+    "textarea.uniline-block@308fa6a0 caret 35/35",
+    "textarea.uniline-block@308fa6a0 caret 36/36",
+    "textarea.uniline-block@308fa6a0 caret 37/37",
+    "textarea.uniline-block@308fa6a0 caret 38/38",
+    "textarea.uniline-block@308fa6a0 caret 39/39",
+    "textarea.uniline-block@308fa6a0 caret 40/40",
+    "textarea.uniline-block@308fa6a0 caret 41/41",
+    "textarea.uniline-block@308fa6a0 caret 42/42",
+    "textarea.uniline-block@308fa6a0 caret 43/43",
+    "textarea.uniline-block@308fa6a0 caret 44/44",
+    "textarea.uniline-block@308fa6a0 caret 45/45",
+    "textarea.uniline-block@308fa6a0 caret 46/46"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-filled-leave-down-1",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-leave-down-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 148,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 28,
+    "removed": 1,
+    "firstAdds": [
+     "141 + span. \"P\"",
+     "141 + span. \"a\"",
+     "141 + span. \"i\"",
+     "141 + span. \"d\"",
+     "141 + span. \"\"",
+     "141 + span. \"t\"",
+     "141 + span. \"h\"",
+     "141 + span. \"e\"",
+     "141 + span. \"\"",
+     "141 + span. \"e\"",
+     "141 + span. \"l\"",
+     "141 + span. \"e\""
+    ],
+    "firstRems": [
+     "148 - div.block-editor.editor-inner.flex \"Paid the electricity billPaid \""
+    ]
+   },
+   "anims": [
+    {
+     "t": 197,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 197,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 24/25",
+    "div.@308fa6a0"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-filled-leave-down-2",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-leave-down-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 153,
+   "sampleMs": 17,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 28,
+    "removed": 1,
+    "firstAdds": [
+     "145 + span. \"P\"",
+     "145 + span. \"a\"",
+     "145 + span. \"i\"",
+     "145 + span. \"d\"",
+     "145 + span. \"\"",
+     "145 + span. \"t\"",
+     "145 + span. \"h\"",
+     "145 + span. \"e\"",
+     "145 + span. \"\"",
+     "145 + span. \"e\"",
+     "145 + span. \"l\"",
+     "145 + span. \"e\""
+    ],
+    "firstRems": [
+     "153 - div.block-editor.editor-inner.flex \"Paid the electricity billPaid \""
+    ]
+   },
+   "anims": [
+    {
+     "t": 198,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 198,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 24/25",
+    "div.@308fa6a0"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-filled-split-join-1",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": true,
+   "raw": "B-1042ctricity billctricity billctricity billctricity billctricity bill",
+   "caret": 58,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-split-join-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1312,
+   "sampleMs": 17.8,
+   "moved": [
+    {
+     "k": "ls-block|308fa6a0|second",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 0,
+     "first": 225,
+     "lastT": 1234,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|6b28fcb4|ctricity bill",
+     "came": 225,
+     "went": 1234,
+     "kind": "appeared"
+    },
+    {
+     "k": "lk-row|0a000003|Electricity, Octobervia El",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 225,
+     "lastT": 1234,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|0a000003|Electricity, Septembervia ",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 225,
+     "lastT": 1234,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|0a000003|Electricity, Novembervia E",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 225,
+     "lastT": 1234,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|544a5309|Linked gas bill paidvia El",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 225,
+     "lastT": 1234,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list-head||Derived links",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 225,
+     "lastT": 1234,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-group-head|g:Bill p|Bill payment4",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 225,
+     "lastT": 1234,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-relhead||Direct Page Links",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 225,
+     "lastT": 1234,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 8,
+    "removed": 8,
+    "firstAdds": [
+     "213 + #text \"Paid the electricity bill\"",
+     "213 + div..block-children-container.flex \"ctricity bill\"",
+     "213 + div..blocks-list-wrap \"ctricity bill\"",
+     "253 + div..block-content.inline \"Paid the ele\"",
+     "253 + div..flex.flex-row",
+     "253 + div.block-editor.editor-inner.flex \"ctricity bill\"",
+     "260 + #text \"ctricity bill\"",
+     "1312 + div.block-editor.editor-inner.flex \"B-1042ctricity billctricity bi\""
+    ],
+    "firstRems": [
+     "213 - #text \"Paid the electricity bill\"",
+     "253 - div.block-editor.editor-inner.flex \"Paid the electricity bill\"",
+     "253 - div..block-content.inline \"ctricity bill\"",
+     "253 - div..flex.flex-row",
+     "260 - #text \"ctricity bill\"",
+     "1203 - div..block-children-container.flex \"ctricity bill\"",
+     "1312 - div.jtrigger..block-content \"B-1042ctricity billctricity bi\"",
+     "1312 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1314,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1315,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1347,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1347,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 12/25",
+    "textarea.uniline-block@6b28fcb4 caret 0/13",
+    "body.white-theme",
+    "textarea.uniline-block@6b28eab2 caret 58/71"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-filled-split-join-2",
+  "place": "zoomed",
+  "kind": "filled",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 279.921875,
+    "y": 183.625,
+    "index": 12,
+    "letter": "c"
+   },
+   "end": {
+    "x": 355.84375,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "during": {
+   "h": 84,
+   "top": 170,
+   "editing": true,
+   "raw": "B-1042ctricity billctricity billctricity billctricity billctricity billctricity bill",
+   "caret": 71,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "after": {
+   "h": 84,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 173.6,
+   "tags": "Bill payment",
+   "count": "2",
+   "props": "Dollar Amount,Bill Occurence of,Installment,ID",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-filled-split-join-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 1297,
+   "sampleMs": 17.6,
+   "moved": [
+    {
+     "k": "ls-block|308fa6a0|second",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 0,
+     "first": 251,
+     "lastT": 1226,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|6b28fcbd|ctricity bill",
+     "came": 251,
+     "went": 1226,
+     "kind": "appeared"
+    },
+    {
+     "k": "lk-row|0a000003|Electricity, Octobervia El",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1226,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|0a000003|Electricity, Septembervia ",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1226,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|0a000003|Electricity, Novembervia E",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1226,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-row|544a5309|Linked gas bill paidvia El",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1226,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-list-head||Derived links",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1226,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-group-head|g:Bill p|Bill payment4",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1226,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "lk-relhead||Direct Page Links",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 251,
+     "lastT": 1226,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 8,
+    "removed": 8,
+    "firstAdds": [
+     "236 + #text \"Paid the electricity bill\"",
+     "236 + div..block-children-container.flex \"ctricity bill\"",
+     "236 + div..blocks-list-wrap \"ctricity bill\"",
+     "282 + div..block-content.inline \"Paid the ele\"",
+     "282 + div..flex.flex-row",
+     "282 + div.block-editor.editor-inner.flex \"ctricity bill\"",
+     "295 + #text \"ctricity bill\"",
+     "1297 + div.block-editor.editor-inner.flex \"B-1042ctricity billctricity bi\""
+    ],
+    "firstRems": [
+     "236 - #text \"Paid the electricity bill\"",
+     "282 - div.block-editor.editor-inner.flex \"Paid the electricity bill\"",
+     "282 - div..block-content.inline \"ctricity bill\"",
+     "282 - div..flex.flex-row",
+     "295 - #text \"ctricity bill\"",
+     "1198 - div..block-children-container.flex \"ctricity bill\"",
+     "1297 - div.jtrigger..block-content \"B-1042ctricity billctricity bi\"",
+     "1297 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1268,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1268,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1322,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1322,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@308fa6a0 caret 12/25",
+    "textarea.uniline-block@6b28fcbd caret 0/13",
+    "body.white-theme",
+    "textarea.uniline-block@6b28eab2 caret 71/84"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-taskdl-click-mid-1",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 11,
+   "wordsLeft": 212.5,
+   "wordsTop": 171.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-click-mid-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 147,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "147 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "147 - div..block-content.inline \"Renew the car insurance\"",
+     "147 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 173,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 173,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 caret 11/23"
+   ]
+  },
+  "out": {
+   "name": "zoomed-taskdl-click-mid-1-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 138,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "138 + div..block-content.inline \"Renew the car insurance\"",
+     "138 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "138 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 169,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 169,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 169,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 169,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 11/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-taskdl-click-mid-2",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 11,
+   "wordsLeft": 212.5,
+   "wordsTop": 171.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-click-mid-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 152,
+   "sampleMs": 16.6,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "152 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "152 - div..block-content.inline \"Renew the car insurance\"",
+     "152 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 173,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 173,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 caret 11/23"
+   ]
+  },
+  "out": {
+   "name": "zoomed-taskdl-click-mid-2-escape",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "144 + div..block-content.inline \"Renew the car insurance\"",
+     "144 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "144 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 181,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 181,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 181,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 181,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 11/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-taskdl-click-end-1",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 23,
+   "wordsLeft": 212.5,
+   "wordsTop": 171.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-click-end-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 141,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "141 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "141 - div..block-content.inline \"Renew the car insurance\"",
+     "141 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 156,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 156,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 caret 23/23"
+   ]
+  },
+  "out": {
+   "name": "zoomed-taskdl-click-end-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 141,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "141 + div..block-content.inline \"Renew the car insurance\"",
+     "141 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "141 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 174,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 174,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 174,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 174,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 23/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-taskdl-click-end-2",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 23,
+   "wordsLeft": 212.5,
+   "wordsTop": 171.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-click-end-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 140,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "140 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "140 - div..block-content.inline \"Renew the car insurance\"",
+     "140 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 159,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 159,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 caret 23/23"
+   ]
+  },
+  "out": {
+   "name": "zoomed-taskdl-click-end-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 137,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "137 + div..block-content.inline \"Renew the car insurance\"",
+     "137 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "137 - div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 158,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 158,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 158,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    },
+    {
+     "t": 158,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Renew the car insurance#Ta"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 23/23",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "zoomed-taskdl-click-value-1",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "click-value",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": null,
+  "enter": {
+   "name": "zoomed-taskdl-click-value-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 205,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 3,
+    "removed": 2,
+    "firstAdds": [
+     "166 + div.lk-ghost \"Review: Node kindsRenew the ca\"",
+     "173 + button.ui__button.inline-flex.cursor-pointer",
+     "205 + div..opacity-75 \"Page not found\""
+    ],
+    "firstRems": [
+     "173 - button.ui__button.inline-flex.cursor-pointer",
+     "205 - div..flex-1.page \"Review: Node kindsRenew the ca\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 185,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 185,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 185,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 185,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 199,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 199,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "div."
+   ]
+  },
+  "out": {
+   "name": "zoomed-taskdl-click-value-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 486,
+   "sampleMs": 16.7,
+   "moved": [
+    {
+     "k": "ls-block|3f56fad2|Renew the car insurance",
+     "went": 486,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Deadline:TomorrowShow hidd",
+     "went": 486,
+     "kind": "went"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 1,
+    "firstAdds": [],
+    "firstRems": [
+     "486 - div.lk-ghost \"Review: Node kindsRenew the ca\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "div."
+   ]
+  }
+ },
+ {
+  "name": "zoomed-taskdl-click-value-2",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "click-value",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": null,
+  "enter": {
+   "name": "zoomed-taskdl-click-value-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 217,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 3,
+    "removed": 2,
+    "firstAdds": [
+     "177 + div.lk-ghost \"Review: Node kindsRenew the ca\"",
+     "185 + button.ui__button.inline-flex.cursor-pointer",
+     "217 + div..opacity-75 \"Page not found\""
+    ],
+    "firstRems": [
+     "185 - button.ui__button.inline-flex.cursor-pointer",
+     "217 - div..flex-1.page \"Review: Node kindsRenew the ca\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 154,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 154,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 197,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 197,
+     "type": "animationstart",
+     "prop": "fadeIn",
+     "dur": "0.2s",
+     "delay": "0.1s",
+     "ease": "ease",
+     "el": "div..fade-in.delay"
+    },
+    {
+     "t": 211,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 211,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "div."
+   ]
+  },
+  "out": {
+   "name": "zoomed-taskdl-click-value-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 502,
+   "sampleMs": 16.7,
+   "moved": [
+    {
+     "k": "ls-block|3f56fad2|Renew the car insurance",
+     "went": 502,
+     "kind": "went"
+    },
+    {
+     "k": "positioned-properties||Deadline:TomorrowShow hidd",
+     "went": 502,
+     "kind": "went"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 1,
+    "firstAdds": [],
+    "firstRems": [
+     "502 - div.lk-ghost \"Review: Node kindsRenew the ca\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "div."
+   ]
+  }
+ },
+ {
+  "name": "zoomed-taskdl-type-1",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": true,
+   "raw": "Renew the car insurance and a few more words",
+   "caret": 44,
+   "wordsLeft": 212.5,
+   "wordsTop": 171.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-type-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 2155,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 129,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 205,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 285,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 359,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 434,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 510,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 584,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 659,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 735,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 811,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 888,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 963,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1039,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1117,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1196,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1271,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1347,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1425,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1505,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1580,
+     "what": "#text \"Renew the car insurance\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "129 + #text \"Renew the car insurance\"",
+     "205 + #text \"Renew the car insurance\"",
+     "285 + #text \"Renew the car insurance\"",
+     "359 + #text \"Renew the car insurance\"",
+     "434 + #text \"Renew the car insurance\"",
+     "510 + #text \"Renew the car insurance\"",
+     "584 + #text \"Renew the car insurance\"",
+     "659 + #text \"Renew the car insurance\"",
+     "735 + #text \"Renew the car insurance\"",
+     "811 + #text \"Renew the car insurance\"",
+     "888 + #text \"Renew the car insurance\"",
+     "963 + #text \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "129 - #text \"Renew the car insurance\"",
+     "205 - #text \"Renew the car insurance\"",
+     "285 - #text \"Renew the car insurance\"",
+     "359 - #text \"Renew the car insurance\"",
+     "434 - #text \"Renew the car insurance\"",
+     "510 - #text \"Renew the car insurance\"",
+     "584 - #text \"Renew the car insurance\"",
+     "659 - #text \"Renew the car insurance\"",
+     "735 - #text \"Renew the car insurance\"",
+     "811 - #text \"Renew the car insurance\"",
+     "888 - #text \"Renew the car insurance\"",
+     "963 - #text \"Renew the car insurance\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 23/23",
+    "textarea.uniline-block@3f56fad2 caret 24/24",
+    "textarea.uniline-block@3f56fad2 caret 25/25",
+    "textarea.uniline-block@3f56fad2 caret 26/26",
+    "textarea.uniline-block@3f56fad2 caret 27/27",
+    "textarea.uniline-block@3f56fad2 caret 28/28",
+    "textarea.uniline-block@3f56fad2 caret 29/29",
+    "textarea.uniline-block@3f56fad2 caret 30/30",
+    "textarea.uniline-block@3f56fad2 caret 31/31",
+    "textarea.uniline-block@3f56fad2 caret 32/32",
+    "textarea.uniline-block@3f56fad2 caret 33/33",
+    "textarea.uniline-block@3f56fad2 caret 34/34",
+    "textarea.uniline-block@3f56fad2 caret 35/35",
+    "textarea.uniline-block@3f56fad2 caret 36/36",
+    "textarea.uniline-block@3f56fad2 caret 37/37",
+    "textarea.uniline-block@3f56fad2 caret 38/38",
+    "textarea.uniline-block@3f56fad2 caret 39/39",
+    "textarea.uniline-block@3f56fad2 caret 40/40",
+    "textarea.uniline-block@3f56fad2 caret 41/41",
+    "textarea.uniline-block@3f56fad2 caret 42/42",
+    "textarea.uniline-block@3f56fad2 caret 43/43",
+    "textarea.uniline-block@3f56fad2 caret 44/44"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-taskdl-type-2",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": true,
+   "raw": "Renew the car insurance and a few more words",
+   "caret": 44,
+   "wordsLeft": 212.5,
+   "wordsTop": 171.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-type-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2776,
+   "sampleMs": 19,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 697,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 797,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 890,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 991,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1071,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1151,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1228,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1304,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1384,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1465,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1552,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1636,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1719,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1801,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1893,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 1977,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 2067,
+     "what": "#text \"Renew the car insurance\""
+    },
+    {
+     "t": 2166,
+     "what": "#text \"Renew the car insurance\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "199 + #text \"Renew the car insurance\"",
+     "402 + #text \"Renew the car insurance\"",
+     "697 + #text \"Renew the car insurance\"",
+     "797 + #text \"Renew the car insurance\"",
+     "890 + #text \"Renew the car insurance\"",
+     "991 + #text \"Renew the car insurance\"",
+     "1071 + #text \"Renew the car insurance\"",
+     "1151 + #text \"Renew the car insurance\"",
+     "1228 + #text \"Renew the car insurance\"",
+     "1304 + #text \"Renew the car insurance\"",
+     "1384 + #text \"Renew the car insurance\"",
+     "1465 + #text \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "199 - #text \"Renew the car insurance\"",
+     "402 - #text \"Renew the car insurance\"",
+     "697 - #text \"Renew the car insurance\"",
+     "797 - #text \"Renew the car insurance\"",
+     "890 - #text \"Renew the car insurance\"",
+     "991 - #text \"Renew the car insurance\"",
+     "1071 - #text \"Renew the car insurance\"",
+     "1151 - #text \"Renew the car insurance\"",
+     "1228 - #text \"Renew the car insurance\"",
+     "1304 - #text \"Renew the car insurance\"",
+     "1384 - #text \"Renew the car insurance\"",
+     "1465 - #text \"Renew the car insurance\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 23/23",
+    "textarea.uniline-block@3f56fad2 caret 24/24",
+    "textarea.uniline-block@3f56fad2 caret 25/25",
+    "textarea.uniline-block@3f56fad2 caret 26/26",
+    "textarea.uniline-block@3f56fad2 caret 27/27",
+    "textarea.uniline-block@3f56fad2 caret 28/28",
+    "textarea.uniline-block@3f56fad2 caret 29/29",
+    "textarea.uniline-block@3f56fad2 caret 30/30",
+    "textarea.uniline-block@3f56fad2 caret 31/31",
+    "textarea.uniline-block@3f56fad2 caret 32/32",
+    "textarea.uniline-block@3f56fad2 caret 33/33",
+    "textarea.uniline-block@3f56fad2 caret 34/34",
+    "textarea.uniline-block@3f56fad2 caret 35/35",
+    "textarea.uniline-block@3f56fad2 caret 36/36",
+    "textarea.uniline-block@3f56fad2 caret 37/37",
+    "textarea.uniline-block@3f56fad2 caret 38/38",
+    "textarea.uniline-block@3f56fad2 caret 39/39",
+    "textarea.uniline-block@3f56fad2 caret 40/40",
+    "textarea.uniline-block@3f56fad2 caret 41/41",
+    "textarea.uniline-block@3f56fad2 caret 42/42",
+    "textarea.uniline-block@3f56fad2 caret 43/43",
+    "textarea.uniline-block@3f56fad2 caret 44/44"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-taskdl-leave-down-1",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-leave-down-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 143,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 26,
+    "removed": 1,
+    "firstAdds": [
+     "138 + span. \"R\"",
+     "138 + span. \"e\"",
+     "138 + span. \"n\"",
+     "138 + span. \"e\"",
+     "138 + span. \"w\"",
+     "138 + span. \"\"",
+     "138 + span. \"t\"",
+     "138 + span. \"h\"",
+     "138 + span. \"e\"",
+     "138 + span. \"\"",
+     "138 + span. \"c\"",
+     "138 + span. \"a\""
+    ],
+    "firstRems": [
+     "143 - div.block-editor.editor-inner.flex \"Renew the car insuranceRenew t\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 172,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 172,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 172,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 172,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 23/23",
+    "div.@3f56fad2"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-taskdl-leave-down-2",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-leave-down-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 149,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 26,
+    "removed": 1,
+    "firstAdds": [
+     "142 + span. \"R\"",
+     "142 + span. \"e\"",
+     "142 + span. \"n\"",
+     "142 + span. \"e\"",
+     "142 + span. \"w\"",
+     "142 + span. \"\"",
+     "142 + span. \"t\"",
+     "142 + span. \"h\"",
+     "142 + span. \"e\"",
+     "142 + span. \"\"",
+     "142 + span. \"c\"",
+     "142 + span. \"a\""
+    ],
+    "firstRems": [
+     "149 - div.block-editor.editor-inner.flex \"Renew the car insuranceRenew t\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 176,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 176,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 176,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    },
+    {
+     "t": 176,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.15s, 0.12s",
+     "delay": "0s, 0s",
+     "ease": "ease-out, ease",
+     "el": "button.lk-edit"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 23/23",
+    "div.@3f56fad2"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-taskdl-split-join-1",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 11,
+   "wordsLeft": 212.5,
+   "wordsTop": 171.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-split-join-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1237,
+   "sampleMs": 17,
+   "moved": [
+    {
+     "k": "ls-block|3f56fad2|Renew the car insurance#Ta",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 0,
+     "first": 258,
+     "lastT": 1189,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|6b28fd11|ar insurance",
+     "came": 258,
+     "went": 1189,
+     "kind": "appeared"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 8,
+    "removed": 8,
+    "firstAdds": [
+     "245 + #text \"Renew the car insurance\"",
+     "245 + div..block-children-container.flex \"ar insurance\"",
+     "245 + div..blocks-list-wrap \"ar insurance\"",
+     "286 + div..block-content.inline \"Renew the c\"",
+     "286 + div..flex.flex-row",
+     "286 + div.block-editor.editor-inner.flex \"ar insurance\"",
+     "298 + #text \"ar insurance\"",
+     "1237 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "245 - #text \"Renew the car insurance\"",
+     "286 - div.block-editor.editor-inner.flex \"Renew the car insurance\"",
+     "286 - div..block-content.inline \"ar insurance\"",
+     "286 - div..flex.flex-row",
+     "298 - #text \"ar insurance\"",
+     "1183 - div..block-children-container.flex \"ar insurance\"",
+     "1237 - div..block-content.inline \"Renew the car insurance\"",
+     "1237 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1240,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1240,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1257,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1257,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 11/23",
+    "textarea.uniline-block@6b28fd11 caret 0/12",
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 caret 11/23"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "zoomed-taskdl-split-join-2",
+  "place": "zoomed",
+  "kind": "taskdl",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 183.625
+   },
+   "mid": {
+    "x": 306.796875,
+    "y": 183.625,
+    "index": 11,
+    "letter": "a"
+   },
+   "end": {
+    "x": 398.46875,
+    "y": 183.625
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 170,
+   "editing": true,
+   "raw": "Renew the car insurance",
+   "caret": 11,
+   "wordsLeft": 212.5,
+   "wordsTop": 171.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 170,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 173.6,
+   "tags": "",
+   "count": "",
+   "props": "Deadline",
+   "note": ""
+  },
+  "enter": {
+   "name": "zoomed-taskdl-split-join-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 1208,
+   "sampleMs": 17,
+   "moved": [
+    {
+     "k": "ls-block|3f56fad2|Renew the car insurance#Ta",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 0,
+     "first": 232,
+     "lastT": 1168,
+     "op": [],
+     "kind": "small"
+    },
+    {
+     "k": "ls-block|6b28fd19|ar insurance",
+     "came": 232,
+     "went": 1168,
+     "kind": "appeared"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 8,
+    "removed": 8,
+    "firstAdds": [
+     "221 + #text \"Renew the car insurance\"",
+     "221 + div..block-children-container.flex \"ar insurance\"",
+     "221 + div..blocks-list-wrap \"ar insurance\"",
+     "266 + div..block-content.inline \"Renew the c\"",
+     "266 + div..flex.flex-row",
+     "266 + div.block-editor.editor-inner.flex \"ar insurance\"",
+     "280 + #text \"ar insurance\"",
+     "1208 + div.block-editor.editor-inner.flex \"Renew the car insurance\""
+    ],
+    "firstRems": [
+     "221 - #text \"Renew the car insurance\"",
+     "266 - div.block-editor.editor-inner.flex \"Renew the car insurance\"",
+     "266 - div..block-content.inline \"ar insurance\"",
+     "266 - div..flex.flex-row",
+     "280 - #text \"ar insurance\"",
+     "1165 - div..block-children-container.flex \"ar insurance\"",
+     "1208 - div..block-content.inline \"Renew the car insurance\"",
+     "1208 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1209,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1210,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1222,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1222,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@3f56fad2 caret 11/23",
+    "textarea.uniline-block@6b28fd19 caret 0/12",
+    "body.white-theme",
+    "textarea.uniline-block@3f56fad2 caret 11/23"
+   ]
+  },
+  "out": null
+ }
+]

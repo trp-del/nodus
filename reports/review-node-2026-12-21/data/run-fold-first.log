@@ -1,0 +1,47 @@
+fold a type (Call)-1                     wait 42 dur 150 moved 20 flashes 5 
+fold a type (Call)-2                     wait 45 dur 151 moved 20 flashes 5 
+unfold a type (Call)-1                   wait 47 dur 150 moved 19 flashes 0 
+unfold a type (Call)-2                   wait 46 dur 150 moved 19 flashes 0 
+fold a list (Related to)-1               wait 64 dur 119 moved 16 flashes 0 
+fold a list (Related to)-2               wait 50 dur 117 moved 16 flashes 0 
+unfold a list (Related to)-1             wait 18 dur 130 moved 16 flashes 0 
+unfold a list (Related to)-2             wait 21 dur 127 moved 16 flashes 0 
+fold the section-1                       wait 47 dur 133 moved 3 flashes 0 
+fold the section-2                       wait 48 dur 162 moved 3 flashes 0 
+unfold the section-1                     wait 32 dur 149 moved 3 flashes 0 
+unfold the section-2                     wait 31 dur 152 moved 3 flashes 0 
+fold Derived links-1                     wait null dur null moved 0 flashes 0 
+fold Derived links-2                     wait null dur null moved 0 flashes 0 
+open a row (gas bill)-1                  wait 140 dur 456 moved 27 flashes 0 
+open a row (gas bill)-2                  wait 128 dur 505 moved 30 flashes 0 
+close a row (gas bill)-1                 wait 35 dur 176 moved 23 flashes 0 
+close a row (gas bill)-2                 wait 32 dur 165 moved 23 flashes 0 
+open a value by its arrow-1              wait 101 dur 966 moved 31 flashes 5 
+open a value by its arrow-2              wait null dur null moved 0 flashes 0 ACTION FAILED: page.evaluate: TypeError: Cannot read properties of undefined (reading 'getBoundingClientRect')
+    at eval (eval at evaluate (:311:30), <anonymous>:1:246)
+    at UtilityScript.evaluate (<anonymous>:3
+close a value by its arrow-1             wait 31 dur 222 moved 24 flashes 3 
+close a value by its arrow-2             wait 29 dur 264 moved 20 flashes 3 
+open a row inside an opened row-1        wait 119 dur 745 moved 26 flashes 0 
+open a row inside an opened row-2        wait null dur null moved 0 flashes 0 ACTION FAILED: not found: #main-content-container .lk-open .lk-row Electricity, October
+open a derived band-1                    wait 14 dur 127 moved 20 flashes 0 
+open a derived band-2                    wait 14 dur 0 moved 19 flashes 0 
+close a derived band-1                   wait 20 dur 0 moved 19 flashes 0 
+close a derived band-2                   wait 14 dur 0 moved 19 flashes 0 
+open a derived row by its arrow-1        wait 109 dur 455 moved 26 flashes 0 
+open a derived row by its arrow-2        wait 104 dur 444 moved 29 flashes 0 
+show more-1                              wait 65 dur 149 moved 9 flashes 0 
+show more-2                              wait 85 dur 145 moved 5 flashes 0 
+show fewer-1                             wait null dur null moved 0 flashes 0 
+/home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:12
+  const press = async (sel, re, dx = null) => { await page.evaluate(() => document.querySelectorAll('[data-rv-target]').forEach(e => e.removeAttribute('data-rv-target'))); if (!(await findCss(sel, re))) throw new Error('not found: ' + sel + ' ' + re); const p = await page.evaluate(dx => { const e = document.querySelector('[data-rv-target]'); e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { x: dx == null ? r.left + Math.min(r.width / 2, 30) : r.left + dx, y: r.top + Math.min(r.height / 2, 12) }; }, dx); await page.mouse.move(p.x, p.y); await sleep(250); await page.mouse.click(p.x, p.y); };
+                                                                                                                                                                                                                 ^
+
+Error: not found: #main-content-container .lk-more, #main-content-container .lk-more-link more
+    at press (/home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:12:210)
+    at async /home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:55:55
+    at async run (/home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:18:44)
+    at async /home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:55:3
+
+Node.js v22.23.5
+done

@@ -1,0 +1,29 @@
+rest default 12
+menus {"All open":["Backlog","Todo","Doing","In Review","Done","Canceled","Now only"],"By day":["Day","Project","Page","Parent","Tag","Priority","Status","Day","Name","Beginning of the line","End of the line"]}
+rest All open → Backlog 12
+menu All open Todo not found #right-sidebar .lk-todo .lk-todo-view .lk-change ^All
+menu All open Doing not found #right-sidebar .lk-todo .lk-todo-view .lk-change ^All
+menu All open In Review not found #right-sidebar .lk-todo .lk-todo-view .lk-change ^All
+menu All open Done not found #right-sidebar .lk-todo .lk-todo-view .lk-change ^All
+menu All open Canceled not found #right-sidebar .lk-todo .lk-todo-view .lk-change ^All
+menu All open Now only not found #right-sidebar .lk-todo .lk-todo-view .lk-change ^All
+rest By day → Day 12
+rest By day → Project 12
+rest By day → Page 12
+rest By day → Parent 12
+rest By day → Tag 12
+rest By day → Priority 12
+rest By day → Status 12
+rest By day → Day 12
+add a task-1                         moved 7 max 106 flashes 52 
+add a task-2                         moved 7 max 106 flashes 52 
+tick Done-1                          moved 34 max 291 flashes 0 status now Todo
+  after undo: Todo
+tick Done-2                          moved 35 max 253 flashes 0 status now Todo
+  after undo: Todo
+press Now-1                          moved 13 max 542 flashes 0 
+press Now-2                          moved 13 max 542 flashes 0 
+change the day-1                     moved 0 max 0 flashes 0 ACTION FAILED: not found .lk-menu .lk-item, .lk-menu [role="menuitem"] .
+change the day-2                     moved 0 max 0 flashes 0 ACTION FAILED: not found .lk-menu .lk-item, .lk-menu [role="menuitem"] .
+type a long task-1                   moved 21 max 153 flashes 0 
+type a long task-2                   moved 21 max 442 flashes 1 

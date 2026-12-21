@@ -1,0 +1,27 @@
+fold Derived links-1                     wait null dur null moved 0 flashes 0 
+fold Derived links-2                     wait null dur null moved 0 flashes 0 
+open a value by its arrow-1              wait 404 dur 1036 moved 27 flashes 2 
+open a value by its arrow-2              wait 85 dur 982 moved 16 flashes 2 
+close a value by its arrow-1             wait 30 dur 195 moved 16 flashes 3 
+close a value by its arrow-2             wait 29 dur 216 moved 22 flashes 4 
+open a row inside an opened row-1        wait 78 dur 515 moved 23 flashes 0 
+open a row inside an opened row-2        wait -249 dur 469 moved 27 flashes 0 
+show more-1                              wait 68 dur 145 moved 7 flashes 0 
+show more-2                              wait 49 dur 165 moved 13 flashes 0 
+show fewer-1                             wait 79 dur 151 moved 25 flashes 58 
+show fewer-2                             wait 62 dur 151 moved 24 flashes 58 
+the find line-1                          wait -3101 dur 3281 moved 26 flashes 103 
+the find line-2                          wait 24 dur 167 moved 11 flashes 103 
+Organize by: Flat list-1                 wait null dur null moved 0 flashes 0 ACTION FAILED: not found: .lk-menu .lk-item, .lk-menu [role="menuitem"], .lk-menu button, .lk-menu div ^\s*Flat list
+/home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:13
+  const press = async (sel, re, dx = null) => { await page.evaluate(() => document.querySelectorAll('[data-rv-target]').forEach(e => e.removeAttribute('data-rv-target'))); if (!(await findCss(sel, re))) throw new Error('not found: ' + sel + ' ' + re); const p = await page.evaluate(dx => { const e = document.querySelector('[data-rv-target]'); e.scrollIntoView({ block: 'nearest' }); const r = e.getBoundingClientRect(); return { x: dx == null ? r.left + Math.min(r.width / 2, 30) : r.left + dx, y: r.top + Math.min(r.height / 2, 12) }; }, dx); await page.mouse.move(p.x, p.y); await sleep(250); await page.mouse.click(p.x, p.y); };
+                                                                                                                                                                                                                 ^
+
+Error: not found: .lk-menu .lk-item, .lk-menu [role="menuitem"], .lk-menu button, .lk-menu div ^\s*Type
+    at press (/home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:13:210)
+    at async menu (/home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:63:107)
+    at async /home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:64:89
+    at async run (/home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:25:19)
+    at async /home/user/nodus/reports/review-node-2026-12-21/tools/fold.js:64:3
+
+Node.js v22.23.5

@@ -1,0 +1,359 @@
+{
+ "moves": [
+  {
+   "name": "todo2-side-Done from the status menu-1",
+   "note": "status now Done",
+   "actAt": 123,
+   "pressAt": 337,
+   "downs": [
+    {
+     "t": 337,
+     "type": "pointerdown"
+    }
+   ],
+   "frames": 0,
+   "still": 2082,
+   "sampleMs": 17,
+   "moved": [
+    {
+     "k": "lk-row|770af6bf|Return the library booksRe",
+     "steps": 9,
+     "dx": 0,
+     "dy": -10,
+     "dh": -45.5,
+     "maxStep": 2,
+     "first": 1950,
+     "lastT": 2082,
+     "op": [],
+     "went": 2103,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|5b01e69c|Ring the plumber",
+     "steps": 9,
+     "dx": 0,
+     "dy": -55.5,
+     "dh": 0,
+     "maxStep": 11,
+     "first": 1950,
+     "lastT": 2082,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:any|",
+     "steps": 9,
+     "dx": 0,
+     "dy": 0,
+     "dh": -55.5,
+     "maxStep": 0,
+     "first": 1950,
+     "lastT": 2082,
+     "op": [],
+     "kind": "eased/several frames"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 1912,
+     "what": "div.lk-row.lk-gone \"Return the library booksReview\""
+    }
+   ],
+   "mut": {
+    "added": 6,
+    "removed": 7,
+    "firstAdds": [
+     "341 + span.lk-status-icon.ls-icon-Done",
+     "443 + button.lk-undo",
+     "1713 + #text \"All open\"",
+     "1713 + #text \"By day\"",
+     "1912 + div.lk-row \"Ring the plumberNow\"",
+     "1912 + div.lk-row.lk-gone \"Return the library booksReview\""
+    ],
+    "firstRems": [
+     "341 - div.lk-menu \"BacklogTodoDoingIn ReviewDoneC\"",
+     "341 - span.lk-status-icon.ls-icon-Todo",
+     "1713 - #text \"All open\"",
+     "1713 - #text \"By day\"",
+     "1912 - div.lk-row \"Ring the plumberNow\"",
+     "1912 - div.lk-row.lk-gone \"Return the library booksReview\"",
+     "2082 - div.lk-row.lk-gone \"Return the library booksReview\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 148,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 148,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 381,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 381,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    }
+   ],
+   "focus": [
+    "button.lk-item",
+    "body.white-theme"
+   ],
+   "wait": 1613,
+   "dur": 132
+  },
+  {
+   "name": "todo2-side-Done from the status menu-2",
+   "note": "status now Done",
+   "actAt": 122,
+   "pressAt": 334,
+   "downs": [
+    {
+     "t": 334,
+     "type": "pointerdown"
+    }
+   ],
+   "frames": 0,
+   "still": 2214,
+   "sampleMs": 16.9,
+   "moved": [
+    {
+     "k": "lk-row|770af6bf|Return the library booksRe",
+     "steps": 9,
+     "dx": 0,
+     "dy": -10,
+     "dh": -45.5,
+     "maxStep": 2,
+     "first": 2081,
+     "lastT": 2213,
+     "op": [],
+     "went": 2234,
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-row|5b01e69c|Ring the plumber",
+     "steps": 9,
+     "dx": 0,
+     "dy": -55.5,
+     "dh": 0,
+     "maxStep": 10,
+     "first": 2081,
+     "lastT": 2213,
+     "op": [],
+     "kind": "eased/several frames"
+    },
+    {
+     "k": "lk-list|todo:any|",
+     "steps": 9,
+     "dx": 0,
+     "dy": 0,
+     "dh": -55.5,
+     "maxStep": 0,
+     "first": 2081,
+     "lastT": 2213,
+     "op": [],
+     "kind": "eased/several frames"
+    }
+   ],
+   "flashes": [
+    {
+     "t": 2049,
+     "what": "div.lk-row.lk-gone \"Return the library booksReview\""
+    }
+   ],
+   "mut": {
+    "added": 6,
+    "removed": 7,
+    "firstAdds": [
+     "338 + span.lk-status-icon.ls-icon-Done",
+     "428 + button.lk-undo",
+     "1767 + #text \"All open\"",
+     "1767 + #text \"By day\"",
+     "2049 + div.lk-row \"Ring the plumberNow\"",
+     "2049 + div.lk-row.lk-gone \"Return the library booksReview\""
+    ],
+    "firstRems": [
+     "338 - div.lk-menu \"BacklogTodoDoingIn ReviewDoneC\"",
+     "338 - span.lk-status-icon.ls-icon-Todo",
+     "1767 - #text \"All open\"",
+     "1767 - #text \"By day\"",
+     "2049 - div.lk-row \"Ring the plumberNow\"",
+     "2049 - div.lk-row.lk-gone \"Return the library booksReview\"",
+     "2214 - div.lk-row.lk-gone \"Return the library booksReview\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 145,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 145,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 379,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 379,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    }
+   ],
+   "focus": [
+    "button.lk-item",
+    "body.white-theme"
+   ],
+   "wait": 1747,
+   "dur": 132
+  },
+  {
+   "name": "todo2-side-press the day-1",
+   "note": "opened: []",
+   "actAt": 125,
+   "pressAt": 343,
+   "downs": [
+    {
+     "t": 343,
+     "type": "pointerdown"
+    }
+   ],
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [
+    {
+     "t": 154,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 155,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "div."
+   ],
+   "wait": null,
+   "dur": null
+  },
+  {
+   "name": "todo2-side-press the day-2",
+   "note": "opened: []",
+   "actAt": 123,
+   "pressAt": 344,
+   "downs": [
+    {
+     "t": 344,
+     "type": "pointerdown"
+    }
+   ],
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [
+    {
+     "t": 156,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    },
+    {
+     "t": 157,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0.12s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "button.lk-fold"
+    }
+   ],
+   "focus": [
+    "div.",
+    "body.white-theme",
+    "div."
+   ],
+   "wait": null,
+   "dur": null
+  }
+ ],
+ "notes": [
+  "views now: [\"All open\",\"By day\"]",
+  "status menu: [\"Backlog\",\"Todo\",\"Doing\",\"In Review\",\"Done\",\"Canceled\"]",
+  "status menu: [\"Backlog\",\"Todo\",\"Doing\",\"In Review\",\"Done\",\"Canceled\"]",
+  "Book the boiler status: Todo"
+ ]
+}

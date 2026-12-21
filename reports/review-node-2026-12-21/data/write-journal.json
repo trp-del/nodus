@@ -1,0 +1,3591 @@
+[
+ {
+  "name": "journal-tag1-click-mid-1",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": true,
+   "raw": "Called the bank about the card",
+   "caret": 15,
+   "wordsLeft": 190.5,
+   "wordsTop": 229,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-click-mid-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "144 + div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ],
+    "firstRems": [
+     "144 - div..block-content.inline \"Called the bank about the card\"",
+     "144 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 173,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 173,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@e99102c5 caret 15/30"
+   ]
+  },
+  "out": {
+   "name": "journal-tag1-click-mid-1-escape",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 277,
+   "sampleMs": 18.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "277 + div..block-content.inline \"Called the bank about the card\"",
+     "277 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "277 - div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 359,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 359,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 359,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the bank about the "
+    },
+    {
+     "t": 359,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the bank about the "
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 15/30",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-tag1-click-mid-2",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": true,
+   "raw": "Called the bank about the card",
+   "caret": 15,
+   "wordsLeft": 190.5,
+   "wordsTop": 229,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-click-mid-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 145,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "145 + div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ],
+    "firstRems": [
+     "145 - div..block-content.inline \"Called the bank about the card\"",
+     "145 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 174,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 174,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@e99102c5 caret 15/30"
+   ]
+  },
+  "out": {
+   "name": "journal-tag1-click-mid-2-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "144 + div..block-content.inline \"Called the bank about the card\"",
+     "144 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "144 - div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 178,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 178,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 178,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the bank about the "
+    },
+    {
+     "t": 179,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the bank about the "
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 15/30",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-tag1-click-end-1",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": true,
+   "raw": "Called the bank about the card",
+   "caret": 30,
+   "wordsLeft": 190.5,
+   "wordsTop": 229,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-click-end-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 153,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "153 + div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ],
+    "firstRems": [
+     "153 - div..block-content.inline \"Called the bank about the card\"",
+     "153 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 185,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 185,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@e99102c5 caret 30/30"
+   ]
+  },
+  "out": {
+   "name": "journal-tag1-click-end-1-escape",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 143,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "143 + div..block-content.inline \"Called the bank about the card\"",
+     "143 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "143 - div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 171,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 171,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 171,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the bank about the "
+    },
+    {
+     "t": 171,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the bank about the "
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 30/30",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-tag1-click-end-2",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": true,
+   "raw": "Called the bank about the card",
+   "caret": 30,
+   "wordsLeft": 190.5,
+   "wordsTop": 229,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-click-end-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 148,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "148 + div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ],
+    "firstRems": [
+     "148 - div..block-content.inline \"Called the bank about the card\"",
+     "148 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 171,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 171,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@e99102c5 caret 30/30"
+   ]
+  },
+  "out": {
+   "name": "journal-tag1-click-end-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 146,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "146 + div..block-content.inline \"Called the bank about the card\"",
+     "146 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "146 - div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 188,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 188,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 188,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the bank about the "
+    },
+    {
+     "t": 188,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Called the bank about the "
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 30/30",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-tag1-type-1",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": true,
+   "raw": "Called the bank about the card and a few more words",
+   "caret": 51,
+   "wordsLeft": 190.5,
+   "wordsTop": 229,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-type-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 2284,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 130,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 209,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 286,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 363,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 443,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 528,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 610,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 690,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 770,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 853,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 940,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1027,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1107,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1187,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1269,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1351,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1433,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1516,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1608,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1695,
+     "what": "#text \"Called the bank about the card\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "130 + #text \"Called the bank about the card\"",
+     "209 + #text \"Called the bank about the card\"",
+     "286 + #text \"Called the bank about the card\"",
+     "363 + #text \"Called the bank about the card\"",
+     "443 + #text \"Called the bank about the card\"",
+     "528 + #text \"Called the bank about the card\"",
+     "610 + #text \"Called the bank about the card\"",
+     "690 + #text \"Called the bank about the card\"",
+     "770 + #text \"Called the bank about the card\"",
+     "853 + #text \"Called the bank about the card\"",
+     "940 + #text \"Called the bank about the card\"",
+     "1027 + #text \"Called the bank about the card\""
+    ],
+    "firstRems": [
+     "130 - #text \"Called the bank about the card\"",
+     "209 - #text \"Called the bank about the card\"",
+     "286 - #text \"Called the bank about the card\"",
+     "363 - #text \"Called the bank about the card\"",
+     "443 - #text \"Called the bank about the card\"",
+     "528 - #text \"Called the bank about the card\"",
+     "610 - #text \"Called the bank about the card\"",
+     "690 - #text \"Called the bank about the card\"",
+     "770 - #text \"Called the bank about the card\"",
+     "853 - #text \"Called the bank about the card\"",
+     "940 - #text \"Called the bank about the card\"",
+     "1027 - #text \"Called the bank about the card\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 30/30",
+    "textarea.uniline-block@e99102c5 caret 31/31",
+    "textarea.uniline-block@e99102c5 caret 32/32",
+    "textarea.uniline-block@e99102c5 caret 33/33",
+    "textarea.uniline-block@e99102c5 caret 34/34",
+    "textarea.uniline-block@e99102c5 caret 35/35",
+    "textarea.uniline-block@e99102c5 caret 36/36",
+    "textarea.uniline-block@e99102c5 caret 37/37",
+    "textarea.uniline-block@e99102c5 caret 38/38",
+    "textarea.uniline-block@e99102c5 caret 39/39",
+    "textarea.uniline-block@e99102c5 caret 40/40",
+    "textarea.uniline-block@e99102c5 caret 41/41",
+    "textarea.uniline-block@e99102c5 caret 42/42",
+    "textarea.uniline-block@e99102c5 caret 43/43",
+    "textarea.uniline-block@e99102c5 caret 44/44",
+    "textarea.uniline-block@e99102c5 caret 45/45",
+    "textarea.uniline-block@e99102c5 caret 46/46",
+    "textarea.uniline-block@e99102c5 caret 47/47",
+    "textarea.uniline-block@e99102c5 caret 48/48",
+    "textarea.uniline-block@e99102c5 caret 49/49",
+    "textarea.uniline-block@e99102c5 caret 50/50",
+    "textarea.uniline-block@e99102c5 caret 51/51"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-tag1-type-2",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": true,
+   "raw": "Called the bank about the card and a few more words",
+   "caret": 51,
+   "wordsLeft": 190.5,
+   "wordsTop": 229,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-type-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2317,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 131,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 211,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 293,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 375,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 456,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 538,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 622,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 714,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 811,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 902,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 980,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1059,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1138,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1216,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1295,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1376,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1468,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1550,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1633,
+     "what": "#text \"Called the bank about the card\""
+    },
+    {
+     "t": 1719,
+     "what": "#text \"Called the bank about the card\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "131 + #text \"Called the bank about the card\"",
+     "211 + #text \"Called the bank about the card\"",
+     "293 + #text \"Called the bank about the card\"",
+     "375 + #text \"Called the bank about the card\"",
+     "456 + #text \"Called the bank about the card\"",
+     "538 + #text \"Called the bank about the card\"",
+     "622 + #text \"Called the bank about the card\"",
+     "714 + #text \"Called the bank about the card\"",
+     "811 + #text \"Called the bank about the card\"",
+     "902 + #text \"Called the bank about the card\"",
+     "980 + #text \"Called the bank about the card\"",
+     "1059 + #text \"Called the bank about the card\""
+    ],
+    "firstRems": [
+     "131 - #text \"Called the bank about the card\"",
+     "211 - #text \"Called the bank about the card\"",
+     "293 - #text \"Called the bank about the card\"",
+     "375 - #text \"Called the bank about the card\"",
+     "456 - #text \"Called the bank about the card\"",
+     "538 - #text \"Called the bank about the card\"",
+     "622 - #text \"Called the bank about the card\"",
+     "714 - #text \"Called the bank about the card\"",
+     "811 - #text \"Called the bank about the card\"",
+     "902 - #text \"Called the bank about the card\"",
+     "980 - #text \"Called the bank about the card\"",
+     "1059 - #text \"Called the bank about the card\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 30/30",
+    "textarea.uniline-block@e99102c5 caret 31/31",
+    "textarea.uniline-block@e99102c5 caret 32/32",
+    "textarea.uniline-block@e99102c5 caret 33/33",
+    "textarea.uniline-block@e99102c5 caret 34/34",
+    "textarea.uniline-block@e99102c5 caret 35/35",
+    "textarea.uniline-block@e99102c5 caret 36/36",
+    "textarea.uniline-block@e99102c5 caret 37/37",
+    "textarea.uniline-block@e99102c5 caret 38/38",
+    "textarea.uniline-block@e99102c5 caret 39/39",
+    "textarea.uniline-block@e99102c5 caret 40/40",
+    "textarea.uniline-block@e99102c5 caret 41/41",
+    "textarea.uniline-block@e99102c5 caret 42/42",
+    "textarea.uniline-block@e99102c5 caret 43/43",
+    "textarea.uniline-block@e99102c5 caret 44/44",
+    "textarea.uniline-block@e99102c5 caret 45/45",
+    "textarea.uniline-block@e99102c5 caret 46/46",
+    "textarea.uniline-block@e99102c5 caret 47/47",
+    "textarea.uniline-block@e99102c5 caret 48/48",
+    "textarea.uniline-block@e99102c5 caret 49/49",
+    "textarea.uniline-block@e99102c5 caret 50/50",
+    "textarea.uniline-block@e99102c5 caret 51/51"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-tag1-leave-down-1",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-leave-down-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 149,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 33,
+    "removed": 1,
+    "firstAdds": [
+     "144 + span. \"C\"",
+     "144 + span. \"a\"",
+     "144 + span. \"l\"",
+     "144 + span. \"l\"",
+     "144 + span. \"e\"",
+     "144 + span. \"d\"",
+     "144 + span. \"\"",
+     "144 + span. \"t\"",
+     "144 + span. \"h\"",
+     "144 + span. \"e\"",
+     "144 + span. \"\"",
+     "144 + span. \"b\""
+    ],
+    "firstRems": [
+     "149 - div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 189,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 190,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 30/30",
+    "body.white-theme"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-tag1-leave-down-2",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-leave-down-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 33,
+    "removed": 1,
+    "firstAdds": [
+     "139 + span. \"C\"",
+     "139 + span. \"a\"",
+     "139 + span. \"l\"",
+     "139 + span. \"l\"",
+     "139 + span. \"e\"",
+     "139 + span. \"d\"",
+     "139 + span. \"\"",
+     "139 + span. \"t\"",
+     "139 + span. \"h\"",
+     "139 + span. \"e\"",
+     "139 + span. \"\"",
+     "139 + span. \"b\""
+    ],
+    "firstRems": [
+     "144 - div.block-editor.editor-inner.flex \"Called the bank about the card\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 179,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 179,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 30/30",
+    "body.white-theme"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-tag1-split-join-1",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": true,
+   "raw": "Called the bankabout the card",
+   "caret": 15,
+   "wordsLeft": 190.5,
+   "wordsTop": 229,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-split-join-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1177,
+   "sampleMs": 17,
+   "moved": [
+    {
+     "k": "ls-block|6b28fd60|about the card",
+     "came": 230,
+     "went": 1138,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|2f8a65b3|A quiet morning",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 230,
+     "lastT": 1138,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|c0498186|Posted the parcel",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 230,
+     "lastT": 1138,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "227 + #text \"Called the bank about the card\"",
+     "227 + div..ls-block.swipe-item \"about the card\"",
+     "266 + div..block-content.inline \"Called the bank\"",
+     "266 + div..flex.flex-row",
+     "266 + div.block-editor.editor-inner.flex \"about the card\"",
+     "277 + #text \"about the card\"",
+     "1177 + div.block-editor.editor-inner.flex \"Called the bankabout the card\""
+    ],
+    "firstRems": [
+     "227 - #text \"Called the bank about the card\"",
+     "266 - div.block-editor.editor-inner.flex \"Called the bank about the card\"",
+     "266 - div..block-content.inline \"about the card\"",
+     "266 - div..flex.flex-row",
+     "277 - #text \"about the card\"",
+     "1131 - div..ls-block.swipe-item \"about the card\"",
+     "1177 - div..block-content.inline \"Called the bankabout the card\"",
+     "1177 - div..flex.flex-row"
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 15/30",
+    "textarea.uniline-block@6b28fd60 caret 0/14",
+    "body.white-theme",
+    "textarea.uniline-block@e99102c5 caret 15/29"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-tag1-split-join-2",
+  "place": "journal",
+  "kind": "tag1",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 191.5,
+    "y": 241
+   },
+   "mid": {
+    "x": 309.234375,
+    "y": 241,
+    "index": 15,
+    "letter": " "
+   },
+   "end": {
+    "x": 421.671875,
+    "y": 241
+   }
+  },
+  "before": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "during": {
+   "h": 60,
+   "top": 227,
+   "editing": true,
+   "raw": "Called the bankabout the card",
+   "caret": 15,
+   "wordsLeft": 190.5,
+   "wordsTop": 229,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "after": {
+   "h": 60,
+   "top": 227,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 190.5,
+   "wordsTop": 231,
+   "tags": "Call",
+   "count": "",
+   "props": "Related to",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-tag1-split-join-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1196,
+   "sampleMs": 17,
+   "moved": [
+    {
+     "k": "ls-block|6b28fd68|about the card",
+     "came": 226,
+     "went": 1154,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|2f8a65b3|A quiet morning",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 226,
+     "lastT": 1154,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|c0498186|Posted the parcel",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 226,
+     "lastT": 1154,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "221 + #text \"Called the bank about the card\"",
+     "221 + div..ls-block.swipe-item \"about the card\"",
+     "270 + div..block-content.inline \"Called the bank\"",
+     "270 + div..flex.flex-row",
+     "270 + div.block-editor.editor-inner.flex \"about the card\"",
+     "289 + #text \"about the card\"",
+     "1196 + div.block-editor.editor-inner.flex \"Called the bankabout the card\""
+    ],
+    "firstRems": [
+     "221 - #text \"Called the bank about the card\"",
+     "270 - div.block-editor.editor-inner.flex \"Called the bank about the card\"",
+     "270 - div..block-content.inline \"about the card\"",
+     "270 - div..flex.flex-row",
+     "289 - #text \"about the card\"",
+     "1150 - div..ls-block.swipe-item \"about the card\"",
+     "1196 - div..block-content.inline \"Called the bankabout the card\"",
+     "1196 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1198,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1198,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1215,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1215,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@e99102c5 caret 15/30",
+    "textarea.uniline-block@6b28fd68 caret 0/14",
+    "body.white-theme",
+    "textarea.uniline-block@e99102c5 caret 15/29"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-taskdl-click-mid-1",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "click-mid",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": true,
+   "raw": "Ring the plumber",
+   "caret": 8,
+   "wordsLeft": 212.5,
+   "wordsTop": 173,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-click-mid-1",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "144 + div.block-editor.editor-inner.flex \"Ring the plumber\""
+    ],
+    "firstRems": [
+     "144 - div..block-content.inline \"Ring the plumber\"",
+     "144 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 173,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 174,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@5b01e69c caret 8/16"
+   ]
+  },
+  "out": {
+   "name": "journal-taskdl-click-mid-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 146,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "146 + div..block-content.inline \"Ring the plumber\"",
+     "146 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "146 - div.block-editor.editor-inner.flex \"Ring the plumber\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 182,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 182,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 183,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Ring the plumber\""
+    },
+    {
+     "t": 183,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Ring the plumber\""
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 8/16",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-taskdl-click-mid-2",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "click-mid",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": true,
+   "raw": "Ring the plumber",
+   "caret": 8,
+   "wordsLeft": 212.5,
+   "wordsTop": 173,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-click-mid-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "144 + div.block-editor.editor-inner.flex \"Ring the plumber\""
+    ],
+    "firstRems": [
+     "144 - div..block-content.inline \"Ring the plumber\"",
+     "144 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 172,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 172,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@5b01e69c caret 8/16"
+   ]
+  },
+  "out": {
+   "name": "journal-taskdl-click-mid-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 139,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "139 + div..block-content.inline \"Ring the plumber\"",
+     "139 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "139 - div.block-editor.editor-inner.flex \"Ring the plumber\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 166,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 166,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 166,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Ring the plumber\""
+    },
+    {
+     "t": 166,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Ring the plumber\""
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 8/16",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-taskdl-click-end-1",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "click-end",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": true,
+   "raw": "Ring the plumber",
+   "caret": 16,
+   "wordsLeft": 212.5,
+   "wordsTop": 173,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-click-end-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 147,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "147 + div.block-editor.editor-inner.flex \"Ring the plumber\""
+    ],
+    "firstRems": [
+     "147 - div..block-content.inline \"Ring the plumber\"",
+     "147 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 170,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 170,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@5b01e69c caret 16/16"
+   ]
+  },
+  "out": {
+   "name": "journal-taskdl-click-end-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 143,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "143 + div..block-content.inline \"Ring the plumber\"",
+     "143 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "143 - div.block-editor.editor-inner.flex \"Ring the plumber\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 182,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 182,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 182,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Ring the plumber\""
+    },
+    {
+     "t": 182,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Ring the plumber\""
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 16/16",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-taskdl-click-end-2",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "click-end",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": true,
+   "raw": "Ring the plumber",
+   "caret": 16,
+   "wordsLeft": 212.5,
+   "wordsTop": 173,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-click-end-2",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 144,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 1,
+    "removed": 2,
+    "firstAdds": [
+     "144 + div.block-editor.editor-inner.flex \"Ring the plumber\""
+    ],
+    "firstRems": [
+     "144 - div..block-content.inline \"Ring the plumber\"",
+     "144 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 169,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 169,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "body.white-theme",
+    "textarea.uniline-block@5b01e69c caret 16/16"
+   ]
+  },
+  "out": {
+   "name": "journal-taskdl-click-end-2-escape",
+   "note": "",
+   "actAt": 126,
+   "frames": 0,
+   "still": 151,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 2,
+    "removed": 1,
+    "firstAdds": [
+     "151 + div..block-content.inline \"Ring the plumber\"",
+     "151 + div..flex.flex-row"
+    ],
+    "firstRems": [
+     "151 - div.block-editor.editor-inner.flex \"Ring the plumber\""
+    ]
+   },
+   "anims": [
+    {
+     "t": 188,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 188,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 188,
+     "type": "transitionrun",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Ring the plumber\""
+    },
+    {
+     "t": 189,
+     "type": "transitionstart",
+     "prop": "background-color",
+     "dur": "0.2s",
+     "delay": "0s",
+     "ease": "cubic-bezier(0, 1, 0, 1)",
+     "el": "div.selected.ls-block.swipe-item \"Ring the plumber\""
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 16/16",
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-taskdl-click-value-1",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "click-value",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-click-value-1",
+   "note": "ACTION FAILED: nothing there to press",
+   "actAt": 122,
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [],
+   "focus": [
+    "body.white-theme"
+   ]
+  },
+  "out": {
+   "name": "journal-taskdl-click-value-1-escape",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [],
+   "focus": [
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-taskdl-click-value-2",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "click-value",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-click-value-2",
+   "note": "ACTION FAILED: nothing there to press",
+   "actAt": 124,
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [],
+   "focus": [
+    "body.white-theme"
+   ]
+  },
+  "out": {
+   "name": "journal-taskdl-click-value-2-escape",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 0,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 0,
+    "removed": 0,
+    "firstAdds": [],
+    "firstRems": []
+   },
+   "anims": [],
+   "focus": [
+    "body.white-theme"
+   ]
+  }
+ },
+ {
+  "name": "journal-taskdl-type-1",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "type",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": true,
+   "raw": "Ring the plumber and a few more words",
+   "caret": 37,
+   "wordsLeft": 212.5,
+   "wordsTop": 173,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-type-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 2368,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 134,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 212,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 293,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 378,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 470,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 550,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 633,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 719,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 803,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 885,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 974,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1073,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1171,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1269,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1362,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1448,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1538,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1621,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1706,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1791,
+     "what": "#text \"Ring the plumber\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "134 + #text \"Ring the plumber\"",
+     "212 + #text \"Ring the plumber\"",
+     "293 + #text \"Ring the plumber\"",
+     "378 + #text \"Ring the plumber\"",
+     "470 + #text \"Ring the plumber\"",
+     "550 + #text \"Ring the plumber\"",
+     "633 + #text \"Ring the plumber\"",
+     "719 + #text \"Ring the plumber\"",
+     "803 + #text \"Ring the plumber\"",
+     "885 + #text \"Ring the plumber\"",
+     "974 + #text \"Ring the plumber\"",
+     "1073 + #text \"Ring the plumber\""
+    ],
+    "firstRems": [
+     "134 - #text \"Ring the plumber\"",
+     "212 - #text \"Ring the plumber\"",
+     "293 - #text \"Ring the plumber\"",
+     "378 - #text \"Ring the plumber\"",
+     "470 - #text \"Ring the plumber\"",
+     "550 - #text \"Ring the plumber\"",
+     "633 - #text \"Ring the plumber\"",
+     "719 - #text \"Ring the plumber\"",
+     "803 - #text \"Ring the plumber\"",
+     "885 - #text \"Ring the plumber\"",
+     "974 - #text \"Ring the plumber\"",
+     "1073 - #text \"Ring the plumber\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 16/16",
+    "textarea.uniline-block@5b01e69c caret 17/17",
+    "textarea.uniline-block@5b01e69c caret 18/18",
+    "textarea.uniline-block@5b01e69c caret 19/19",
+    "textarea.uniline-block@5b01e69c caret 20/20",
+    "textarea.uniline-block@5b01e69c caret 21/21",
+    "textarea.uniline-block@5b01e69c caret 22/22",
+    "textarea.uniline-block@5b01e69c caret 23/23",
+    "textarea.uniline-block@5b01e69c caret 24/24",
+    "textarea.uniline-block@5b01e69c caret 25/25",
+    "textarea.uniline-block@5b01e69c caret 26/26",
+    "textarea.uniline-block@5b01e69c caret 27/27",
+    "textarea.uniline-block@5b01e69c caret 28/28",
+    "textarea.uniline-block@5b01e69c caret 29/29",
+    "textarea.uniline-block@5b01e69c caret 30/30",
+    "textarea.uniline-block@5b01e69c caret 31/31",
+    "textarea.uniline-block@5b01e69c caret 32/32",
+    "textarea.uniline-block@5b01e69c caret 33/33",
+    "textarea.uniline-block@5b01e69c caret 34/34",
+    "textarea.uniline-block@5b01e69c caret 35/35",
+    "textarea.uniline-block@5b01e69c caret 36/36",
+    "textarea.uniline-block@5b01e69c caret 37/37"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-taskdl-type-2",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "type",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": true,
+   "raw": "Ring the plumber and a few more words",
+   "caret": 37,
+   "wordsLeft": 212.5,
+   "wordsTop": 173,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-type-2",
+   "note": "",
+   "actAt": 124,
+   "frames": 0,
+   "still": 2176,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [
+    {
+     "t": 130,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 206,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 283,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 360,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 438,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 515,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 591,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 669,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 746,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 826,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 904,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 985,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1064,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1146,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1228,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1306,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1382,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1462,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1540,
+     "what": "#text \"Ring the plumber\""
+    },
+    {
+     "t": 1617,
+     "what": "#text \"Ring the plumber\""
+    }
+   ],
+   "mut": {
+    "added": 22,
+    "removed": 22,
+    "firstAdds": [
+     "130 + #text \"Ring the plumber\"",
+     "206 + #text \"Ring the plumber\"",
+     "283 + #text \"Ring the plumber\"",
+     "360 + #text \"Ring the plumber\"",
+     "438 + #text \"Ring the plumber\"",
+     "515 + #text \"Ring the plumber\"",
+     "591 + #text \"Ring the plumber\"",
+     "669 + #text \"Ring the plumber\"",
+     "746 + #text \"Ring the plumber\"",
+     "826 + #text \"Ring the plumber\"",
+     "904 + #text \"Ring the plumber\"",
+     "985 + #text \"Ring the plumber\""
+    ],
+    "firstRems": [
+     "130 - #text \"Ring the plumber\"",
+     "206 - #text \"Ring the plumber\"",
+     "283 - #text \"Ring the plumber\"",
+     "360 - #text \"Ring the plumber\"",
+     "438 - #text \"Ring the plumber\"",
+     "515 - #text \"Ring the plumber\"",
+     "591 - #text \"Ring the plumber\"",
+     "669 - #text \"Ring the plumber\"",
+     "746 - #text \"Ring the plumber\"",
+     "826 - #text \"Ring the plumber\"",
+     "904 - #text \"Ring the plumber\"",
+     "985 - #text \"Ring the plumber\""
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 16/16",
+    "textarea.uniline-block@5b01e69c caret 17/17",
+    "textarea.uniline-block@5b01e69c caret 18/18",
+    "textarea.uniline-block@5b01e69c caret 19/19",
+    "textarea.uniline-block@5b01e69c caret 20/20",
+    "textarea.uniline-block@5b01e69c caret 21/21",
+    "textarea.uniline-block@5b01e69c caret 22/22",
+    "textarea.uniline-block@5b01e69c caret 23/23",
+    "textarea.uniline-block@5b01e69c caret 24/24",
+    "textarea.uniline-block@5b01e69c caret 25/25",
+    "textarea.uniline-block@5b01e69c caret 26/26",
+    "textarea.uniline-block@5b01e69c caret 27/27",
+    "textarea.uniline-block@5b01e69c caret 28/28",
+    "textarea.uniline-block@5b01e69c caret 29/29",
+    "textarea.uniline-block@5b01e69c caret 30/30",
+    "textarea.uniline-block@5b01e69c caret 31/31",
+    "textarea.uniline-block@5b01e69c caret 32/32",
+    "textarea.uniline-block@5b01e69c caret 33/33",
+    "textarea.uniline-block@5b01e69c caret 34/34",
+    "textarea.uniline-block@5b01e69c caret 35/35",
+    "textarea.uniline-block@5b01e69c caret 36/36",
+    "textarea.uniline-block@5b01e69c caret 37/37"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-taskdl-leave-down-1",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "leave-down",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-leave-down-1",
+   "note": "",
+   "actAt": 125,
+   "frames": 0,
+   "still": 193,
+   "sampleMs": 16.7,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 20,
+    "removed": 3,
+    "firstAdds": [
+     "147 + span. \"R\"",
+     "147 + span. \"i\"",
+     "147 + span. \"n\"",
+     "147 + span. \"g\"",
+     "147 + span. \"\"",
+     "147 + span. \"t\"",
+     "147 + span. \"h\"",
+     "147 + span. \"e\"",
+     "147 + span. \"\"",
+     "147 + span. \"p\"",
+     "147 + span. \"l\"",
+     "147 + span. \"u\""
+    ],
+    "firstRems": [
+     "193 - div.block-editor.editor-inner.flex \"Ring the plumberRing the plumb\"",
+     "193 - div..block-content.inline \"Pay the council tax\"",
+     "193 - div..flex.flex-row"
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 16/16",
+    "textarea.uniline-block@24c196b2 caret 16/19"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-taskdl-leave-down-2",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "leave-down",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-leave-down-2",
+   "note": "",
+   "actAt": 122,
+   "frames": 0,
+   "still": 194,
+   "sampleMs": 16.8,
+   "moved": [],
+   "flashes": [],
+   "mut": {
+    "added": 20,
+    "removed": 3,
+    "firstAdds": [
+     "145 + span. \"R\"",
+     "145 + span. \"i\"",
+     "145 + span. \"n\"",
+     "145 + span. \"g\"",
+     "145 + span. \"\"",
+     "145 + span. \"t\"",
+     "145 + span. \"h\"",
+     "145 + span. \"e\"",
+     "145 + span. \"\"",
+     "145 + span. \"p\"",
+     "145 + span. \"l\"",
+     "145 + span. \"u\""
+    ],
+    "firstRems": [
+     "194 - div.block-editor.editor-inner.flex \"Ring the plumberRing the plumb\"",
+     "194 - div..block-content.inline \"Pay the council tax\"",
+     "194 - div..flex.flex-row"
+    ]
+   },
+   "anims": [],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 16/16",
+    "textarea.uniline-block@24c196b2 caret 16/19"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-taskdl-split-join-1",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "split-join",
+  "n": 1,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": true,
+   "raw": "Ring theplumber",
+   "caret": 8,
+   "wordsLeft": 212.5,
+   "wordsTop": 173,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-split-join-1",
+   "note": "",
+   "actAt": 123,
+   "frames": 0,
+   "still": 1211,
+   "sampleMs": 17.7,
+   "moved": [
+    {
+     "k": "ls-block|6b28fdbd|plumber",
+     "came": 221,
+     "went": 1172,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|24c196b2|Pay the council tax",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 221,
+     "lastT": 1172,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|e99102c5|Called the bank about the ",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 221,
+     "lastT": 1172,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|2f8a65b3|A quiet morning",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 221,
+     "lastT": 1172,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|c0498186|Posted the parcel",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 221,
+     "lastT": 1172,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Call",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 221,
+     "lastT": 1172,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Topic:Related to:Review: D",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 221,
+     "lastT": 1172,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "209 + #text \"Ring the plumber\"",
+     "209 + div..ls-block.swipe-item \"plumber\"",
+     "249 + div..block-content.inline \"Ring the\"",
+     "249 + div..flex.flex-row",
+     "249 + div.block-editor.editor-inner.flex \"plumber\"",
+     "261 + #text \"plumber\"",
+     "1211 + div.block-editor.editor-inner.flex \"Ring theplumber\""
+    ],
+    "firstRems": [
+     "209 - #text \"Ring the plumber\"",
+     "249 - div.block-editor.editor-inner.flex \"Ring the plumber\"",
+     "249 - div..block-content.inline \"plumber\"",
+     "249 - div..flex.flex-row",
+     "261 - #text \"plumber\"",
+     "1161 - div..ls-block.swipe-item \"plumber\"",
+     "1211 - div..block-content.inline \"Ring theplumber\"",
+     "1211 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1216,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1216,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1232,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1232,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 8/16",
+    "textarea.uniline-block@6b28fdbd caret 0/7",
+    "body.white-theme",
+    "textarea.uniline-block@5b01e69c caret 8/15"
+   ]
+  },
+  "out": null
+ },
+ {
+  "name": "journal-taskdl-split-join-2",
+  "place": "journal",
+  "kind": "taskdl",
+  "act": "split-join",
+  "n": 2,
+  "press": {
+   "start": {
+    "x": 213.5,
+    "y": 185
+   },
+   "mid": {
+    "x": 275.453125,
+    "y": 185,
+    "index": 8,
+    "letter": " "
+   },
+   "end": {
+    "x": 340.265625,
+    "y": 185
+   }
+  },
+  "before": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "during": {
+   "h": 28,
+   "top": 171,
+   "editing": true,
+   "raw": "Ring theplumber",
+   "caret": 8,
+   "wordsLeft": 212.5,
+   "wordsTop": 173,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "after": {
+   "h": 28,
+   "top": 171,
+   "editing": false,
+   "raw": null,
+   "caret": null,
+   "wordsLeft": 212.5,
+   "wordsTop": 175,
+   "tags": "",
+   "count": "",
+   "props": "",
+   "note": ""
+  },
+  "enter": {
+   "name": "journal-taskdl-split-join-2",
+   "note": "",
+   "actAt": 125,
+   "frames": 0,
+   "still": 1184,
+   "sampleMs": 17.2,
+   "moved": [
+    {
+     "k": "ls-block|6b28fdc5|plumber",
+     "came": 258,
+     "went": 1140,
+     "kind": "appeared"
+    },
+    {
+     "k": "ls-block|24c196b2|Pay the council tax",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 258,
+     "lastT": 1140,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|e99102c5|Called the bank about the ",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 258,
+     "lastT": 1140,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|2f8a65b3|A quiet morning",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 258,
+     "lastT": 1140,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "ls-block|c0498186|Posted the parcel",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 258,
+     "lastT": 1140,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "block-tags||#Call",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 258,
+     "lastT": 1140,
+     "op": [],
+     "kind": "jump"
+    },
+    {
+     "k": "positioned-properties||Topic:Related to:Review: D",
+     "steps": 2,
+     "dx": 0,
+     "dy": 0,
+     "dh": 0,
+     "maxStep": 28,
+     "first": 258,
+     "lastT": 1140,
+     "op": [],
+     "kind": "jump"
+    }
+   ],
+   "flashes": [],
+   "mut": {
+    "added": 7,
+    "removed": 8,
+    "firstAdds": [
+     "237 + #text \"Ring the plumber\"",
+     "237 + div..ls-block.swipe-item \"plumber\"",
+     "304 + div..block-content.inline \"Ring the\"",
+     "304 + div..flex.flex-row",
+     "304 + div.block-editor.editor-inner.flex \"plumber\"",
+     "320 + #text \"plumber\"",
+     "1184 + div.block-editor.editor-inner.flex \"Ring theplumber\""
+    ],
+    "firstRems": [
+     "237 - #text \"Ring the plumber\"",
+     "304 - div.block-editor.editor-inner.flex \"Ring the plumber\"",
+     "304 - div..block-content.inline \"plumber\"",
+     "304 - div..flex.flex-row",
+     "320 - #text \"plumber\"",
+     "1123 - div..ls-block.swipe-item \"plumber\"",
+     "1184 - div..block-content.inline \"Ring theplumber\"",
+     "1184 - div..flex.flex-row"
+    ]
+   },
+   "anims": [
+    {
+     "t": 1187,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1187,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1207,
+     "type": "transitionrun",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    },
+    {
+     "t": 1207,
+     "type": "transitionstart",
+     "prop": "opacity",
+     "dur": "0s",
+     "delay": "0s",
+     "ease": "ease",
+     "el": "div..r.flex"
+    }
+   ],
+   "focus": [
+    "textarea.uniline-block@5b01e69c caret 8/16",
+    "textarea.uniline-block@6b28fdc5 caret 0/7",
+    "body.white-theme",
+    "textarea.uniline-block@5b01e69c caret 8/15"
+   ]
+  },
+  "out": null
+ }
+]
