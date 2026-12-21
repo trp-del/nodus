@@ -182,7 +182,7 @@ function routes(state, list) {
   return all.map(one => ({ word: back(one), propertySuffix: one.propertySuffix, face: one.descriptive ? '' : 'prop', value: String(one.n), on: dv.open === one.ident, take: () => { state.view.derived.set(key, one.ident); state.again(); } }));
 }
 G.followed = { add, view, tabs, routes, act, clear: () => kept.set([]) };
-G.part({ key: 'through', title: 'Derived links', about: 'What is one step further: follow two property links in either direction, under Derived links below Pages directly linked. Use ƒ to preview a relation and + to keep its tab.',
+G.part({ key: 'through', title: 'Derived links', about: 'What is one step further: follow two property links in either direction, under Derived links below Direct Page Links. Use ƒ to preview a relation and + to keep its tab.',
   settings: [{ key: 'throughRoot', type: 'string', default: '', title: 'Happenings root tag (optional)', description: 'Rank results tagged with this tag or its descendants first. Leave blank to discover relations without a preferred tag.' }],
   start() {} });
 })();

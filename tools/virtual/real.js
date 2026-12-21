@@ -1694,7 +1694,7 @@ const CHECKS = [
         dotsFirst: !!first.querySelector('.lk-list-via .lk-dots'), fx: first.querySelectorAll('.lk-fx').length, assoc: !!wrap.querySelector('.lk-list[data-kind="assoc"] .lk-list-name .lk-dots') && !wrap.querySelector('.lk-fx, .lk-dtab, .lk-via-word'), section: wrap.querySelector('.lk-list[data-kind="assoc"] .lk-list-via')?.innerText.trim() };
     });
     const at = await look();
-    if (at.word !== 'Pages directly linked') return 'the section is ' + at.word;
+    if (at.word !== 'Direct Page Links') return 'the section is ' + at.word;
     if (at.groups.join() !== 'Bills') return 'groups ' + at.groups.join();
     if (at.tabs || at.fx || !at.dotsFirst) return 'head ' + JSON.stringify(at);
     if (at.section !== 'Derived links' || !at.assoc || at.kinds.indexOf('assoc') < at.kinds.lastIndexOf('property')) return 'associations ' + JSON.stringify(at);

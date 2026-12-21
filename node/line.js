@@ -68,11 +68,18 @@ async function fillLinks(row) {
     if (!held || !held.size) return;
     const first = (box.dataset.first || '').toLowerCase(), today = G.days.number(new Date());
     const say = (prop, one) => prop.type === 'date' || prop.type === 'datetime' ? G.days.short(one.value, today) : one.name != null ? W.plain(one.name, new Map()) : String(one.value);
+    // the values that are nodes, with their addresses, so they open as a value does in an opened node
+    const refs = [...new Set([...held.values()].flatMap(values => values.filter(one => one.name != null).map(one => one.value)))];
+    const named = refs.length ? await G.read.describe(refs, true).catch(() => new Map()) : new Map();
+    const tick = on => `<span class="lk-vbox">${on ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}</span>`;
+    const show = (prop, one) => typeof one.value === 'boolean' ? tick(one.value)
+      : one.name != null && named.get(one.value)?.uuid ? `<span class="lk-vchev">${G.node.CHEV}</span><a class="lk-step" data-to="${G.esc(named.get(one.value).uuid)}">${G.esc(say(prop, one))}</a>`
+      : G.esc(say(prop, one));
     const lines = [];
     for (const [ident, values] of held) {
       const prop = props.find(p => p.ident === ident); if (!prop) continue;
       const joins = prop.title.toLowerCase() === first;
-      lines.push(`<span class="lk-vrow${joins ? ' lk-vjoin' : ''}"><span class="lk-prop">${G.esc(prop.title)}</span>:<span class="lk-vval">${values.map(one => G.esc(say(prop, one))).join(', ')}</span></span>`);
+      lines.push(`<span class="lk-vrow${joins ? ' lk-vjoin' : ''}"><span class="lk-prop">${G.esc(prop.title)}</span><span class="lk-vval">${values.map(one => show(prop, one)).join(', ')}</span></span>`);
     }
     if (!lines.length || !lines.some(one => one.includes('lk-vjoin'))) return;
     col.querySelector('.lk-vprop')?.remove();
@@ -290,13 +297,17 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vcol { display: flex; flex-direction: column; align-items: flex-start; }
 .lk-vcol > a.lk-step { color: var(--lk-quiet); text-decoration: none; cursor: pointer; line-height: 22px; }
 .lk-vcol > a.lk-step:hover { color: var(--lk-text); }
-.lk-vprops { display: flex; flex-direction: column; align-items: flex-start; margin: 2px 0 0 22px; }
-.lk-vrow { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); color: var(--lk-quiet); line-height: 20px; }
-.lk-vrow > .lk-prop { font-size: 1em; }
-.lk-vrow.lk-vjoin { color: var(--lk-text); }
+.lk-vprops { display: grid; grid-template-columns: minmax(104px, max-content) auto; align-items: baseline; gap: 4px 20px; margin: 4px 0 0 22px; }   /* as the properties of an opened node stand: the name in a column, its value beside it */
+.lk-vrow { display: contents; }
+.lk-vrow > .lk-prop { font-family: var(--lk-prop-face); font-size: var(--lk-small); color: var(--lk-quiet); }
 .lk-vrow.lk-vjoin > .lk-prop { font-weight: 700; color: var(--lk-text); }
-.lk-vrow > .lk-pill-page { flex: none; width: 15px; height: 15px; margin-left: .45em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
-.lk-vval { font-family: var(--lk-face, inherit); margin-left: .45em; }
+.lk-vrow.lk-vjoin > .lk-vval { font-weight: 700; }
+.lk-vval { display: inline-flex; align-items: center; font-size: var(--lk-words-size); color: var(--lk-text); }
+.lk-vval > a.lk-step { color: var(--lk-text); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
+.lk-vval > a.lk-step:hover { text-decoration-color: var(--lk-line); }
+.lk-vchev { display: inline-flex; width: 14px; margin-right: 4px; color: var(--lk-off); }
+.lk-vchev svg { width: 11px; height: 11px; }
+.lk-vbox { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: 1px solid var(--lk-line); border-radius: 4px; color: var(--lk-text); }
 .lk-vprop { margin: 2px 0 0 22px; }   /* hanging in from the node's name, as a property stands under a value (the owner, 21 December 2026) */
 .lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: inherit; font-weight: 700; color: var(--lk-text); }
 .lk-vpill > .lk-prop { font-weight: 700; font-size: 1em; color: var(--lk-text); }

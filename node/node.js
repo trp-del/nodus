@@ -48,7 +48,7 @@ function mount(holder, uuid, from = '', bare = false) {   // bare: without what 
   const doc = holder.ownerDocument, view = doc.defaultView, k = String(++count);
   holder.dataset.k = k; holder.dataset.node = uuid;
   const rule = doc.createElement('style'), page = doc.createElement('div'), head = doc.createElement('div'), rel = doc.createElement('div');
-  page.className = 'lk-editor'; head.className = 'lk-relhead'; head.textContent = 'Pages directly linked'; rel.className = 'lk-rel';
+  page.className = 'lk-editor'; head.className = 'lk-relhead'; head.textContent = 'Direct Page Links'; rel.className = 'lk-rel';
   holder.append(rule, page);
   if (!bare) holder.append(head, rel);
   const dugs = new Map();   // the uuid of a value -> the holder of the node dug into
@@ -986,7 +986,7 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 /* What points at the node: under one word and a thin line, apart from the node's own rows. */
 .lk-relhead { display: flex; align-items: center; gap: 10px; margin: 6px 0 0 22px; color: var(--lk-quiet); font-size: var(--lk-line-size); line-height: var(--lk-line-lead); }
 .lk-relhead::after { content: ""; flex: 1; height: 1px; background: var(--lk-hair); }
-/* Derived links: what is one step further, in a list of its own under the page's own, its word and line as the word of Pages directly linked has them, the ⋯ at the line's end. */
+/* Derived links: what is one step further, in a list of its own under the page's own, its word and line as the word of Direct Page Links has them, the ⋯ at the line's end. */
 .lk-list[data-kind="assoc"] > .lk-list-head { display: flex; align-items: center; margin-top: 22px; color: var(--lk-quiet); cursor: default; }
 .lk-list[data-kind="assoc"] > .lk-list-head { flex-wrap: nowrap; }
 .lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-name { flex: none; margin: 0 0 0 8px; }
