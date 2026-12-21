@@ -31,17 +31,18 @@ G.look = {
      each face the look uses comes with the plugin, in fonts/, and is said from there by the address Logseq's own call gives for
      a file of the plugin's (resolveResourceFullUrl, known at the start, not at load; tried in Logseq 2.0.2, 27 November 2026: it
      answers the address the plugin used to build from a line marked for Logseq's inner use; root, that line's address, is taken
-     only where the call is not there). A tag is written in PT Serif: a serif with open letters, apart from the words without being loud (the owner, 20 December
-     2026, after Charis SIL for a day: "change serif to pt serif"; Commissioner before, from 26 November), in four files, one
-     for each set of letters, each said for its letters alone; a property's name in Fragment Mono (the owner, 26 November 2026);
+     only where the call is not there). A tag is written in Cutive Mono: a light typewriter face, apart from the words and from a property's plain mono even at
+     the same size (the owner, 21 December 2026, choosing from twenty mono-like faces drawn light and dark: "cutive mono";
+     PT Serif before, from 20 December, "It just throws off everything"; Charis SIL for a day, Commissioner from 26
+     November), in two files, one for each set of letters, each said for its letters alone (it has no Cyrillic: the
+     typewriter faces after it stand in); a property's name in Fragment Mono (the owner, 26 November 2026);
      the words are in Logseq's own text face. Both are free under the SIL Open Font License, the licences beside the files.
      Both are static faces, so a printed page can carry them too. Where a file is not there the next face in the token stands in. */
   faces(root = '') {
     const at = file => { try { if (typeof logseq.resolveResourceFullUrl === 'function') return String(logseq.resolveResourceFullUrl(`fonts/${file}`) || ''); } catch (error) { /* then the address given */ } return root ? `${root}fonts/${file}` : ''; };
-    const serif = [['latin', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
-      ['latin-ext', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF'],
-      ['cyrillic', 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116'], ['cyrillic-ext', 'U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F']];
-    return [...serif.map(([set, range]) => `PTSerif-${set}.woff2|LK PT Serif|400|normal||${range}`), 'FragmentMono-Regular.ttf|LK Fragment|400|normal'].map(one => { const [file, name, weight, style, set, range] = one.split('|'), address = at(file); return address ? `@font-face { font-family: "${name}"; font-weight: ${weight}; font-style: ${style}; ${set ? `font-variation-settings: ${set}; ` : ''}${range ? `unicode-range: ${range}; ` : ''}src: url("${address}") format("${/\.woff2$/.test(file) ? 'woff2' : 'truetype'}"); }` : ''; }).filter(Boolean).join('\n');
+    const tag = [['latin', 'U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD'],
+      ['latin-ext', 'U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF']];
+    return [...tag.map(([set, range]) => `CutiveMono-${set}.woff2|LK Cutive Mono|400|normal||${range}`), 'FragmentMono-Regular.ttf|LK Fragment|400|normal'].map(one => { const [file, name, weight, style, set, range] = one.split('|'), address = at(file); return address ? `@font-face { font-family: "${name}"; font-weight: ${weight}; font-style: ${style}; ${set ? `font-variation-settings: ${set}; ` : ''}${range ? `unicode-range: ${range}; ` : ''}src: url("${address}") format("${/\.woff2$/.test(file) ? 'woff2' : 'truetype'}"); }` : ''; }).filter(Boolean).join('\n');
   },
   TOKENS: `
 :root { --lk-text: var(--ls-primary-text-color, hsl(var(--foreground))); --lk-paper: var(--ls-primary-background-color, hsl(var(--background)));
@@ -52,7 +53,7 @@ G.look = {
   --lk-chosen: var(--ls-link-text-color, #2563c9);   /* what the person chose stays chosen: a task in Todo's Now (the owner, 16 December 2026: the word Now in blue) */
   --lk-wash: color-mix(in srgb, var(--lk-text) 7%, transparent); --lk-lit: color-mix(in srgb, var(--lk-text) 16%, transparent);
   --lk-glass: color-mix(in srgb, var(--lk-paper) 72%, transparent); --lk-glass-blur: blur(22px) saturate(1.6); --lk-float-shadow: 0 12px 34px rgba(0,0,0,.22);
-  --lk-tag-face: "LK PT Serif", "PT Serif", Georgia, serif; --lk-tag-size: .92em;
+  --lk-tag-face: "LK Cutive Mono", "Cutive Mono", "Courier New", Courier, monospace; --lk-tag-size: .92em;
   --lk-prop-face: "LK Fragment", Menlo, Monaco, monospace; --lk-prop-weight: 400;
   --lk-words-size: 16px; --lk-small: 13px; --lk-prop-size: .87em;   /* the sizes: a page's words (a window's and a menu's are --lk-line-size), small (a label too: the 12px label was merged into it, 3 December 2026, at the 13px the owner set for group names); a property's name a touch under the words beside it */
   --lk-corner: 6px; --lk-corner-band: 10px; --lk-corner-float: 10px; --lk-corner-round: 999px; --lk-corner-tick: 4px;   /* the corners: a lit line, a field and a small box; what floats; a press; a tick box, Logseq's own box's */

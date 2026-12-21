@@ -110,8 +110,8 @@ On every page Logseq shows (the main page, a page in the right sidebar):
   hairline, in two parts, **Direct** and **Derived**, each a small word with its ⋯ at the line's right end; the find line
   under it says **Search**;
 - Direct goes by type: a heading for each type (its tag and count), the property after it in a property's own look, small and
-  grey, with the page's diamond, a small "with" before it. A type its nodes point here through two properties has a line for each, one after the
-  other; the + on a type's line adds a node of that type with that property. **Organize by** in Direct's ⋯ sets it to
+  grey, with the page's diamond, a small "with" before it. A type its nodes point here through two properties has a line for each. The lines of one
+  property stand together, the property holding the most first, so the list reads one property through; the + on a type's line adds a node of that type with that property. **Organize by** in Direct's ⋯ sets it to
   **Flat list** (a line for each property, each node saying its type), a month or a property;
 - what is one step further stands under **Derived**, after Direct, one list by type, each node with the node it came through;
 - a second hairline closes the section under its last row, running on under the word. A press on the word rolls the lists up
@@ -2859,3 +2859,13 @@ The owner, 21 December 2026: "ok lets try properties now", shown a line of value
 - **Suggest values, under Suggest a tag** (now "Suggest a tag and its values"; off until the part is on, and its own switch, **Also suggest values**, is on with it). In a bullet that has a tag, press **Option-Return**: a line under the words offers what the bullet's empty properties hold, as its words state them: **Amount 85  Date Mar 3  Payee Plumber**, with **⌥↩ fill in** beside them. Option-Return again writes them all; a press on one writes that one. Each is a step of Undo, written only into a property still empty and only while the words are the ones it read.
 - **Only what the words say.** The model copies a value as the note writes it ("3 March", "142.60") and the plugin turns it into a day or a number; a value the note does not hold is dropped, a name is offered only where a page of that name exists (none is made), a choice must be one of the property's own, and a tick, a time or a web address is not filled. A day with no year is this year. It reads four of your own bullets of the same tag as examples, as it does for tags.
 - **Tried on made-up notes only** (31 notes, 112 properties): 103 right, 1 wrong, 2 left empty that were stated, 6 offered that the note did not state (each shows on the line and can be left). Where nothing fits, the line says so and offers nothing. Needs `fm serve` running, as for tags. How the line looks in Logseq was not seen when this was built.
+
+### Changed in 0.133.0
+
+The owner, 21 December 2026: "make type large so via.... and with... can be larger"; "it should be bill payment via internet, the those bullets, then bill payment via electricity"; of the tags' face, "We need a different font for tags. It just throws off everything", then, of twenty mono-like faces, "cutive mono".
+
+- **Tags are written in Cutive Mono**, a light typewriter face, everywhere a tag is shown: after a bullet's words, as a type's heading in Relations, in the Ontology outline, in a page's place line and in print. It stays apart from a property's plain mono even at the same size. PT Serif is gone from the plugin.
+- **A type's line in Relations is larger**: the type 18 over the bullets' 16, so what follows it can be read: "with" and "via" 13, the property after "with" and the name after "via" 14.
+- **Derived goes by type and by the node each bullet came through**: "Bill payment 3  via Electricity" with its bullets under it, then "Bill payment 1  via Internet". The bullets no longer say "via". The lines of one type stand together, the one holding the most first; a bullet that came through two stands under each. The name after "via" opens that node's page; each line folds on its own.
+- **In Direct, the types of one property stand together**: the property holding the most first, then its types, most held first, then the next property, so a list reads one property through (before, one property's line could fall between two of another's).
+- Checks: a new check for Derived's lines ("via" and its node on the type's line, sizes, one middle line, the lines of one type together, the name opening its page); the check of a type's line in Direct looks for "with" at 13 and the tag in Cutive Mono; the check of "via" pressed on a Derived bullet is taken out, as no bullet with a type says "via" now.

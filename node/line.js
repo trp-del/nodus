@@ -284,8 +284,8 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-lacks { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: var(--lk-small); white-space: nowrap; text-align: start; color: var(--lk-off); cursor: pointer; }
 .lk-lacks:hover, .lk-lacks:focus-visible { color: var(--lk-text); outline: none; }
 /* A node found one step further: "via Node" after its words, its two links under it once pressed (the owner, 21 December 2026). */
-.lk-viaw { appearance: none; border: 0; background: none; padding: 0; margin-left: 8px; font: inherit; font-size: var(--lk-small); color: var(--lk-quiet); cursor: pointer; white-space: nowrap; }
-.lk-vword { font-size: 11px; color: var(--lk-off); }   /* "via" smaller and lighter than the node's name, the whole close after the words (the owner, 21 December 2026: "that via looks weird") */
+.lk-viaw { appearance: none; border: 0; background: none; padding: 0; margin-left: 8px; font: inherit; font-size: var(--lk-line-size); color: var(--lk-quiet); cursor: pointer; white-space: nowrap; }
+.lk-vword { font-size: var(--lk-small); color: var(--lk-off); }   /* "via" smaller and lighter than the node's name, the whole close after the words (the owner, 21 December 2026: "that via looks weird") */
 .lk-viaw:hover, .lk-viaw:focus-visible { color: var(--lk-text); outline: none; }
 .lk-vlinks { display: none; align-items: flex-start; margin: 4px 0 2px 6px; font-size: var(--lk-small); color: var(--lk-quiet); }   /* the two links, the node and its property in one size, the same as "via" (the owner, 21 December 2026: "font sizes between things don't seem to make sense") */
 .lk-row[data-links] > .lk-line .lk-vlinks { display: flex; }   /* its own links only, not those of the rows of a node opened inside it */
