@@ -1,7 +1,7 @@
 #!/bin/sh
 # Keeps `fm serve`, the server of Apple's on-device model, running on this Mac from login on, so that "Suggest a tag" finds it.
 # A plugin cannot start a program, so this is a login item of its own (a launch agent), in your own account only.
-# Run it on the Mac you use Logseq on (it runs only there; the owner, 21 December 2026):
+# Easiest: double-click afm-at-login.command (and afm-at-login-off.command to undo it) in Finder. Or in Terminal, on the Mac you use Logseq on (it runs only there; the owner, 21 December 2026):
 #     sh tools/afm-at-login.sh on        start it now and at every login
 #     sh tools/afm-at-login.sh off       stop it and take the login item away
 #     sh tools/afm-at-login.sh status    whether the model answers
