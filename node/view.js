@@ -161,15 +161,13 @@ function paint(el, item, today) {
     if (el.lkHtml !== html) { el.innerHTML = html; el.lkHtml = html; }
     return;
   }
-  /* In Direct, the property its nodes point here through stands on the type's line after the count and a small "with", as "via"
-     stands in a Derived row (the owner, 21 December 2026: "add "with" in between like "via""), as a property is drawn
-     everywhere (the mono face, grey, a touch under the words) with the page's diamond: "Action 1  For project: ◇" (the owner,
-     21 December 2026: "build it with the property on the kind's line", "smaller like a property is in general"). Flat, the
-     property's line alone. */
+  /* By type a type's line says its name and its count only: the link each node has with this page stands on the node's own
+     row (the owner, 21 December 2026: "the nodes show will have what links them shown in a property"). Flat, a property's line
+     alone, with the page's diamond. */
   const prop = item.group?.prop ? `<span class="lk-group-prop"><span class="lk-prop">${G.esc(item.group.prop)}</span>:<span class="lk-pill-page"></span></span>` : '';
   const named = item.type !== 'group' ? '' : item.group.tag ? `<a class="lk-tag" data-tag="${G.esc(item.group.name)}" title="Open ${G.esc(item.group.name)}">${G.esc(item.group.name)}</a>` : item.group.name ? `<span class="lk-group-name">${G.esc(item.group.name)}</span>` : '';
   const html = item.type === 'group'
-    ? `<span class="lk-fold">${G.node.CHEV}</span>${named || prop}<span class="lk-n">${item.group.rows.length}</span>${named && prop ? `<span class="lk-gwith">with</span>${prop}` : ''}${item.group.through ? `<span class="lk-gwith">via</span><a class="lk-gvia" data-to="${G.esc(item.group.through.uuid)}" title="Open ${G.esc(item.group.via || '')}">${G.esc(item.group.via || '')}</a>` : ''}${item.plus ? `<button type="button" class="lk-plus" title="Add a node here" aria-label="Add a node here">${icon('plus', 12)}</button>` : ''}`
+    ? `<span class="lk-fold">${G.node.CHEV}</span>${named || prop}<span class="lk-n">${item.group.rows.length}</span>${item.plus ? `<button type="button" class="lk-plus" title="Add a node here" aria-label="Add a node here">${icon('plus', 12)}</button>` : ''}`
     : `<span>since ${G.esc(D.short(item.day, today))}</span><span class="lk-n">${item.n}</span>`;
   el.className = item.type === 'group' ? 'lk-group-head' : 'lk-since';
   if (item.type === 'group') { el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-expanded', String(!item.shut)); el.dataset.group = item.group.key; el.lkGroup = item.group; }
@@ -261,8 +259,6 @@ function act(state, event) {
   if (source) { event.preventDefault(); G.touch.open(source.dataset.source, event.shiftKey); return true; }
   const tagged = target.closest('.lk-group-head a.lk-tag[data-tag]');   // a type's heading opens its tag's page; the rest of the line folds (the owner, 20 December 2026: "lack of ability to click on tag")
   if (tagged) { event.preventDefault(); G.touch.open(tagged.dataset.tag, event.shiftKey); return true; }
-  const came = target.closest('.lk-group-head a.lk-gvia[data-to]');   // in Derived, the node a type's line came through opens its page
-  if (came) { event.preventDefault(); G.touch.open(came.dataset.to, event.shiftKey); return true; }
   const group = target.closest('.lk-group-head');
   if (group) { event.preventDefault(); G.node.moved(state.el, () => { G.node.folded.flip(`${key}/${group.dataset.group}`); state.redraw(); }); return true; }
   return false;
@@ -398,11 +394,6 @@ G.listview.CSS = `
    diamond after it in the same grey. */
 .lk-group-head > .lk-group-prop { display: inline-flex; align-items: center; min-width: 0; margin-left: 10px; color: var(--lk-quiet); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: var(--lk-line-size); letter-spacing: -.01em; line-height: var(--lk-line-h); white-space: nowrap; }
 .lk-group-head > .lk-fold + .lk-group-prop { margin-left: 0; }   /* flat: the property's line alone */
-.lk-group-head > .lk-gwith { margin-left: 10px; font-size: var(--lk-small); color: var(--lk-off); }   /* "with", as "via" is drawn: smaller and lighter than the property after it */
-.lk-group-head > .lk-gwith + .lk-group-prop { margin-left: 4px; }
-/* In Derived, the node a type's nodes came through, after a small "via" as the property stands after "with", as large and as grey */
-.lk-group-head > .lk-gwith + .lk-gvia { margin-left: 4px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--lk-line-size); line-height: var(--lk-line-h); color: var(--lk-quiet); text-decoration: none; cursor: pointer; }
-.lk-group-head > .lk-gvia:hover { color: var(--lk-text); }
 .lk-group-prop > .lk-prop { font-size: inherit; color: inherit; overflow: hidden; text-overflow: ellipsis; }
 .lk-group-prop > .lk-pill-page { flex: none; width: 1.1em; height: 1.1em; margin-left: .3em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }   /* a type's heading as large as a tag after a node's words, one size for a tag everywhere (the owner: "small font of tag headers") */
 .lk-day-end > .lk-rows > :is(.lk-group-head, .lk-since) { margin-left: 0; }   /* the day at the line's end: nothing stands before a heading (it stood a day's width in) */

@@ -1817,26 +1817,30 @@ const CHECKS = [
     }
     return true;
   }],
-  ['in Direct a type\'s line says its property, "Bills 2  with Payment Source: ◇": the property as a property is drawn everywhere (the mono face, grey, regular) as large as the name after "via" with the page\'s diamond, on the type\'s middle line; a tag is written in iA Writer Quattro, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 21 December 2026)', async (page) => {
+  ['in Direct a type\'s line says only its type and count, "Bills 2"; each bullet carries what links it as a property line on its own line, "Electricity  Payment Source  Everyday Checking", in a column, the property in the mono face and grey, the page name in full, no diamond; a tag is written in iA Writer Quattro and opens its tag (the owner, 21 December 2026)', async (page) => {
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(3500);
     const got = await page.evaluate(() => {
-      const head = document.querySelector('.lk-list[data-kind="direct"] .lk-group-head');
+      const list = document.querySelector('.lk-list[data-kind="direct"]'), head = list?.querySelector('.lk-group-head');
       if (!head) return 'no type line in Direct';
-      if (document.querySelector('.lk-list[data-kind="direct"] .lk-pill')) return 'a property still heads the list';
-      const prop = head.querySelector('.lk-group-prop'), tag = head.querySelector('a.lk-tag'), mid = el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; };
-      if (!prop || !tag) return 'type line: ' + head.innerHTML;
-      if (prop.textContent !== 'Payment Source:') return 'property says ' + prop.textContent;
-      if (tag.compareDocumentPosition(prop) !== 4) return 'the property before the type';
-      const word = prop.previousElementSibling;   // "with" before it, as "via" in a Derived row (the owner, 21 December 2026)
-      if (!word || word.textContent !== 'with' || getComputedStyle(word).fontSize !== '13px') return 'no "with" before the property: ' + head.textContent;
-      const diamond = prop.querySelector('.lk-pill-page'), look = getComputedStyle(prop);
-      if (!diamond || getComputedStyle(diamond).maskImage === 'none' && getComputedStyle(diamond).webkitMaskImage === 'none') return 'no diamond';
-      if (!/LK Fragment/.test(look.fontFamily) || Number(look.fontWeight) > 400 || look.fontSize !== getComputedStyle(document.querySelector('.lk-gvia, .lk-viaw') || head.querySelector('.lk-n')).fontSize || look.color !== getComputedStyle(head.querySelector('.lk-n')).color && look.color === getComputedStyle(document.body).color) return 'property look ' + [look.fontFamily, look.fontWeight, look.fontSize, look.color].join(' ');
-      const marks = [tag, head.querySelector('.lk-n'), prop, diamond].map(mid);
+      if (list.querySelector('.lk-pill')) return 'a property still heads the list';
+      const tag = head.querySelector('a.lk-tag'), mid = el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; };
+      if (!tag) return 'type line: ' + head.innerHTML;
+      if (head.querySelector('.lk-group-prop, .lk-gwith, .lk-gvia') || /\bwith\b|\bvia\b/.test(head.textContent)) return 'the type line still says a property or "with": ' + head.textContent;
+      const marks = [tag, head.querySelector('.lk-n')].map(mid);
       if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
       if (!/^"?LK Quattro/.test(getComputedStyle(tag).fontFamily) || !document.fonts.check('14px "LK Quattro"')) return 'tag face: ' + getComputedStyle(tag).fontFamily;
       if (parseFloat(getComputedStyle(tag).fontSize) < 14.5) return 'heading tag ' + getComputedStyle(tag).fontSize;
+      const rows = [...list.querySelectorAll('.lk-row')].filter(r => r.querySelector(':scope > .lk-line > .lk-dlink'));
+      if (rows.length < 3) return 'rows with a link: ' + rows.length;
+      const seen = rows.map(r => { const key = r.querySelector('.lk-dlink .lk-vkey'), step = r.querySelector('.lk-dlink a.lk-step'), words = r.querySelector(':scope > .lk-line > .lk-words');
+        return { key: key?.textContent, page: step?.textContent, face: key && getComputedStyle(key).fontFamily, diamond: !!r.querySelector('.lk-dlink .lk-pill-page'), x: key && Math.round(key.getBoundingClientRect().left), dy: key && words ? Math.abs(mid(key) - mid(words)) : 99 }; });
+      if (seen.some(o => !o.key || o.page !== 'Everyday Checking')) return 'link words ' + JSON.stringify(seen);
+      if (seen.some(o => o.diamond)) return 'a diamond in a link';
+      if (!seen.every(o => /LK Fragment/.test(o.face))) return 'link face ' + seen.map(o => o.face);
+      if (seen.some(o => o.dy > 2)) return 'the link is not on its name\'s line ' + JSON.stringify(seen);
+      const bills = [...list.querySelectorAll('.lk-row')].filter(r => /Payment Source/.test(r.querySelector('.lk-dlink .lk-vkey')?.textContent || '')).map(r => Math.round(r.querySelector('.lk-dlink .lk-vkey').getBoundingClientRect().left));
+      if (new Set(bills).size > 1) return 'the links are not in one column ' + bills;
       return tag.textContent;
     });
     if (got !== 'Bills') return got;
@@ -1845,7 +1849,7 @@ const CHECKS = [
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(1500);
     return /Bills/i.test(title) ? true : 'the heading opened ' + title;
   }],
-  ['the section is Relations in two parts, Direct and Derived: Direct goes by type, each type\'s line with its property (two properties pointing here make one list), the ⋯ on the Direct line; Organize by turns it to a flat list under each property\'s line and back (the owner, 21 December 2026)', async (page) => {
+  ['the section is Relations in two parts, Direct and Derived: Direct goes by type, each bullet carrying its property (two properties pointing here make one list, a bullet tied twice stands once with two links), the ⋯ on the Direct line; Organize by turns it to a flat list under each property\'s line and back (the owner, 21 December 2026)', async (page) => {
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(3500);
     const look = () => page.evaluate(() => {
@@ -1858,7 +1862,7 @@ const CHECKS = [
     if (at.word !== 'Relations') return 'the section is ' + at.word;
     if (at.direct !== 'Direct' || at.small !== '13px' || !at.dots || at.tabs) return 'direct ' + JSON.stringify(at);
     if (at.kinds.includes('property')) return 'a property list stands alone ' + at.kinds.join();
-    if (at.groups.join() !== 'Bills|Payment Source:,Project|Part of:') return 'groups ' + at.groups.join();
+    if (at.groups.join() !== 'Bills|,Project|') return 'groups ' + at.groups.join();
     if (at.derived !== 'Derived' || at.kinds.indexOf('assoc') < at.kinds.indexOf('direct')) return 'derived ' + JSON.stringify(at);
     const organize = async word => { await page.locator('.lk-list[data-kind="direct"] .lk-list-head .lk-dots').first().click(); await sleep(400);
       await page.locator('.lk-menu .lk-item', { hasText: 'Organize by' }).first().hover(); await sleep(500);
@@ -1880,32 +1884,52 @@ const CHECKS = [
     const span = page.locator('.lk-list[data-kind="direct"] .lk-head-end .lk-span, .lk-list[data-kind="direct"] .lk-head-end .lk-set').first();
     if (await span.count()) { await span.click(); await sleep(400); const dated = await words(); if (!dated.includes('Timeline') || !dated.some(word => /End of the line/.test(word)) || dated.includes('Organize by')) return 'date menu ' + dated.join('|'); await page.keyboard.press('Escape'); await sleep(300); }
     const back = await look();
-    return back.groups.join() === 'Bills|Payment Source:,Project|Part of:' && back.dots ? true : 'back ' + JSON.stringify(back);
+    return back.groups.join() === 'Bills|,Project|' && back.dots ? true : 'back ' + JSON.stringify(back);
   }],
-  ['in Derived a type has a line for each node its nodes came through, "Bill payment (3)  via Electricity", the count in a small circle, the lines of one type together, its nodes under it no longer saying it; the name opens that node (the owner, 21 December 2026)', async (page, frame) => {
+  ['in Derived a type\'s line says only its type and count, "Bill payment 4"; under each bullet its link stands as property lines that are there folded and opened alike: "Bill Occurence of  Electricity", each name with its own arrow ready, and under them, one step in, the joining line "Payment Source  Everyday Checking"; a name\'s arrow opens that node in place under the bullet, the lines staying where they were (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4200);
     const seen = await page.evaluate(() => {
       const box = document.querySelector('.lk-list[data-kind="assoc"]'), mid = e => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; };
       if (!box) return 'no Derived';
-      const heads = [...box.querySelectorAll('.lk-group-head')], said = heads.map(h => `${h.querySelector('a.lk-tag')?.textContent}|${h.querySelector('.lk-gvia')?.textContent}`);
-      const head = heads[0], word = head?.querySelector('.lk-gwith'), via = head?.querySelector('.lk-gvia');
-      if (!via || word?.textContent !== 'via') return 'no "via" on a type line: ' + said.join();
-      if (getComputedStyle(word).fontSize !== '13px' || getComputedStyle(via).fontSize !== '14px' || parseFloat(getComputedStyle(head.querySelector('a.lk-tag')).fontSize) < 17.5) return 'sizes ' + [word, via, head.querySelector('a.lk-tag')].map(e => getComputedStyle(e).fontSize);
-      const marks = [head.querySelector('a.lk-tag'), head.querySelector('.lk-n'), word, via].map(mid);
+      const heads = [...box.querySelectorAll('.lk-group-head')];
+      if (heads.some(h => h.querySelector('.lk-gwith, .lk-gvia, .lk-group-prop') || /\bvia\b|\bwith\b/.test(h.textContent))) return 'a type line still says via/with: ' + heads.map(h => h.textContent).join();
+      const head = heads[0], marks = [head.querySelector('a.lk-tag'), head.querySelector('.lk-n')].map(mid);
       if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
       if (box.querySelector('.lk-viaw')) return 'a row still says via';
       const ring = head.querySelector('a.lk-tag + .lk-n'), rb = ring?.getBoundingClientRect();   // the count in a small circle (the owner, 21 December 2026)
       if (!ring || Math.round(rb.width) !== 18 || Math.round(rb.height) !== 18 || getComputedStyle(ring).borderTopWidth !== '1px' || getComputedStyle(ring).borderRadius === '0px') return 'count ring ' + (rb ? [rb.width, rb.height] : 'none');
-      const types = said.map(one => one.split('|')[0]);
-      if (types.some((type, i) => types.indexOf(type) !== i && types[i - 1] !== type)) return 'one type apart: ' + said.join();
-      return said.join();
+      const types = heads.map(h => h.querySelector('a.lk-tag')?.textContent);
+      if (types.some((type, i) => types.indexOf(type) !== i)) return 'one type twice: ' + types.join();
+      const row = [...box.querySelectorAll('.lk-row')].find(r => r.querySelector('.lk-vlinks .lk-vname'));
+      if (!row) return 'no row carries its link';
+      const links = row.querySelector('.lk-vlinks'), key = links.querySelector('.lk-vkey'), name = links.querySelector('.lk-vname'), join = links.querySelector('.lk-vjoin');
+      if (!key || !name?.querySelector('.lk-vfold') || !join) return 'link parts ' + links.innerHTML.slice(0, 300);
+      if (key.textContent !== 'Bill Occurence of' || join.querySelector('.lk-vkey')?.textContent !== 'Payment Source' || join.querySelector('.lk-step')?.textContent !== 'Everyday Checking') return 'link words ' + links.innerText;
+      if (links.querySelector('.lk-pill-page')) return 'a diamond in a link';
+      const b = [key, name, join].map(e => e.getBoundingClientRect());
+      if (!(b[1].top >= b[0].top - 1 && Math.abs(mid(key) - mid(name)) < 3)) return 'the names are not across from the property ' + b.map(r => r.top);
+      if (!(b[2].top > b[1].bottom - 2)) return 'the joining line is not under the names';
+      const arrow = name.querySelector('.lk-vfold').getBoundingClientRect(), jk = join.querySelector('.lk-vkey').getBoundingClientRect();
+      if (!(jk.left > arrow.left + arrow.width / 2 + 10)) return 'the joining line is not one step in from the arrow ' + [arrow.left + arrow.width / 2, jk.left];
+      return types.join();
     });
-    if (typeof seen !== 'string' || !seen.startsWith('Bill payment|Electricity,Bill payment|Internet,')) return seen;
-    await page.locator('.lk-list[data-kind="assoc"] .lk-group-head a.lk-gvia').first().click(); await sleep(2000);
-    const title = await page.evaluate(() => document.querySelector('.page-title, h1.title')?.innerText);
-    return title === 'Electricity' || 'pressed the name, went to ' + title;
+    if (typeof seen !== 'string' || !seen.startsWith('Bill payment')) return seen;
+    // The link stands in the same place folded and with a name opened (nothing shifts), and the opened node's own list does not say it again.
+    const row = page.locator('.lk-list[data-kind="assoc"] .lk-row', { has: page.locator('.lk-vname') }).first();
+    const place = () => row.evaluate(r => { const k = r.querySelector('.lk-vlinks .lk-vkey'), j = r.querySelector('.lk-vlinks .lk-vjoin'), n = r.querySelector('.lk-vlinks .lk-vname a.lk-step'), t = r.getBoundingClientRect().top; const o = e => [Math.round(e.getBoundingClientRect().left), Math.round(e.getBoundingClientRect().top - t)].join(','); return [o(k), o(n), o(j)].join(' '); });
+    await row.scrollIntoViewIfNeeded(); await row.hover();
+    const before = await place();
+    await row.locator('.lk-vfold').first().click(); await sleep(3000);
+    const after = await place();
+    const opened = await row.evaluate(r => ({ via: r.dataset.via, shown: [...r.querySelectorAll('.lk-open .property-pair')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.getAttribute('data-property-title')), title: [...r.querySelectorAll('.lk-open .is-page-title-row')].some(e => getComputedStyle(e).display !== 'none') }));
+    await row.locator('.lk-vfold').first().click(); await sleep(1000);
+    if (!opened.via) return 'the name did not open in place';
+    if (before !== after) return 'the link moved when a name opened: ' + before + ' -> ' + after;
+    if (opened.title) return 'the opened node shows its title again';
+    if (opened.shown.some(t => /^Payment Source$/i.test(t))) return 'the joining property is said twice ' + opened.shown;
+    return true;
   }],
   ['Derived holds only a thread that comes back: a page that points at a node pointing here; what the page points at, and what a node points at, is not offered (the owner, 21 December 2026: "the relations should just be things a couple degrees away, not connections like a graph spreading out"; "the different items that can chain back can be shown")', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
@@ -2191,7 +2215,7 @@ const fold = page => press(page, 'true'), unfold = page => press(page, 'false');
   // --only words: just the checks whose name holds them (several, split by |); --area lists: the checks of a list's head, its
   // menus and the lists one step further, a few minutes in place of the whole run (the owner, 20 December 2026: "why is it 25
   // minutes for not substantial change"). The whole run is for a release.
-  const AREAS = { lists: ['in Direct a type\'s line says its property', 'the section is Relations', 'a Derived row', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
+  const AREAS = { lists: ['in Direct a type\'s line says only', 'in Derived a type\'s line says only', 'the section is Relations', 'a Derived row', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
   const only = arg('--area', '') ? AREAS[arg('--area', '')] || [] : arg('--only', '').split('|').filter(Boolean);
   for (const [name, check] of CHECKS.filter(([name]) => !only.length || only.some(words => name.includes(words)))) {
     // Every check starts with Logseq's left sidebar closed: one check opens it, and left open it took 246 from the page for every

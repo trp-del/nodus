@@ -1062,3 +1062,14 @@ test('words pasted into a bullet\'s note stay its words: kept as pasted, a dash 
   assert.strictEqual(words.pastedNote('- '), '- ');
   assert.strictEqual(words.pastedNote(''), '');
 });
+
+test('Direct by type: one group per type, a bullet tied by two properties stands once with two links, the property kept only when all share it (the owner, 21 December 2026)', () => {
+  const rows = [R('a', 'Alpha', 'Bill', 0, { via: 'Payment Source' }), R('b', 'Beta', 'Bill', 0, { via: 'Payment Source' }), R('a', 'Alpha', 'Bill', 0, { via: 'Part of' }), R('c', 'Gamma', 'Project', 0, { via: 'Part of' })];
+  const shown = view.shape({ key: 'direct', rows }, { group: 'Tag' }, {}, 20261225);
+  assert.deepEqual(shown.groups.map(g => g.name + ':' + g.rows.length), ['Bill:2', 'Project:1']);   // by type only, no group for a property or a node it came through
+  assert.deepEqual(shown.groups[0].rows.find(r => r.uuid === 'a').vias, ['Payment Source', 'Part of']);
+  assert.deepEqual(shown.groups[0].rows.find(r => r.uuid === 'b').vias, ['Payment Source']);
+  assert.equal(shown.groups[0].prop, undefined);                // two properties in the one list: none to add by from the type's line
+  assert.equal(shown.groups[1].prop, 'Part of');                // all of this type share one
+  assert.ok(shown.groups.every(g => !('through' in g)));
+});
