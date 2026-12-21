@@ -1907,7 +1907,7 @@ const CHECKS = [
     const title = await page.evaluate(() => document.querySelector('.page-title, h1.title')?.innerText);
     return title === 'Electricity' || 'pressed the name, went to ' + title;
   }],
-  ['one step further has no "Via" or ƒ line: its ⋯ holds Through (the routes, one ticked) and Look at (Flat list, Grouped by node, Compare, Timeline ...), and a view other than the flat list brings its bar back (the owner, 21 December 2026)', async (page, frame) => {
+  ['one step further has no "Via" or ƒ line, and its ⋯ holds only where the day stands (Beginning or End of the line), no Through and no Look at (the owner, 21 December 2026: "get rid of the menu overall. also, i want to be able to change date position")', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4200);
@@ -1917,20 +1917,13 @@ const CHECKS = [
     if (head.via || head.fx || !head.dots) return 'head ' + JSON.stringify(head);
     await box.locator('.lk-dots').first().click(); await sleep(400);
     const main = await words();
-    if (!main.some(w => /^Through/.test(w)) || !main.some(w => /^Look at/.test(w))) return 'menu ' + main.join('|');
-    await page.locator('.lk-menu .lk-item', { hasText: 'Through' }).first().hover(); await sleep(500);
-    const routes = await words();
-    if (routes.length < 4) return 'routes ' + routes.join('|');
-    await page.locator('.lk-menu .lk-item', { hasText: 'Look at' }).first().hover(); await sleep(500);
-    const ways = await words();
-    if (!ways.some(w => /^Compare/.test(w)) || ways.filter(w => /^Flat list/.test(w)).length !== 1) return 'ways ' + ways.join('|');
-    await page.locator('.lk-menu .lk-item', { hasText: 'Compare' }).last().click(); await sleep(1500);
-    const bar = await page.locator('.lk-list[data-kind="assoc"] .lk-explore').count();
+    if (main.some(w => /^(Through|Look at)/.test(w)) || main.length !== 2 || !main.some(w => /^Beginning of the line/.test(w)) || !main.some(w => /^End of the line/.test(w))) return 'menu ' + main.join('|');
+    await page.locator('.lk-menu .lk-item', { hasText: 'Beginning of the line' }).first().click(); await sleep(800);
+    const front = await box.evaluate(b => !b.classList.contains('lk-day-end'));
     await box.locator('.lk-dots').first().click(); await sleep(400);
-    await page.locator('.lk-menu .lk-item', { hasText: 'Look at' }).first().hover(); await sleep(500);
-    await page.locator('.lk-menu .lk-item', { hasText: 'Flat list' }).last().click(); await sleep(1500);
-    const gone = await page.locator('.lk-list[data-kind="assoc"] .lk-explore').count();
-    return bar > 0 && gone === 0 || JSON.stringify({ bar, gone });
+    await page.locator('.lk-menu .lk-item', { hasText: 'End of the line' }).first().click(); await sleep(800);
+    const back = await box.evaluate(b => b.classList.contains('lk-day-end'));
+    return front && back || JSON.stringify({ front, back });
   }],
   ['an address opens through Logseq; where Logseq refuses, only an app’s goes to the window’s own open, never a file’s or a script’s', (page, frame) => frame().evaluate(async () => {
     const G = window.PluginDoor, win = G.host().defaultView, real = { link: logseq.App.openExternalLink, open: win.open }, opened = [], asked = [];

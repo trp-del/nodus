@@ -2898,3 +2898,10 @@ The review of 21 December 2026, all its faults fixed at the owner's word ("yes, 
 - **The number of empty properties is darker**, easy to read (contrast 4.3; it was 1.9), still beside the tag.
 - Not changed: the first fault found, Return in the middle of a bullet's words then Backspace putting the words into the bullet's ID, is Logseq's own (it happens with the plugin off too). A Derived bullet's "via" band, which the review also measured, was taken out in 0.133.0.
 - Checks: new checks for each of these, each seen to fail before the change.
+
+### Changed in 0.134.0
+
+The owner, 21 December 2026, shown the ⋯ of Derived: "I don't understand ... too confusing for me"; "get rid of the menu overall. also, i want to be able to change date position".
+
+- **The ⋯ of Derived holds only where the day stands**: Beginning of the line or End of the line, the one in use ticked. Through (the routes) and Look at (Flat list, Grouped by node, Compare, Timeline) are gone from it; Derived always shows what every route found, as a flat list.
+- Checks: the check of the ⋯ now looks for exactly those two lines, and that pressing them moves the day.

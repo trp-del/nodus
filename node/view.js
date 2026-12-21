@@ -191,12 +191,9 @@ function viewItems(state, box, at, only) {
       }
     })), { gap: true }
   ] : [];
-  if (list.kind === 'through' || list.kind === 'assoc') {   // one step further: the ⋯ holds the route it goes through and the way it is looked at (the owner, 21 December 2026: no "Via ... ƒ" line)
-    const entry = view.exploring.get(layout), now = entry?.mode || 'Flat list', ways = ['Flat list', ...(entry?.views || ['Groups']).filter(name => name !== 'Flat list').map(name => name === 'Groups' ? 'Grouped by node' : name)];
-    const look = name => ({ word: name, on: now === (name === 'Grouped by node' ? 'Groups' : name), take: () => { const one = view.exploring.get(layout); if (one) one.mode = name === 'Grouped by node' ? 'Groups' : name; state.redraw(); } });
-    return [{ word: 'Through', sub: G.followed.routes(state, list) }, { word: 'Look at', sub: ways.map(look) }];
-  }
   const set = change => { setView(key, change); state.redraw(); };
+  // One step further: the ⋯ holds only where the day stands. The routes (Through) and the views (Look at) are gone from it: the owner landed there by accident and could not read it (21 December 2026: "get rid of the menu overall. also, i want to be able to change date position").
+  if (list.kind === 'through' || list.kind === 'assoc') return dayPlaces(now.at === 'start', start => set({ at: start ? 'start' : '' }));
   const choose = (title, name, choices) => choices.map(([value, word, face]) => ({ word, face, on: (now[name] || '') === value, take: () => set({ [name]: value }) }));
   const sortWord = { '': 'Date', changed: 'Last changed', name: 'Name', tag: 'Type' };   // one word for a tag as a kind in both menus (the owner: "reconcile two menus")
   const boxes = [...state.el.querySelectorAll(':scope > .lk-list:not([data-kind="section"])')], zone = box.dataset.zone || '';   // moved among the lists of its own section
