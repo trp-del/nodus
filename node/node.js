@@ -48,7 +48,7 @@ function mount(holder, uuid, from = '', bare = false) {   // bare: without what 
   const doc = holder.ownerDocument, view = doc.defaultView, k = String(++count);
   holder.dataset.k = k; holder.dataset.node = uuid;
   const rule = doc.createElement('style'), page = doc.createElement('div'), head = doc.createElement('div'), rel = doc.createElement('div');
-  page.className = 'lk-editor'; head.className = 'lk-relhead'; head.textContent = 'Direct Page Links'; rel.className = 'lk-rel';
+  page.className = 'lk-editor'; head.className = 'lk-relhead'; head.textContent = 'Relations'; rel.className = 'lk-rel';
   holder.append(rule, page);
   if (!bare) holder.append(head, rel);
   const dugs = new Map();   // the uuid of a value -> the holder of the node dug into
@@ -471,9 +471,16 @@ function related(el, uuid, from = '') {
       if (list.kind === 'property' && list.derived) { further.push({ kind: 'assoc', key: `assoc:${list.key}`, derivedKey: list.key, name: list.prop.title, prop: list.prop, rows: [], derived: list.derived, types: list.types, hidden: list.hidden, own_name: list.own_name }); delete list.derived; }
       if (!from || list.rows.length) own.push(list);   // a list that held only the way back is left out
     }
-    // One list for all of it, grouped by type, each node with the node it came through (the owner, 21 December 2026: Derived links).
-    const derived = further.length ? [{ kind: 'assoc', key: 'assoc:all', name: 'Derived links', parts: further, rows: [], derived: null, types: further[0].types, hidden: further[0].hidden, own_name: '', zone: 'assoc' }] : [];
-    return [...G.view.ordered(own, order), ...derived];
+    // One list for all of it, grouped by type, each node with the node it came through (the owner, 21 December 2026: Derived).
+    const derived = further.length ? [{ kind: 'assoc', key: 'assoc:all', name: 'Derived', parts: further, rows: [], derived: null, types: further[0].types, hidden: further[0].hidden, own_name: '', zone: 'assoc' }] : [];
+    /* Direct: every property's list one list, by type first, the property on each type's line (the owner, 21 December 2026:
+       "it makes more sense for the `Property: ◇` to go under rather than act like a heading"). Each row says the property it
+       points here through (via); a node pointing here through two stands under each. That property is not among what a row
+       holds for the list's other ways (a group, a find, the value said after it): it is this page. */
+    const parts = own.filter(list => list.kind === 'property' && list.rows.length);
+    const rows = parts.flatMap(part => part.rows.map(row => { const held = { ...row.held }; delete held[part.prop.title]; return { ...row, via: part.prop.title, held }; }));
+    const direct = parts.length ? [{ kind: 'direct', key: 'direct', name: 'Direct', parts, rows, count: rows.length, types: parts[0].types, hidden: parts[0].hidden, own_name: '' }] : [];
+    return [...G.view.ordered([...direct, ...own.filter(list => list.kind !== 'property')], order), ...derived];
   }, { view, few: 10, add: true });
   const offDrags = G.listview.drags(mounted.get(el));
   return { ...handle, off() { offDrags(); handle.off(); }, rows: () => total, day: () => view.own, find(words) { view.find = G.view.parse(words, D.number(new Date())); mounted.get(el)?.redraw(); } };
@@ -592,7 +599,7 @@ function draw(state, made, names, statuses) {
     const lined = via || (made && (list.count || made.derived));   // two lines: what the list is, then what it holds
     const first = list.kind === 'through'
       ? `<span class="lk-pill"><span class="lk-pill-page"></span><span class="lk-prop">${G.esc(list.prop.title)}</span></span>${made ? G.listview.dots() : ''}`   // this page holds the property: the pill turned round, as in a row
-      : list.kind === 'assoc' ? `<span class="lk-plain">${G.esc(list.name)}</span>`   // through the nodes with "Ordered by: <this page>"; the words of its heading are still to be settled with the owner
+      : list.kind === 'assoc' || list.kind === 'direct' ? `<span class="lk-plain">${G.esc(list.name)}</span>`   // a part of Relations: its word (Direct, Derived)
       : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // a property's list, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
       : lined ? `<span class="${list.kind === 'due' ? 'lk-prop' : 'lk-plain'}">${G.esc(list.name)}</span>${plus}` : '';   // the + always after the name (the owner, 4 December 2026): the line of kinds under it ends with the ⋯ alone
     const name = made && (list.count || made.derived) ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
@@ -632,7 +639,7 @@ function draw(state, made, names, statuses) {
       if (item.type === 'draft') return;
       if (item.type !== 'row') { G.listview.paint(el, item, today); return; }
       const row = item.row;
-      el.dataset.uuid = row.uuid; el.dataset.status = row.status || ''; el.dataset.page = row.isPage ? '1' : '';
+      el.dataset.uuid = row.uuid; el.dataset.status = row.status || ''; el.dataset.page = row.isPage ? '1' : ''; el.dataset.prop = row.via || '';   // in Direct, the property it points here through (a drag onto another type's line)
       el.classList.toggle('lk-faint', !!item.faint);
       el.style.setProperty('--lk-depth', String(row.depth || 0));   // an outline's row stands in by its depth
       const day = D.short(row.dayShown, today), dayEl = el.firstElementChild;
@@ -989,14 +996,17 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 /* What points at the node: under one word and a thin line, apart from the node's own rows. */
 .lk-relhead { display: flex; align-items: center; gap: 10px; margin: 6px 0 0 22px; color: var(--lk-quiet); font-size: var(--lk-line-size); line-height: var(--lk-line-lead); }
 .lk-relhead::after { content: ""; flex: 1; height: 1px; background: var(--lk-hair); }
-/* Derived links: what is one step further, in a list of its own under the page's own, its word and line as the word of Direct Page Links has them, the ⋯ at the line's end. */
-.lk-list[data-kind="assoc"] > .lk-list-head { display: flex; align-items: center; margin-top: 22px; color: var(--lk-quiet); cursor: default; }
-.lk-list[data-kind="assoc"] > .lk-list-head { flex-wrap: nowrap; }
-.lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-name { flex: none; margin: 0 0 0 8px; }
-.lk-list[data-kind="assoc"] > .lk-list-head > .lk-fold { visibility: hidden; }
-.lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-via { flex: 1; display: flex; align-items: center; margin: 0; }
-.lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-via > .lk-plain { font-weight: 400; color: var(--lk-quiet); font-size: var(--lk-words-size); }
-.lk-list[data-kind="assoc"] > .lk-list-head > .lk-list-via::after { content: ""; flex: 1; height: 1px; margin-left: 8px; background: var(--lk-hair); }
+/* The two parts of Relations, Direct and Derived: the small quiet word of a group (13, semibold, grey), no line of its own (the
+   section's word Relations has the line), and at the line's right end what is set, the days and the ⋯ (the owner, 21 December
+   2026: "the linked section will be called Relations and made up of Direct and Derived"). */
+.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head { display: flex; flex-wrap: nowrap; align-items: center; color: var(--lk-quiet); cursor: default; }
+.lk-list[data-kind="assoc"] > .lk-list-head { margin-top: 22px; }
+.lk-list[data-kind="assoc"]:first-child > .lk-list-head { margin-top: 0; }   /* Derived first (an opened bullet with nothing direct): under Relations as Direct stands, no more room */
+.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-list-name { flex: none; display: flex; align-items: center; margin: 0 0 0 8px; }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-list-name > .lk-head-end { margin-left: 0; padding-left: 0; margin-right: 4px; }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-fold { visibility: hidden; }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-list-via { flex: 1; display: flex; align-items: center; margin: 0; }
+.lk-list:is([data-kind="assoc"], [data-kind="direct"]) > .lk-list-head > .lk-list-via > .lk-plain { font-weight: 600; color: var(--lk-quiet); font-size: var(--lk-small); }
 .lk-list[data-kind="section"] > .lk-list-head { display: flex; align-items: center; margin-top: 22px; color: var(--lk-quiet); cursor: default; }
 .lk-list[data-kind="section"] > .lk-list-head > .lk-fold { visibility: hidden; }
 .lk-list[data-kind="section"] > .lk-list-head > .lk-list-name { flex: 1; display: flex; align-items: center; }

@@ -130,15 +130,16 @@ function onKey(state, d, event) {
   step(state, d, 'where');
 }
 function start(state, box, group = null) {
-  const list = box?.lkList, doc = state.el.ownerDocument;
+  // In Direct, the + on a type's line makes a node of that type with the property that line says (the owner, 21 December 2026).
+  const own = box?.lkList, direct = own?.kind === 'direct', list = direct ? own.parts?.find(part => part.prop.title === group?.prop) : own, doc = state.el.ownerDocument;
   if (!list?.prop || !state.view) return;
-  if (item(state, list, group)) { drop(state); return; }
+  if (item(state, own, group)) { drop(state); return; }
   drop(state, false);
-  const kinds = kindsOf(list.rows), narrowed = state.view.kinds.get(list.key) || '';
-  const d = state.draft = { key: list.key, list, group: group ? group.key : null, kinds, step: 'name', name: '', where: '', here: '', turn: 0, rows: null, last: null, close: null, making: false,
-    kind: group?.tag ? group.key : group && group.byTag ? '' : (narrowed && !narrowed.startsWith('@') ? narrowed : kinds[0] || ''),
+  const kinds = kindsOf(list.rows), narrowed = state.view.kinds.get(own.key) || '';
+  const d = state.draft = { key: own.key, list, group: group ? group.key : null, kinds, step: 'name', name: '', where: '', here: '', turn: 0, rows: null, last: null, close: null, making: false,
+    kind: group?.tag ? group.name : group && group.byTag ? '' : (narrowed && !narrowed.startsWith('@') ? narrowed : kinds[0] || ''),
     asPage: list.rows.filter(row => row.isPage).length * 2 > list.rows.length,
-    set: group && !group.byTag && group.key ? { name: group.by, text: group.name, from: group.rows[0]?.uuid || '' } : null };
+    set: !direct && group && !group.byTag && group.key ? { name: group.by, text: group.name, from: group.rows[0]?.uuid || '' } : null };
   d.el = doc.createElement('div'); d.el.className = 'lk-draft';
   paint(d);
   G.read.names([state.view.uuid]).then(names => { const here = names.get(state.view.uuid); if (state.draft === d && here) { d.here = here; const box = d.el.querySelector('.lk-draft-props'); if (box) box.innerHTML = propsHtml(d); } }).catch(() => {});

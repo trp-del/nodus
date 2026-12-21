@@ -90,11 +90,12 @@ section, the plugin says so in a notice when one is asked for.
 
 ## What is built
 
-### Connections and Associations (`page/relations.js`)
+### Relations: Direct and Derived (`page/relations.js`)
 
 On every page Logseq shows (the main page, a page in the right sidebar):
 
-- one list for each of your properties that points at the page, named by the property; on a journal day, Logseq's Scheduled
+- **Direct**: everything that points at the page through one of your properties, in one list by type, each type's line saying
+  the property its nodes point through (**Bills 2  Payment Source: ◇**); on a journal day, Logseq's Scheduled
   and Deadline; then **Mentioned in**, where a node that names the page inside the words of one of its values stands too;
 - a tag every row of a list shares is said once, on the list's head: its kind with the count, and any further tag they all
   hold after the kinds. A tag only some rows hold is said after those rows' words, and a list of one node, whose head names
@@ -105,14 +106,14 @@ On every page Logseq shows (the main page, a page in the right sidebar):
   nothing else again: not the tags, the properties, a page's place, Ontology's tables or what a folded bullet holds;
 - a row you have open stays open, where it is, until you close it, also when its node no longer belongs to the list (you
   changed in it the very value that pointed here): it leaves when it is closed;
-- the lists stand under the quiet word **Connections** (called Relations until 0.125.0) and a hairline, each list's name on
-  that word's edge, its fold arrow before it; the find line under it says **Search**;
-- a property's list is headed **[Property: ◇]** and goes by type: a heading for each type (its tag and count) over its
-  nodes, in place of the row of kinds; the ⋯ stands after the property. **Organize by** in the ⋯ sets it to **Flat list**
-  (the row of kinds as before), a month or a property;
-- what is one step further stands under its own word, **Associations**, after the page's lists: a list for each property a
-  derived relation comes through (**Via [Property: ◇]**, its **ƒ** and kept tabs), and the lists that follow the page's own
-  values (**Via** a property);
+- the lists stand under the quiet word **Relations** (Connections from 0.125.0, Direct Page Links from 0.128.0) and a
+  hairline, in two parts, **Direct** and **Derived**, each a small word with its ⋯ at the line's right end; the find line
+  under it says **Search**;
+- Direct goes by type: a heading for each type (its tag and count), the property after it in a property's own look, small and
+  grey, with the page's diamond, a small "with" before it. A type its nodes point here through two properties has a line for each, one after the
+  other; the + on a type's line adds a node of that type with that property. **Organize by** in Direct's ⋯ sets it to
+  **Flat list** (a line for each property, each node saying its type), a month or a property;
+- what is one step further stands under **Derived**, after Direct, one list by type, each node with the node it came through;
 - a second hairline closes the section under its last row, running on under the word. A press on the word rolls the lists up
   and the line draws up and fades with them, leaving the one line; pressed again, they roll out (no motion where less motion
   is asked for);
@@ -149,15 +150,15 @@ A property set to "Hide by default" in Logseq is not said after a line, and no l
 it still stands, since it is what points at the page; Search and a list's find line still find nodes by it; a list's menu can
 still group or sort by it; and the day at a line's end stays, though it comes from a hidden date.
 
-### What a list of Connections can do
+### What a list of Relations can do
 
 Everything the plugin's Relations did before the rebuild, built again on the rebuild's pieces (`core/view.js`, `core/time.js`,
 `core/reads.js` decide; `node/view.js`, `node/pick.js`, `node/time.js` draw).
 
 | On | Do | Result |
 |---|---|---|
-| The word Connections | Click | Folds the whole section, kept for the page. A right-click anywhere in the section is the section's own: Logseq's menu for the page never opens from it |
-| The find line (from twenty nodes up, or **Connections: find in them**) | Type words | Every list narrows to them, ten nodes and then **Show more**, as any list. A node found by what it holds under a property says so under its line: the property, its values with the words marked, and **Show the rest**, which opens the node (from three letters; twenty nodes at most). "on Oct 7", "up to 7 Oct", "until 2026-10-07" turn the lists back to that day, the later nodes faint under a "since" line; a week earlier, a week later and Today step the day. Enter opens the first node found, Down goes to it, Escape empties the line |
+| The word Relations | Click | Folds the whole section, kept for the page. A right-click anywhere in the section is the section's own: Logseq's menu for the page never opens from it |
+| The find line (from twenty nodes up, or **Relations: find in them**) | Type words | Every list narrows to them, ten nodes and then **Show more**, as any list. A node found by what it holds under a property says so under its line: the property, its values with the words marked, and **Show the rest**, which opens the node (from three letters; twenty nodes at most). "on Oct 7", "up to 7 Oct", "until 2026-10-07" turn the lists back to that day, the later nodes faint under a "since" line; a week earlier, a week later and Today step the day. Enter opens the first node found, Down goes to it, Escape empties the line |
 | A list's head, organized as a flat list | Click a kind | A list whose nodes hold different tags names its three most held kinds, each with its count, All first; a kind narrows the list to it, "and 2 more" lists the rest. "2 new" narrows to the nodes made since the page was last open, which also carry a darker dot |
 | The ⋯ on a head, or a right-click anywhere on it (one menu) | Organize by, Sort by, Timeline, Date | Organize by (Type, the list's own way for a property's list; Flat list; a month, or a property whose groups hold two nodes each on the whole; a group shows twelve nodes, then **Show more**), Sort by (day, last changed, name, tag), Timeline, Date (which day the list goes by: its own, the day written, any date its nodes hold, Deadline, Scheduled, or none; and **Date position**, the beginning or the end of the line). What is not the default is said quietly on the head, and a press on it opens the same menu. Kept for the property on every page |
 | | Select several | A tick box before each node and one on the head for all; Space picks the node the keys are on. The bar: Open in sidebar, Set tag, Set property, More (Select all, Clear a property, Take out this page, Change this page, and Make it… for mentions), Delete, which asks first and says where each thing picked goes (a bullet comes back with Undo, a page goes to the Recycle, today's journal loses its bullets, of which a copy is kept for 7 days; tags and properties picked alone get the one question that counts what goes, and among other things they are left). The bar comes with the tick boxes, saying 0 with all but its × greyed until a node is picked, and goes with them (the ×, or Escape); it rolls in above the rows and out again without moving them: the rows stay where they stood, and what is above them gives way. One line then says what was done, with an Undo: the Undo arrow's own, for the steps that were made; the line and its Undo go at the next change to the graph (Cmd-Z among them), as the arrow does. Set property asks for the value by the property's kind: its set choices where it has them, a node (found by typing its name, however many there are), yes or no, a day ("Oct 7" is this year's), a day and a time ("Oct 7 14:30"), a number, words |
@@ -2832,3 +2833,12 @@ The owner, 21 December 2026: "add the diamond as the icon of pages next to them 
 The owner, 21 December 2026: "make the diamond a bit smaller and darker like and sharper like the one used".
 
 - **The diamond before a page's title is drawn like the one in a list's heading**: a little smaller, in the title's own dark ink rather than grey, and crisper. A tag's # and a property's P on their pages match it: the same ink and size, their middle in the same place.
+
+### Changed in 0.130.0
+
+The owner, 21 December 2026: "the linked section will be called Relations and made up of Direct and Derived"; "it makes more sense for the `Property: ◇` to go under rather than act like a heading"; shown two ways, "build it with the property on the kind's line"; "smaller like a property is in general in Nodus"; "payment source should be same size as the text after via"; "add "with" in between like "via"".
+
+- **The section is Relations again, in two parts: Direct and Derived** (were Direct Page Links and Derived links). Relations keeps its word and thin line; Direct and Derived are small quiet words with the ⋯ at the right end of their line. The command is **Relations: find in them**.
+- **Direct goes by type first.** Every property that points at the page is one list: a heading for each type, and on its line, after the count, the property its nodes point through, small and grey in a property's own look, as large as the name after "via" in Derived, with the page's diamond, a small "with" before it as "via" stands in Derived: **Bills 2  with Payment Source: ◇**. A type whose nodes point here through two properties has a line for each, one after the other.
+- **The + is on each type's line**: it adds a node of that type with that property. The ⋯ (Organize by, Sort by, Select several) and the days stand on the Direct line. **Flat list** gives a line for each property with its nodes, each saying its type. **Take out this page** takes it out of every property it is held under; a node dragged onto another type's line gets that line's property.
+- Checks: the check of the section looks for Relations, Direct and Derived, the two properties of the test page in one list, Organize by turning it flat and back; the check of a type's line looks for the property after the count in a property's look and size, on the line's middle.
