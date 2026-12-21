@@ -2942,3 +2942,11 @@ The owner, 21 December 2026, of 0.136.0 on their notes: "property should be unde
 - **Derived keeps 0.136.1's one line** ("Bill Occurence of  Internet ∋ Payment Source  Everyday Checking"), now set in the same two columns.
 - **Mentioned in with one bullet keeps its ⋯**, as Direct does.
 - Checks: Direct's check now looks for the link under the name and in the opened node's columns; a new check for the single title (it fails without the change); a new check for Mentioned in as the third part; Derived's check looks for the bold name.
+
+### Fixed in 0.137.1
+
+The owner, 21 December 2026, shown a long recommendation in Direct whose words stood on a line of their own under the dot: "this happening"; and of the ∋ between Derived's two links: "make it smaller than the text".
+
+- **A long bullet in Direct keeps its words beside its dot**, wrapping inside their own width, with its link under them. The words had dropped, whole, to a line under the dot and out of line with the rest.
+- **The ∋ in Derived is smaller than the words.** Other marks to put in its place were asked for and are shown beside each other.
+- Checks: a new check of a long and a short bullet in Direct (the words beside the dot, the link under them); it fails with the change taken out.
