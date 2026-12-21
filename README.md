@@ -2882,3 +2882,10 @@ The owner, 21 December 2026: "put a small circle around the number count next to
 
 - **A type's count stands in a small circle**: a hairline ring after the type's name, the number small in its middle, on the line's middle, in Relations and wherever a list goes by type. Two digits or more draw it into a capsule of the same height. A month's or a value's heading keeps its plain number.
 - Checks: the check of Derived's lines also looks for the ring, 18 by 18 with a hairline.
+
+### Changed in 0.134.0
+
+The owner, 21 December 2026, shown the ⋯ of Derived: "I don't understand ... too confusing for me"; "get rid of the menu overall. also, i want to be able to change date position".
+
+- **The ⋯ of Derived holds only where the day stands**: Beginning of the line or End of the line, the one in use ticked. Through (the routes) and Look at (Flat list, Grouped by node, Compare, Timeline) are gone from it; Derived always shows what every route found, as a flat list.
+- Checks: the check of the ⋯ now looks for exactly those two lines, and that pressing them moves the day.
