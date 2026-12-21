@@ -99,9 +99,9 @@ const OPENED = `
 /* A task opened from its line keeps the line's start (the owner, 26 November 2026, fault 31-33): its bullet, status circle and words
    stay where they stood ("there should be bullets before tasks circles", 26 November 2026), no priority mark added (the priority is set from the right-click, as on the line),
    the tag Task left out as the line leaves it out, and in a narrow place no line for "Show hidden properties". */
-.lk-editor .block-left.positioned-properties { margin-left: 1px !important; margin-right: 1px !important; }
+.lk-editor .block-left.positioned-properties { margin-left: 1px !important; margin-right: -1px !important; }   /* the words 34 from the bullet, as on a page (they stood 36; the review of 21 December 2026, at the owner's yes) */
 .lk-editor .block-left.positioned-properties :is(.ui__icon, .ui__icon svg) { width: 18px !important; height: 18px !important; }   /* the circle the line draws, 18 across, so the words stay where the line's stood */
-.lk-list:not([data-viewed]) > .lk-rows > .lk-row > .lk-open > .lk-editor .block-left.positioned-properties { margin-left: 3px !important; margin-right: 1px !important; }   /* where Logseq's own bullet stands before it (Todo), measured to the line's */
+.lk-list:not([data-viewed]) > .lk-rows > .lk-row > .lk-open > .lk-editor .block-left.positioned-properties { margin-left: 3px !important; margin-right: -1px !important; }   /* where Logseq's own bullet stands before it (Todo), measured to the line's */
 .lk-list:not([data-viewed]) > .lk-rows > .lk-row > .lk-open > .lk-editor .block-main-container:has(.block-left.positioned-properties) > .block-control-wrap > .bullet-link-wrap { position: relative; left: 1px; }
 .lk-editor .block-left.positioned-properties .ls-icon-color-wrap[style*="inherit"] { color: var(--lk-quiet) !important; }   /* a picked icon with no colour of its own keeps the line's grey, not the words' ink */
 .lk-list:not([data-viewed]) > .lk-rows > .lk-row > .lk-open > .lk-editor .blocks-list-wrap[data-level="0"] > .ls-block > .block-main-container > .block-control-wrap .bullet { width: 6.4px !important; height: 6.4px !important; }   /* the line's dot keeps its size on opening (27 November 2026: "bullet that gets unfolded jumps") */
@@ -109,8 +109,8 @@ const OPENED = `
 .lk-editor .block-left.positioned-properties > .property-value-inner:has([class*="ls-icon-priority"]) { display: none !important; }
 .lk-editor .block-tag:has(> div > a.tag[data-ref="task"]), .lk-editor .block-tag:has(a.tag[data-ref="task"]):not(:has(a.tag:not([data-ref="task"]))) { display: none !important; }
 .lk-editor .ls-block-right:has(.block-tags):not(:has(a.tag:not([data-ref="task"]))) { display: none !important; }
-.lk-editor .block-main-container:has(> div > div > .block-main-content .block-left.positioned-properties) .positioned-properties.block-below { margin-left: 25px !important; width: auto !important; }   /* a task's properties start under its words */
-.lk-editor .ls-block:has(> .block-main-container > div > div > .block-main-content .block-left.positioned-properties) > .ls-block-content-indent > .ls-properties-area { margin-left: 25px !important; }   /* and the hidden ones, when shown, on the same edge (the owner's pictures of a consultation in Relations, 26 November 2026) */
+.lk-editor .block-main-container:has(> div > div > .block-main-content .block-left.positioned-properties) .positioned-properties.block-below { margin-left: 23px !important; width: auto !important; }   /* a task's properties start under its words */
+.lk-editor .ls-block:has(> .block-main-container > div > div > .block-main-content .block-left.positioned-properties) > .ls-block-content-indent > .ls-properties-area { margin-left: 23px !important; }   /* and the hidden ones, when shown, on the same edge (the owner's pictures of a consultation in Relations, 26 November 2026) */
 /* (the toggle is kept in narrow lists too, as the P mark: it was hidden there before) */
 /* A value that is words is a bullet of Logseq's: its words stand in the values' column, without the bullet. */
 .lk-editor .property-pair .property-block-container { margin: 2px 0 0 !important; font-size: var(--lk-line-size) !important; }

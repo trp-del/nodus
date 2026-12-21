@@ -1162,7 +1162,7 @@ const CHECKS = [
     await page.evaluate(() => window.logseq.api.clear_right_sidebar_blocks?.());
     return (before > 0 && held === before && wheeled < held) || JSON.stringify({ before, held, wheeled });
   }],
-  ['in a list of Relations with its days in front, a task with no day opened stands where its line stood: its dot, circle and words do not move', async (page, frame) => {
+  ['in a list of Relations with its days in front, a task with no day opened stands where its line stood: its dot, circle and words do not move, the words as far from the dot as on its own page', async (page, frame) => {
     const stamp = Date.now().toString(36), a = `Zmove ${stamp}`, b = `Zmovebills ${stamp}`;
     const ids = await page.evaluate(async ([a, b]) => { const api = window.logseq.api; for (const n of [a, b]) await api.create_page(n, {}, { redirect: false });
       const j = await api.create_journal_page('2026-11-15').catch(() => null) || await api.get_page('Nov 15th, 2026');
@@ -1178,11 +1178,14 @@ const CHECKS = [
     const row = page.locator(`.lk-rel .lk-row[data-uuid="${ids[1]}"]`).first();
     await row.locator('> .lk-line').hover(); await sleep(300); await row.locator('> .lk-fold').click(); await sleep(3000); await page.mouse.move(5, 650); await sleep(500);
     const opened = await at(ids[1], true);
+    // and its words as far from its bullet as Logseq puts them on its own page (they stood 2 further; the review of 21 December 2026)
+    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), b); await sleep(2500);
+    const own = await page.evaluate(u => { const e = document.querySelector(`#main-content-container .ls-block[blockid="${u}"]:not(.lk-editor *)`), x = s => Math.round(e.querySelector(s).getBoundingClientRect().x); return e ? x('.block-content') - x('.bullet-container') : null; }, ids[1]);
     await page.evaluate(b => b == null ? localStorage.removeItem('lk.views') : localStorage.setItem('lk.views', b), before);
     for (const u of ids) await page.evaluate(u => window.logseq.api.remove_block(u), u);
     for (const n of [a, b]) await page.evaluate(n => window.logseq.api.delete_page(n), n);
     await page.evaluate(async () => { await window.LSPluginCore.reload?.('nodus'); }); await sleep(8000);
-    return (shut.every(v => v != null) && opened.every((v, i) => v != null && Math.abs(v - shut[i]) <= 1)) || JSON.stringify({ shut, opened });
+    return (shut.every(v => v != null) && opened.every((v, i) => v != null && Math.abs(v - shut[i]) <= 1) && own != null && Math.abs(shut[2] - shut[0] - own) <= 1) || JSON.stringify({ shut, opened, own });
   }],
   ['a task opened in a row of Relations shows Logseq’s Show hidden properties as the P mark and its dot only, no words', async (page, frame) => {
     const stamp = Date.now().toString(36), a = `Ztog ${stamp}`;
