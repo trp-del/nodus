@@ -66,9 +66,9 @@ function viaHtml(under, names, home) {
     if (!nodes.some(one => one.uuid === step.uuid)) nodes.push(step);
   }
   const body = [...lines.values()].map(({ step, nodes }) => {
-    const name = one => `<span class="lk-vname"><button type="button" class="lk-vfold" data-via="${G.esc(one.uuid)}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><a class="lk-step" data-to="${G.esc(one.uuid)}">${G.esc(W.plain(one.words, names))}</a></span>`;
+    const name = one => `<span class="lk-vname"><button type="button" class="lk-vfold" data-via="${G.esc(one.uuid)}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><a class="lk-step" data-to="${G.esc(one.uuid)}" data-name="${G.esc(W.plain(one.words, names))}">${G.esc(W.plain(one.words, names))}</a></span>`;
     const join = step.first && home?.uuid ? `<span class="lk-vjoin"><span class="lk-vkey">${step.outward ? '\u2190 ' : ''}${G.esc(step.first)}</span><a class="lk-step" data-to="${G.esc(home.uuid)}">${homeName(home, names)}</a></span>` : '';
-    return `<span class="lk-vkey">${step.onSource ? '\u2190 ' : ''}${G.esc(step.label || '')}</span><span class="lk-vnames">${nodes.map(name).join('')}</span>${join}`;
+    return `<span class="lk-vkey">${step.onSource ? '\u2190 ' : ''}${G.esc(step.label || '')}</span><span class="lk-vside"><span class="lk-vnames">${nodes.map(name).join('')}</span>${join}</span>`;
   }).join('');
   return body ? `<span class="lk-vlinks">${body}</span>` : '';
 }
@@ -285,12 +285,16 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-dl > a.lk-step, .lk-vlinks a.lk-step { color: var(--lk-text); font-size: var(--lk-line-size); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
 .lk-dl > a.lk-step:hover, .lk-vlinks a.lk-step:hover { text-decoration-color: var(--lk-line); }
 .lk-vlinks { display: grid; grid-template-columns: var(--lk-linkcol, max-content) minmax(0, 1fr); align-items: baseline; gap: 2px 22px; margin: 2px 0 2px -4px; color: var(--lk-quiet); }   /* its names begin where an opened node's names do, its values where an opened node's values do */
-.lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; margin-left: -16px; }   /* the first arrow hangs in the gutter, as an opened node's arrows do, so the names stand in its values' column */
+.lk-vside { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-left: -16px; }   /* the names, then the second link after a ∋ on the same line (the owner, 21 December 2026: "do b but with ∋"; the second link is the middle page's property, so it never stands in the bullet's own column); in a narrow window it drops under the names. The first arrow hangs in the gutter, as an opened node's arrows do */
+.lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
 .lk-vname { display: inline-flex; align-items: baseline; gap: 2px; }
-.lk-vjoin { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-left: 9px; }   /* its words start one step in from the first arrow's middle, where the line of an opened name would run beside them */
+.lk-vjoin { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.lk-vjoin::before { content: "\\220b"; color: var(--lk-off); }
 .lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; opacity: 0; transition: opacity var(--lk-fade); }   /* its room is kept, so the names do not move when it shows (the owner: nothing shifts on unfolding) */
 .lk-row:hover .lk-vfold, .lk-row[data-open] .lk-vfold, .lk-vfold:focus-visible, .lk-vfold[aria-expanded="true"] { opacity: 1; }
-.lk-vfold[aria-expanded="true"] + a.lk-step { font-weight: 600; }   /* the name that is open is in bold */
+.lk-vfold[aria-expanded="true"] + a.lk-step { font-weight: 600; }
+.lk-vname > a.lk-step { display: inline-flex; flex-direction: column; }
+.lk-vname > a.lk-step::after { content: attr(data-name); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; }   /* room for the bold, so what stands after the name does not move when it opens */   /* the name that is open is in bold */
 .lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
 .lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
 .lk-vfold:hover { color: var(--lk-text); }

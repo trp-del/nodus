@@ -1953,9 +1953,9 @@ const CHECKS = [
       if (links.querySelector('.lk-pill-page')) return 'a diamond in a link';
       const b = [key, name, join].map(e => e.getBoundingClientRect());
       if (!(b[1].top >= b[0].top - 1 && Math.abs(mid(key) - mid(name)) < 3)) return 'the names are not across from the property ' + b.map(r => r.top);
-      if (!(b[2].top > b[1].bottom - 2)) return 'the joining line is not under the names';
-      const arrow = name.querySelector('.lk-vfold').getBoundingClientRect(), jk = join.querySelector('.lk-vkey').getBoundingClientRect();
-      if (!(jk.left > arrow.left + arrow.width / 2 + 10)) return 'the joining line is not one step in from the arrow ' + [arrow.left + arrow.width / 2, jk.left];
+      const jk = join.querySelector('.lk-vkey').getBoundingClientRect();   // the two links on one line, the second after a ∋ (the owner, 21 December 2026: "do b but with ∋")
+      if (getComputedStyle(join, '::before').content !== '"\u220b"') return 'no ∋ before the joining link: ' + getComputedStyle(join, '::before').content;
+      if (!(Math.abs(mid(key) - mid(join.querySelector('.lk-vkey'))) < 3 && jk.left > name.getBoundingClientRect().right)) return 'the joining link is not after the names on their line ' + [mid(key), mid(join.querySelector('.lk-vkey')), jk.left, name.getBoundingClientRect().right];
       return types.join();
     });
     if (typeof seen !== 'string' || !seen.startsWith('Bill payment')) return seen;
