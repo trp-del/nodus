@@ -1729,9 +1729,9 @@ const CHECKS = [
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(4200);
     const row = page.locator('.lk-list[data-kind="assoc"] .lk-row:has(.lk-viaw)').first();
-    const look = () => row.evaluate(r => { const q = s => r.querySelector(s), shown = e => !!e && getComputedStyle(e).display !== 'none', bold = q('.lk-vprop .lk-prop'); return { via: !!q('.lk-viaw'), tilde: !!q('.lk-tilde'), links: shown(q('.lk-vlinks')), data: r.hasAttribute('data-links'), key: !!q('.lk-vkey'), bold: bold ? Number(getComputedStyle(bold).fontWeight) >= 600 : false, pill: !!q('.lk-vprop .lk-pill-page'), open: r.dataset.open || '', via2: r.dataset.via || '', grey: getComputedStyle(r).backgroundColor }; });
+    const look = () => row.evaluate(r => { const q = s => r.querySelector(s), shown = e => !!e && getComputedStyle(e).display !== 'none', bold = q('.lk-vjoin > .lk-prop, .lk-vprop .lk-prop'); return { via: !!q('.lk-viaw'), tilde: !!q('.lk-tilde'), links: shown(q('.lk-vlinks')), data: r.hasAttribute('data-links'), key: !!q('.lk-vkey'), bold: bold ? Number(getComputedStyle(bold).fontWeight) >= 600 : false, pill: !!q('.lk-vjoin > .lk-pill-page, .lk-vprop .lk-pill-page'), among: r.querySelectorAll('.lk-vrow').length > 1, open: r.dataset.open || '', via2: r.dataset.via || '', grey: getComputedStyle(r).backgroundColor }; });
     const rest = await look();
-    await row.locator('.lk-viaw').click(); await sleep(600);
+    await row.locator('.lk-viaw').click(); await sleep(1500);
     const links = await look();
     await row.locator('.lk-vfold').first().click(); await sleep(2500);
     const opened = await look();
@@ -1739,7 +1739,7 @@ const CHECKS = [
     const shut = await look();
     await row.locator('.lk-viaw').click(); await sleep(500);
     const end = await look();
-    return rest.via && !rest.tilde && !rest.links && !rest.data && links.links && links.data && links.key && links.bold && links.pill && links.grey !== 'rgba(0, 0, 0, 0)' && opened.open === '1' && opened.via2 && !shut.open && !end.links || JSON.stringify({ rest, links, opened, shut, end });
+    return rest.via && !rest.tilde && !rest.links && !rest.data && links.links && links.data && links.key && links.bold && links.pill && links.among && links.grey !== 'rgba(0, 0, 0, 0)' && opened.open === '1' && opened.via2 && !shut.open && !end.links || JSON.stringify({ rest, links, opened, shut, end });
   }],
   ['one step further has no "Via" or ƒ line: its ⋯ holds Through (the routes, one ticked) and Look at (Flat list, Grouped by node, Compare, Timeline ...), and a view other than the flat list brings its bar back (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
