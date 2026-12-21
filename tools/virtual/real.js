@@ -1245,7 +1245,7 @@ const CHECKS = [
     const want = { 'Plugin test: folded': 'page', [names[1]]: 'property', Task: 'tag' };
     return (seen.length === 3 && seen.every(one => want[one.name] === one.kind && !one.icon && one.mark)) || JSON.stringify(seen);
   }],
-  ['a page\'s title has the page\'s diamond before it, in the place, size and grey of a tag\'s # on its page, both centred on the title\'s line, with the words where a tag\'s words stand; a tag keeps Logseq\'s #, and a day\'s page has no mark', async (page) => {
+  ['a page\'s title has the page\'s diamond before it, in the place, size and grey of a tag\'s # on its page, both centred on the title\'s line, in the title\'s ink, with the words where a tag\'s words stand; a tag keeps Logseq\'s #, and a day\'s page has no mark', async (page) => {
     const look = async name => {
       await page.evaluate(n => n ? window.logseq.api.push_state('page', { name: n }) : window.logseq.api.push_state('home'), name); await sleep(2000);
       return page.evaluate(() => {
@@ -1254,7 +1254,7 @@ const CHECKS = [
         const mark = getComputedStyle(main, '::before'), icon = main.querySelector(':scope > .ls-page-icon svg'), box = main.getBoundingClientRect();
         const range = document.createRange(); range.selectNodeContents(words); const line = range.getClientRects()[0];
         const middle = icon ? icon.getBoundingClientRect().y + icon.getBoundingClientRect().height / 2 : box.y + parseFloat(mark.marginTop || 0) + parseFloat(mark.height) / 2;
-        return { diamond: mark.content !== 'none' && mark.width === '38px', color: mark.backgroundColor, x: icon ? Math.round(icon.getBoundingClientRect().x) : Math.round(box.x + parseFloat(mark.marginLeft || 0)), icon: !!icon, iconColor: icon && getComputedStyle(icon).color, words: Math.round(words.getBoundingClientRect().x), off: Math.round((middle - (line.y + line.height / 2)) * 10) / 10, top: Math.round(line.y - box.y) };
+        return { diamond: mark.content !== 'none' && mark.width === '36px', color: mark.backgroundColor, x: icon ? Math.round(icon.getBoundingClientRect().x + icon.getBoundingClientRect().width / 2) : Math.round(box.x + parseFloat(mark.marginLeft || 0) + parseFloat(mark.width) / 2), icon: !!icon, iconColor: icon && getComputedStyle(icon).color, words: Math.round(words.getBoundingClientRect().x), off: Math.round((middle - (line.y + line.height / 2)) * 10) / 10, top: Math.round(line.y - box.y) };
       });
     };
     const plain = await look('Plugin test: folded'), tag = await look('Task'), day = await look(null);
