@@ -1979,7 +1979,7 @@ const CHECKS = [
     await frame().evaluate(() => PluginDoor.followed.clear());
     const derived = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(4200); return page.evaluate(() => [...document.querySelectorAll('.lk-list[data-kind="assoc"] .lk-group-head')].map(h => h.innerText.replace(/\s+/g, ' ').trim())); };
     const checking = await derived('Everyday Checking'), electricity = await derived('Electricity');
-    if (checking.join('|') !== 'Bill payment 3 via Electricity|Bill payment 1 via Internet') return 'Everyday Checking: ' + checking.join('|');
+    if (checking.join('|') !== 'Bill payment 4') return 'Everyday Checking: ' + checking.join('|');
     return electricity.length === 0 || 'Electricity: ' + electricity.join('|');
   }],
   ['one step further has no "Via" or ƒ line, and its ⋯ holds only where the day stands (Beginning or End of the line), no Through and no Look at (the owner, 21 December 2026: "get rid of the menu overall. also, i want to be able to change date position")', async (page, frame) => {

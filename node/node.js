@@ -629,18 +629,18 @@ function draw(state, made, names, statuses) {
        the words' own face, the + and the days. A list of one node has nothing to count, so its head is the first line alone. */
     const said = list.said || list.tag || '', via = list.kind === 'property', made = G.listview.shape(state, list, names, today);
     const plus = state.add && via ? `<button type="button" class="lk-plus" title="Add a ${G.esc(list.one || 'node')}" aria-label="Add a ${G.esc(list.one || 'node')}">${G.touch.icon('plus', 14)}</button>` : '';   // on a list of several kinds too: the new node gets the kind most of them are
-    const lined = via || (made && (list.count || made.derived));   // two lines: what the list is, then what it holds
+    const lined = via || (made && (list.count || made.derived || list.kind === 'mentions'));   // two lines: what the list is, then what it holds
     const first = list.kind === 'through'
       ? `<span class="lk-pill"><span class="lk-pill-page"></span><span class="lk-prop">${G.esc(list.prop.title)}</span></span>${made ? G.listview.dots() : ''}`   // this page holds the property: the pill turned round, as in a row
       : list.kind === 'assoc' || list.kind === 'direct' || list.kind === 'mentions' ? `<span class="lk-plain">${G.esc(list.name)}</span>`   // a part of Relations: its word (Direct, Derived, Mentioned in: the owner, 21 December 2026, "a third group with same look")
       : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // a property's list, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
       : lined ? `<span class="${list.kind === 'due' ? 'lk-prop' : 'lk-plain'}">${G.esc(list.name)}</span>${plus}` : '';   // the + always after the name (the owner, 4 December 2026): the line of kinds under it ends with the ⋯ alone
-    const name = made && (list.count || made.derived) ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
+    const name = made && (list.count || made.derived || list.kind === 'mentions') ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
       : `<span class="${list.kind === 'due' ? 'lk-prop' : list.kind === 'none' ? 'lk-none' : 'lk-plain'}">${G.esc(list.name)}</span>${said ? ` <span class="lk-tag">${G.esc(said)}</span>` : ''}${list.note ? `<span class="lk-head-note">${G.esc(list.note)}</span>` : ''}${list.act ? `<button type="button" class="lk-head-act" title="${G.esc(list.act.title || '')}">${G.esc(list.act.word)}</button>` : ''}`;   // note: a quiet word after the name (Todo: "2 of 6 done"); act: a press at the head's right end (Todo's pick: Done)
     if (head.children[1].innerHTML !== first) head.children[1].innerHTML = first;
     if (made && !head.dataset.thin) { head.dataset.thin = '1'; head.firstElementChild.innerHTML = CHEV; }
     if (made) head.children[1].draggable = true;   // a list's name dragged among the page's lists sets their order
-    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || ((via || list.kind === 'through' || list.kind === 'assoc') && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
+    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived && list.kind !== 'mentions') || ((via || list.kind === 'through' || list.kind === 'assoc') && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
     head.toggleAttribute('data-inline', false && !!made && !made.tabs.length && !made.shared?.length && !made.fresh && !made.said.length && !made.picking && !made.derived);   // Mentioned in with one kind: "All 3 ⋯" on its word's line, not on a line of its own (the review of 21 December 2026, at the owner's yes)
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;

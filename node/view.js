@@ -84,7 +84,7 @@ const dots = () => `<button type="button" class="lk-dots" title="View and more" 
 function head(state, list, made, plus, today) {
   const dotted = dots();
   if (list.kind === 'through' || list.kind === 'assoc') return dotted;   // the part's word stands on the first line (node/node.js); the ⋯ at its end
-  if (list.kind === 'direct') return ends(state, made, today) + dotted;   // Direct: what is set and the days, then the ⋯, at the right end of its word's line
+  if (list.kind === 'direct' || (list.kind === 'mentions' && !list.count)) return ends(state, made, today) + dotted;   // Mentioned in with one bullet: no kinds to choose among, as in Direct (the owner, 21 December 2026: "same look as Direct and Derived")   // Direct: what is set and the days, then the ⋯, at the right end of its word's line
   const tab = (kind, word, n, on, extra = '') => `<button type="button" class="lk-tab${on ? ' on' : ''}${extra}" data-kind="${G.esc(kind)}" aria-pressed="${on}">${G.esc(word)}${n == null ? '' : ` <span class="lk-n">${n}</span>`}</button>`;
   const kinds = [], typed = list.kind === 'property';   // the head's words, one piece each, in order; a property's list has no kinds: by type the types head the nodes, flat each node says its type
   if (typed) { /* the ⋯ stands on the first line, after the property (node/node.js) */ }
