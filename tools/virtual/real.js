@@ -1311,6 +1311,20 @@ const CHECKS = [
     if (seen.at !== folded) return 'the link moved when the bullet opened ' + folded + ' -> ' + seen.at;
     return seen.props.some(p => /Dollar Amount/.test(p)) || 'its own properties are missing ' + JSON.stringify(seen);
   }],
+  ['in Direct a long bullet keeps its words beside its dot, wrapping inside their own width, and its link stands under them: the words did not drop to a line of their own under the dot (the owner, 21 December 2026: a long recommendation in Direct)', async (page) => {
+    const name = `Zlong ${Date.now().toString(36)}`;
+    const us = await page.evaluate(async name => { const api = window.logseq.api, one = async q => (await api.datascript_query(q))[0]?.[0], prop = async t => String(await one(`[:find ?i :where [?p :block/title "${t}"] [?p :db/ident ?i]]`)).replace(/^:/, ''), tag = async t => one(`[:find ?u :where [?t :block/title "${t}"] [?t :block/tags ?c] [?c :db/ident :logseq.class/Tag] [?t :block/uuid ?u]]`);
+      const target = await api.create_page(name, {}, { redirect: false }); await api.create_page(name + ' notes', {}, { redirect: false }); await api.add_block_tag(target.uuid, await tag('Organization'));
+      const out = []; for (const t of ['Zlong short', 'Zlong ' + 'words that go on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on'.repeat(1)]) {
+        const b = await api.append_block_in_page(name + ' notes', t); await api.add_block_tag(b.uuid, await tag('Bill payment'));
+        await api.upsert_block_property(b.uuid, await prop('Charged by'), await one(`[:find ?e :where [?e :block/uuid #uuid "${target.uuid}"]]`)); out.push(b.uuid); } return out; }, name);
+    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3800);
+    const got = await page.evaluate(() => [...document.querySelectorAll('#main-content-container .lk-list[data-kind="direct"] .lk-row')].map(r => { const b = r.querySelector(':scope > .lk-line > .lk-bul').getBoundingClientRect(), w = r.querySelector(':scope > .lk-line > .lk-words'), k = r.querySelector(':scope > .lk-line > .lk-dlink').getBoundingClientRect(), wr = w.getBoundingClientRect();
+      return { dotTop: Math.round(b.top), wordsTop: Math.round(wr.top), wordsLeft: Math.round(wr.left - b.right), under: Math.round(k.top - wr.bottom), lines: Math.round(wr.height / 24) }; }));
+    for (const u of us) await page.evaluate(u => window.logseq.api.remove_block(u), u);
+    for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(800);
+    return got.length === 2 && got.every(g => Math.abs(g.wordsTop - g.dotTop) <= 6 && g.wordsLeft >= 0 && g.wordsLeft <= 20 && g.under >= -2 && g.under <= 8) && got.some(g => g.lines > 1) || JSON.stringify(got);
+  }],
   ['Mentioned in is the third part of Relations, after Direct and Derived, its word set as theirs are: the same size, weight and colour, the ⋯ at the right end (the owner, 21 December 2026: "Mentioned in should probably be a third group with same look as Direct and Derived")', async (page) => {
     const name = `Zmenthird ${Date.now().toString(36)}`;
     await page.evaluate(async name => { await window.logseq.api.create_page(name, {}, { redirect: false }); await window.logseq.api.append_block_in_page(name, 'Zmenthird sees [[Everyday Checking]]'); }, name);
@@ -2259,7 +2273,7 @@ const fold = page => press(page, 'true'), unfold = page => press(page, 'false');
   // --only words: just the checks whose name holds them (several, split by |); --area lists: the checks of a list's head, its
   // menus and the lists one step further, a few minutes in place of the whole run (the owner, 20 December 2026: "why is it 25
   // minutes for not substantial change"). The whole run is for a release.
-  const AREAS = { lists: ['in Direct a type\'s line says only', 'in Derived a type\'s line says only', 'in Direct a bullet opened in its row says its title once', 'Mentioned in is the third part of Relations', 'the section is Relations', 'a Derived row', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
+  const AREAS = { lists: ['in Direct a type\'s line says only', 'in Derived a type\'s line says only', 'in Direct a bullet opened in its row says its title once', 'in Direct a long bullet keeps its words beside its dot', 'Mentioned in is the third part of Relations', 'the section is Relations', 'a Derived row', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
   const only = arg('--area', '') ? AREAS[arg('--area', '')] || [] : arg('--only', '').split('|').filter(Boolean);
   for (const [name, check] of CHECKS.filter(([name]) => !only.length || only.some(words => name.includes(words)))) {
     // Every check starts with Logseq's left sidebar closed: one check opens it, and left open it took 246 from the page for every

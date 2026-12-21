@@ -274,6 +274,7 @@ a.lk-tag:hover { color: var(--lk-text); }
    in Derived under the words, the property and the names across, then the joining property one step in from the first arrow. */
 .lk-vkey { font-family: var(--lk-prop-face); font-size: var(--lk-small); font-weight: var(--lk-prop-weight); color: var(--lk-quiet); white-space: nowrap; }
 .lk-line:has(> .lk-dlink) { flex-wrap: wrap; row-gap: 0; }
+.lk-line:has(> .lk-dlink) > .lk-words { flex: 1 1 0; }   /* a long bullet's words wrap inside their own width, beside the dot, and the link goes under; without this the whole of the words dropped to a line of their own under the dot (the owner, 21 December 2026, a long recommendation in Direct) */
 /* The link stands under the words, as the node's own properties will stand when it is opened (the owner, 21 December 2026: "property should be underneath, aligned with where the other properties will appear unfolded"): its name where an opened node's names begin (16 in from the line's edge), its value one column on, the column as wide as its list's names need (--lk-linkcol, set where the list is drawn; the opened node keeps to it, so nothing moves) */
 .lk-dlink { display: grid; grid-template-columns: var(--lk-linkcol, max-content) minmax(0, 1fr); column-gap: var(--lk-gutter-link, 22px); align-items: baseline; flex: 1 0 100%; margin: 0 0 0 16px; min-width: 0; font-size: var(--lk-small); }
 .lk-row:not([data-page="1"]) .lk-dlink { margin-left: 20px; }   /* a bullet's opened names begin 4 further in than a page's */
@@ -289,7 +290,7 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
 .lk-vname { display: inline-flex; align-items: baseline; gap: 2px; }
 .lk-vjoin { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
-.lk-vjoin::before { content: "\\220b"; color: var(--lk-off); }
+.lk-vjoin::before { content: "\\220b"; color: var(--lk-off); font-size: calc(var(--lk-small) - 3px); }   /* smaller than the words (the owner, 21 December 2026: "make it smaller than the text") */
 .lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; opacity: 0; transition: opacity var(--lk-fade); }   /* its room is kept, so the names do not move when it shows (the owner: nothing shifts on unfolding) */
 .lk-row:hover .lk-vfold, .lk-row[data-open] .lk-vfold, .lk-vfold:focus-visible, .lk-vfold[aria-expanded="true"] { opacity: 1; }
 .lk-vfold[aria-expanded="true"] + a.lk-step { font-weight: 600; }
