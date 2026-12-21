@@ -125,13 +125,21 @@ async function askTag(at, title, take) {
   G.menu(at, G.tags.tree(tags).map(({ tag, depth }) => ({ word: tag.title, depth, face: 'tag', take: () => take(tag) })), { find: title });   // what it does said in the line to type in, not in a heading under it
 }
 // This page taken out of what a node holds under the list's property; with another node given, that one put in its place.
-// before: the steps of Undo already made while that node was asked for (a new option's page).
+// In Direct, under each property it points here through. before: the steps of Undo already made while that node was asked for
+// (a new option's page).
 async function swap(state, box, uuids, into, before = 0) {
-  const list = box.lkList, here = await G.read.node(state.view.uuid), { props } = await G.read.schema(), prop = props.get(list.prop.ident);
-  const holders = new Map((await G.read.holders(list.prop.ident)).map(one => [one.uuid, one]));
-  await run(state, box, uuids, n => into ? `${G.esc(into.words || 'Another node')} put in place of this page on ${nodes(n)}` : `This page taken out of ${propName(list.name)} on ${nodes(n)}`, uuid => {
-    const kept = (holders.get(uuid)?.values || []).map(one => one.raw).filter(raw => raw !== here.id);
-    return G.write.setValues(uuid, list.prop.ident, into ? [...kept, into.id] : kept, { ref: true, many: !!prop?.many });   // it answers the steps it made: 1, or 0 where nothing changed
+  const list = box.lkList, parts = (list.kind === 'direct' ? list.parts : [list]).filter(part => part.rows.some(row => uuids.includes(row.uuid)));
+  const here = await G.read.node(state.view.uuid), { props } = await G.read.schema();
+  const holders = new Map(await Promise.all(parts.map(async part => [part.prop.ident, new Map((await G.read.holders(part.prop.ident)).map(one => [one.uuid, one]))])));
+  const names = parts.map(part => propName(part.prop.title)).join(', ');
+  await run(state, box, uuids, n => into ? `${G.esc(into.words || 'Another node')} put in place of this page on ${nodes(n)}` : `This page taken out of ${names} on ${nodes(n)}`, async uuid => {
+    let steps = 0;
+    for (const part of parts) {
+      const one = holders.get(part.prop.ident).get(uuid); if (!one) continue;
+      const kept = (one.values || []).map(value => value.raw).filter(raw => raw !== here.id);
+      steps += Number(await G.write.setValues(uuid, part.prop.ident, into ? [...kept, into.id] : kept, { ref: true, many: !!props.get(part.prop.ident)?.many })) || 0;   // it answers the steps it made: 1, or 0 where nothing changed
+    }
+    return steps;
   }, before);
 }
 function more(state, box, at, uuids) {
@@ -140,9 +148,9 @@ function more(state, box, at, uuids) {
   G.menu(at, [
     { word: 'Select all', icon: icon('list-check'), take: () => { view.picked.set(key, new Set([...box.querySelectorAll(':scope > .lk-rows > .lk-row:not(.lk-faint)')].map(row => row.dataset.uuid))); state.redraw(); } },
     ...(held.size ? [{ word: 'Clear a property…', icon: icon('eraser'), take: () => askProperty(at, 'Clear a property', prop => { const has = new Set(list.rows.filter(row => (row.held || {})[prop.title]).map(row => row.uuid)); return run(state, box, uuids, n => `${propName(prop.title)} cleared on ${nodes(n)}`, async uuid => { if (!has.has(uuid)) return 0; await G.write.clear(uuid, prop.ident); return 1; }); }, held) }] : []),
-    ...(list.kind === 'property' ? [{ gap: true },
+    ...(list.kind === 'property' || list.kind === 'direct' ? [{ gap: true },
       { word: 'Take out this page', icon: icon('unlink'), take: () => swap(state, box, uuids, null).catch(refused('It could not be taken out')) },
-      { word: 'Change this page…', icon: icon('replace'), take: async () => { const { props } = await G.read.schema(); askNode(at, props.get(list.prop.ident) || list.prop, (id, node, before) => swap(state, box, uuids, { id, words: node.words }, before).catch(refused('It could not be changed'))); } }] : []),
+      { word: 'Change this page…', icon: icon('replace'), take: async () => { const { props } = await G.read.schema(), first = (list.kind === 'direct' ? list.parts.find(part => part.rows.some(row => uuids.includes(row.uuid))) : list)?.prop; if (first) askNode(at, props.get(first.ident) || first, (id, node, before) => swap(state, box, uuids, { id, words: node.words }, before).catch(refused('It could not be changed'))); } }] : []),
     ...(list.kind === 'mentions' ? [{ gap: true }, { word: 'Make it…', icon: icon('wand'), take: () => makeIt(state, box, at, uuids).catch(refused('The choices could not be read')) }] : []),
   ]);
 }

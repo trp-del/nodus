@@ -26,12 +26,12 @@ const seen = G.touch.keptParts('lk.seen');
 G.touch.kept('lk.reads').drop(); G.touch.kept('lk.one-end').drop();
 const viewOf = key => views.get()[key] || {};
 const setView = (key, change) => { const next = { ...viewOf(key), ...change }; for (const name of Object.keys(next)) if (!next[name]) delete next[name]; const all = { ...views.get() }; if (Object.keys(next).length) all[key] = next; else delete all[key]; views.set(all); };
-const VIEWED = new Set(['property', 'mentions', 'due', 'through', 'assoc']);
+const VIEWED = new Set(['property', 'direct', 'mentions', 'due', 'through', 'assoc']);
 /* How a list is organized: by type, as a flat list, by month or by a property. A property's list in Connections goes by type
    unless set otherwise, each type a heading over its nodes in place of the row of kinds it had (the owner, 20 December 2026:
    "Moving away from tabs may be better if items arise plus this show some logic"; "Organize by: Type, Flat list"). Kept: ''
    (the list's own way), 'flat', 'Tag', 'Month' or a property's name; a list of nodes with no tag has nothing to go by. */
-const ownWay = list => list.kind === 'property' ? 'Tag' : 'flat';
+const ownWay = list => list.kind === 'property' || list.kind === 'direct' ? 'Tag' : 'flat';
 const organized = (list, rows = list.rows) => { const kept = viewOf(list.key).group || '', by = kept || ownWay(list); return by === 'flat' || (by === 'Tag' && !rows.some(row => row.tag)) ? '' : by; };
 // What a place keeps for its lists while it stands: the kind in force in each, the words being found, what is being picked.
 function state(uuid) {
@@ -46,12 +46,16 @@ function shape(state, list, names, today) {
   if (!view || !VIEWED.has(list.kind)) return null;
   const dv = G.followed.view(state, list);   // a derived relation looked at: its nodes are what the list shows, the list's own kinds stay in its head
   const by = organized(list), typed = by === 'Tag' && !viewOf(list.key).group;   // typed: by type as the list's own way, not said on its head
-  const run = (one, kind, group = by) => {
-    const rows = one.rows.map(row => ({ ...row, plain: W.plain(W.firstLine(row.words).line, names) }));
+  /* Direct, flat: its nodes under the line of the property each points here through. By a month or by a property, a node
+     pointing here through two properties stands once (it would have stood twice in one group). */
+  const direct = list.kind === 'direct', grouping = direct && !by ? 'Via' : by;
+  const run = (one, kind, group = grouping) => {
+    let rows = one.rows.map(row => ({ ...row, plain: W.plain(W.firstLine(row.words).line, names) }));
+    if (direct && group !== 'Tag' && group !== 'Via') rows = rows.filter((row, i, all) => all.findIndex(other => other.uuid === row.uuid) === i);
     const time = G.timeline.narrowing(state, { ...one, rows });
     return { time, made: V.shape({ ...one, rows, own: view.own }, { ...viewOf(list.key), group, kind, since: view.since, span: time.span, lane: time.lane }, view.find, today) };
   };
-  const chosen = view.kinds.get(list.key) || '', own = run(list, (by === 'Tag' || list.kind === 'property') && chosen !== '@new' ? '' : chosen);   // a property's list has no row of kinds (the owner, 20 December 2026: "get rid of the tabs"): no kind narrows it
+  const chosen = view.kinds.get(list.key) || '', own = run(list, (by === 'Tag' || list.kind === 'property' || direct) && chosen !== '@new' ? '' : chosen);   // a property's list has no row of kinds (the owner, 20 December 2026: "get rid of the tabs"): no kind narrows it
   let made = own.made, time = own.time;
   let shown = null;
   if (dv?.rows) { shown = run({ ...list, rows: dv.rows }, '', dv.rows.some(row => row.tag) ? 'Tag' : ''); time = shown.time; made = { ...made, rows: shown.made.rows, groups: shown.made.groups, since: shown.made.since, dots: shown.made.dots, from: shown.made.from, to: shown.made.to }; }
@@ -79,7 +83,8 @@ const dots = () => `<button type="button" class="lk-dots" title="View and more" 
 // The second line of a list's head: its kinds, what is new, the + and the ⋯, what is set, the days.
 function head(state, list, made, plus, today) {
   const dotted = dots();
-  if (list.kind === 'through' || list.kind === 'assoc') return dotted;   // the section's word and line stand on the first line (node/node.js); the ⋯ at its end
+  if (list.kind === 'through' || list.kind === 'assoc') return dotted;   // the part's word stands on the first line (node/node.js); the ⋯ at its end
+  if (list.kind === 'direct') return ends(state, made, today) + dotted;   // Direct: what is set and the days, then the ⋯, at the right end of its word's line
   const tab = (kind, word, n, on, extra = '') => `<button type="button" class="lk-tab${on ? ' on' : ''}${extra}" data-kind="${G.esc(kind)}" aria-pressed="${on}">${G.esc(word)}${n == null ? '' : ` <span class="lk-n">${n}</span>`}</button>`;
   const kinds = [], typed = list.kind === 'property';   // the head's words, one piece each, in order; a property's list has no kinds: by type the types head the nodes, flat each node says its type
   if (typed) { /* the ⋯ stands on the first line, after the property (node/node.js) */ }
@@ -122,7 +127,7 @@ function items(state, list, made, few) {
       const shut = G.node.folded.has(`${list.key}/${group.key}`);
       const draft = group.derived ? null : G.adding.item(state, list, group), gkey = `${list.key}/${group.key}/all`, whole = made.picking || state.view.all.has(gkey) || group.rows.length <= GROUP_FEW;
       // + on a group: a node here, with the group's tag, or its value under the property the list is grouped by (not for a month, nor for those with none).
-      out.push({ type: 'group', key: `g:${group.key}`, group: { ...group, by, byTag: by === 'Tag' }, shut: shut && !draft, plus: !group.derived && list.kind === 'property' && by !== 'Month' && (by === 'Tag' || !!group.key) });
+      out.push({ type: 'group', key: `g:${group.key}`, group: { ...group, by, byTag: by === 'Tag' }, shut: shut && !draft, plus: !group.derived && ((list.kind === 'property' && by !== 'Month' && (by === 'Tag' || !!group.key)) || (list.kind === 'direct' && !!group.prop)) });   // in Direct, on a line that says its property: a node of that type, with that property
       if (draft) out.push({ type: 'draft', key: 'draft' });
       if (!shut || draft) { for (const one of whole ? group.rows : group.rows.slice(0, GROUP_FEW)) out.push(row(one, `g:${group.key}`));
         if (group.rows.length > GROUP_FEW && !made.picking) out.push({ type: 'more', key: `m:${group.key}`, gkey, n: group.rows.length - GROUP_FEW, fewer: whole }); }
@@ -156,8 +161,15 @@ function paint(el, item, today) {
     if (el.lkHtml !== html) { el.innerHTML = html; el.lkHtml = html; }
     return;
   }
+  /* In Direct, the property its nodes point here through stands on the type's line after the count and a small "with", as "via"
+     stands in a Derived row (the owner, 21 December 2026: "add "with" in between like "via""), as a property is drawn
+     everywhere (the mono face, grey, a touch under the words) with the page's diamond: "Action 1  For project: ◇" (the owner,
+     21 December 2026: "build it with the property on the kind's line", "smaller like a property is in general"). Flat, the
+     property's line alone. */
+  const prop = item.group?.prop ? `<span class="lk-group-prop"><span class="lk-prop">${G.esc(item.group.prop)}</span>:<span class="lk-pill-page"></span></span>` : '';
+  const named = item.type !== 'group' ? '' : item.group.tag ? `<a class="lk-tag" data-tag="${G.esc(item.group.name)}" title="Open ${G.esc(item.group.name)}">${G.esc(item.group.name)}</a>` : item.group.name ? `<span class="lk-group-name">${G.esc(item.group.name)}</span>` : '';
   const html = item.type === 'group'
-    ? `<span class="lk-fold">${G.node.CHEV}</span>${item.group.tag ? `<a class="lk-tag" data-tag="${G.esc(item.group.name)}" title="Open ${G.esc(item.group.name)}">${G.esc(item.group.name)}</a>` : `<span class="lk-group-name">${G.esc(item.group.name)}</span>`}<span class="lk-n">${item.group.rows.length}</span>${item.plus ? `<button type="button" class="lk-plus" title="Add a node here" aria-label="Add a node here">${icon('plus', 12)}</button>` : ''}`
+    ? `<span class="lk-fold">${G.node.CHEV}</span>${named || prop}<span class="lk-n">${item.group.rows.length}</span>${named && prop ? `<span class="lk-gwith">with</span>${prop}` : ''}${item.plus ? `<button type="button" class="lk-plus" title="Add a node here" aria-label="Add a node here">${icon('plus', 12)}</button>` : ''}`
     : `<span>since ${G.esc(D.short(item.day, today))}</span><span class="lk-n">${item.n}</span>`;
   el.className = item.type === 'group' ? 'lk-group-head' : 'lk-since';
   if (item.type === 'group') { el.setAttribute('role', 'button'); el.tabIndex = 0; el.setAttribute('aria-expanded', String(!item.shut)); el.dataset.group = item.group.key; el.lkGroup = item.group; }
@@ -256,39 +268,43 @@ function act(state, event) {
   if (group) { event.preventDefault(); G.node.moved(state.el, () => { G.node.folded.flip(`${key}/${group.dataset.group}`); state.redraw(); }); return true; }
   return false;
 }
-/* Dragging. A node's line dragged onto the head of another property's list gets that list's property, pointing here. A list's
-   name dragged above or below another list sets the order of the page's lists. Gives back what takes the ears away. */
+/* Dragging. A node's line dragged onto the head of another property's list gets that list's property, pointing here; in Direct,
+   onto a type's line that says another property. A list's name dragged above or below another list sets the order of the page's
+   lists. Gives back what takes the ears away. */
 function drags(state) {
   const el = state.el, view = state.view, doc = el.ownerDocument;
   let moving = null, marked = null;
   const unmark = () => { marked?.removeAttribute('data-drop'); marked = null; };
+  const line = (event, box) => box?.lkList?.kind === 'direct' ? event.target.closest?.('.lk-group-head') : null;   // in Direct, the type's line it is over
   const mine = target => { const box = target.closest?.('.lk-list'); return box && box.parentElement === el ? box : null; };
   const where = (event, box) => {
     if (!moving || !box) return '';
     if (moving.kind === 'list') { if (box.dataset.key === moving.key) return ''; const at = box.getBoundingClientRect(); return event.clientY < at.top + Math.min(at.height, 60) / 2 ? 'above' : 'below'; }
+    if (box.lkList?.kind === 'direct') { const head = line(event, box), prop = head?.lkGroup?.prop; return prop && !(box.dataset.key === moving.from && prop === moving.via) ? 'into' : ''; }
     return box.lkList?.kind === 'property' && box.dataset.key !== moving.from && event.target.closest('.lk-list-head') ? 'into' : '';
   };
   const start = event => {
     const box = mine(event.target), line = event.target.closest?.('.lk-row > .lk-line'), via = event.target.closest?.('.lk-list-via');
     if (!box || !VIEWED.has(box.lkList?.kind)) return;
-    if (line && line.closest('.lk-list') === box && !line.parentElement.dataset.open) moving = { kind: 'node', uuid: line.parentElement.dataset.uuid, from: box.dataset.key, words: line.querySelector('.lk-words')?.innerText || '' };
+    if (line && line.closest('.lk-list') === box && !line.parentElement.dataset.open) moving = { kind: 'node', uuid: line.parentElement.dataset.uuid, from: box.dataset.key, via: line.parentElement.dataset.prop || '', words: line.querySelector('.lk-words')?.innerText || '' };
     else if (via) moving = { kind: 'list', key: box.dataset.key };
     else return;
     event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', moving.uuid || moving.key);
   };
-  const over = event => { const box = mine(event.target), at = where(event, box); if (!at) { unmark(); return; } event.preventDefault(); event.dataTransfer.dropEffect = 'move'; if (marked !== box) unmark(); marked = box; box.dataset.drop = at; };
+  const over = event => { const box = mine(event.target), at = where(event, box); if (!at) { unmark(); return; } event.preventDefault(); event.dataTransfer.dropEffect = 'move'; const lit = line(event, box) || box; if (marked !== lit) unmark(); marked = lit; lit.dataset.drop = at; };
   const drop = async event => {
-    const box = mine(event.target), at = where(event, box), was = moving; unmark(); moving = null;
+    const box = mine(event.target), at = where(event, box), was = moving, head = line(event, box); unmark(); moving = null;
     if (!at || !was) return;
     event.preventDefault();
     if (was.kind === 'list') {
       const keys = [...el.querySelectorAll(':scope > .lk-list')].map(one => one.dataset.key).filter(key => key !== was.key), i = keys.indexOf(box.dataset.key) + (at === 'below' ? 1 : 0);
       keys.splice(i, 0, was.key); orders.set({ ...orders.get(), [view.uuid]: keys }); state.again(); return;
     }
-    if (box.lkList.rows.some(row => row.uuid === was.uuid)) return;   // it points here through that property already: nothing to write
+    const into = box.lkList.kind === 'direct' ? box.lkList.parts.find(part => part.prop.title === head?.lkGroup?.prop) : box.lkList;
+    if (!into || into.rows.some(row => row.uuid === was.uuid)) return;   // it points here through that property already: nothing to write
     // The way back is the Undo arrow after the line's words, as for every change made from a line.
-    try { const here = await G.read.node(view.uuid); await G.undo.after(was.uuid, G.write.setNode(was.uuid, box.lkList.prop.ident, here.id), box); state.again(); }   // its arrow on its row in the list it was dropped on
-    catch (error) { G.write.refused(`It could not be given ${box.lkList.prop.title}`, error); }
+    try { const here = await G.read.node(view.uuid); await G.undo.after(was.uuid, G.write.setNode(was.uuid, into.prop.ident, here.id), box); state.again(); }   // its arrow on its row in the list it was dropped on
+    catch (error) { G.write.refused(`It could not be given ${into.prop.title}`, error); }
   };
   const end = () => { unmark(); moving = null; };
   const ears = [['dragstart', start], ['dragover', over], ['drop', drop], ['dragend', end], ['dragleave', event => { if (!el.contains(event.relatedTarget)) unmark(); }]];
@@ -373,7 +389,16 @@ G.listview.CSS = `
 .lk-source-name:hover { text-decoration: underline; }
 .lk-group-head.lk-source-group .lk-fold[aria-expanded="false"] svg { transform: none; }
 .lk-group-head:first-child { margin-top: 0; }
-.lk-group-head > a.lk-tag { font-size: calc(var(--lk-words-size) * .92); line-height: var(--lk-line-h); }   /* a type's heading as large as a tag after a node's words, one size for a tag everywhere (the owner: "small font of tag headers") */
+.lk-group-head > a.lk-tag { font-size: calc(var(--lk-words-size) * .92); line-height: var(--lk-line-h); }
+/* In Direct, the property on a type's line: in a property's own look (the mono face, grey, regular), as large as the name after
+   "via" in a Derived row (the owner, 21 December 2026: "payment source should be same size as the text after via"), the page's
+   diamond after it in the same grey. */
+.lk-group-head > .lk-group-prop { display: inline-flex; align-items: center; min-width: 0; margin-left: 10px; color: var(--lk-quiet); font-family: var(--lk-prop-face); font-weight: var(--lk-prop-weight); font-size: var(--lk-small); letter-spacing: -.01em; line-height: var(--lk-line-h); white-space: nowrap; }
+.lk-group-head > .lk-fold + .lk-group-prop { margin-left: 0; }   /* flat: the property's line alone */
+.lk-group-head > .lk-gwith { margin-left: 10px; font-size: 11px; color: var(--lk-off); }   /* "with", as "via" is drawn: smaller and lighter than the property after it */
+.lk-group-head > .lk-gwith + .lk-group-prop { margin-left: 4px; }
+.lk-group-prop > .lk-prop { font-size: inherit; color: inherit; overflow: hidden; text-overflow: ellipsis; }
+.lk-group-prop > .lk-pill-page { flex: none; width: 1.1em; height: 1.1em; margin-left: .3em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }   /* a type's heading as large as a tag after a node's words, one size for a tag everywhere (the owner: "small font of tag headers") */
 .lk-day-end > .lk-rows > :is(.lk-group-head, .lk-since) { margin-left: 0; }   /* the day at the line's end: nothing stands before a heading (it stood a day's width in) */
 .lk-group-head:focus-visible { outline: none; background: var(--lk-wash); }
 .lk-group-head .lk-fold { opacity: 1; margin-top: 0; }
@@ -385,7 +410,7 @@ G.listview.CSS = `
 .lk-since::after { content: ""; flex: 1; height: 1px; margin-left: 8px; background: var(--lk-hair); }
 .lk-row.lk-faint > .lk-line, .lk-row.lk-faint > .lk-day { opacity: .5; }
 .lk-menu .lk-item-value { margin-left: auto; padding-left: 16px; color: var(--lk-quiet); font-size: var(--lk-small); white-space: nowrap; }
-.lk-list[data-drop="into"] > .lk-list-head { background: var(--lk-lit); }
+.lk-list[data-drop="into"] > .lk-list-head, .lk-group-head[data-drop="into"] { background: var(--lk-lit); }
 .lk-list[data-drop="above"] { box-shadow: 0 -2px 0 0 var(--lk-text); }
 .lk-list[data-drop="below"] { box-shadow: 0 2px 0 0 var(--lk-text); }
 .lk-list-via[draggable="true"] { cursor: grab; }

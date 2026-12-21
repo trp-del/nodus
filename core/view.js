@@ -9,7 +9,7 @@
    A list's hidden: [name], the properties set to "Hide by default": none is said after a line unasked, nor asked for where it
    lacks; words still find by them, and View can still be set to them.
    A view: { group, date, sort } kept for the list, and { kind } for this visit.
-     group  '' | 'Tag' | 'Month' | a property's name        date  '' | 'Journal' | 'none' | a date property's name
+     group  '' | 'Tag' | 'Month' | 'Via' (by the property a row of Direct came through, row.via) | a property's name        date  '' | 'Journal' | 'none' | a date property's name
      sort   '' (by day, newest first) | 'changed' | 'name' | 'tag'
      kind   '' (all) | a tag's name | '@none' (no tag) | '@new' (made since the page was last open)
    kinds(rows)              [{ name, n }]   the tags its rows hold, most first ('' is no tag)
@@ -118,24 +118,30 @@ function shape(list, view = {}, find = {}, today = 0) {
   let groups = null;
   if (view.group) {
     const by = new Map();
-    const put = (key, name, row, tag = false) => { if (!by.has(key)) by.set(key, { key, name, rows: [], tag }); by.get(key).rows.push(row); };
+    const put = (key, name, row, tag = false, prop = '') => { if (!by.has(key)) by.set(key, { key, name, rows: [], tag, ...(prop ? { prop } : {}) }); by.get(key).rows.push(row); };
     for (const row of rows) {
-      if (view.group === 'Tag') put(row.tag || '', row.tag || 'No tag', row, !!row.tag);
+      // A row of Direct says the property it points here through (row.via): by type, a type has a heading for each of its
+      // properties, the property on the type's line; 'Via', the flat way, a heading for each property alone (the owner, 21 December 2026).
+      if (view.group === 'Tag') put(row.via ? `${row.tag || ''}\t${row.via}` : (row.tag || ''), row.tag || 'No tag', row, !!row.tag, row.via);
+      else if (view.group === 'Via') put(row.via || '', '', row, false, row.via);
       else if (view.group === 'Month') { const month = Math.floor((row.goesBy || 0) / 100); put(String(month), month ? monthWord(month, today) : 'No day', row); }
       else { const values = (row.held || {})[view.group] || []; if (values.length) for (const value of values) put(value, value, row); else put('', `No ${view.group}`, row); }
     }
     groups = [...by.values()];
+    // By type, the types most held first, and a type's properties one after the other under it, the one most held first.
+    const ofType = new Map(); for (const group of groups) ofType.set(group.name, (ofType.get(group.name) || 0) + group.rows.length);
     if (view.group === 'Month') groups.sort((a, b) => Number(b.key) - Number(a.key));
-    else groups.sort((a, b) => (!a.key) - (!b.key) || b.rows.length - a.rows.length || a.name.localeCompare(b.name));
+    else if (view.group === 'Tag') groups.sort((a, b) => (!a.tag) - (!b.tag) || ofType.get(b.name) - ofType.get(a.name) || a.name.localeCompare(b.name) || b.rows.length - a.rows.length || String(a.prop || '').localeCompare(String(b.prop || '')));
+    else groups.sort((a, b) => (!a.key) - (!b.key) || b.rows.length - a.rows.length || a.name.localeCompare(b.name) || String(a.prop || '').localeCompare(String(b.prop || '')));
   }
   const days = rows.map(row => row.dayShown).filter(Boolean), from = days.length ? Math.min(...days) : 0, to = days.length ? Math.max(...days) : 0;
   const said = [];
-  if (view.group) said.push(view.group === 'Month' ? 'By month' : `By ${view.group === 'Tag' ? 'type' : view.group}`);
+  if (view.group && view.group !== 'Via') said.push(view.group === 'Month' ? 'By month' : `By ${view.group === 'Tag' ? 'type' : view.group}`);
   if (view.date) said.push(view.date === 'none' ? 'No date' : view.date);
   if (view.sort) said.push(view.sort === 'changed' ? 'Last changed first' : view.sort === 'name' ? 'By name' : 'By type');
   return { tabs, more: every.length === 4 ? 0 : Math.max(0, every.length - 3), one: oneTag, rows, groups, since: later, count: rows.length, of: oneTag ? (rows.length === 1 ? oneTag : plural(oneTag)) : (rows.length === 1 ? 'node' : 'nodes'),
     from: from !== to ? from : 0, to: from !== to ? to : 0, said, fresh, total: all.length, shared: sharedBy(all),
-    dots: timed.filter(row => row.goesBy).map(row => ({ day: row.goesBy, uuid: row.uuid, title: String(row.plain ?? row.words ?? ''), off: !(inSpan(row) && inLane(row)), row })).sort((a, b) => a.day - b.day || (a.row.goesAt || 0) - (b.row.goesAt || 0)) };
+    dots: timed.filter(row => row.goesBy).filter((row, i, all) => all.findIndex(one => one.uuid === row.uuid) === i).map(row => ({ day: row.goesBy, uuid: row.uuid, title: String(row.plain ?? row.words ?? ''), off: !(inSpan(row) && inLane(row)), row })).sort((a, b) => a.day - b.day || (a.row.goesAt || 0) - (b.row.goesAt || 0)) };
 }
 // The lists of a page in the order the person gave them: the named ones first in that order, the rest as they came.
 function ordered(lists, order = []) {
