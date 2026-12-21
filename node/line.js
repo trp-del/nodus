@@ -253,7 +253,7 @@ a.lk-tag:hover { color: var(--lk-text); }
 /* What a node found one step further says after its words: "~ node (property: ◇)", the arrow before the node opening it (the owner, 21 December 2026). */
 .lk-via { display: inline-flex; align-items: baseline; margin-left: 4px; white-space: nowrap; color: var(--lk-quiet); font-size: var(--lk-words-size); }
 .lk-tilde { margin: 0 3px 0 4px; color: var(--lk-off); }
-.lk-vfold { display: inline-flex; align-items: center; justify-content: center; align-self: center; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; }
+.lk-vfold { display: inline-flex; align-items: center; justify-content: center; align-self: center; position: relative; top: -.5px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; }
 .lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
 .lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
 .lk-vfold:hover { color: var(--lk-text); }

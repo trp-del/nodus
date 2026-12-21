@@ -155,7 +155,14 @@ function act(state, event, box) {
   state.redraw();
   return true;
 }
-G.followed = { add, view, tabs, act, clear: () => kept.set([]) };
+// The routes a list can be looked at through, for the ⋯ menu (these were the ƒ and the tabs under the heading).
+function routes(state, list) {
+  const dv = view(state, list), key = list.derivedKey || list.key;
+  if (!dv) return [];
+  const seen = new Set(), all = [...dv.kept, ...(dv.fresh ? [dv.fresh] : []), ...dv.loose].filter(one => !seen.has(one.ident) && seen.add(one.ident));
+  return all.map(one => ({ word: back(one), propertySuffix: one.propertySuffix, face: one.descriptive ? '' : 'prop', value: String(one.n), on: dv.open === one.ident, take: () => { state.view.derived.set(key, one.ident); state.again(); } }));
+}
+G.followed = { add, view, tabs, routes, act, clear: () => kept.set([]) };
 G.part({ key: 'through', title: 'Associations', about: 'What is one step further: follow two property links in either direction, under Associations below Connections. Use ƒ to preview a relation and + to keep its tab.',
   settings: [{ key: 'throughRoot', type: 'string', default: '', title: 'Happenings root tag (optional)', description: 'Rank results tagged with this tag or its descendants first. Leave blank to discover relations without a preferred tag.' }],
   start() {} });

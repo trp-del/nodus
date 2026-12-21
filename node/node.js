@@ -590,8 +590,8 @@ function draw(state, made, names, statuses) {
     const plus = state.add && via ? `<button type="button" class="lk-plus" title="Add a ${G.esc(list.one || 'node')}" aria-label="Add a ${G.esc(list.one || 'node')}">${G.touch.icon('plus', 14)}</button>` : '';   // on a list of several kinds too: the new node gets the kind most of them are
     const lined = via || (made && (list.count || made.derived));   // two lines: what the list is, then what it holds
     const first = list.kind === 'through'
-      ? `<span class="lk-via-word">Via</span> <span class="lk-prop">${G.esc(list.prop.title)}</span>`
-      : list.kind === 'assoc' ? `<span class="lk-via-word">Via</span><span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>`   // through the nodes with "Ordered by: <this page>"; the words of its heading are still to be settled with the owner
+      ? `<span class="lk-pill"><span class="lk-pill-page"></span><span class="lk-prop">${G.esc(list.prop.title)}</span></span>${made ? G.listview.dots() : ''}`   // this page holds the property: the pill turned round, as in a row
+      : list.kind === 'assoc' ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${made ? G.listview.dots() : ''}`   // through the nodes with "Ordered by: <this page>"; the words of its heading are still to be settled with the owner
       : via ? `<span class="lk-pill"><span class="lk-prop">${G.esc(list.name)}</span>:<span class="lk-pill-page"></span></span>${plus}${made ? G.listview.dots() + G.listview.ends(state, made, today) : ''}`   // a property's list, the ⋯ after the + (the owner's sketch: the menu beside "Ordered: ◇")   // the line each node below holds, "Ordered by: <this page>", the page as its mark, in a faint pill (the owner, 20 December 2026; "With" before it was taken off the same day: "remove With")
       : lined ? `<span class="${list.kind === 'due' ? 'lk-prop' : 'lk-plain'}">${G.esc(list.name)}</span>${plus}` : '';   // the + always after the name (the owner, 4 December 2026): the line of kinds under it ends with the ⋯ alone
     const name = made && (list.count || made.derived) ? G.listview.head(state, list, made, '', today) : via ? (list.count ? `<span class="lk-said">${G.esc(list.tag ? said : `${said} nodes`)}</span>` : '')
@@ -599,7 +599,7 @@ function draw(state, made, names, statuses) {
     if (head.children[1].innerHTML !== first) head.children[1].innerHTML = first;
     if (made && !head.dataset.thin) { head.dataset.thin = '1'; head.firstElementChild.innerHTML = CHEV; }
     if (made) head.children[1].draggable = true;   // a list's name dragged among the page's lists sets their order
-    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || (via && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
+    head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || ((via || list.kind === 'through' || list.kind === 'assoc') && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;
     head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.by = made?.by || ''; box.dataset.face = list.face || '';
@@ -873,6 +873,7 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-via > .lk-pill + .lk-plus { margin-left: 8px; }
 .lk-list-via > :is(.lk-pill, .lk-plus, .lk-dots) { align-self: center; }   /* the + and the ⋯ level with the larger heading's middle */   /* its middle on the pill's */
 .lk-pill > .lk-pill-page { flex: none; width: 19px; height: 19px; margin-left: .45em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
+.lk-pill > .lk-pill-page:first-child { margin: 0 .45em 0 0; }   /* the pill turned round: the diamond first */
 .lk-list-via > .lk-via-word { font: inherit; font-size: var(--lk-small); color: var(--lk-quiet); margin-right: 5px; }
 .lk-list-via:empty { display: none; }
 .lk-list-via > svg:first-child { flex: none; width: 13px; height: 13px; margin: 5.5px 5.5px 0 1.5px; color: var(--lk-off); }

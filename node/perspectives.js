@@ -73,6 +73,7 @@ function build(state, route, made, facts, plain, today) {
   if (!store.has(route)) store.set(route,{mode:'Flat list',filters:[],axes:new Map()});   // what is one step further opens as a flat list, each node with the node it came through (the owner, 21 December 2026)
   const s = store.get(route), rows = made.rows, x = index(rows,facts,plain);
   const mode = x.views.includes(s.mode) ? s.mode : 'Flat list';
+  s.views = x.views;   // for the list's ⋯ menu: the ways to look at it
   const selected = rows.filter(r=>matches(r,x,s.filters));
   const keep = new Set(selected.map(r=>r.uuid));
   const actions = [], esc = G.esc, day = d=>G.days.short(d,today);

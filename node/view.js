@@ -79,7 +79,7 @@ const dots = () => `<button type="button" class="lk-dots" title="View and more" 
 // The second line of a list's head: its kinds, what is new, the + and the ⋯, what is set, the days.
 function head(state, list, made, plus, today) {
   const dotted = dots();
-  if (list.kind === 'through' || list.kind === 'assoc') return `<span class="lk-tabs">${G.followed.tabs(made.derived).slice(1).join('')}${made.derived.open ? dotted : ''}</span>`;
+  if (list.kind === 'through' || list.kind === 'assoc') return '';   // the heading is the property and the ⋯ (node/node.js)
   const tab = (kind, word, n, on, extra = '') => `<button type="button" class="lk-tab${on ? ' on' : ''}${extra}" data-kind="${G.esc(kind)}" aria-pressed="${on}">${G.esc(word)}${n == null ? '' : ` <span class="lk-n">${n}</span>`}</button>`;
   const kinds = [], typed = list.kind === 'property';   // the head's words, one piece each, in order; a property's list has no kinds: by type the types head the nodes, flat each node says its type
   if (typed) { /* the ⋯ stands on the first line, after the property (node/node.js) */ }
@@ -179,7 +179,11 @@ function viewItems(state, box, at, only) {
       }
     })), { gap: true }
   ] : [];
-  if ((list.kind === 'through' || list.kind === 'assoc') && active) return modes.slice(0, -1);
+  if (list.kind === 'through' || list.kind === 'assoc') {   // one step further: the ⋯ holds the route it goes through and the way it is looked at (the owner, 21 December 2026: no "Via ... ƒ" line)
+    const entry = view.exploring.get(layout), now = entry?.mode || 'Flat list', ways = ['Flat list', ...(entry?.views || ['Groups']).filter(name => name !== 'Flat list').map(name => name === 'Groups' ? 'Grouped by node' : name)];
+    const look = name => ({ word: name, on: now === (name === 'Grouped by node' ? 'Groups' : name), take: () => { const one = view.exploring.get(layout); if (one) one.mode = name === 'Grouped by node' ? 'Groups' : name; state.redraw(); } });
+    return [{ word: 'Through', sub: G.followed.routes(state, list) }, { word: 'Look at', sub: ways.map(look) }];
+  }
   const set = change => { setView(key, change); state.redraw(); };
   const choose = (title, name, choices) => choices.map(([value, word, face]) => ({ word, face, on: (now[name] || '') === value, take: () => set({ [name]: value }) }));
   const sortWord = { '': 'Date', changed: 'Last changed', name: 'Name', tag: 'Type' };   // one word for a tag as a kind in both menus (the owner: "reconcile two menus")
