@@ -267,8 +267,8 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vcol > a.lk-step { color: var(--lk-quiet); text-decoration: none; cursor: pointer; line-height: 22px; }
 .lk-vcol > a.lk-step:hover { color: var(--lk-text); }
 .lk-vprop { margin: 2px 0 0 22px; }   /* hanging in from the node's name, as a property stands under a value (the owner, 21 December 2026) */
-.lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: inherit; font-weight: 700; color: var(--lk-text); }
-.lk-vpill > .lk-prop { font-weight: 700; font-size: 1em; color: var(--lk-text); }
+.lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: inherit; font-weight: 800; color: var(--lk-text); }
+.lk-vpill > .lk-prop { -webkit-text-stroke: .4px currentColor; font-weight: 800; font-size: 1em; color: var(--lk-text); }
 .lk-vpill > .lk-pill-page { flex: none; width: 15px; height: 15px; margin-left: .35em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
 .lk-vpill.lk-vout > .lk-pill-page { margin: 0 .35em 0 0; }
 .lk-sits { display: block; font-size: var(--lk-small); line-height: 18px; color: var(--lk-quiet); margin: -2px 0 2px; }
