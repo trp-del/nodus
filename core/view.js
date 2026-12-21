@@ -120,28 +120,26 @@ function shape(list, view = {}, find = {}, today = 0) {
     const by = new Map();
     const put = (key, name, row, tag = false, prop = '', through = null) => { if (!by.has(key)) by.set(key, { key, name, rows: [], tag, ...(prop ? { prop } : {}), ...(through ? { through } : {}) }); by.get(key).rows.push(row); };
     for (const row of rows) {
-      // A row of Direct says the property it points here through (row.via): by type, a type has a heading for each of its
-      // properties, the property on the type's line; 'Via', the flat way, a heading for each property alone (the owner, 21 December 2026).
-      // A row of Derived says the node it came through (row.under): by type, a type has a heading for each of those nodes, "Bill
-      // payment  via Internet", its rows under it no longer saying it; a row that came through two stands under each (the owner,
-      // 21 December 2026: "it should be bill payment via internet, the those bullets, then bill payment via electricity").
-      const through = view.group === 'Tag' && !row.via ? (row.under || []).filter((step, i, all) => step.uuid && all.findIndex(other => other.uuid === step.uuid) === i) : [];
-      if (through.length) for (const step of through) put(`${row.tag || ''}\tvia:${step.uuid}`, row.tag || 'No tag', { ...row, under: [] }, !!row.tag, '', step);
-      else if (view.group === 'Tag') put(row.via ? `${row.tag || ''}\t${row.via}` : (row.tag || ''), row.tag || 'No tag', row, !!row.tag, row.via);
+      // By type, one heading for each type (the owner, 21 December 2026: the link is no longer said on the type's line but on each
+      // row). A row of Direct says the property it points here through (row.via): a node held by two properties stands once, with
+      // both in row.vias. A row of Derived keeps the nodes it came through (row.under) and says them itself, each type standing once.
+      if (view.group === 'Tag' && row.via) {
+        const sole = by.get(row.tag || '');
+        const one = sole && sole.rows.find(other => other.uuid === row.uuid);
+        if (one) { if (!one.vias.includes(row.via)) one.vias.push(row.via); continue; }
+        put(row.tag || '', row.tag || 'No tag', { ...row, vias: [row.via] }, !!row.tag, row.via);
+      }
+      else if (view.group === 'Tag') put(row.tag || '', row.tag || 'No tag', row, !!row.tag);
       else if (view.group === 'Via') put(row.via || '', '', row, false, row.via);
       else if (view.group === 'Month') { const month = Math.floor((row.goesBy || 0) / 100); put(String(month), month ? monthWord(month, today) : 'No day', row); }
       else { const values = (row.held || {})[view.group] || []; if (values.length) for (const value of values) put(value, value, row); else put('', `No ${view.group}`, row); }
     }
     groups = [...by.values()];
-    /* By type, the types most held first. In Direct the lines of one property stand together, the property holding the most
-       first, then its types, most held first: the page reads one property through all it holds, then the next (the owner,
-       21 December 2026, of a list where one property's line fell between two lines of another). */
-    const ofType = new Map(), ofProp = new Map();
-    for (const group of groups) { ofType.set(group.name, (ofType.get(group.name) || 0) + group.rows.length); ofProp.set(group.prop || '', (ofProp.get(group.prop || '') || 0) + group.rows.length); }
-    const byProp = (a, b) => ofProp.get(b.prop || '') - ofProp.get(a.prop || '') || String(a.prop || '').localeCompare(String(b.prop || ''));
+    // By type, the types most held first.
+    // A type of Direct says its property only where all its nodes point here through the one (the + on its line writes it).
+    if (view.group === 'Tag') for (const group of groups) { const props = new Set(group.rows.flatMap(row => row.vias || [])); if (props.size === 1) group.prop = [...props][0]; else delete group.prop; }
     if (view.group === 'Month') groups.sort((a, b) => Number(b.key) - Number(a.key));
-    else if (view.group === 'Tag' && groups.some(group => group.through)) groups.sort((a, b) => (!a.tag) - (!b.tag) || ofType.get(b.name) - ofType.get(a.name) || a.name.localeCompare(b.name) || b.rows.length - a.rows.length || String(a.through?.words || '').localeCompare(String(b.through?.words || '')));   // Derived: the lines of one type stand together, the type holding the most first, then the node it came through holding the most
-    else if (view.group === 'Tag') groups.sort((a, b) => byProp(a, b) || (!a.tag) - (!b.tag) || b.rows.length - a.rows.length || a.name.localeCompare(b.name));
+    else if (view.group === 'Tag') groups.sort((a, b) => (!a.tag) - (!b.tag) || b.rows.length - a.rows.length || a.name.localeCompare(b.name));
     else groups.sort((a, b) => (!a.key) - (!b.key) || b.rows.length - a.rows.length || a.name.localeCompare(b.name) || String(a.prop || '').localeCompare(String(b.prop || '')));
   }
   const days = rows.map(row => row.dayShown).filter(Boolean), from = days.length ? Math.min(...days) : 0, to = days.length ? Math.max(...days) : 0;

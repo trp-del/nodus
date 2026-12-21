@@ -2875,3 +2875,14 @@ The owner, 21 December 2026: "make type large so via.... and with... can be larg
 The owner, 21 December 2026, of Cutive Mono: "not good at all. try ia quatro"; shown in white and dark: "Yes, release".
 
 - **Tags are written in iA Writer Quattro**, the writing face of iA Writer, everywhere a tag is shown: after a bullet's words, as a type's heading in Relations, in the Ontology outline, in a page's place line and in print. Its letters are nearly even like a typewriter's but soft; larger and rounder than a property's plain mono, so the two stay apart. Cutive Mono is gone from the plugin. Free under the SIL Open Font License, its licence beside it in the plugin.
+
+### Changed in 0.134.0
+
+The owner, 21 December 2026: "the nodes show will have what links them shown in a property that looks just like a regular property, but ... visible even when unfolded"; "we won't use diamond. just put the full name"; "ideally there shouldn't be a shift of properties when unfolded"; "wouldn't they list the names ... horizontal"; "Yes, build it".
+
+- **Each bullet in Direct and Derived says what links it to the page, as a property line that is there folded and opened alike**, in the property's look (the mono face, grey) with the page's full name after it, no diamond. Unfolding a bullet only adds its other properties below; nothing moves.
+- **Direct: one line per bullet.** "Electricity   Payment Source  Everyday Checking", the links standing in one column. A bullet tied by two properties stands once with two links. The type's line says only the type and how many: "Bills 2", no "with Payment Source".
+- **Derived: the names run across.** Under a bullet's title: "Bill Occurence of  Internet  Electricity ...", every name with its own arrow that opens it in place under the bullet, and under them, one step in, the line that joins them to this page: "Payment Source  Everyday Checking". The type's line says only the type and its count; the lines saying "via Electricity" are gone (this changes 0.133.0). A link that runs towards this page reads "← Property".
+- An opened name or bullet no longer says the joining property a second time in its own list, and does not repeat its title.
+- In a narrow window the link drops under the words; a name is never broken letter by letter.
+- Checks: the check of a type's line in Direct and the check of Derived are rewritten for the new look (the type's line, the link in a column, the names across, the joining line one step in, the link in the same place folded and with a name opened, no property said twice); a check of the grouping (one group per type, two links on one bullet) in the pieces. Both new checks fail with the change taken out.

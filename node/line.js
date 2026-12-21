@@ -1,5 +1,6 @@
 /* NODE: the one line any node is shown as, wherever a list shows it.
-     G.line.html(node, { names, statuses, tagShown, day, said })   (day: words for the day, drawn after the bullet as Relations
+     G.line.html(node, { names, statuses, tagShown, day, said, home })   (home: { uuid, words } of the page a list of Relations is under, which the
+                                                        link a row carries names; day: words for the day, drawn after the bullet as Relations
                                                         has it; said: the tags the list's head says for every row)
      G.line.html(node, { names, statuses, tagShown })   the line's markup: bullet, status circle if a task, words, tag, a count
                                                         at its end where the node has one (node.count), and
@@ -43,54 +44,39 @@ function tagsHtml(node, tagShown, circle, said = []) {
   return [...(tagShown ? [node.tag] : []), ...rest].filter(title => !(title === 'Task' && circle) && !said.includes(title)).map(title => `<span class="lk-apart"> </span><span class="lk-tag">${G.esc(title)}</span>`).join('');   // a wide space the line lets go of where a tag starts a line (an en space stayed, as a line of its own or an indent)
 }
 const tellHtml = node => node.tell ? `\u2004<span class="lk-tell">${G.esc(node.tell)}</span>` : '';
-/* What a node found one step further says after its words (the owner, 21 December 2026): a tilde, the node it came through with an
-   arrow to open that node, and in brackets the property that joins the two with the page's diamond, before the name where the page
-   holds the property and after it where the node does. */
-function viaHtml(under, names) {
-  const one = under[0], name = G.esc(W.plain(one.words, names)), key = G.esc(one.label || ''), uuid = G.esc(one.uuid);
-  const pill = one.outward
-    ? `<span class="lk-vpill lk-vout"><span class="lk-pill-page"></span><span class="lk-prop">${G.esc(one.first)}</span></span>`
-    : `<span class="lk-vpill"><span class="lk-prop">${G.esc(one.first)}</span>:<span class="lk-pill-page"></span></span>`;
-  const more = under.length > 1 ? ` and ${under.length - 1} more` : '';
-  // One line at rest: "via Node". Its two links stand under it when it is pressed: the node's own link (quiet) and the property of the node that joins it to this page (bold, hanging under the node's name).
-  return `<button type="button" class="lk-viaw" aria-expanded="false" title="Show the links"><span class="lk-vword">via</span> ${name}${more}</button><span class="lk-vlinks" data-member="${G.esc(String(one.member ?? ''))}" data-first="${G.esc(one.first || '')}"><span class="lk-vkey">${one.onSource ? '← ' : ''}${key}:</span><button type="button" class="lk-vfold" data-via="${uuid}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><span class="lk-vcol"><a class="lk-step" data-to="${uuid}">${name}</a>${one.first ? `<span class="lk-vprop">${pill}</span>` : ''}</span></span>`;
+/* The link a row of Relations carries on itself (the owner, 21 December 2026: "the nodes show will have what links them shown in a
+   property that looks just like a regular property ... visible even when unfolded").
+   Direct: on the row's own line, after its words, each property the node points here through and this page's name:
+   "Specializes in  Bile duct stents". Derived: under the words, the property the node holds the node it came through by and
+   the names of those nodes across the line, each with its arrow (it opens that node in place), then under them, one step in
+   from the first arrow, the property that joins them to this page: "Performed by  Lance Uradomo  Maria Okafor" and
+   "Specializes in  Bile duct stents". Where the page holds the property, it reads turned round: "← Bank backed by  Everyday Checking". */
+const homeName = (home, names) => G.esc(W.plain(W.firstLine(home?.words || '').line, names) || 'Untitled');
+function directHtml(vias, names, home) {
+  if (!home?.uuid || !(vias || []).length) return '';
+  return `<span class="lk-dlink">${vias.map(prop => `<span class="lk-dl"><span class="lk-vkey">${G.esc(prop)}</span><a class="lk-step" data-to="${G.esc(home.uuid)}">${homeName(home, names)}</a></span>`).join('')}</span>`;
 }
-/* The node a row came through, among its own properties: pressing "via" reads what that node holds, so the property that joins it to
-   this page stands among the others, with its real value, this page's name (the owner, 21 December 2026: "let me see it among the other
-   properties"). Where it cannot be read, the one property drawn with the row stays. */
-async function fillLinks(row) {
-  const box = row.querySelector('.lk-vlinks'), col = box?.querySelector('.lk-vcol'), id = Number(box?.dataset.member);
-  if (!col || !id || box.dataset.filled) return;
-  box.dataset.filled = '1';
-  try {
-    const [schema, picks] = await Promise.all([G.read.schema(), G.read.choices()]);
-    const props = [...schema.props.values()].filter(p => !p.hidden), held = (await G.read.heldMany([id], props, picks)).get(id)?.held;
-    if (!held || !held.size) return;
-    const first = (box.dataset.first || '').toLowerCase(), today = G.days.number(new Date());
-    const say = (prop, one) => prop.type === 'date' || prop.type === 'datetime' ? G.days.short(one.value, today) : one.name != null ? W.plain(one.name, new Map()) : String(one.value);
-    // the values that are nodes, with their addresses, so they open as a value does in an opened node
-    const refs = [...new Set([...held.values()].flatMap(values => values.filter(one => one.name != null).map(one => one.value)))];
-    const named = refs.length ? await G.read.describe(refs, true).catch(() => new Map()) : new Map();
-    const tick = on => `<span class="lk-vbox">${on ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>' : ''}</span>`;
-    const show = (prop, one) => typeof one.value === 'boolean' ? tick(one.value)
-      : one.name != null && named.get(one.value)?.uuid ? `<span class="lk-vchev">${G.node.CHEV}</span><a class="lk-step" data-to="${G.esc(named.get(one.value).uuid)}">${G.esc(say(prop, one))}</a>`
-      : G.esc(say(prop, one));
-    const lines = [];
-    for (const [ident, values] of held) {
-      const prop = props.find(p => p.ident === ident); if (!prop) continue;
-      const joins = prop.title.toLowerCase() === first;
-      lines.push(`<span class="lk-vrow${joins ? ' lk-vjoin' : ''}"><span class="lk-prop">${G.esc(prop.title)}</span><span class="lk-vval">${values.map(one => show(prop, one)).join(', ')}</span></span>`);
-    }
-    if (!lines.length || !lines.some(one => one.includes('lk-vjoin'))) return;
-    col.querySelector('.lk-vprop')?.remove();
-    col.insertAdjacentHTML('beforeend', `<span class="lk-vprops">${lines.join('')}</span>`);
-  } catch (error) { box.dataset.filled = ''; }
+function viaHtml(under, names, home) {
+  const lines = new Map();
+  for (const step of under) {
+    if (!step.uuid) continue;
+    const key = [step.label, step.onSource ? 1 : 0, step.first, step.outward ? 1 : 0].join('\t');
+    if (!lines.has(key)) lines.set(key, { step, nodes: [] });
+    const nodes = lines.get(key).nodes;
+    if (!nodes.some(one => one.uuid === step.uuid)) nodes.push(step);
+  }
+  const body = [...lines.values()].map(({ step, nodes }) => {
+    const name = one => `<span class="lk-vname"><button type="button" class="lk-vfold" data-via="${G.esc(one.uuid)}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><a class="lk-step" data-to="${G.esc(one.uuid)}">${G.esc(W.plain(one.words, names))}</a></span>`;
+    const join = step.first && home?.uuid ? `<span class="lk-vjoin"><span class="lk-vkey">${step.outward ? '\u2190 ' : ''}${G.esc(step.first)}</span><a class="lk-step" data-to="${G.esc(home.uuid)}">${homeName(home, names)}</a></span>` : '';
+    return `<span class="lk-vkey">${step.onSource ? '\u2190 ' : ''}${G.esc(step.label || '')}</span><span class="lk-vnames">${nodes.map(name).join('')}</span>${join}`;
+  }).join('');
+  return body ? `<span class="lk-vlinks">${body}</span>` : '';
 }
-function html(node, { names, statuses, tagShown, day, said }) {
+function html(node, { names, statuses, tagShown, day, said, home }) {
   const circle = statusHtml(node, statuses);
   const kind = node.tag === 'Tag' ? 'tag' : node.tag === 'Property' ? 'property' : node.isPage ? 'page' : '';   // what the node is, for the mark a list may draw in place of the bullet (a line keeps its bullet)
   // a file's type stands right after its name, before the words it was found by (the words inside it, 10 December 2026)
-  return `<span class="lk-bul${node.holds ? ' lk-folded' : ''}"${kind ? ` data-lk-kind="${kind}"` : ''}${node.file ? ` data-lk-file="${G.esc(node.file)}"` : ''} aria-hidden="true"></span>${day == null ? '' : `<span class="lk-dayin">${G.esc(day)}</span>`}${circle}<span class="lk-words">${wordsHtml(node.words, names)}${tagsHtml(node, tagShown, !!circle, said || [])}${node.file ? tellHtml(node) : ''}${(node.why || []).map(value => ` <span class="lk-why">${G.esc(value)}</span>`).join('')}${node.file ? '' : tellHtml(node)}${node.lacks ? `\u2004<button type="button" class="lk-lacks" data-lacks="${G.esc(node.lacks)}" title="Give it a ${G.esc(node.lacks)}">no ${G.esc(node.lacks)}?</button>` : ''}${(node.under || []).length ? viaHtml(node.under, names) : ''}${(node.where || []).length ? `<span class="lk-sits">${node.where.map(step => `<a class="lk-step" data-to="${G.esc(step.uuid)}">${G.esc(step.day ? G.days.short(step.day) : W.plain(step.words, names))}</a>`).join('<span class="lk-off"> › </span>')}</span>` : ''}</span>${node.count ? `<span class="lk-num">${Number(node.count)}</span>` : ''}`;
+  return `<span class="lk-bul${node.holds ? ' lk-folded' : ''}"${kind ? ` data-lk-kind="${kind}"` : ''}${node.file ? ` data-lk-file="${G.esc(node.file)}"` : ''} aria-hidden="true"></span>${day == null ? '' : `<span class="lk-dayin">${G.esc(day)}</span>`}${circle}<span class="lk-words">${wordsHtml(node.words, names)}${tagsHtml(node, tagShown, !!circle, said || [])}${node.file ? tellHtml(node) : ''}${(node.why || []).map(value => ` <span class="lk-why">${G.esc(value)}</span>`).join('')}${node.file ? '' : tellHtml(node)}${node.lacks ? `\u2004<button type="button" class="lk-lacks" data-lacks="${G.esc(node.lacks)}" title="Give it a ${G.esc(node.lacks)}">no ${G.esc(node.lacks)}?</button>` : ''}${(node.under || []).length ? viaHtml(node.under, names, home) : ''}${(node.where || []).length ? `<span class="lk-sits">${node.where.map(step => `<a class="lk-step" data-to="${G.esc(step.uuid)}">${G.esc(step.day ? G.days.short(step.day) : W.plain(step.words, names))}</a>`).join('<span class="lk-off"> › </span>')}</span>` : ''}</span>${directHtml(node.vias, names, home)}${node.count ? `<span class="lk-num">${Number(node.count)}</span>` : ''}`;
 }
 
 const ended = status => /^(done|canceled|cancelled)$/.test(status.name);
@@ -217,7 +203,7 @@ function act(event, row, more) {
   }
   return false;
 }
-G.line = { html, marked, fillLinks, act, menu, mark, ended, addProperty, pickTags };
+G.line = { html, marked, act, menu, mark, ended, addProperty, pickTags };
 G.line.CSS = `
 /* A row: its day, the fold arrow, the line. A row's day stands at the line's right end, as it comes, and the list's box says so
    (lk-day-end); the line then reaches under the day, so its wash holds both. Each list's menu can put the day in front instead:
@@ -283,36 +269,25 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-words > .lk-tag { display: inline-block; max-width: 100%; overflow-wrap: break-word; }
 .lk-lacks { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: var(--lk-small); white-space: nowrap; text-align: start; color: var(--lk-off); cursor: pointer; }
 .lk-lacks:hover, .lk-lacks:focus-visible { color: var(--lk-text); outline: none; }
-/* A node found one step further: "via Node" after its words, its two links under it once pressed (the owner, 21 December 2026). */
-.lk-viaw { appearance: none; border: 0; background: none; padding: 0; margin-left: 8px; font: inherit; font-size: var(--lk-line-size); color: var(--lk-quiet); cursor: pointer; white-space: nowrap; }
-.lk-vword { font-size: var(--lk-small); color: var(--lk-off); }   /* "via" smaller and lighter than the node's name, the whole close after the words (the owner, 21 December 2026: "that via looks weird") */
-.lk-viaw:hover, .lk-viaw:focus-visible { color: var(--lk-text); outline: none; }
-.lk-vlinks { display: none; align-items: flex-start; margin: 4px 0 2px 6px; font-size: var(--lk-small); color: var(--lk-quiet); }   /* the two links, the node and its property in one size, the same as "via" (the owner, 21 December 2026: "font sizes between things don't seem to make sense") */
-.lk-row[data-links] > .lk-line .lk-vlinks { display: flex; }   /* its own links only, not those of the rows of a node opened inside it */
-.lk-vkey { font-family: var(--lk-prop-face); font-size: inherit; color: var(--lk-quiet); line-height: 22px; margin-right: 2px; }
-.lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; }
+/* The link a row carries (the owner, 21 December 2026). In Direct it stands on the row's line after its words, in the property's own look;
+   in Derived under the words, the property and the names across, then the joining property one step in from the first arrow. */
+.lk-vkey { font-family: var(--lk-prop-face); font-size: var(--lk-small); font-weight: var(--lk-prop-weight); color: var(--lk-quiet); white-space: nowrap; }
+.lk-line:has(> .lk-dlink) > .lk-words { flex: 0 1 auto; min-width: min(16rem, 55%); }   /* the link starts in one column on every row where the words are shorter than that (the owner's drawing: the rows line up) */
+.lk-line:has(> .lk-dlink) { flex-wrap: wrap; }   /* in a narrow window the link drops under the words, never a name broken letter by letter */
+.lk-dlink { display: inline-flex; flex: 0 1 auto; flex-wrap: wrap; gap: 0 24px; margin-left: 18px; max-width: 100%; font-size: var(--lk-small); }
+.lk-dl { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.lk-dl > a.lk-step, .lk-vlinks a.lk-step { overflow-wrap: normal; word-break: normal; }
+.lk-dl > a.lk-step, .lk-vlinks a.lk-step { color: var(--lk-text); font-size: var(--lk-line-size); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
+.lk-dl > a.lk-step:hover, .lk-vlinks a.lk-step:hover { text-decoration-color: var(--lk-line); }
+.lk-vlinks { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 2px 14px; margin: 2px 0 2px 0; color: var(--lk-quiet); }
+.lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
+.lk-vname { display: inline-flex; align-items: baseline; gap: 2px; }
+.lk-vjoin { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-left: 25px; }   /* its words start one step in from the first arrow's middle, where the line of an opened name would run beside them */
+.lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; opacity: 0; transition: opacity var(--lk-fade); }   /* its room is kept, so the names do not move when it shows (the owner: nothing shifts on unfolding) */
+.lk-row:hover .lk-vfold, .lk-row[data-open] .lk-vfold, .lk-vfold:focus-visible, .lk-vfold[aria-expanded="true"] { opacity: 1; }
 .lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
 .lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
 .lk-vfold:hover { color: var(--lk-text); }
-.lk-vcol { display: flex; flex-direction: column; align-items: flex-start; }
-.lk-vcol > a.lk-step { color: var(--lk-quiet); text-decoration: none; cursor: pointer; line-height: 22px; }
-.lk-vcol > a.lk-step:hover { color: var(--lk-text); }
-.lk-vprops { display: grid; grid-template-columns: minmax(104px, max-content) auto; align-items: baseline; gap: 4px 20px; margin: 4px 0 0 22px; }   /* as the properties of an opened node stand: the name in a column, its value beside it */
-.lk-vrow { display: contents; }
-.lk-vrow > .lk-prop { font-family: var(--lk-prop-face); font-size: var(--lk-small); color: var(--lk-quiet); }
-.lk-vrow.lk-vjoin > .lk-prop { font-weight: 700; color: var(--lk-text); }
-.lk-vrow.lk-vjoin > .lk-vval { font-weight: 700; }
-.lk-vval { display: inline-flex; align-items: center; font-size: var(--lk-words-size); color: var(--lk-text); }
-.lk-vval > a.lk-step { color: var(--lk-text); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
-.lk-vval > a.lk-step:hover { text-decoration-color: var(--lk-line); }
-.lk-vchev { display: inline-flex; width: 14px; margin-right: 4px; color: var(--lk-off); }
-.lk-vchev svg { width: 11px; height: 11px; }
-.lk-vbox { display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border: 1px solid var(--lk-line); border-radius: 4px; color: var(--lk-text); }
-.lk-vprop { margin: 2px 0 0 22px; }   /* hanging in from the node's name, as a property stands under a value (the owner, 21 December 2026) */
-.lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: inherit; font-weight: 700; color: var(--lk-text); }
-.lk-vpill > .lk-prop { font-weight: 700; font-size: 1em; color: var(--lk-text); }
-.lk-vpill > .lk-pill-page { flex: none; width: 15px; height: 15px; margin-left: .35em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
-.lk-vpill.lk-vout > .lk-pill-page { margin: 0 .35em 0 0; }
 .lk-sits { display: block; font-size: var(--lk-small); line-height: 18px; color: var(--lk-quiet); margin: -2px 0 2px; }
 .lk-sits a.lk-step { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; }
 .lk-role { font-family: var(--lk-prop-face); font-size: .92em; margin-right: 2px; }
