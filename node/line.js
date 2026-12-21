@@ -285,7 +285,7 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-lacks { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: var(--lk-small); white-space: nowrap; text-align: start; color: var(--lk-off); cursor: pointer; }
 .lk-lacks:hover, .lk-lacks:focus-visible { color: var(--lk-text); outline: none; }
 /* A node found one step further: "via Node" after its words, its two links under it once pressed (the owner, 21 December 2026). */
-.lk-viaw { appearance: none; border: 0; background: none; padding: 0; margin-left: 8px; font: inherit; font-size: var(--lk-line-size); line-height: 20px; height: 20px; color: var(--lk-quiet); cursor: pointer; white-space: nowrap; }   /* no taller than the line: a derived row was 30 from the next, a direct one 28 (the review of 21 December 2026, at the owner's yes) */
+.lk-viaw { appearance: none; border: 0; background: none; padding: 0; margin-left: 8px; font: inherit; font-size: var(--lk-line-size); color: var(--lk-quiet); cursor: pointer; white-space: nowrap; }
 .lk-vword { font-size: var(--lk-small); color: var(--lk-off); }   /* "via" smaller and lighter than the node's name, the whole close after the words (the owner, 21 December 2026: "that via looks weird") */
 .lk-viaw:hover, .lk-viaw:focus-visible { color: var(--lk-text); outline: none; }
 .lk-vlinks { display: none; align-items: flex-start; margin: 4px 0 2px 6px; font-size: var(--lk-small); color: var(--lk-quiet); }   /* the two links, the node and its property in one size, the same as "via" (the owner, 21 December 2026: "font sizes between things don't seem to make sense") */
@@ -296,14 +296,14 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
 .lk-vfold:hover { color: var(--lk-text); }
 .lk-vcol { display: flex; flex-direction: column; align-items: flex-start; }
-.lk-vcol > a.lk-step { font-size: var(--lk-line-size); color: var(--lk-quiet); text-decoration: none; cursor: pointer; line-height: 22px; }   /* a value in the band is 14 as in an opened bullet, the joining one only bolder: it was 13 beside 16 (the owner, 21 December 2026: "font sizes between things don't seem to make sense") */
+.lk-vcol > a.lk-step { color: var(--lk-quiet); text-decoration: none; cursor: pointer; line-height: 22px; }
 .lk-vcol > a.lk-step:hover { color: var(--lk-text); }
 .lk-vprops { display: grid; grid-template-columns: minmax(104px, max-content) auto; align-items: baseline; gap: 4px 20px; margin: 4px 0 0 22px; }   /* as the properties of an opened node stand: the name in a column, its value beside it */
 .lk-vrow { display: contents; }
 .lk-vrow > .lk-prop { font-family: var(--lk-prop-face); font-size: var(--lk-small); color: var(--lk-quiet); }
 .lk-vrow.lk-vjoin > .lk-prop { font-weight: 700; color: var(--lk-text); }
 .lk-vrow.lk-vjoin > .lk-vval { font-weight: 700; }
-.lk-vval { display: inline-flex; align-items: center; font-size: var(--lk-line-size); color: var(--lk-text); }
+.lk-vval { display: inline-flex; align-items: center; font-size: var(--lk-words-size); color: var(--lk-text); }
 .lk-vval > a.lk-step { color: var(--lk-text); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
 .lk-vval > a.lk-step:hover { text-decoration-color: var(--lk-line); }
 .lk-vchev { display: inline-flex; width: 14px; margin-right: 4px; color: var(--lk-off); }
