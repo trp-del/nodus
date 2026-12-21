@@ -963,6 +963,38 @@ const CHECKS = [
       && inNow.under === 'Now' && inNow.none === 'Now' && first === 'Now' && stays === 0 && hint === name;
     return ok || JSON.stringify({ byProject, shows, inNow, first, stays, hint });
   }],
+  ['Todo: Now shows at once, the word marked within a few frames of the press and the task rolling into the Now group in several steps while nothing else jumps (it waited about 0.6 s, then everything jumped: the review of 21 December 2026)', async (page, frame) => {
+    const stamp = Date.now().toString(36);
+    const made = await frame().evaluate(async stamp => {
+      const G = PluginDoor, open = await G.read.tasks([]), inNow = (await G.read.plans(open.map(t => t.id))).now;
+      for (const task of open) if (inNow.has(task.id)) await G.write.setNow(task.uuid, false);   // Now empty, so the press brings the Now group in
+      const one = await G.write.addTask(`Zsoon ${stamp}`, 0), two = await G.write.addTask(`Zalong ${stamp}`, 0);
+      await new Promise(r => setTimeout(r, 1200)); return { one, two };
+    }, stamp); await sleep(1500);
+    await frame().evaluate(() => PluginDoor.touch.commands().find(c => c.name === 'lk-todo').run()); await sleep(3000);
+    const row = `.lk-todo .lk-row[data-uuid="${made.one}"]`;
+    await page.locator(row).scrollIntoViewIfNeeded(); await page.hover(row + ' .lk-words'); await sleep(400);
+    await page.evaluate(u => {   // every frame for 1.2 s: whether the word is marked, and where each line of Todo stands
+      const seen = window.__lkSoon = { frames: [], press: null }, from = performance.now();
+      document.addEventListener('pointerdown', () => { seen.press ??= performance.now(); }, { capture: true, once: true });
+      const tick = () => { const now = performance.now(), mine = document.querySelector(`.lk-todo .lk-row[data-uuid="${u}"]`);
+        seen.frames.push({ t: now, on: !!mine?.querySelector(':scope > .lk-end.lk-on'), head: mine?.closest('.lk-list')?.querySelector('.lk-list-head .lk-plain')?.textContent.trim() || '',
+          tops: Object.fromEntries([...document.querySelectorAll('.lk-todo .lk-row[data-uuid]')].filter(r => !r.closest('.lk-gone')).map(r => [r.dataset.uuid, Math.round(r.getBoundingClientRect().top * 2) / 2])) });
+        if (now - from < 1800) requestAnimationFrame(tick); };
+      requestAnimationFrame(tick);
+    }, made.one);
+    await sleep(200); await page.click(row + ' > .lk-end'); await sleep(1800);
+    const seen = await page.evaluate(() => window.__lkSoon);
+    const after = seen.frames.filter(f => f.t >= seen.press), at = f => f ? Math.round(f.t - seen.press) : null;
+    const marked = at(after.find(f => f.on)), inNow = after.find(f => f.head === 'Now'), last = after[after.length - 1];
+    const steps = new Set(after.map(f => f.tops[made.one]).filter(top => top != null)).size;
+    let leap = 0;   // the biggest step any other line takes in one frame
+    for (let i = 1; i < after.length; i++) for (const [u, top] of Object.entries(after[i].tops)) if (u !== made.one && after[i - 1].tops[u] != null) leap = Math.max(leap, Math.abs(top - after[i - 1].tops[u]));
+    await frame().evaluate(async m => { for (const u of [m.one, m.two]) await PluginDoor.write.setNow(u, false).catch(() => {}); }, made);
+    for (const u of [made.one, made.two]) await page.evaluate(u => window.logseq.api.remove_block(u), u);
+    const ok = seen.press != null && marked != null && marked <= 60 && inNow && at(inNow) <= 200 && steps >= 5 && leap <= 12 && last.head === 'Now' && last.on;
+    return ok || JSON.stringify({ marked, inNow: at(inNow), steps, leap, end: last && { head: last.head, on: last.on } });
+  }],
   ['Todo, By project: a project shows its next step alone (the soonest due), "Show 2 more" brings the rest, and its head says "1 of 4 done"', async (page, frame) => {
     const stamp = Date.now().toString(36), name = `Zpaint ${stamp}`, run = () => frame().evaluate(() => PluginDoor.touch.commands().find(c => c.name === 'lk-todo').run());
     const made = await frame().evaluate(async ([name, stamp]) => {
@@ -1226,7 +1258,7 @@ const CHECKS = [
     const same = i => opened[i] && own[i] && opened[i].gap != null && opened[i].gap === own[i].gap && opened[i].size === own[i].size && opened[i].number !== false && own[i].number !== false;
     return same(0) && same(1) && opened[2] && opened[2].room === 0 || JSON.stringify({ opened, own });
   }],
-  ['in a list of Relations, Mentioned in with one kind says "All 2 ⋯" on its own line, not on a line of its own: its first row as far under it as a type\'s under Derived (the review of 21 December 2026)', async (page) => {
+  ['in a list of Relations, Mentioned in with one kind says "All 2 ⋯" on its heading line, not on a line of its own: its first row as far under it as a type\'s under Derived (the review of 21 December 2026)', async (page) => {
     const stamp = Date.now().toString(36), name = `Zmen ${stamp}`;
     const ids = await page.evaluate(async name => { const api = window.logseq.api; for (const n of [name, name + ' notes']) await api.create_page(n, {}, { redirect: false });
       const out = []; for (const w of ['one', 'two']) out.push((await api.append_block_in_page(name + ' notes', `Zmen ${w} [[${name}]]`)).uuid); return out; }, name);

@@ -48,14 +48,18 @@ G.part({
     const kept = { by: G.touch.kept('lk.todo-by', 'day'), sort: G.touch.kept('lk.todo-sort', 'day'), out: G.touch.kept('lk.todo-out', []), ended: G.touch.kept('lk.todo-ended', []), dayAt: G.touch.kept('lk.todo-date-at', 'end'), shows: G.touch.kept('lk.todo-shows', 'All open'), nowOnly: G.touch.kept('lk.todo-now-only', false) };   // shows: the words of the first choice as last drawn, so they stand from the first moment
     /* Now (the owner, 16 December 2026): a task in it holds the checkbox property Now, ticked. Put in or taken out from the word at
        its right end, the key n, or its right-click; finishing it takes it out. Every Todo drawn reads again after a change. */
-    const lists = new Set(), shared = { plan: { projects: new Map(), of: new Map(), now: new Set() }, idOf: new Map() };
+    const lists = new Map(), shared = { plan: { projects: new Map(), of: new Map(), now: new Set() }, idOf: new Map() };
     const projectsNow = () => [...shared.plan.projects.values()];
     let pointed = null;   // the row of a Todo under the pointer, for the key n pressed outside the list's own lines
     const inNow = async uuid => { const [one] = await G.read.byUuids([uuid]); return !!one && (await G.read.plans([one.id])).now.has(one.id); };
+    /* A press on Now shows at once: the word is marked in the same frame and the task rolls into the Now group (and out of its
+       own) from the last reading, while Now is saved; the reading after it rolls back anything the save did not keep. It waited
+       about 0.6 s, then the task jumped 542 and the rest 56 (the review of 21 December 2026, the owner: "yes, all"). */
     const flipNow = async (uuid, want) => {
-      const on = want ?? !(await inNow(uuid));
-      await G.undo.after(uuid, G.write.setNow(uuid, on)).catch(refused(on ? 'The task could not be added to Now' : 'The task could not be taken out of Now'));
-      for (const list of lists) list.again();
+      const id = shared.idOf.get(uuid), on = want ?? (id != null ? !shared.plan.now.has(id) : !(await inNow(uuid)));
+      const shown = Promise.all([...lists.values()].map(soon => soon(uuid, on)));
+      await Promise.all([shown, G.undo.after(uuid, G.write.setNow(uuid, on)).catch(refused(on ? 'The task could not be added to Now' : 'The task could not be taken out of Now'))]);
+      for (const list of lists.keys()) list.again(true);
     };
     // The key n where no line of Todo has the keys: the task under the pointer in a Todo, else the tasks selected on a page.
     G.touch.command('lk-todo-now', 'Add to Now, or take out', async () => {
@@ -75,7 +79,7 @@ G.part({
       const [one] = await G.read.byUuids([uuid]), plans = await G.read.plans([]);
       const on = !(one && plans.isProject && (await G.read.q(`[:find ?b :where [?b :block/uuid #uuid "${String(uuid).toLowerCase()}"] [?b :${plans.isProject} true]]`)).length);
       await G.undo.after(uuid, G.write.setIsProject(uuid, on)).catch(refused(on ? 'It could not be made a project' : 'It could not be taken out of the projects'));
-      for (const list of lists) list.again();
+      for (const list of lists.keys()) list.again();
     });
     /* Finishing a task takes it out of Now (the owner, 16 December 2026: "yes, untick Now when it's done"): after any change,
        a task still ticked whose status is a finished one is unticked. */
@@ -223,7 +227,14 @@ G.part({
       const end = { word: row => held.has(row.uuid) ? { word: 'Now', on: isNow(row.uuid), title: isNow(row.uuid) ? 'Take out of Now (n)' : 'Add to Now (n)' } : null, press: row => flipNow(row.dataset.uuid) };
       const key = (row, event) => { if (event.key !== 'n' || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !held.has(row.dataset.uuid)) return false; flipNow(row.dataset.uuid); return true; };
       const list = G.node.listing(holder.lastElementChild, read, { few: 30, none: () => nowOnly ? 'Nothing in Now' : 'No open tasks', dayStart: () => dayAt === 'start', more, end, key, leaves: uuid => !held.has(uuid) });
-      lists.add(list);
+      // Now shown before it is saved (flipNow): the last reading with the task put in or taken out, drawn again without asking the graph.
+      const soon = (uuid, on) => {
+        for (const word of holder.querySelectorAll(`.lk-row[data-uuid="${CSS.escape(uuid)}"] > .lk-end`)) { word.classList.toggle('lk-on', on); word.title = on ? 'Take out of Now (n)' : 'Add to Now (n)'; }
+        const id = idOf.get(uuid); if (id == null || !got || plan.now.has(id) === on) return null;
+        if (on) plan.now.add(id); else plan.now.delete(id);
+        fresh = false; return list.again(true);
+      };
+      lists.set(list, soon);
       const onPoint = event => { pointed = event.target.closest?.('.lk-todo .lk-row') || null; };
       const onLeave = () => { pointed = null; };
       holder.addEventListener('mouseover', onPoint); holder.addEventListener('mouseleave', onLeave);

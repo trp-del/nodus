@@ -214,12 +214,16 @@ function moved(root, change) {
     for (const el of holder.children) {
       const kind = gone.has(el) ? 'goes' : old.has(el) ? '' : 'comes';
       if (!kind) { run = null; continue; }
-      if (!run || run.kind !== kind) runs.push(run = { kind, els: [] });
+      if (!run || run.kind !== kind) runs.push(run = { kind, els: [], holder });
       run.els.push(el);
     }
   }
   if (!runs.length) return Promise.resolve();
   let over; const done = new Promise(resolve => { over = resolve; });
+  /* The room between pieces a holder keeps (Todo's groups stand 18 apart) comes and goes with the piece: a margin under it takes
+     that room back while it is not whole. Every other line jumped 18 down as a group came and 18 up as one went (Now, the review
+     of 21 December 2026). */
+  for (const run of runs) run.gap = run.holder.children.length > 1 ? parseFloat(view.getComputedStyle(run.holder).rowGap) || 0 : 0;
   for (const run of runs) run.full = run.els.map(el => { const look = view.getComputedStyle(el); return { height: el.offsetHeight, edges: ['margin-top', 'margin-bottom', 'padding-top', 'padding-bottom'].map(name => [name, parseFloat(look.getPropertyValue(name)) || 0]) }; });
   const ms = G.look.MOTION.roll, from = view.performance.now();
   const at = part => {
@@ -229,7 +233,7 @@ function moved(root, change) {
         const { height, edges } = run.full[i]; if (!height) return;
         const now = Math.max(0, Math.min(height, left)), share = now / height; left -= height;
         el.style.setProperty('height', `${now}px`); el.style.setProperty('min-height', '0'); el.style.setProperty('overflow', 'hidden');
-        for (const [name, full] of edges) el.style.setProperty(name, `${full * share}px`);
+        for (const [name, full] of edges) el.style.setProperty(name, `${full * share - (name === 'margin-bottom' ? run.gap * (1 - share) : 0)}px`);
       });
     }
   };
