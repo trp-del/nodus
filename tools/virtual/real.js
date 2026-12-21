@@ -1280,6 +1280,43 @@ const CHECKS = [
     for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(800);
     return rest && writing && after && writing.writing && !writing.tag && writing.tall === rest.tall && after.tag === rest.tag && after.tall === rest.tall || JSON.stringify({ rest, writing, after });
   }],
+  ['in a list of Relations, a Derived row\'s band rolls out and back up, and a value opened by its arrow rolls out before its lists are read and on when they come, never in one frame (the review of 21 December 2026)', async (page) => {
+    const frames = (sel, ms) => page.evaluate(([sel, ms]) => new Promise(done => { const out = [], t0 = performance.now(); const tick = () => { const e = document.querySelector(sel); out.push(e ? [Math.round(e.getBoundingClientRect().height), e.dataset.whole ? 1 : 0, e.querySelector(':scope > .lk-rel > .lk-list') ? 1 : 0] : null); if (performance.now() - t0 < ms) requestAnimationFrame(tick); else done(out); }; requestAnimationFrame(tick); }), [sel, ms]);
+    const between = (hs, a, b) => new Set(hs.filter(h => h > Math.min(a, b) + 2 && h < Math.max(a, b) - 2)).size;
+    // the band
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4000);
+    const row = page.locator('.lk-list[data-kind="assoc"] .lk-row:has(.lk-viaw)').first();
+    await row.evaluate(r => { r.dataset.zband = '1'; r.scrollIntoView({ block: 'center' }); });
+    const rest = await row.evaluate(r => Math.round(r.getBoundingClientRect().height));
+    const opening = frames('.lk-row[data-zband]', 500); await row.locator('.lk-viaw').click(); const op = (await opening).map(f => f?.[0]);
+    const open = await row.evaluate(r => Math.round(r.getBoundingClientRect().height)); await sleep(800);
+    const shutting = frames('.lk-row[data-zband]', 500); await row.locator('.lk-viaw').click(); const sh = (await shutting).map(f => f?.[0]); await sleep(600);
+    await row.evaluate(r => delete r.dataset.zband);
+    const band = { rest, open, out: between(op, rest, open), up: between(sh, rest, open) };
+    // a value: a bill paid to a page of Bills, opened in the page's Direct, then the arrow before its Bills value pressed
+    const stamp = Date.now().toString(36), name = `Zdig ${stamp}`;
+    const made = await page.evaluate(async name => { const api = window.logseq.api, one = async q => (await api.datascript_query(q))[0]?.[0], prop = async t => String(await one(`[:find ?i :where [?p :block/title "${t}"] [?p :db/ident ?i]]`)).replace(/^:/, ''), tag = async t => one(`[:find ?u :where [?t :block/title "${t}"] [?t :block/tags ?c] [?c :db/ident :logseq.class/Tag] [?t :block/uuid ?u]]`), id = async u => one(`[:find ?e :where [?e :block/uuid #uuid "${u}"]]`);
+      const org = await api.create_page(name, {}, { redirect: false }), bills = await api.create_page(name + ' bills', {}, { redirect: false }); await api.create_page(name + ' notes', {}, { redirect: false });
+      await api.add_block_tag(org.uuid, await tag('Organization')); await api.add_block_tag(bills.uuid, await tag('Bills'));
+      const b = await api.append_block_in_page(name + ' notes', 'Zdig paid'); await api.add_block_tag(b.uuid, await tag('Bill payment'));
+      await api.upsert_block_property(b.uuid, await prop('Charged by'), await id(org.uuid)); await api.upsert_block_property(b.uuid, await prop('Bill Occurence of'), await id(bills.uuid));
+      return { u: b.uuid, bills: name + ' bills' }; }, name);
+    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3500);
+    const r2 = page.locator(`#main-content-container .lk-relwrap .lk-row[data-uuid="${made.u}"]`).first();
+    await r2.locator('> .lk-line').hover(); await sleep(300); await r2.locator('> .lk-fold').click(); await sleep(3000);
+    const ref = page.locator(`#main-content-container .lk-relwrap .lk-row[data-uuid="${made.u}"] > .lk-open .property-pair a.page-ref, #main-content-container .lk-relwrap .lk-row[data-uuid="${made.u}"] > .lk-open .bottom-property-pill a.page-ref`).filter({ hasText: made.bills }).first();
+    const at = await ref.boundingBox();
+    let value = null;
+    if (at) { await page.mouse.move(at.x + 6, at.y + at.height / 2); await sleep(200);
+      const dig = frames('#main-content-container .lk-dugopen', 2200); await page.mouse.click(at.x + 6, at.y + at.height / 2); const fs = (await dig).filter(Boolean);
+      const shown = fs.filter(f => f[1]), first = shown[0], last = shown[shown.length - 1];
+      value = { frames: shown.length, early: !!first && first[2] === 0, steps: first && last ? between(shown.map(f => f[0]), 0, last[0]) : 0, whole: last?.[0] };
+      await page.mouse.click(at.x + 6, at.y + at.height / 2); await sleep(800); }
+    await r2.locator('> .lk-fold').click(); await sleep(800);
+    await page.evaluate(u => window.logseq.api.remove_block(u), made.u);
+    for (const n of [name, name + ' bills', name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(800);
+    return band.out >= 2 && band.up >= 2 && value && value.early && value.steps >= 3 || JSON.stringify({ band, value });
+  }],
   ['a task opened in a row of Relations shows Logseq’s Show hidden properties as the P mark and its dot only, no words', async (page, frame) => {
     const stamp = Date.now().toString(36), a = `Ztog ${stamp}`;
     const u = await page.evaluate(async a => { const api = window.logseq.api; await api.create_page(a, {}, { redirect: false });

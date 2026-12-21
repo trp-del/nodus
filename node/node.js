@@ -86,10 +86,24 @@ function mount(holder, uuid, from = '', bare = false) {   // bare: without what 
   holder.lkPlace = place;
   /* Whole: Logseq's editor has come to rest and the lists of what points at the node have been drawn once, so the node rolls
      out with them in it and nothing arrives later to push the page down (a wait of 1.2 s at the most for the lists). */
-  let edited = false, listed = bare;
+  /* A value dug open does not wait for its lists: it rolls out once Logseq has drawn it, held at that height while they are read,
+     and rolls on to its whole height when they come (it waited about a second, then came at once; the review of 21 December
+     2026, at the owner's yes: "a value's box opens in the same time and fills in afterwards"). */
+  const dugIn = holder.classList.contains('lk-dugopen') && !bare;
+  let edited = false, listed = bare || dugIn;
+  if (dugIn) holder.lkHold = true;
   const ready = () => { if (!edited || !listed) return; holder.dataset.whole = '1'; place(); holder.parentElement?.closest('.lk-open')?.lkPlace?.(); };
   const whole = G.touch.editor.whole(page, () => { edited = true; ready(); });
-  const drawn = () => { listed = true; ready(); }, cap = bare ? 0 : view.setTimeout(drawn, 1200);
+  const drawn = () => {
+    view.clearTimeout(cap); listed = true; ready();
+    if (!holder.lkHold) return;
+    holder.lkHold = false;
+    if (holder.lkClosing || !holder.style.height) return;   // not rolled out yet: it rolls out whole, lists and all
+    const from = holder.offsetHeight;
+    view.clearTimeout(holder.lkRollCap);   // still rolling out: its own end must not cut this one short
+    for (const name of ['height', 'overflow', 'transition']) holder.style.removeProperty(name);
+    roll(holder, from);
+  }, cap = bare ? 0 : view.setTimeout(drawn, 1200);
   if (!bare) rel.addEventListener('lk-drawn', drawn, { once: true });
   const offEditor = G.touch.editor.show(page, uuid), offLists = bare ? () => {} : lists(rel, uuid, from);
   /* A dug node closes as every opened node does: it rolls up into its value's row, the room under the row closing with it frame
@@ -141,8 +155,8 @@ function rollIn(dug) {
   const view = dug.ownerDocument.defaultView, full = dug.offsetHeight, pad = view.getComputedStyle(dug).paddingBottom;
   if (!full || still(dug)) return;
   const names = ['height', 'padding-bottom', 'overflow', 'transition'];
-  const done = event => { if (event && (event.target !== dug || event.propertyName !== 'height')) return; dug.removeEventListener('transitionend', done); view.clearTimeout(cap); if (!dug.lkClosing) for (const name of names) dug.style.removeProperty(name); };
-  const cap = view.setTimeout(done, 400);
+  const done = event => { if (event && (event.target !== dug || event.propertyName !== 'height')) return; dug.removeEventListener('transitionend', done); view.clearTimeout(cap); if (dug.lkClosing) return; if (dug.lkHold) { dug.style.removeProperty('transition'); return; } for (const name of names) dug.style.removeProperty(name); };   // lkHold: its lists not read yet, it stays at this height (mount)
+  const cap = view.setTimeout(done, 400); dug.lkRollCap = cap;
   dug.style.height = '0px'; dug.style.paddingBottom = '0px'; dug.style.overflow = 'hidden';
   void dug.offsetHeight;
   dug.style.transition = 'height .16s ease-out, padding-bottom .16s ease-out'; dug.style.height = `${full}px`; dug.style.paddingBottom = pad;
@@ -161,6 +175,21 @@ function rollUp(holder, to = 0, from = holder.offsetHeight) {   // from: the hei
     holder.style.transition = 'height .16s ease-out'; holder.style.height = `${to}px`;
     holder.addEventListener('transitionend', end);
   });
+}
+/* A derived row's band ("via ..." pressed) rolls out of its line and back up into it, as a type's rows do: it came and went in one
+   frame, the only part of Relations that did (the review of 21 December 2026, at the owner's yes). Its other properties, read
+   after, roll it on from where it stands (node/line.js fillLinks). Where the row is also opened, it shuts at once, as before. */
+const UNHELD = ['height', 'overflow', 'transition'];
+function band(row, viaw) {
+  const from = row.offsetHeight, shown = !row.hasAttribute('data-links') || !!row.dataset.shutting;   // pressed again while it rolls shut: it opens again from there
+  delete row.dataset.shutting;
+  for (const name of UNHELD) row.style.removeProperty(name);
+  viaw.setAttribute('aria-expanded', String(shown));
+  if (shown) { row.setAttribute('data-links', ''); roll(row, from); G.line.fillLinks(row); return; }
+  if (row.dataset.open || still(row)) { row.removeAttribute('data-links'); if (row.dataset.open) close(row, true); return; }
+  row.removeAttribute('data-links'); const to = row.offsetHeight; row.setAttribute('data-links', '');
+  row.dataset.shutting = '1';
+  rollUp(row, to, from).then(() => { if (row.dataset.shutting) { delete row.dataset.shutting; row.removeAttribute('data-links'); } for (const name of UNHELD) row.style.removeProperty(name); });
 }
 /* A list changed by the person's own press: what comes rolls out and what goes rolls up, each run of lines from its top, and the
    rest moves with them (the owner chose it, 27 November 2026: "Rolls"). change() draws the list anew. Whatever is still rolling
@@ -727,7 +756,7 @@ function handle(state, event) {
   if (state.ticks && row && event.type === 'click' && target.matches('.lk-row > .lk-tick')) { event.stopPropagation(); row.classList.toggle('lk-picked', target.checked); state.ticks.flip(row.dataset.uuid, row, target.checked, event); return; }
   if (state.view && G.timeline.act(state, event)) { event.stopPropagation(); return; }
   const viaw = row && target.closest('.lk-viaw');
-  if (viaw) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); const shown = row.toggleAttribute('data-links'); viaw.setAttribute('aria-expanded', String(shown)); if (shown) G.line.fillLinks(row); if (!shown && row.dataset.open) close(row, true); } return; }   // "via ...": the two links of a derived node, shown under it
+  if (viaw) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); band(row, viaw); } return; }   // "via ...": the two links of a derived node, shown under it
   const vfold = row && target.closest('.lk-vfold');
   if (vfold) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); if (row.dataset.open) close(row, true); else open(row, true, false, vfold); } return; }   // the arrow before the node a row came through
   if (row && event.type === 'click' && state.press && target.closest('.lk-line') && !target.closest('.lk-status, a[data-to], .lk-url') && state.press(row, event)) { event.stopPropagation(); return; }

@@ -82,8 +82,11 @@ async function fillLinks(row) {
       lines.push(`<span class="lk-vrow${joins ? ' lk-vjoin' : ''}"><span class="lk-prop">${G.esc(prop.title)}</span><span class="lk-vval">${values.map(one => show(prop, one)).join(', ')}</span></span>`);
     }
     if (!lines.length || !lines.some(one => one.includes('lk-vjoin'))) return;
+    const row = box.closest('.lk-row'), was = row.offsetHeight;
+    for (const name of ['height', 'overflow', 'transition']) row.style.removeProperty(name);
     col.querySelector('.lk-vprop')?.remove();
     col.insertAdjacentHTML('beforeend', `<span class="lk-vprops">${lines.join('')}</span>`);
+    if (row.hasAttribute('data-links') && !row.dataset.shutting) G.node.roll(row, was);   // on from where the band stands, not in a jump
   } catch (error) { box.dataset.filled = ''; }
 }
 function html(node, { names, statuses, tagShown, day, said }) {
