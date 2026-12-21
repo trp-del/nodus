@@ -1258,6 +1258,28 @@ const CHECKS = [
     await page.evaluate(u => window.logseq.api.remove_block(u), u); await page.evaluate(n => window.logseq.api.delete_page(n), name); await sleep(800);
     return rest.count != null && over.tag === rest.tag && over.count === rest.count && over.cross != null && over.cross < rest.tag && gone === true || JSON.stringify({ rest, over, gone });
   }],
+  ['in a list of Relations, writing in a tagged bullet opened in a row keeps it one height: its tag waits out of sight while the words are written in, as it was after them (the review of 21 December 2026)', async (page) => {
+    const stamp = Date.now().toString(36), name = `Zwrite ${stamp}`;
+    const u = await page.evaluate(async name => { const api = window.logseq.api, one = async q => (await api.datascript_query(q))[0]?.[0], prop = async t => String(await one(`[:find ?i :where [?p :block/title "${t}"] [?p :db/ident ?i]]`)).replace(/^:/, ''), tag = async t => one(`[:find ?u :where [?t :block/title "${t}"] [?t :block/tags ?c] [?c :db/ident :logseq.class/Tag] [?t :block/uuid ?u]]`);
+      const target = await api.create_page(name, {}, { redirect: false }); await api.create_page(name + ' notes', {}, { redirect: false }); await api.add_block_tag(target.uuid, await tag('Organization'));
+      const b = await api.append_block_in_page(name + ' notes', 'Zwrite paid the bill'); await api.add_block_tag(b.uuid, await tag('Bill payment'));
+      await api.upsert_block_property(b.uuid, await prop('Charged by'), await one(`[:find ?e :where [?e :block/uuid #uuid "${target.uuid}"]]`)); return b.uuid; }, name);
+    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3500);
+    const row = page.locator(`#main-content-container .lk-relwrap .lk-row[data-uuid="${u}"]`).first();
+    await row.locator('> .lk-line').hover(); await sleep(300); await row.locator('> .lk-fold').click(); await sleep(3000); await page.mouse.move(5, 650);
+    const css = `#main-content-container .lk-relwrap .lk-row[data-uuid="${u}"] > .lk-open .lk-editor .ls-block[blockid="${u}"]`;
+    const look = () => page.evaluate(css => { const b = document.querySelector(css); const tag = b?.querySelector('.block-row > .ls-block-right a.tag'); return b ? { tall: Math.round(b.getBoundingClientRect().height), tag: !!tag && !!tag.getClientRects().length, writing: !!b.querySelector('textarea') } : null; }, css);
+    const rest = await look();
+    const w = await page.locator(`${css} .block-title-wrap`).first().boundingBox();
+    await page.mouse.click(w.x + 20, w.y + w.height / 2); await sleep(1200);
+    const writing = await look();
+    await page.keyboard.press('Escape'); await sleep(1000);
+    const after = await look();
+    await row.locator('> .lk-fold').click(); await sleep(800);
+    await page.evaluate(u => window.logseq.api.remove_block(u), u);
+    for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(800);
+    return rest && writing && after && writing.writing && !writing.tag && writing.tall === rest.tall && after.tag === rest.tag && after.tall === rest.tall || JSON.stringify({ rest, writing, after });
+  }],
   ['a task opened in a row of Relations shows Logseq’s Show hidden properties as the P mark and its dot only, no words', async (page, frame) => {
     const stamp = Date.now().toString(36), a = `Ztog ${stamp}`;
     const u = await page.evaluate(async a => { const api = window.logseq.api; await api.create_page(a, {}, { redirect: false });

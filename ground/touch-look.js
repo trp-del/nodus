@@ -203,6 +203,10 @@ const OPENED = `
    as a column in a narrow place (the tag under the title, and for a page an empty line) and as a row at the wide window (the tag at
    the band's right end, 780 away), and shows a page title's tags only under the pointer (F224, F239). */
 .lk-row > .lk-open > .lk-editor .ls-page-title-container .ls-block-right > .block-tags { opacity: 1; }
+/* While its words are written in, Logseq's box takes the whole line and the tag had a line of its own under it: the bullet grew
+   24 and everything under it dropped, and rose again on leaving. The tag waits out of sight until the words are left; the type's
+   line above says it meanwhile (the review of 21 December 2026, at the owner's yes). */
+.lk-row > .lk-open > .lk-editor :is(.ls-page-title-container, .ls-page-blocks .blocks-list-wrap[data-level="0"] > .ls-block > .block-main-container) .block-row:has(> .editor-wrapper) > .ls-block-right { display: none !important; }
 /* The title's words and its tag are laid as one run of words, as on the closed line: the tag follows the last word, on its baseline,
    and goes to the next line whole where it does not fit (F268: laid as two boxes, the tag stood on a line of its own under words that
    wrapped, the node grew by a line and its empty properties' + fell out of the window). */
