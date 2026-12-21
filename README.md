@@ -2923,3 +2923,13 @@ The owner, 21 December 2026: "the nodes show will have what links them shown in 
 - An opened name or bullet no longer says the joining property a second time in its own list, and does not repeat its title.
 - In a narrow window the link drops under the words; a name is never broken letter by letter.
 - Checks: the check of a type's line in Direct and the check of Derived are rewritten for the new look (the type's line, the link in a column, the names across, the joining line one step in, the link in the same place folded and with a name opened, no property said twice); a check of the grouping (one group per type, two links on one bullet) in the pieces. Both new checks fail with the change taken out.
+
+### Changed in 0.137.0
+
+The owner, 21 December 2026, of 0.136.0 on their notes: "property should be underneath, aligned with where the other properties will appear unfolded. Also, now there is a bug of duplicate title. Mentioned In should probably a third group with same look as Direct and Derived ... fine to bold the item selected too".
+
+- **Direct: the link is under the bullet's name** ("Payment Source  Everyday Checking"), no longer at the end of its line. It stands where the bullet's other properties stand when it is opened: the property's name 16 in from the line's edge, its value one column on. Opened, the other properties come in in the same two columns and the link does not move. Derived's lines use the same two columns, its first arrow hanging in the space before them as an opened node's arrows do.
+- **The duplicate title is gone.** A bullet (one that is not a page) opened in its row said its title a second time under its link, with its tag and a number. It is said once, on the row's line. Because of this the words of such a bullet are no longer written in the opened row; they are written on its own page.
+- **Mentioned in is a third part of Relations**, after Derived, its word and its ⋯ set as Direct's and Derived's are.
+- **The item that is open is in bold:** a Derived name, a value dug into.
+- Checks: Direct's check now looks for the link under the name and in the opened node's columns; a new check for the single title (it fails without the change); a new check for Mentioned in as the third part; Derived's check looks for the bold name.

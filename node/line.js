@@ -76,7 +76,7 @@ function html(node, { names, statuses, tagShown, day, said, home }) {
   const circle = statusHtml(node, statuses);
   const kind = node.tag === 'Tag' ? 'tag' : node.tag === 'Property' ? 'property' : node.isPage ? 'page' : '';   // what the node is, for the mark a list may draw in place of the bullet (a line keeps its bullet)
   // a file's type stands right after its name, before the words it was found by (the words inside it, 10 December 2026)
-  return `<span class="lk-bul${node.holds ? ' lk-folded' : ''}"${kind ? ` data-lk-kind="${kind}"` : ''}${node.file ? ` data-lk-file="${G.esc(node.file)}"` : ''} aria-hidden="true"></span>${day == null ? '' : `<span class="lk-dayin">${G.esc(day)}</span>`}${circle}<span class="lk-words">${wordsHtml(node.words, names)}${tagsHtml(node, tagShown, !!circle, said || [])}${node.file ? tellHtml(node) : ''}${(node.why || []).map(value => ` <span class="lk-why">${G.esc(value)}</span>`).join('')}${node.file ? '' : tellHtml(node)}${node.lacks ? `\u2004<button type="button" class="lk-lacks" data-lacks="${G.esc(node.lacks)}" title="Give it a ${G.esc(node.lacks)}">no ${G.esc(node.lacks)}?</button>` : ''}${(node.under || []).length ? viaHtml(node.under, names, home) : ''}${(node.where || []).length ? `<span class="lk-sits">${node.where.map(step => `<a class="lk-step" data-to="${G.esc(step.uuid)}">${G.esc(step.day ? G.days.short(step.day) : W.plain(step.words, names))}</a>`).join('<span class="lk-off"> › </span>')}</span>` : ''}</span>${directHtml(node.vias, names, home)}${node.count ? `<span class="lk-num">${Number(node.count)}</span>` : ''}`;
+  return `<span class="lk-bul${node.holds ? ' lk-folded' : ''}"${kind ? ` data-lk-kind="${kind}"` : ''}${node.file ? ` data-lk-file="${G.esc(node.file)}"` : ''} aria-hidden="true"></span>${day == null ? '' : `<span class="lk-dayin">${G.esc(day)}</span>`}${circle}<span class="lk-words">${wordsHtml(node.words, names)}${tagsHtml(node, tagShown, !!circle, said || [])}${node.file ? tellHtml(node) : ''}${(node.why || []).map(value => ` <span class="lk-why">${G.esc(value)}</span>`).join('')}${node.file ? '' : tellHtml(node)}${node.lacks ? `\u2004<button type="button" class="lk-lacks" data-lacks="${G.esc(node.lacks)}" title="Give it a ${G.esc(node.lacks)}">no ${G.esc(node.lacks)}?</button>` : ''}${(node.under || []).length ? viaHtml(node.under, names, home) : ''}${(node.where || []).length ? `<span class="lk-sits">${node.where.map(step => `<a class="lk-step" data-to="${G.esc(step.uuid)}">${G.esc(step.day ? G.days.short(step.day) : W.plain(step.words, names))}</a>`).join('<span class="lk-off"> › </span>')}</span>` : ''}</span>${node.count ? `<span class="lk-num">${Number(node.count)}</span>` : ''}${directHtml(node.vias, names, home)}`;
 }
 
 const ended = status => /^(done|canceled|cancelled)$/.test(status.name);
@@ -273,19 +273,24 @@ a.lk-tag:hover { color: var(--lk-text); }
 /* The link a row carries (the owner, 21 December 2026). In Direct it stands on the row's line after its words, in the property's own look;
    in Derived under the words, the property and the names across, then the joining property one step in from the first arrow. */
 .lk-vkey { font-family: var(--lk-prop-face); font-size: var(--lk-small); font-weight: var(--lk-prop-weight); color: var(--lk-quiet); white-space: nowrap; }
-.lk-line:has(> .lk-dlink) > .lk-words { flex: 0 1 auto; min-width: min(16rem, 55%); }   /* the link starts in one column on every row where the words are shorter than that (the owner's drawing: the rows line up) */
-.lk-line:has(> .lk-dlink) { flex-wrap: wrap; }   /* in a narrow window the link drops under the words, never a name broken letter by letter */
-.lk-dlink { display: inline-flex; flex: 0 1 auto; flex-wrap: wrap; gap: 0 24px; margin-left: 18px; max-width: 100%; font-size: var(--lk-small); }
-.lk-dl { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.lk-line:has(> .lk-dlink) { flex-wrap: wrap; row-gap: 0; }
+/* The link stands under the words, as the node's own properties will stand when it is opened (the owner, 21 December 2026: "property should be underneath, aligned with where the other properties will appear unfolded"): its name where an opened node's names begin (16 in from the line's edge), its value one column on, the column as wide as its list's names need (--lk-linkcol, set where the list is drawn; the opened node keeps to it, so nothing moves) */
+.lk-dlink { display: grid; grid-template-columns: var(--lk-linkcol, max-content) minmax(0, 1fr); column-gap: var(--lk-gutter-link, 22px); align-items: baseline; flex: 1 0 100%; margin: 0 0 0 16px; min-width: 0; font-size: var(--lk-small); }
+.lk-row:not([data-page="1"]) .lk-dlink { margin-left: 20px; }   /* a bullet's opened names begin 4 further in than a page's */
+.lk-row:not([data-page="1"]) .lk-vlinks { margin-left: 0; }
+.lk-dl { display: contents; }
+.lk-dl > .lk-vkey { grid-column: 1; }
+.lk-dl > a.lk-step { grid-column: 2; justify-self: start; }
 .lk-dl > a.lk-step, .lk-vlinks a.lk-step { overflow-wrap: normal; word-break: normal; }
 .lk-dl > a.lk-step, .lk-vlinks a.lk-step { color: var(--lk-text); font-size: var(--lk-line-size); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
 .lk-dl > a.lk-step:hover, .lk-vlinks a.lk-step:hover { text-decoration-color: var(--lk-line); }
-.lk-vlinks { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 2px 14px; margin: 2px 0 2px 0; color: var(--lk-quiet); }
-.lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
+.lk-vlinks { display: grid; grid-template-columns: var(--lk-linkcol, max-content) minmax(0, 1fr); align-items: baseline; gap: 2px 22px; margin: 2px 0 2px -4px; color: var(--lk-quiet); }   /* its names begin where an opened node's names do, its values where an opened node's values do */
+.lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; margin-left: -16px; }   /* the first arrow hangs in the gutter, as an opened node's arrows do, so the names stand in its values' column */
 .lk-vname { display: inline-flex; align-items: baseline; gap: 2px; }
-.lk-vjoin { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-left: 25px; }   /* its words start one step in from the first arrow's middle, where the line of an opened name would run beside them */
+.lk-vjoin { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-left: 9px; }   /* its words start one step in from the first arrow's middle, where the line of an opened name would run beside them */
 .lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; opacity: 0; transition: opacity var(--lk-fade); }   /* its room is kept, so the names do not move when it shows (the owner: nothing shifts on unfolding) */
 .lk-row:hover .lk-vfold, .lk-row[data-open] .lk-vfold, .lk-vfold:focus-visible, .lk-vfold[aria-expanded="true"] { opacity: 1; }
+.lk-vfold[aria-expanded="true"] + a.lk-step { font-weight: 600; }   /* the name that is open is in bold */
 .lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
 .lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
 .lk-vfold:hover { color: var(--lk-text); }
