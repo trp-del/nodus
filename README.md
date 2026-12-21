@@ -2807,3 +2807,10 @@ The owner, 20 and 21 December 2026, over many drawings: "none of these do a good
 - **A row is one line**: the name, a quiet `via Node` and the date at the right. Pressing `via Node` opens a soft grey band under it with the two links: the node's own link, quiet (`Bill Occurence of: › Electricity`), and, hanging under the node's name, the node's own properties laid out as in an opened node (the name in a column, the value beside it), the one that joins it to this page bold, name and value. The arrow before the node opens it in place as a node opens in Direct Page Links, its line starting right under the arrow, with no empty bullet at its top.
 - **The ⋯ of Derived links** holds **Through** (the routes of each property, the one in use ticked) and **Look at** (Flat list, Grouped by node, Compare, Timeline, Distribution and the rest).
 - Checks: one for the row and its two links, one for the ⋯, and the check of the section follows the new names.
+
+### Fixed in 0.128.1
+
+The owner, 22 December 2026: "why is the second unfold ... not given a grey box? also round the corners of boxes".
+
+- **A value opened by its arrow inside an opened bullet now stands in its own soft grey box**, from its arrow down, as the opened bullet around it does; each step in is a shade deeper.
+- **The grey boxes have rounder corners** (10, was 6).
