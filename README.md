@@ -2875,3 +2875,10 @@ The owner, 21 December 2026: "make type large so via.... and with... can be larg
 The owner, 21 December 2026, of Cutive Mono: "not good at all. try ia quatro"; shown in white and dark: "Yes, release".
 
 - **Tags are written in iA Writer Quattro**, the writing face of iA Writer, everywhere a tag is shown: after a bullet's words, as a type's heading in Relations, in the Ontology outline, in a page's place line and in print. Its letters are nearly even like a typewriter's but soft; larger and rounder than a property's plain mono, so the two stay apart. Cutive Mono is gone from the plugin. Free under the SIL Open Font License, its licence beside it in the plugin.
+
+### Changed in 0.133.2
+
+The owner, 21 December 2026: "put a small circle around the number count next to types".
+
+- **A type's count stands in a small circle**: a hairline ring after the type's name, the number small in its middle, on the line's middle, in Relations and wherever a list goes by type. Two digits or more draw it into a capsule of the same height. A month's or a value's heading keeps its plain number.
+- Checks: the check of Derived's lines also looks for the ring, 18 by 18 with a hairline.
