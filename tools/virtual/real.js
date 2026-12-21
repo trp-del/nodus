@@ -1379,9 +1379,9 @@ const CHECKS = [
     await frame().evaluate(async u => { const [[i]] = await PluginDoor.read.q('[:find ?i :where [?p :block/title "Completed"] [?p :db/ident ?i] [(namespace ?i) ?ns] [(= ?ns "user.property")]]'); await PluginDoor.write.setDay(u, String(i).replace(/^:/, ''), 20261128); }, tagged);
     await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), 'Plugin test: folded'); await sleep(2000);
     await page.mouse.move(5, 5); await sleep(1600);
-    const plus = await page.evaluate(id => { const e = document.querySelector(`.ls-block[blockid="${id}"] > .block-main-container .lk-empty-count`); if (!e) return null; const c = getComputedStyle(e); return [Math.round(e.getBoundingClientRect().height), c.borderRadius]; }, tagged);   // the count of empty properties at the end of the bullet's line: as tall as the button after a value
+    const plus = await page.evaluate(id => { const e = document.querySelector(`.ls-block[blockid="${id}"] > .block-main-container .lk-empty-count`); if (!e) return null; const c = getComputedStyle(e); return [Math.round(e.getBoundingClientRect().height), c.borderRadius, c.opacity]; }, tagged);   // the count of empty properties at the end of the bullet's line: as tall as the button after a value, and whole, not half there (B2 of the review, 21 December 2026)
     const edit = await page.evaluate(id => { const e = document.querySelector(`.ls-block[blockid="${id}"] .bottom-property-pill > .lk-edit`); if (!e) return null; const c = getComputedStyle(e); return [Math.round(e.getBoundingClientRect().width), c.borderRadius]; }, tagged);
-    const ok = search.radius === '10px' && search.blur && search.shadow && menu.radius === '10px' && menu.blur && menu.z === '9999' && plus && plus[0] === 20 && plus[1] === '6px' && edit && edit[0] === 20 && edit[1] === '6px';
+    const ok = search.radius === '10px' && search.blur && search.shadow && menu.radius === '10px' && menu.blur && menu.z === '9999' && plus && plus[0] === 20 && plus[1] === '6px' && plus[2] === '1' && edit && edit[0] === 20 && edit[1] === '6px';
     return ok || JSON.stringify({ search, menu, plus, edit });
   }],
   ['a bullet’s right-click menu has no row of colours and no heading sizes', async page => {
