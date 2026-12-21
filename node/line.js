@@ -56,7 +56,7 @@ function viaHtml(under, names) {
   return `<button type="button" class="lk-viaw" aria-expanded="false" title="Show the links"><span class="lk-vword">via</span> ${name}${more}</button><span class="lk-vlinks" data-member="${G.esc(String(one.member ?? ''))}" data-first="${G.esc(one.first || '')}"><span class="lk-vkey">${one.onSource ? '← ' : ''}${key}:</span><button type="button" class="lk-vfold" data-via="${uuid}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><span class="lk-vcol"><a class="lk-step" data-to="${uuid}">${name}</a>${one.first ? `<span class="lk-vprop">${pill}</span>` : ''}</span></span>`;
 }
 /* The node a row came through, among its own properties: pressing "via" reads what that node holds, so the property that joins it to
-   this page stands among the others, marked with the page's diamond (the owner, 21 December 2026: "let me see it among the other
+   this page stands among the others, with its real value, this page's name (the owner, 21 December 2026: "let me see it among the other
    properties"). Where it cannot be read, the one property drawn with the row stays. */
 async function fillLinks(row) {
   const box = row.querySelector('.lk-vlinks'), col = box?.querySelector('.lk-vcol'), id = Number(box?.dataset.member);
@@ -72,7 +72,7 @@ async function fillLinks(row) {
     for (const [ident, values] of held) {
       const prop = props.find(p => p.ident === ident); if (!prop) continue;
       const joins = prop.title.toLowerCase() === first;
-      lines.push(`<span class="lk-vrow${joins ? ' lk-vjoin' : ''}"><span class="lk-prop">${G.esc(prop.title)}</span>:${joins ? '<span class="lk-pill-page"></span>' : ` <span class="lk-vval">${values.map(one => G.esc(say(prop, one))).join(', ')}</span>`}</span>`);
+      lines.push(`<span class="lk-vrow${joins ? ' lk-vjoin' : ''}"><span class="lk-prop">${G.esc(prop.title)}</span>:<span class="lk-vval">${values.map(one => G.esc(say(prop, one))).join(', ')}</span></span>`);
     }
     if (!lines.length || !lines.some(one => one.includes('lk-vjoin'))) return;
     col.querySelector('.lk-vprop')?.remove();
