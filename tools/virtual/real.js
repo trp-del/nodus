@@ -1742,7 +1742,7 @@ const CHECKS = [
     const back = await look();
     return back.groups.join() === 'Bills|Payment Source:,Project|Part of:' && back.dots ? true : 'back ' + JSON.stringify(back);
   }],
-  ['in Derived a type has a line for each node its nodes came through, "Bill payment 3  via Electricity", the lines of one type together, its nodes under it no longer saying it; the name opens that node (the owner, 21 December 2026)', async (page, frame) => {
+  ['in Derived a type has a line for each node its nodes came through, "Bill payment (3)  via Electricity", the count in a small circle, the lines of one type together, its nodes under it no longer saying it; the name opens that node (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4200);
@@ -1756,6 +1756,8 @@ const CHECKS = [
       const marks = [head.querySelector('a.lk-tag'), head.querySelector('.lk-n'), word, via].map(mid);
       if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
       if (box.querySelector('.lk-viaw')) return 'a row still says via';
+      const ring = head.querySelector('a.lk-tag + .lk-n'), rb = ring?.getBoundingClientRect();   // the count in a small circle (the owner, 21 December 2026)
+      if (!ring || Math.round(rb.width) !== 18 || Math.round(rb.height) !== 18 || getComputedStyle(ring).borderTopWidth !== '1px' || getComputedStyle(ring).borderRadius === '0px') return 'count ring ' + (rb ? [rb.width, rb.height] : 'none');
       const types = said.map(one => one.split('|')[0]);
       if (types.some((type, i) => types.indexOf(type) !== i && types[i - 1] !== type)) return 'one type apart: ' + said.join();
       return said.join();
