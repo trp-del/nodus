@@ -2814,3 +2814,9 @@ The owner, 22 December 2026: "why is the second unfold ... not given a grey box?
 
 - **A value opened by its arrow inside an opened bullet now stands in its own soft grey box**, from its arrow down, as the opened bullet around it does; each step in is a shade deeper.
 - **The grey boxes have rounder corners** (10, was 6).
+
+### Fixed in 0.128.2
+
+The owner, 22 December 2026: "extend a little more past dates".
+
+- **The grey boxes reach a little past the dates at the right** (10), for a value opened in place and for a row whose links are shown, as the box of an opened bullet already did.
