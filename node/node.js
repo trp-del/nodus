@@ -337,7 +337,7 @@ function openLink(row, arrow) {
   row.dataset.via = uuid; arrow.setAttribute('aria-expanded', 'true');
   const at = holder.getBoundingClientRect(), box = arrow.getBoundingClientRect(), x = Math.round(box.left + box.width / 2 - at.left);
   holder.style.setProperty('--lk-via-x', x + 'px'); holder.style.setProperty('--lk-via-pad', (x + 18) + 'px'); holder.style.setProperty('--lk-via-top', Math.round(box.top - at.top - 5) + 'px');
-  mount(holder, uuid, arrow.closest('.lk-dlink') ? row.dataset.uuid : '');   // in Direct the node named is the page the row points at: its own list leaves the row out, as a value dug into does
+  mount(holder, uuid, row.dataset.uuid);   // the row points at the node named, so that node's own list leaves the row out, as a value dug into does
   hush(row);
   const shown = new (doc.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (!holder.dataset.closing) { holder.dataset.shown = '1'; roll(holder, 0); } } });
   shown.observe(holder, { attributes: true, attributeFilter: ['data-whole'] });
@@ -1070,7 +1070,7 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-linkopen:not([data-shown]) { height: 0; padding-top: 0 !important; padding-bottom: 0 !important; overflow: hidden; visibility: hidden; }   /* Logseq is still filling it in: it takes no room until it rolls out */
 .lk-row[data-keep][data-via] > .lk-linkopen { isolation: isolate; }
 .lk-row[data-keep][data-via] > .lk-linkopen::after { content: ""; position: absolute; z-index: -1; left: calc(var(--lk-via-x, 0px) - 10px); top: var(--lk-via-top, 0px); right: 0; bottom: 0; background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner-band); pointer-events: none; }   /* the row's own node open too: the link's node has a band of its own from its arrow down, as a value dug open has */
-.lk-row > .lk-linkopen::before { left: var(--lk-via-x, 0px); top: 0; }   /* the line runs down from the middle of the name's arrow, beside the node's rows */
+.lk-row > .lk-open.lk-linkopen::before { left: var(--lk-via-x, 0px); top: 0; }   /* the line runs down from the middle of the name's arrow, beside the node's rows */
 .lk-row[data-keep] > .lk-open { background: none; }
 .lk-row[data-keep] > .lk-open:not(.lk-linkopen)::before { top: 0; }   /* the title is on the line above: the line starts at once */
 .lk-row > .lk-open::before { content: ""; position: absolute; left: calc(var(--lk-mark-box) / 2 - .5px - var(--lk-open-shift)); top: 28px; bottom: 8px; width: 1px; background: var(--lk-line); pointer-events: none; }

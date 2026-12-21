@@ -298,7 +298,7 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vfold[aria-expanded="true"] + a.lk-step { font-weight: 600; }
 .lk-vname > a.lk-step { display: inline-flex; flex-direction: column; }
 .lk-vname > a.lk-step::after { content: attr(data-name); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; }   /* room for the bold, so what stands after the name does not move when it opens */   /* the name that is open is in bold */
-.lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
+.lk-vfold svg { width: 14px; height: 14px; transition: transform var(--lk-fade); }
 .lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
 .lk-vfold:hover { color: var(--lk-text); }
 .lk-sits { display: block; font-size: var(--lk-small); line-height: 18px; color: var(--lk-quiet); margin: -2px 0 2px; }

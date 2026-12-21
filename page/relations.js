@@ -21,6 +21,7 @@ G.part({
    inside a head, 32 from a head to what it heads, and 54 from one section to the next. */
 .lk-relwrap { margin: 27px 0 20px; padding-left: 18px; font-size: 1rem; font-weight: 400; line-height: 24px; letter-spacing: normal; color: var(--lk-text); cursor: auto; }
 .lk-relwrap:not(:has(.lk-relpage > .lk-list)) { display: none; }
+${G.touch.PAGE}:has(> .lk-relwrap > .lk-relpage > .lk-list) > .page-inner { margin-bottom: 28px !important; }   /* 54 from the middle of the page's last line to the middle of the word Relations (Logseq keeps 64 under a page, which made it 90) */
 .lk-relpage { gap: 28px; margin: 0 0 0 -30px; padding-left: 20px; }   /* the padding keeps what hangs left of the rows in view while the section rolls */
 .lk-relpage > :first-child { margin-top: 28px; }   /* the room above the first list is inside the section, so it rolls with it */   /* a list's name on the edge of the word Relations and of the page's property names (26 November 2026); its rows stay one step in under it */
 .lk-relpage > .lk-list > .lk-rows { margin-left: -7px; }
