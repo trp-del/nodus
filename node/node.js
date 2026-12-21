@@ -266,16 +266,22 @@ function hush(row) {
   const css = G.touch.hushTags(holder.dataset.k, row.lkHeadSays || []);
   if (rule.textContent !== css) rule.textContent = css;
 }
-function open(row, keys = false, byKey = false) {   // byKey: opened from the keyboard, so no pointer rests on its line: it is brought into view
-  if (row.dataset.open || !G.touch.editor.can()) { if (!row.dataset.open) G.touch.open(row.dataset.uuid); return; }
+function open(row, keys = false, byKey = false, via = null) {   // byKey: opened from the keyboard, so no pointer rests on its line: it is brought into view. via: the arrow before the node the row came through, which opens that node in place of the row's own, its line staying
+  const uuid = via ? via.dataset.via : row.dataset.uuid;
+  if (row.dataset.open || !G.touch.editor.can()) { if (!row.dataset.open) G.touch.open(uuid); return; }
   const doc = row.ownerDocument, holder = doc.createElement('div'); holder.className = 'lk-open';
   row.appendChild(holder); row.dataset.open = 'soon';
-  mount(holder, row.dataset.uuid, '', !!row.closest('[data-lk-brief]'));   // a list marked brief (Search's) opens a node without its Relations
+  if (via) {   // the line down from the arrow and the node's rows under its name, as a node dug into stands under its value (the owner, 21 December 2026)
+    const at = holder.getBoundingClientRect(), arrow = via.getBoundingClientRect(), name = via.parentElement.querySelector('.lk-step').getBoundingClientRect();
+    row.dataset.via = uuid; holder.dataset.via = '1'; via.setAttribute('aria-expanded', 'true');
+    holder.style.setProperty('--lk-via-x', Math.round(arrow.left + arrow.width / 2 - at.left) + 'px'); holder.style.setProperty('--lk-via-pad', Math.round(name.left - at.left) + 'px');
+  }
+  mount(holder, uuid, '', !!row.closest('[data-lk-brief]'));   // a list marked brief (Search's) opens a node without its Relations
   const releaseContext = G.touch.editor.context(row, holder), dispose = holder.lkOff;
   holder.lkOff = () => { releaseContext(); dispose(); };
   hush(row);
   // Logseq fills the node in over a few frames (a link's name, a property's value): it is shown once it has come to rest.
-  const shown = new (row.ownerDocument.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (row.dataset.open === 'soon') { const line = row.querySelector(':scope > .lk-line'), from = line?.offsetHeight || 28, had = keys && (doc.activeElement === line || doc.activeElement === doc.body || !doc.activeElement); row.dataset.open = '1'; holder.lkFrom = from; const full = holder.offsetHeight; roll(holder, from); if (byKey) reveal(row, full); if (had) rest(holder); } } });
+  const shown = new (row.ownerDocument.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (row.dataset.open === 'soon') { const line = row.querySelector(':scope > .lk-line'), from = line?.offsetHeight || 28, had = keys && (doc.activeElement === line || doc.activeElement === doc.body || !doc.activeElement); row.dataset.open = '1'; holder.lkFrom = via ? 0 : from; const full = holder.offsetHeight; roll(holder, via ? 0 : from); if (byKey) reveal(row, full); if (had) rest(holder); } } });
   shown.observe(holder, { attributes: true, attributeFilter: ['data-whole'] });
   holder.lkClose = () => close(row, true);
   row.querySelector(':scope > .lk-fold')?.setAttribute('aria-label', 'Close');
@@ -299,7 +305,7 @@ function close(row, focus = false) {
   if (!holder || holder.lkClosing) return;
   const end = () => {
     for (const inner of holder.querySelectorAll('.lk-open')) inner.lkOff?.();
-    holder.lkOff?.(); holder.remove(); delete row.dataset.open;
+    holder.lkOff?.(); holder.remove(); delete row.dataset.open; delete row.dataset.via; row.querySelector('.lk-vfold')?.setAttribute('aria-expanded', 'false');
     row.dispatchEvent(new (row.ownerDocument.defaultView.CustomEvent)('lk-closed', { bubbles: true }));   // its line is read again at once: what was written in it shows without a wait
     row.querySelector(':scope > .lk-fold')?.setAttribute('aria-label', 'Open');
     if (focus) row.querySelector(':scope > .lk-line')?.focus({ preventScroll: true });
@@ -711,6 +717,8 @@ function handle(state, event) {
   if (state.view && G.pick.act(state, event)) { event.stopPropagation(); return; }
   if (state.ticks && row && event.type === 'click' && target.matches('.lk-row > .lk-tick')) { event.stopPropagation(); row.classList.toggle('lk-picked', target.checked); state.ticks.flip(row.dataset.uuid, row, target.checked, event); return; }
   if (state.view && G.timeline.act(state, event)) { event.stopPropagation(); return; }
+  const vfold = row && target.closest('.lk-vfold');
+  if (vfold) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); if (row.dataset.open) close(row, true); else open(row, true, false, vfold); } return; }   // the arrow before the node a row came through
   if (row && event.type === 'click' && state.press && target.closest('.lk-line') && !target.closest('.lk-status, a[data-to], .lk-url') && state.press(row, event)) { event.stopPropagation(); return; }
   if (row && event.type === 'keydown' && state.key && target.matches('.lk-line') && state.key(row, event)) { event.preventDefault(); event.stopPropagation(); return; }
   if (row && G.line.act(event, row, state.more)) { event.stopPropagation(); return; }
@@ -960,6 +968,10 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-row > .lk-open { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); padding: 0 8px 6px 0; }   /* a soft band and the hairline down its side (the owner, 26 November 2026, of a picture with both: "have it look like this") */
 /* A line down the left side of the node opened from a row, from under its own line to its foot, as before the rebuild. */
 /* ... under the row's dot, as Logseq draws a bullet's line down to its children: the dot's box is the mark's box at the band's start. */
+.lk-row[data-via] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); }   /* opened by the arrow of the node it came through: the band holds the line too, and the line stays */
+.lk-row[data-via][data-open] > .lk-line { display: flex; }
+.lk-row[data-via] > .lk-open { background: none; padding-left: var(--lk-via-pad, 0px) !important; margin-left: 0; }
+.lk-row[data-via] > .lk-open::before { left: var(--lk-via-x, 0px); top: 0; }
 .lk-row > .lk-open::before { content: ""; position: absolute; left: calc(var(--lk-mark-box) / 2 - .5px - var(--lk-open-shift)); top: 28px; bottom: 8px; width: 1px; background: var(--lk-line); pointer-events: none; }
 .lk-dugopen { position: absolute; right: 0; margin: 0; padding: 0 0 6px 14px; opacity: 0; pointer-events: none; container: lk-list / inline-size; }   /* a dug node is measured by its own width, so where it is narrow its rows take the narrow layout (name over value) */
 .lk-dugopen[data-whole] { opacity: 1; pointer-events: auto; transition: opacity .16s ease .04s; }

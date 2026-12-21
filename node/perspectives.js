@@ -70,9 +70,9 @@ function matches(r, x, filters) {
 }
 function build(state, route, made, facts, plain, today) {
   const store = state.view.exploring;
-  if (!store.has(route)) store.set(route,{mode:'Groups',filters:[],axes:new Map()});
+  if (!store.has(route)) store.set(route,{mode:'Flat list',filters:[],axes:new Map()});   // what is one step further opens as a flat list, each node with the node it came through (the owner, 21 December 2026)
   const s = store.get(route), rows = made.rows, x = index(rows,facts,plain);
-  const mode = x.views.includes(s.mode) ? s.mode : 'Groups';
+  const mode = x.views.includes(s.mode) ? s.mode : 'Flat list';
   const selected = rows.filter(r=>matches(r,x,s.filters));
   const keep = new Set(selected.map(r=>r.uuid));
   const actions = [], esc = G.esc, day = d=>G.days.short(d,today);

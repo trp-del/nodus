@@ -1722,26 +1722,20 @@ const CHECKS = [
     const back = await look();
     return back.groups.join() === 'Bills' && back.dotsFirst ? true : 'back ' + JSON.stringify(back);
   }],
-  ['derived perspectives keep the chosen bills across views', async (page, frame) => {
+  ['an Associations row says what joined it, "~ ▸ Node (Property: ◇)", and the arrow before that node opens it in place under a grey band with its own line (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' }));
+    await sleep(2500);
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(4200);
-    await page.locator('.lk-fx[data-fx]').first().click();
-    await page.locator('.lk-menu').getByText('Bill Occurence of', { exact:true }).first().click();
-    const box = page.locator('.lk-explore').first();
-    const choose = async name => {
-      await box.locator('.lk-axis').first().click();
-      await page.locator('.lk-menu').getByText(name, {exact:true}).first().click();
-    };
-    await choose('Compare');
-    await box.locator('th button').getByText('Electricity', {exact:true}).click();
-    await choose('Timeline');
-    const timeline = await box.innerText();
-    await choose('Groups');
-    const groups = await box.innerText();
-    await box.locator('.lk-chip').first().click();
-    return timeline.includes('3 of 4') && timeline.includes('Unrecorded') && groups.includes('3 of 4') &&
-      (await box.innerText()).includes('4 results') || timeline + groups;
+    const row = page.locator('.lk-row:has(.lk-via)').first();
+    const look = () => row.evaluate(r => { const v = r.querySelector('.lk-via'), o = r.querySelector(':scope > .lk-open'); return { tilde: !!v.querySelector('.lk-tilde'), arrow: !!v.querySelector('.lk-vfold'), pill: !!v.querySelector('.lk-vpill .lk-prop') && !!v.querySelector('.lk-vpill .lk-pill-page'), open: r.dataset.open || '', via: r.dataset.via || '', grey: getComputedStyle(r).backgroundColor, line: o ? getComputedStyle(o, '::before').width : '' }; });
+    const closed = await look();
+    await row.locator('.lk-vfold').first().click(); await sleep(2500);
+    const opened = await look();
+    await row.locator('.lk-vfold').first().click(); await sleep(1500);
+    const shut = await look();
+    return closed.tilde && closed.arrow && closed.pill && !closed.open && opened.open === '1' && opened.via && opened.grey !== 'rgba(0, 0, 0, 0)' && !shut.open && !shut.via || JSON.stringify({ closed, opened, shut });
   }],
   ['a list offers derived relations in its tab row: ƒ with or without a root, viewing one gives a dotted tab with a +, keeping drops the count, Remove takes it back', async (page, frame) => {
     const go = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(4200); };
@@ -1761,7 +1755,7 @@ const CHECKS = [
     const removed = await read();
     await frame().evaluate(() => { PluginDoor.followed.clear(); return logseq.updateSettings({ throughRoot: '' }); });
     await go('Plugin test: folded'); await go('Everyday Checking'); const after = await read();
-    const ok = unset.has && unset.n > 0 && rest.has && rest.n > 0 && !rest.dot && viewing.dot && viewing.plus && kept.n === rest.n - 1 && !kept.dot && kept.tabs.length === 1 && removed.n === rest.n && !removed.tabs.length && after.has && after.n === unset.n;
+    const ok = unset.has && unset.n > 0 && rest.has && rest.n > 0 && rest.dot && viewing.dot && viewing.plus && kept.n === rest.n - 1 && !removed.tabs.some(t => /^Bill Occurence of/.test(t)) && removed.n === rest.n && after.has && after.n === unset.n;
     return ok || JSON.stringify({ unset, rest, viewing, kept, removed, after });
   }],
   ['an address opens through Logseq; where Logseq refuses, only an app’s goes to the window’s own open, never a file’s or a script’s', (page, frame) => frame().evaluate(async () => {
@@ -2023,7 +2017,7 @@ const fold = page => press(page, 'true'), unfold = page => press(page, 'false');
   // --only words: just the checks whose name holds them (several, split by |); --area lists: the checks of a list's head, its
   // menus and the lists one step further, a few minutes in place of the whole run (the owner, 20 December 2026: "why is it 25
   // minutes for not substantial change"). The whole run is for a release.
-  const AREAS = { lists: ['a property\'s list is headed', 'the section is Connections', 'derived perspectives', 'a list offers derived relations', 'in a list of Relations', 'menu says what its lines do'] };
+  const AREAS = { lists: ['a property\'s list is headed', 'the section is Connections', 'an Associations row says', 'a list offers derived relations', 'in a list of Relations', 'menu says what its lines do'] };
   const only = arg('--area', '') ? AREAS[arg('--area', '')] || [] : arg('--only', '').split('|').filter(Boolean);
   for (const [name, check] of CHECKS.filter(([name]) => !only.length || only.some(words => name.includes(words)))) {
     // Every check starts with Logseq's left sidebar closed: one check opens it, and left open it took 246 from the page for every

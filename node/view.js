@@ -53,17 +53,18 @@ function shape(state, list, names, today) {
   };
   const chosen = view.kinds.get(list.key) || '', own = run(list, (by === 'Tag' || list.kind === 'property') && chosen !== '@new' ? '' : chosen);   // a property's list has no row of kinds (the owner, 20 December 2026: "get rid of the tabs"): no kind narrows it
   let made = own.made, time = own.time;
-  if (dv?.rows) { const shown = run({ ...list, rows: dv.rows }, '', ''); time = shown.time; made = { ...made, rows: shown.made.rows, groups: shown.made.groups, since: shown.made.since, dots: shown.made.dots, from: shown.made.from, to: shown.made.to }; }
+  let shown = null;
+  if (dv?.rows) { shown = run({ ...list, rows: dv.rows }, '', dv.rows.some(row => row.tag) ? 'Tag' : ''); time = shown.time; made = { ...made, rows: shown.made.rows, groups: shown.made.groups, since: shown.made.since, dots: shown.made.dots, from: shown.made.from, to: shown.made.to }; }
   if (dv?.rows) {
     const exp = made.explore = G.perspectives.build(state, routeKey(list.key, dv.open), made,
       list.derived.facts, words => W.plain(W.firstLine(words).line, names) || 'Untitled', today);
     made.rows = exp.selected;
     if (exp.filtered) made.since = [];
     const flat = exp.mode !== 'Groups';
-    made.groups = flat ? null : G.through.byIntermediate(made.rows, dv.open);
+    made.groups = flat ? (exp.filtered ? null : shown.made.groups) : G.through.byIntermediate(made.rows, dv.open);   // flat: by type, each row saying the node it came through
     for (const group of made.groups || []) group.name = W.plain(W.firstLine(group.name).line, names) || 'Untitled';
   }
-  made.derived = dv; made.by = dv?.rows ? '' : by;
+  made.derived = dv; made.by = dv?.rows ? (made.groups && made.explore?.mode === 'Flat list' ? 'Tag' : '') : by;
   if (by === 'Tag') made.said = made.said.filter(word => word !== 'By type' || !typed && viewOf(list.key).group === 'Tag');   // by type as its own way: not said
   if (time.span || time.lane) made.said.push(`showing ${[time.lane ? `${viewOf(list.key).timeline} ${time.lanes.names[time.lane.at]}` : '', time.span ? `${D.short(time.span[0], today)} to ${D.short(time.span[1], today)}` : ''].filter(Boolean).join(', ')}`);
   made.finding ||= !!(time.span || time.lane);
@@ -113,7 +114,7 @@ const GROUP_FEW = 12;   // a group's nodes before its own "Show more", as before
 function items(state, list, made, few) {
   const by = made.by || '', out = [], row = (one, under = '', faint = false) => ({ type: 'row', key: under ? `${one.uuid}@${under}` : one.uuid, row: one, faint, picking: made.picking, picked: made.picked.has(one.uuid) });
   if (made.explore) {
-    out.push({type:'explore', key:'explore', ...made.explore});
+    if (made.explore.mode !== 'Flat list' || made.explore.filtered) out.push({type:'explore', key:'explore', ...made.explore});   // the line of results and views only where something other than the flat list is looked at
     if (!['Groups','Flat list'].includes(made.explore.mode)) return out;
   }
   if (made.groups) {
@@ -171,7 +172,7 @@ function viewItems(state, box, at, only) {
   const layout = routeKey(key, active);
   const modes = active ? [
     ...['Grouped view', 'Flat view'].map((word, i) => ({
-      word, on: (view.exploring.get(layout)?.mode || 'Groups') === (i ? 'Flat list' : 'Groups'), take: () => {
+      word, on: (view.exploring.get(layout)?.mode || 'Flat list') === (i ? 'Flat list' : 'Groups'), take: () => {
         const current = view.exploring.get(layout);
         if (current) current.mode = i ? 'Flat list' : 'Groups';
         state.redraw();

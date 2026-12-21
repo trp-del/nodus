@@ -43,11 +43,21 @@ function tagsHtml(node, tagShown, circle, said = []) {
   return [...(tagShown ? [node.tag] : []), ...rest].filter(title => !(title === 'Task' && circle) && !said.includes(title)).map(title => `<span class="lk-apart"> </span><span class="lk-tag">${G.esc(title)}</span>`).join('');   // a wide space the line lets go of where a tag starts a line (an en space stayed, as a line of its own or an indent)
 }
 const tellHtml = node => node.tell ? `\u2004<span class="lk-tell">${G.esc(node.tell)}</span>` : '';
+/* What a node found one step further says after its words (the owner, 21 December 2026): a tilde, the node it came through with an
+   arrow to open that node, and in brackets the property that joins the two with the page's diamond, before the name where the page
+   holds the property and after it where the node does. */
+function viaHtml(under, names) {
+  const one = under[0], pill = one.outward
+    ? `<span class="lk-vpill lk-vout"><span class="lk-pill-page"></span><span class="lk-prop">${G.esc(one.first)}</span></span>`
+    : `<span class="lk-vpill"><span class="lk-prop">${G.esc(one.first)}</span>:<span class="lk-pill-page"></span></span>`;
+  const more = under.length > 1 ? `<span class="lk-off"> and ${under.length - 1} more</span>` : '';
+  return `<span class="lk-via lk-under"><span class="lk-tilde" aria-hidden="true">~</span><button type="button" class="lk-vfold" data-via="${G.esc(one.uuid)}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><a class="lk-step" data-to="${G.esc(one.uuid)}">${G.esc(W.plain(one.words, names))}</a>${more}${one.first ? `<span class="lk-vbr">(${pill})</span>` : ''}</span>`;
+}
 function html(node, { names, statuses, tagShown, day, said }) {
   const circle = statusHtml(node, statuses);
   const kind = node.tag === 'Tag' ? 'tag' : node.tag === 'Property' ? 'property' : node.isPage ? 'page' : '';   // what the node is, for the mark a list may draw in place of the bullet (a line keeps its bullet)
   // a file's type stands right after its name, before the words it was found by (the words inside it, 10 December 2026)
-  return `<span class="lk-bul${node.holds ? ' lk-folded' : ''}"${kind ? ` data-lk-kind="${kind}"` : ''}${node.file ? ` data-lk-file="${G.esc(node.file)}"` : ''} aria-hidden="true"></span>${day == null ? '' : `<span class="lk-dayin">${G.esc(day)}</span>`}${circle}<span class="lk-words">${wordsHtml(node.words, names)}${tagsHtml(node, tagShown, !!circle, said || [])}${node.file ? tellHtml(node) : ''}${(node.why || []).map(value => ` <span class="lk-why">${G.esc(value)}</span>`).join('')}${node.file ? '' : tellHtml(node)}${node.lacks ? `\u2004<button type="button" class="lk-lacks" data-lacks="${G.esc(node.lacks)}" title="Give it a ${G.esc(node.lacks)}">no ${G.esc(node.lacks)}?</button>` : ''}${(node.under || []).length ? `<span class="lk-sits lk-under"><span class="lk-role">${G.esc(node.under[0].label)}</span>${node.under[0].onSource ? ' on' : ''} ${node.under.slice(0, 2).map(step => `<a class="lk-step" data-to="${G.esc(step.uuid)}">${G.esc(W.plain(step.words, names))}</a>`).join('<span class="lk-off">, </span>')}${node.under.length > 2 ? `<span class="lk-off"> and ${node.under.length - 1 - 1} more</span>` : ''}</span>` : ''}${(node.where || []).length ? `<span class="lk-sits">${node.where.map(step => `<a class="lk-step" data-to="${G.esc(step.uuid)}">${G.esc(step.day ? G.days.short(step.day) : W.plain(step.words, names))}</a>`).join('<span class="lk-off"> › </span>')}</span>` : ''}</span>${node.count ? `<span class="lk-num">${Number(node.count)}</span>` : ''}`;
+  return `<span class="lk-bul${node.holds ? ' lk-folded' : ''}"${kind ? ` data-lk-kind="${kind}"` : ''}${node.file ? ` data-lk-file="${G.esc(node.file)}"` : ''} aria-hidden="true"></span>${day == null ? '' : `<span class="lk-dayin">${G.esc(day)}</span>`}${circle}<span class="lk-words">${wordsHtml(node.words, names)}${tagsHtml(node, tagShown, !!circle, said || [])}${node.file ? tellHtml(node) : ''}${(node.why || []).map(value => ` <span class="lk-why">${G.esc(value)}</span>`).join('')}${node.file ? '' : tellHtml(node)}${node.lacks ? `\u2004<button type="button" class="lk-lacks" data-lacks="${G.esc(node.lacks)}" title="Give it a ${G.esc(node.lacks)}">no ${G.esc(node.lacks)}?</button>` : ''}${(node.under || []).length ? viaHtml(node.under, names) : ''}${(node.where || []).length ? `<span class="lk-sits">${node.where.map(step => `<a class="lk-step" data-to="${G.esc(step.uuid)}">${G.esc(step.day ? G.days.short(step.day) : W.plain(step.words, names))}</a>`).join('<span class="lk-off"> › </span>')}</span>` : ''}</span>${node.count ? `<span class="lk-num">${Number(node.count)}</span>` : ''}`;
 }
 
 const ended = status => /^(done|canceled|cancelled)$/.test(status.name);
@@ -240,6 +250,19 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-words > .lk-tag { display: inline-block; max-width: 100%; overflow-wrap: break-word; }
 .lk-lacks { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: var(--lk-small); white-space: nowrap; text-align: start; color: var(--lk-off); cursor: pointer; }
 .lk-lacks:hover, .lk-lacks:focus-visible { color: var(--lk-text); outline: none; }
+/* What a node found one step further says after its words: "~ node (property: ◇)", the arrow before the node opening it (the owner, 21 December 2026). */
+.lk-via { display: inline-flex; align-items: baseline; margin-left: 4px; white-space: nowrap; color: var(--lk-quiet); font-size: var(--lk-words-size); }
+.lk-tilde { margin: 0 3px 0 4px; color: var(--lk-off); }
+.lk-vfold { display: inline-flex; align-items: center; justify-content: center; align-self: center; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; }
+.lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
+.lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
+.lk-vfold:hover { color: var(--lk-text); }
+.lk-via > a.lk-step { color: var(--lk-quiet); text-decoration: none; cursor: pointer; }
+.lk-via > a.lk-step:hover { color: var(--lk-text); }
+.lk-vbr { margin-left: 8px; font-size: var(--lk-small); }
+.lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: 12.5px; color: var(--lk-quiet); }
+.lk-vpill > .lk-pill-page { flex: none; width: 14px; height: 14px; margin-left: .35em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
+.lk-vpill.lk-vout > .lk-pill-page { margin: 0 .35em 0 0; }
 .lk-sits { display: block; font-size: var(--lk-small); line-height: 18px; color: var(--lk-quiet); margin: -2px 0 2px; }
 .lk-sits a.lk-step { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; }
 .lk-role { font-family: var(--lk-prop-face); font-size: .92em; margin-right: 2px; }

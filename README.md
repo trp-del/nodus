@@ -2797,3 +2797,12 @@ The owner, 20 December 2026, on a call, looking at the list heads and their menu
 - **The ⋯ keeps the rest**: Organize by (Type, Flat list, Month, and below them a property, where the list holds one that most of its nodes share), Sort by (Date, Last changed, Name; Date was called Day), Select several, and moving the list.
 - Checks: the check of the Connections section now looks for no tabs in a flat list, no Timeline or Date in the ⋯, Sort by saying Date, and the days opening the date menu.
 
+
+### Changed in 0.128.0
+
+The owner, 20 and 21 December 2026, over many drawings of the Associations: "put the property with diamond, next to item on right in ( )", "get rid of dots and do ~", "an unfolded node should look exactly like if it was unfolded in the connections section with a vertical line directly from where it starts".
+
+- **Associations shows its rows at once**, grouped by type with the date at the right, with the first route chosen for you (no row of kinds to press, no "N results" line).
+- **Each row says what joined it**, as `Scan report ~ › Liver scan (Ordered by: ◇)`: the ~ stands close to the names, the arrow opens the middle node, and the brackets hold the property that ties it to this page with the page's diamond. Where this page holds the property, the pill is turned round: `(◇ Prop)`. A direct connection is not shown here: it is already in Connections.
+- **The arrow before the middle node opens it in place**, exactly as a node opens in Connections: a soft grey ground, a thin line starting under the arrow, its content indented under the name; opening something inside steps in again.
+- Checks: one check for the row, the arrow and the grey ground; the check of the derived tabs follows the route chosen for you. The heading of the Associations list ("Via … ƒ") is not changed yet.

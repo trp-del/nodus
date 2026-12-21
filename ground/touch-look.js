@@ -52,6 +52,7 @@ const OPENED = `
    the values in the next. Every row stays Logseq's own, so a press on a value opens Logseq's own list. A property with no
    value draws nothing. */
 .lk-editor { --lk-keycol: 104px; --lk-gutter: 22px; }
+.lk-row[data-via] > .lk-open > .lk-editor .title.ls-page-title { display: none; }   /* a row opened by the arrow of the node it came through: that name is already on the line */
 .lk-editor .positioned-properties.block-below { overflow: visible !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
 .lk-editor .bottom-properties-row { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; padding: 0 !important; transition: none !important; }
 .lk-editor .bottom-properties-row > button { display: none !important; }

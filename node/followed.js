@@ -13,6 +13,10 @@ let rules = null;
 const kept = { get() { if (rules == null) rules = T.clean(store.get()); return rules; }, set(next) { rules = next; store.set(next); } };
 const rootName = () => String(G.setting('throughRoot') || '').trim().toLowerCase();
 const on = () => G.on('through');
+/* The route a list shows: the one the person chose ('' when they put it away), else the first kept, else the first found, so what
+   is one step further shows its nodes at once, each with the node it came through (the owner, 21 December 2026: Associations
+   rows as "name ~ node (property: ◇)"). */
+const pick = (cands, selection, key, held) => { const ident = selection && selection.has(key) ? selection.get(key) : (held[0] || cands[0]?.ident); return cands.find(c => c.ident === ident) || null; };
 const icon = (name, size = 14) => G.touch.icon(name, size);
 async function add(made, node, selection, schemaRead) {
   if (!on()) return made;
@@ -48,7 +52,7 @@ async function add(made, node, selection, schemaRead) {
       const outward = list.kind === 'through', members = ids(list);
       const cands = T.routes({ first:list.prop.ident, outward, members, incoming, outgoing, tagsOf, happen, ranges, titles, skip });
       if (!cands.length) continue;
-      const active = cands.find(c => c.ident === selection?.get(list.key));
+      const active = pick(cands, selection, list.key, T.kept(kept.get(), list.key));
       if (active) for (const [id,mid] of active.pairs) { results.add(id); needed.add(id); needed.add(mid); }
       pending.push({list,cands,outward});
     }
@@ -91,7 +95,7 @@ function view(state, list) {
   const all = T.restrict(d.cands, ok, { first: held, keep: held, few: Infinity, limit: Infinity }), byIdent = new Map(all.map(one => [one.ident, one]));
   const keptTabs = held.map(ident => byIdent.get(ident) || (() => { const was = d.cands.find(one => one.ident === ident); return was && { ...was, n: 0, inside: [], pairs: [] }; })()).filter(Boolean);
   const loose = all.filter(one => !held.includes(one.ident));
-  let open = state.view.derived.get(key) || null;
+  let open = state.view.derived.has(key) ? state.view.derived.get(key) || null : (held[0] || d.cands[0]?.ident || null);
   const at = open && byIdent.get(open);
   if (open && !at) open = null;
   const fresh = at && !held.includes(open) ? at : null;
@@ -99,7 +103,7 @@ function view(state, list) {
   if (at) {
     const links = T.rowsFor(at).map(one => {
       const row = d.nodes.get(one.id);
-      return row && { prop: { ident: `derived:${at.ident}`, title: at.title }, node: { ...row, under: one.under.map(u => ({ member: u.member, label: at.via || at.title, onSource: at.forward, uuid: d.members.get(u.member)?.uuid, words: d.members.get(u.member)?.words || '' })).filter(u => u.uuid) } };
+      return row && { prop: { ident: `derived:${at.ident}`, title: at.title }, node: { ...row, under: one.under.map(u => ({ member: u.member, label: at.via || at.title, onSource: at.forward, first: list.prop?.title || '', outward: list.kind === 'through', uuid: d.members.get(u.member)?.uuid, words: d.members.get(u.member)?.words || '' })).filter(u => u.uuid) } };
     }).filter(Boolean);
     const [shaped] = G.lists.lists({ links, own: state.view.own || 0 });
     rows = (shaped?.rows || []).map(row => ({ ...row, held: {}, where: [] }));
@@ -136,7 +140,7 @@ function act(state, event, box) {
     if (!tab) return false;
     const ident = tab.dataset.derived, one = dv.kept.find(k => k.ident === ident);
     event.preventDefault();
-    if (one) G.menu({ x: event.clientX, y: event.clientY, from: tab }, [{ word: `Remove ${back(one)} from the row`, goes: true, take: () => { kept.set(T.drop(kept.get(), key, ident)); if (state.view.derived.get(key) === ident) state.view.derived.delete(key); state.redraw(); } }]);
+    if (one) G.menu({ x: event.clientX, y: event.clientY, from: tab }, [{ word: `Remove ${back(one)} from the row`, goes: true, take: () => { kept.set(T.drop(kept.get(), key, ident)); if (state.view.derived.get(key) === ident) state.view.derived.set(key, ''); state.redraw(); } }]);
     return true;
   }
   if (!press) return false;
@@ -147,7 +151,7 @@ function act(state, event, box) {
     return true;
   }
   const ident = tab.dataset.derived;
-  if (dv.open === ident) state.view.derived.delete(key); else { state.view.derived.set(key, ident); state.again(); return true; }
+  if (dv.open === ident) state.view.derived.set(key, ''); else { state.view.derived.set(key, ident); state.again(); return true; }
   state.redraw();
   return true;
 }

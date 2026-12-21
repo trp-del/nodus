@@ -668,3 +668,7 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 
 
 - **The full check in the test Logseq runs only once enough has changed** (the owner, 20 December 2026: "I only want full check after I have made sufficient changes"). Between, run the quick checks and the one check that touches the change; the release and the pull request wait for that full check.
+
+
+- **Associations rows read `Name ~ › Middle (Prop: ◇)`** (the owner, 20–21 December 2026, after "none" to the first five designs and a dotted line, then "do ~"): the ~ sits close to the names; the brackets hold the property from the middle node to this page with the page's diamond, turned round `(◇ Prop)` where this page holds it. Only two-step links belong in Associations: no direct connection ("why would you have a direct connection?"). Folded rows are plain, no boxes or outlines; a box only appears on unfold.
+- **An unfolded middle node looks exactly like an unfolded node in Connections** (the owner, 21 December 2026): soft grey ground, thin line starting directly under its arrow, content indented under its name, one step in per unfold. Still open: the heading wording of Associations and where the ƒ routes go.
