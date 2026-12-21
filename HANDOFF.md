@@ -839,4 +839,4 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   Mentioned in with one kind puts "All n ⋯" on its heading's line (`node/node.js`). The review, its pictures and the note for Logseq on
   fault 1: branch `review/node-and-links`, `reports/review-node-2026-12-21/`. `viaHtml` in `node/line.js` is no longer called since
   0.133.0 (with the band's CSS and the `.lk-viaw` press in `node/node.js`): left for whoever takes up Derived next.
-  **Next:** the owner's answer on the status circles' colours (17).
+  The status circles' colours (17) stay as they are (the owner: "Leave them").
