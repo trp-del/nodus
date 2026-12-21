@@ -55,11 +55,11 @@ const OPENED = `
 /* A row opened by the arrow of a name, or a row that carries its link opened: the name is already on the line above, so the title goes and the
    node's properties come up under the line (hiding the whole title block took the properties of a page with it). Under a name's arrow the
    node's rows also stand in from the line by the holder's own padding, so the margins are taken as in a value dug into. */
-.lk-row:is([data-via], [data-keep]) > .lk-open > .lk-editor .is-page-title-row { display: none !important; }
+:is(.lk-row[data-keep] > .lk-open, .lk-row > .lk-linkopen) > .lk-editor .is-page-title-row { display: none !important; }
 /* a node that is a bullet, not a page, has its title in its first block (Logseq draws it with the tags and the count of what points at it): said once, on the row's line (the owner, 21 December 2026: "a bug of duplicate title") */
-.lk-row:is([data-via], [data-keep]) > .lk-open > .lk-editor:not(:has(.ls-page-title)) .ls-page-blocks .blocks-list-wrap > .ls-block:first-child > .block-main-container .block-main-content { display: none !important; }
-.lk-row[data-via] > .lk-open > .lk-editor .ls-page-title, .lk-row[data-via] > .lk-open > .lk-editor .ls-page-title .ls-block > div { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
-.lk-row[data-via] > .lk-open > .lk-editor .ls-page-properties { margin: 0 !important; }
+:is(.lk-row[data-keep] > .lk-open, .lk-row > .lk-linkopen) > .lk-editor:not(:has(.ls-page-title)) .ls-page-blocks .blocks-list-wrap > .ls-block:first-child > .block-main-container .block-main-content { display: none !important; }
+.lk-row > .lk-linkopen > .lk-editor .ls-page-title, .lk-row > .lk-linkopen > .lk-editor .ls-page-title .ls-block > div { margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+.lk-row > .lk-linkopen > .lk-editor .ls-page-properties { margin: 0 !important; }
 .lk-editor .positioned-properties.block-below { overflow: visible !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
 .lk-editor .bottom-properties-row { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; padding: 0 !important; transition: none !important; }
 .lk-editor .bottom-properties-row:has(.bottom-property-pill .property-value-inner:not(.empty-value)) { padding-top: 4px !important; }   /* 4 above the first property shown, as Logseq leaves on a page: it stood 2 under the words, 6 on a page (the review of 21 December 2026, at the owner's yes); none where every one is empty, and so hidden */
@@ -175,7 +175,7 @@ const OPENED = `
 .lk-editor .is-page-title-row .ls-page-icon { display: none !important; }   /* nor does its icon come in before the words */
 .lk-editor .ls-page-properties { margin: 2px 0 0 24px !important; }   /* a page's rows start where its title's words do */
 .lk-dugopen > .lk-editor .ls-page-properties { margin: 0 !important; }
-.lk-dugopen > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])), .lk-row:is([data-via], [data-keep]) > .lk-open > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])) { display: none !important; }   /* no empty line at every level: a first bullet is added in the node opened from a row */
+.lk-dugopen > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])), :is(.lk-row[data-keep] > .lk-open, .lk-row > .lk-linkopen) > .lk-editor .ls-page-blocks:not(:has(.ls-block[blockid])) { display: none !important; }   /* no empty line at every level: a first bullet is added in the node opened from a row */
 .lk-editor ${PAGE} > .page-inner { margin-bottom: 0 !important; gap: 0 !important; }
 .lk-editor .is-page-title-row > .block-control-wrap > .block-control { visibility: hidden !important; pointer-events: none !important; }   /* the row's own arrow closes it: one arrow, not two */
 .lk-editor .ls-page-title-actions { display: none !important; }   /* no "Add icon" and "Set property" over the row above: the run of words below keeps them out (the owner, 28 November 2026: "propert and add icon is appearing in the relations part when unfolded") */
@@ -227,7 +227,7 @@ const OPENED = `
 .lk-row > .lk-open > .lk-editor :is(.ls-page-title-container, .ls-page-blocks .blocks-list-wrap[data-level="0"] > .ls-block > .block-main-container) .block-row > .ls-block-right a.hash-symbol { display: none !important; }
 /* In a list of Relations the row's own dot stays where it was while the node is open, before its day: Logseq's bullet for the
    node's first line is left out there. */
-.lk-list[data-viewed] > .lk-rows > .lk-row[data-open="1"] > .lk-open > .lk-editor:not(:has(.ls-page-title)) .ls-page-blocks .blocks-list-wrap[data-level="0"] > .ls-block > .block-main-container > .block-control-wrap .bullet-container { visibility: hidden !important; }`;
+.lk-list[data-viewed] > .lk-rows > .lk-row:is([data-open="1"], [data-via]) > .lk-open > .lk-editor:not(:has(.ls-page-title)) .ls-page-blocks .blocks-list-wrap[data-level="0"] > .ls-block > .block-main-container > .block-control-wrap .bullet-container { visibility: hidden !important; }`;
 
 /* The marks, on what Logseq itself draws. A property's name, a link to a node and a tag are written the one way the plugin
    writes them, on a page and in the sidebar (the owner, 25 November 2026: one way for each, in every place; no small picture

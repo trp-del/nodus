@@ -1943,6 +1943,28 @@ const CHECKS = [
     const back = await look();
     return back.groups.join() === 'Bills|,Project|' && back.dots ? true : 'back ' + JSON.stringify(back);
   }],
+  ['Relations stands under the page\'s own bullets, not over them (the owner, 21 December 2026: "it should now be below regular text"), its word on the property names\' edge, and stays there as a bullet is added', async page => {
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(3500);
+    const made = await page.evaluate(async () => { const one = await window.logseq.api.append_block_in_page('Everyday Checking', 'Words of the page itself'); return one?.uuid; }); await sleep(2500);
+    const at = await page.evaluate(uuid => { const main = document.querySelector('#main-content-container'), rel = main.querySelector('.lk-relwrap'), b = main.querySelector(`.ls-block[blockid="${uuid}"]`), head = rel?.querySelector('.lk-relhead'); if (!rel || !b || !head) return null;
+      return { words: b.getBoundingClientRect().bottom, rel: head.getBoundingClientRect().top, count: main.querySelectorAll('.lk-relwrap').length, inTitle: !!rel.closest('.ls-page-title') }; }, made);
+    await page.evaluate(uuid => window.logseq.api.remove_block(uuid), made); await sleep(1500);
+    if (!at) return 'the bullet or Relations is not on the page';
+    return at.rel >= at.words && at.rel - at.words < 80 && at.count === 1 && !at.inTitle || JSON.stringify(at);
+  }],
+  ['in Direct the name a bullet\'s link holds has an arrow of its own: it opens that node with the bullet folded, stays open as the bullet is opened and closed, and closes again, the link never moving (the owner, 21 December 2026: "the value of the property that doesn\'t hide when folded should be able to be unfolded anytime")', async page => {
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(3500);
+    const uuid = await page.evaluate(() => document.querySelector('#main-content-container .lk-relwrap .lk-list[data-kind="direct"] .lk-row')?.dataset.uuid);
+    const row = page.locator(`#main-content-container .lk-relwrap > .lk-rel > .lk-list[data-kind="direct"] > .lk-rows > .lk-row[data-uuid="${uuid}"]`).first();
+    const look = () => row.evaluate(r => { const top = r.getBoundingClientRect(), name = r.querySelector(':scope > .lk-line .lk-dl a.lk-step').getBoundingClientRect(), link = r.querySelector(':scope > .lk-linkopen'), node = r.querySelector(':scope > .lk-open:not(.lk-linkopen)');
+      return { name: [name.left - top.left, name.top - top.top].map(Math.round).join(), link: link ? link.offsetHeight : 0, node: node ? node.offsetHeight : 0, arrow: r.querySelector(':scope > .lk-line .lk-vfold').getAttribute('aria-expanded') }; });
+    await row.scrollIntoViewIfNeeded(); await row.hover();
+    const press = async what => { await row.locator(what).first().click(); await sleep(2600); return look(); }, arrow = ':scope > .lk-line .lk-vfold', fold = ':scope > .lk-fold';
+    const steps = [await look(), await press(arrow), await press(fold), await press(fold), await press(fold), await press(arrow), await press(fold)], said = JSON.stringify(steps);
+    const want = [[0, 0], [1, 0], [1, 1], [1, 0], [1, 1], [0, 1], [0, 0]];
+    if (steps.some((one, i) => (one.link > 0) !== !!want[i][0] || (one.node > 0) !== !!want[i][1] || (one.arrow === 'true') !== !!want[i][0])) return 'open or shut wrongly ' + said;
+    return steps.every(one => one.name === steps[0].name) || 'the link moved ' + said;
+  }],
   ['in Derived a type\'s line says only its type and count, "Bill payment 4"; under each bullet its link stands as property lines that are there folded and opened alike: "Bill Occurence of  Electricity", each name with its own arrow ready, and under them, one step in, the joining line "Payment Source  Everyday Checking"; a name\'s arrow opens that node in place under the bullet, the lines staying where they were (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);

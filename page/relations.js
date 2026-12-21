@@ -1,9 +1,8 @@
 /* PAGE: Relations (so called again from 21 December 2026, in two parts, Direct and Derived; it was Connections and
    Associations from 20 December, then Direct Page Links and Derived links). On every page Logseq shows (the main page, a page in the sidebar), the lists of what points at the page
-   stand under the page's title and properties, above its own bullets, where the plugin before the rebuild had them, and
-   Logseq's own Linked references and two-way tabs, which say the same less plainly, are taken away there. A journal day has
-   them at its foot, after its bullets. A day in the journals feed has them too, at the foot of the day; with nothing pointing at it they
-   take no place there.
+   stand at the page's foot, under its own bullets (the owner, 21 December 2026: "the items have become too big to start at the top
+   of the page. it should now be below regular text"; above the bullets until 0.137.2), and Logseq's own Linked references and two-way tabs, which say the same less plainly, are taken away there. A journal
+   day has them there too, in the journals feed as well; with nothing pointing at a page they take no place.
    The section stands under its own line, the word Relations with a thin line after it: a press folds the whole of it, kept
    for each page. From twenty nodes up a find line stands under that line (Relations: find in them calls it up anywhere):
    words narrow every list, "on Oct 7" turns the lists back to that day, Enter opens the first node found, Escape empties it. */
@@ -22,6 +21,7 @@ G.part({
    inside a head, 32 from a head to what it heads, and 54 from one section to the next. */
 .lk-relwrap { margin: 27px 0 20px; padding-left: 18px; font-size: 1rem; font-weight: 400; line-height: 24px; letter-spacing: normal; color: var(--lk-text); cursor: auto; }
 .lk-relwrap:not(:has(.lk-relpage > .lk-list)) { display: none; }
+${G.touch.PAGE}:has(> .lk-relwrap > .lk-relpage > .lk-list) > .page-inner { margin-bottom: 28px !important; }   /* 54 from the middle of the page's last line to the middle of the word Relations (Logseq keeps 64 under a page, which made it 90) */
 .lk-relpage { gap: 28px; margin: 0 0 0 -30px; padding-left: 20px; }   /* the padding keeps what hangs left of the rows in view while the section rolls */
 .lk-relpage > :first-child { margin-top: 28px; }   /* the room above the first list is inside the section, so it rolls with it */   /* a list's name on the edge of the word Relations and of the page's property names (26 November 2026); its rows stay one step in under it */
 .lk-relpage > .lk-list > .lk-rows { margin-left: -7px; }
@@ -53,7 +53,6 @@ G.part({
 .lk-relday[hidden] { display: none; }`);
     const kept = new Map();   // the plugin's element on a page -> { off, head }
     const wrapOf = foot => foot.parentElement;
-    const doc = G.host();
     const section = (page, foot) => {
       const head = foot.previousElementSibling, uuid = page.uuid;
       head.innerHTML = `<div class="lk-relhead" role="button" tabindex="0" aria-expanded="${!shut.read().has(uuid)}"><span class="lk-fold">${G.node.CHEV}</span>Relations</div><div class="lk-relfind" hidden><span class="lk-relfind-icon">${G.touch.icon('search', 15)}</span><input class="lk-field" type="text" placeholder="Search" title="Words narrow every list. A day turns the lists back: on Oct 7" aria-label="Find in Relations" spellcheck="false" autocomplete="off"><span class="lk-relday" hidden><button type="button" class="lk-btn lk-low" data-by="-7">‹ a week earlier</button><button type="button" class="lk-btn lk-low" data-by="7">a week later ›</button><button type="button" class="lk-btn lk-low" data-by="0">Today</button></span></div>`;
@@ -68,8 +67,8 @@ G.part({
         else { const day = new Date(Math.floor(at.upTo / 10000), Math.floor(at.upTo / 100) % 100 - 1, at.upTo % 100 + Number(by)); field.value = `${at.words ? at.words + ' ' : ''}on ${G.time.words(G.days.number(day))}`; }
         lists.find(field.value); onDay(); field.focus();
       });
-      // On the main page the page's own bullets wait, unseen, until the lists are in (at most half a second), so they are not pushed down.
-      const shown = wrapOf(foot).parentElement === page.el ? () => {} : G.touch.hold(page.el, uuid, 'relations');
+      // On the main page the whole page shows once, with its lists in (at most half a second): they never come in after it.
+      const shown = G.touch.hold(page.el, uuid, 'relations');
       const lists = G.node.related(foot, uuid);
       // The section folds as a list does: what is under the word rolls up and then it is shut; opened, it rolls out. A press
       // while it moves turns it round from where it stands.
@@ -86,8 +85,7 @@ G.part({
         });
       };
       const onLine = event => { if (event.type === 'click' || event.key === 'Enter' || event.key === ' ') { event.preventDefault(); fold(); } };
-      // A journal day has its lists at the foot of the day, after its bullets; every other page under its title and properties.
-      const onDrawn = () => { shown(); if (lists.rows() >= 20 || field.value) find.hidden = false; if (lists.day() && !page.feed) { const at = G.touch.pageFoot(page.el, 'lk-relfoot'); if (wrapOf(foot).parentElement !== at) at.appendChild(wrapOf(foot)); } };
+      const onDrawn = () => { shown(); if (lists.rows() >= 20 || field.value) find.hidden = false; };
       const onInput = () => { lists.find(field.value); onDay(); };
       const onKey = event => {
         if (event.key === 'Escape') { if (field.value) { event.preventDefault(); event.stopPropagation(); field.value = ''; lists.find(''); onDay(); } else field.blur(); return; }
@@ -112,11 +110,7 @@ G.part({
     const pass = () => {
       for (const [foot, one] of kept) if (!foot.isConnected) { one.off(); kept.delete(foot); }
       for (const page of G.touch.pages()) {
-        // Where the plugin before the rebuild had it: under the title and the page's properties, above the page's own bullets.
-        const wrap = page.el.querySelector('.lk-relwrap') || (!page.feed && G.touch.pageUnder(page.el, 'lk-relwrap')) || G.touch.pageFoot(page.el, 'lk-relwrap');
-        // Logseq draws a page's properties again when a folded page is unfolded, and puts them last in the title's block: the lists go
-        // back under them. Lists at the foot of a journal day, or of a page with no title, stay where they are.
-        if (wrap.nextElementSibling && wrap.parentElement !== page.el && !wrap.parentElement.classList.contains('lk-relfoot')) wrap.parentElement.appendChild(wrap);
+        const wrap = G.touch.pageFoot(page.el, 'lk-relwrap');   // under the page's own bullets
         if (!wrap.lkOwnRight) { wrap.lkOwnRight = true; for (const type of ['contextmenu', 'mousedown', 'pointerdown']) wrap.addEventListener(type, ownRight); }
         if (wrap.dataset.uuid === page.uuid) continue;
         kept.get(wrap.lastElementChild)?.off();
@@ -126,7 +120,7 @@ G.part({
       }
     };
     base.onStop(G.touch.watch(pass));
-    base.onStop(() => { for (const [foot, one] of kept) { one.off(); wrapOf(foot)?.remove(); } kept.clear(); for (const el of doc.querySelectorAll('.lk-relfoot')) el.remove(); });
+    base.onStop(() => { for (const [foot, one] of kept) { one.off(); wrapOf(foot)?.remove(); } kept.clear(); });
     // The find line called up where it does not stand by itself: on the page in front.
     G.touch.command('lk-relations-find', 'Relations: find in them', () => {
       const live = [...kept].filter(([foot]) => foot.isConnected && foot.firstElementChild), one = (live.find(([, sec]) => !sec.side) || live[0])?.[1];

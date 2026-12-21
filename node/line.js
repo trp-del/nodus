@@ -52,9 +52,11 @@ const tellHtml = node => node.tell ? `\u2004<span class="lk-tell">${G.esc(node.t
    from the first arrow, the property that joins them to this page: "Performed by  Lance Uradomo  Maria Okafor" and
    "Specializes in  Bile duct stents". Where the page holds the property, it reads turned round: "← Bank backed by  Everyday Checking". */
 const homeName = (home, names) => G.esc(W.plain(W.firstLine(home?.words || '').line, names) || 'Untitled');
+// A name a link holds, its arrow before it: the arrow opens that node in place, the name goes to it. key: which of the row's links it is.
+const nameHtml = (uuid, name, key) => `<span class="lk-vname"><button type="button" class="lk-vfold" data-via="${G.esc(uuid)}" data-key="${G.esc(key)}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><a class="lk-step" data-to="${G.esc(uuid)}" data-name="${name}">${name}</a></span>`;
 function directHtml(vias, names, home) {
   if (!home?.uuid || !(vias || []).length) return '';
-  return `<span class="lk-dlink">${vias.map(prop => `<span class="lk-dl"><span class="lk-vkey">${G.esc(prop)}</span><a class="lk-step" data-to="${G.esc(home.uuid)}">${homeName(home, names)}</a></span>`).join('')}</span>`;
+  return `<span class="lk-dlink">${vias.map(prop => `<span class="lk-dl"><span class="lk-vkey">${G.esc(prop)}</span>${nameHtml(home.uuid, homeName(home, names), prop)}</span>`).join('')}</span>`;
 }
 function viaHtml(under, names, home) {
   const lines = new Map();
@@ -66,7 +68,7 @@ function viaHtml(under, names, home) {
     if (!nodes.some(one => one.uuid === step.uuid)) nodes.push(step);
   }
   const body = [...lines.values()].map(({ step, nodes }) => {
-    const name = one => `<span class="lk-vname"><button type="button" class="lk-vfold" data-via="${G.esc(one.uuid)}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><a class="lk-step" data-to="${G.esc(one.uuid)}" data-name="${G.esc(W.plain(one.words, names))}">${G.esc(W.plain(one.words, names))}</a></span>`;
+    const name = one => nameHtml(one.uuid, G.esc(W.plain(one.words, names)), `${step.label || ''} ${one.uuid}`);
     const join = step.first && home?.uuid ? `<span class="lk-vjoin"><span class="lk-vkey">${step.outward ? '\u2190 ' : ''}${G.esc(step.first)}</span><a class="lk-step" data-to="${G.esc(home.uuid)}">${homeName(home, names)}</a></span>` : '';
     return `<span class="lk-vkey">${step.onSource ? '\u2190 ' : ''}${G.esc(step.label || '')}</span><span class="lk-vside"><span class="lk-vnames">${nodes.map(name).join('')}</span>${join}</span>`;
   }).join('');
@@ -199,7 +201,7 @@ function act(event, row, more) {
   if (event.type === 'keydown' && line && target === line) {
     if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); if (event.shiftKey) G.touch.open(row.dataset.uuid, true); else G.node.toggle(row, true); return true; }
     if (event.key === 'ArrowRight' && !row.dataset.open) { event.preventDefault(); G.node.open(row, true, true); return true; }   // Right opens in place, Left closes (while the node is open the keys rest on it: node/node.js)
-    if (event.key === 'ArrowLeft' && row.dataset.open) { event.preventDefault(); G.node.close(row, true); return true; }
+    if (event.key === 'ArrowLeft' && (row.dataset.open || row.dataset.via)) { event.preventDefault(); if (row.dataset.open) G.node.close(row, true); else G.node.closeLink(row, true); return true; }
   }
   return false;
 }
@@ -222,7 +224,7 @@ G.line.CSS = `
 .lk-day-end > :where(.lk-rows) > .lk-row > .lk-line { grid-column: 2 / -1; grid-row: 1; align-self: baseline; padding-right: calc(var(--lk-daycol, 0px) + 6px); }
 .lk-day-end > :where(.lk-rows) > .lk-row > .lk-open { grid-column: 2 / -1; }
 .lk-row[data-open="1"] > .lk-line { display: none; }
-.lk-row[data-open="soon"] > .lk-open { height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; visibility: hidden; }   /* Logseq is still filling it in: the line stays until it is whole, and the node takes no room at all until it rolls out (its own 6 of room under it pushed every row below down for a third of a second) */
+.lk-row[data-open="soon"] > .lk-open:not(.lk-linkopen) { height: 0; padding-top: 0; padding-bottom: 0; overflow: hidden; visibility: hidden; }   /* Logseq is still filling it in: the line stays until it is whole, and the node takes no room at all until it rolls out (its own 6 of room under it pushed every row below down for a third of a second) */
 .lk-fold { display: inline-flex; align-items: center; justify-content: center; width: var(--lk-mark-box); height: 24px; margin-top: 2px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; opacity: 0; transition: opacity var(--lk-fade); }   /* it comes under the pointer in the short fade, as every press that waits out of sight does */
 .lk-fold svg { width: 14px; height: 14px; transition: transform var(--lk-fade); }
 .lk-row:hover > .lk-fold, .lk-row:has(:focus-visible) > .lk-fold, .lk-row[data-open] > .lk-fold { opacity: 1; }
@@ -281,10 +283,10 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-row:not([data-page="1"]) .lk-vlinks { margin-left: 0; }
 .lk-dl { display: contents; }
 .lk-dl > .lk-vkey { grid-column: 1; }
-.lk-dl > a.lk-step { grid-column: 2; justify-self: start; }
-.lk-dl > a.lk-step, .lk-vlinks a.lk-step { overflow-wrap: normal; word-break: normal; }
-.lk-dl > a.lk-step, .lk-vlinks a.lk-step { color: var(--lk-text); font-size: var(--lk-line-size); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
-.lk-dl > a.lk-step:hover, .lk-vlinks a.lk-step:hover { text-decoration-color: var(--lk-line); }
+.lk-dl > .lk-vname { grid-column: 2; justify-self: start; margin-left: -16px; }   /* its arrow hangs in the gutter, as an opened node's arrows do, so the name stays on the values' edge */
+.lk-dl a.lk-step, .lk-vlinks a.lk-step { overflow-wrap: normal; word-break: normal; }
+.lk-dl a.lk-step, .lk-vlinks a.lk-step { color: var(--lk-text); font-size: var(--lk-line-size); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
+.lk-dl a.lk-step:hover, .lk-vlinks a.lk-step:hover { text-decoration-color: var(--lk-line); }
 .lk-vlinks { display: grid; grid-template-columns: var(--lk-linkcol, max-content) minmax(0, 1fr); align-items: baseline; gap: 2px 22px; margin: 2px 0 2px -4px; color: var(--lk-quiet); }   /* its names begin where an opened node's names do, its values where an opened node's values do */
 .lk-vside { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; margin-left: -16px; }   /* the names, then the second link after a ∋ on the same line (the owner, 21 December 2026: "do b but with ∋"; the second link is the middle page's property, so it never stands in the bullet's own column); in a narrow window it drops under the names. The first arrow hangs in the gutter, as an opened node's arrows do */
 .lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
@@ -292,11 +294,11 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vjoin { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
 .lk-vjoin::before { content: "\\220b"; color: var(--lk-off); font-size: var(--lk-small); }   /* smaller than the words, the size of the property names beside it: 3 under that was "too small" (the owner, 21 December 2026: "make it smaller than the text", then "too small") */
 .lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; opacity: 0; transition: opacity var(--lk-fade); }   /* its room is kept, so the names do not move when it shows (the owner: nothing shifts on unfolding) */
-.lk-row:hover .lk-vfold, .lk-row[data-open] .lk-vfold, .lk-vfold:focus-visible, .lk-vfold[aria-expanded="true"] { opacity: 1; }
+.lk-row:is(:hover, [data-open]) > .lk-line .lk-vfold, .lk-vfold:focus-visible, .lk-vfold[aria-expanded="true"] { opacity: 1; }
 .lk-vfold[aria-expanded="true"] + a.lk-step { font-weight: 600; }
 .lk-vname > a.lk-step { display: inline-flex; flex-direction: column; }
 .lk-vname > a.lk-step::after { content: attr(data-name); font-weight: 600; height: 0; overflow: hidden; visibility: hidden; }   /* room for the bold, so what stands after the name does not move when it opens */   /* the name that is open is in bold */
-.lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
+.lk-vfold svg { width: 14px; height: 14px; transition: transform var(--lk-fade); }
 .lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
 .lk-vfold:hover { color: var(--lk-text); }
 .lk-sits { display: block; font-size: var(--lk-small); line-height: 18px; color: var(--lk-quiet); margin: -2px 0 2px; }

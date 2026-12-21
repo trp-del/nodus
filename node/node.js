@@ -4,6 +4,7 @@
      G.node.toggle(row, byKey), open(row, keys, byKey), close(row)   a row of a list opened and closed in place (keys: opened by
                                                  a key or a press on its line, so the keys rest on the opened node and Left closes
                                                  it; byKey: by a key, so the node is brought into view)
+     G.node.closeLink(row, byHand)               the node a row's link names closed (its arrow opens it, the row folded or open)
      G.node.peek(holder, uuid, shut)             the opened node without its Relations, in a holder of the caller's (the corner's look)
      G.node.listing(el, read, opts)              lists of nodes drawn into el and kept true while the graph changes. read() answers
                                                  [{ key, kind, name, tag, rows, face }] (a list with no name has no head; face 'tag' or
@@ -58,7 +59,7 @@ function mount(holder, uuid, from = '', bare = false) {   // bare: without what 
     // The names' column is as wide as the longest name, up to 150, and where the node has the room up to three tenths of its width (220 at most), so a long name is whole on a page and cut only in a narrow place.
     const wide = G.touch.names(page), most = Math.max(150, Math.min(220, Math.round(page.clientWidth * .3)));
     let col = wide ? Math.min(most, Math.max(56, wide)) + 'px' : '';
-    const row = holder.parentElement, link = row?.dataset?.keep ? parseFloat(view.getComputedStyle(row).getPropertyValue('--lk-linkcol')) : 0;
+    const row = holder.parentElement, link = row?.dataset?.keep && !holder.classList.contains('lk-linkopen') ? parseFloat(view.getComputedStyle(row).getPropertyValue('--lk-linkcol')) : 0;
     if (link) {   // a row that carries its link: the node's names stand in the link's column (it widens only where a name of the node is longer)
       const own = parseFloat(col) || 0;
       if (own > link) { row.style.setProperty('--lk-linkcol', own + 'px'); } else col = link + 'px';
@@ -277,7 +278,8 @@ function fitLinks(box, list, tries = 0) {
   if (!box.lkFonts) { box.lkFonts = true; doc.fonts?.ready.then(() => { if (box.isConnected) fitLinks(box, list); }); }   // the names' face may come after the first drawing
   probe.className = 'lk-vkey'; probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:-.01em';
   box.appendChild(probe);
-  const names = new Set([...box.querySelectorAll('.lk-line .lk-vkey')].map(key => key.textContent.replace(/^\u2190\s*/, '')));
+  // This list's own lines only: the lines of the lists in a node opened in it widened the column a second after it opened, and every link moved 8 to the right.
+  const names = new Set([...box.querySelectorAll(':scope > .lk-rows > .lk-row > .lk-line .lk-vkey')].map(key => key.textContent.replace(/^\u2190\s*/, '')));
   for (const row of list.rows || []) for (const name of Object.keys(row.held || {})) names.add(name);
   let wide = 0;
   for (const name of names) { probe.textContent = name; wide = Math.max(wide, probe.getBoundingClientRect().width); }
@@ -286,36 +288,82 @@ function fitLinks(box, list, tries = 0) {
   const most = Math.max(150, Math.min(220, Math.round(box.clientWidth * .3))), col = wide ? Math.min(most, Math.max(56, Math.ceil(wide) + 1)) + 'px' : '';
   if (box.style.getPropertyValue('--lk-linkcol') !== col) box.style.setProperty('--lk-linkcol', col);
 }
+/* A row holds two things that open, each by its own arrow and each by itself: its node, and the node its link names (the owner, 21
+   December 2026: "the value of the property that doesn't hide when folded should be able to be unfolded anytime"). The link's stands
+   right under the line, above the row's own node. data-open says the first is open, data-via the second. */
+const OPENED = ':is([data-open], [data-via])';
+const nodeOf = row => row.querySelector(':scope > .lk-open:not(.lk-linkopen)'), linkOf = row => row.querySelector(':scope > .lk-linkopen:not([data-closing])');
 // An opened row's title says no tag its list's head says (row.lkHeadSays, set where the list is drawn), as its closed line said none.
 function hush(row) {
-  const holder = row.querySelector(':scope > .lk-open');
+  hushOne(row, nodeOf(row), row.dataset.keep ? row.lkLinks || [] : []);
+  hushOne(row, linkOf(row), (row.lkUnder || []).filter(step => step.uuid === row.dataset.via && !step.outward && step.first).map(step => step.first));
+}
+function hushOne(row, holder, says) {
   if (!holder) return;
   const rule = holder.querySelector(':scope > style.lk-hush') || holder.appendChild(Object.assign(row.ownerDocument.createElement('style'), { className: 'lk-hush' }));
   // What the row already says on its own line is not said again among the node's properties: its link where the row is opened, the property that joins the name to this page where a name is.
-  const says = row.dataset.keep ? row.lkLinks || [] : row.dataset.via ? (row.lkUnder || []).filter(step => step.uuid === row.dataset.via && !step.outward && step.first).map(step => step.first) : [];
   const css = G.touch.hushTags(holder.dataset.k, row.lkHeadSays || []) + (says.length ? '\n' + G.touch.hushProps(holder.dataset.k, says) : '');
   if (rule.textContent !== css) rule.textContent = css;
 }
-function open(row, keys = false, byKey = false, via = null) {   // byKey: opened from the keyboard, so no pointer rests on its line: it is brought into view. via: the arrow before the node the row came through, which opens that node in place of the row's own, its line staying
-  const uuid = via ? via.dataset.via : row.dataset.uuid;
+function open(row, keys = false, byKey = false) {   // byKey: opened from the keyboard, so no pointer rests on its line: it is brought into view
+  const uuid = row.dataset.uuid;
   if (row.dataset.open || !G.touch.editor.can()) { if (!row.dataset.open) G.touch.open(uuid); return; }
   const doc = row.ownerDocument, holder = doc.createElement('div'); holder.className = 'lk-open';
   row.appendChild(holder); row.dataset.open = 'soon';
-  if (via) {   // a name's arrow opens that node under the whole link: the line runs down from the arrow's middle, the node's rows one step in from it (the owner, 21 December 2026)
-    const at = holder.getBoundingClientRect(), arrow = via.getBoundingClientRect(), x = Math.round(arrow.left + arrow.width / 2 - at.left);
-    row.dataset.via = uuid; holder.dataset.via = '1'; via.setAttribute('aria-expanded', 'true');
-    holder.style.setProperty('--lk-via-x', x + 'px'); holder.style.setProperty('--lk-via-pad', (x + 18) + 'px'); holder.style.setProperty('--lk-via-top', '0px');
-  } else if (row.querySelector(':scope > .lk-line .lk-vlinks, :scope > .lk-line .lk-dlink')) row.dataset.keep = '1';   // a row that carries its link keeps its line, so the link stays where it was: only what the node holds comes in under it
+  if (row.querySelector(':scope > .lk-line .lk-vlinks, :scope > .lk-line .lk-dlink')) row.dataset.keep = '1';   // a row that carries its link keeps its line, so the link stays where it was: only what the node holds comes in under it
   mount(holder, uuid, '', !!row.closest('[data-lk-brief]'));   // a list marked brief (Search's) opens a node without its Relations
   const releaseContext = G.touch.editor.context(row, holder), dispose = holder.lkOff;
   holder.lkOff = () => { releaseContext(); dispose(); };
   hush(row);
   // Logseq fills the node in over a few frames (a link's name, a property's value): it is shown once it has come to rest.
-  const shown = new (row.ownerDocument.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (row.dataset.open === 'soon') { const line = row.querySelector(':scope > .lk-line'), from = line?.offsetHeight || 28, had = keys && (doc.activeElement === line || doc.activeElement === doc.body || !doc.activeElement); row.dataset.open = '1'; holder.lkFrom = via ? 0 : from; const full = holder.offsetHeight; roll(holder, via ? 0 : from); if (byKey) reveal(row, full); if (had) rest(holder); } } });
+  const shown = new (row.ownerDocument.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (row.dataset.open === 'soon') { const line = row.querySelector(':scope > .lk-line'), from = line?.offsetHeight || 28, had = keys && (doc.activeElement === line || doc.activeElement === doc.body || !doc.activeElement); row.dataset.open = '1'; holder.lkFrom = from; const full = holder.offsetHeight; roll(holder, from); if (byKey) reveal(row, full); if (had) rest(holder); } } });
   shown.observe(holder, { attributes: true, attributeFilter: ['data-whole'] });
   holder.lkClose = () => close(row, true);
   row.querySelector(':scope > .lk-fold')?.setAttribute('aria-label', 'Close');
   within = holder;
+}
+/* The link's own arrow: opens the node it names under the link, whether the row is folded or open, and closes it again. The line runs
+   down from the arrow's middle, the node's rows one step in from it. Another name's arrow in the same row puts that node in its place. */
+const foldAt = (row, key) => [...row.querySelectorAll(':scope > .lk-line .lk-vfold')].find(one => one.dataset.key === key);
+function toggleLink(row, arrow) {
+  const key = arrow.dataset.key, same = linkOf(row)?.dataset.key === key;
+  if (row.dataset.via) closeLink(row, true);
+  if (!same) openLink(row, arrow);
+}
+function openLink(row, arrow) {
+  const uuid = arrow.dataset.via;
+  if (!G.touch.editor.can()) { G.touch.open(uuid); return; }
+  const doc = row.ownerDocument, holder = doc.createElement('div'); holder.className = 'lk-open lk-linkopen'; holder.dataset.key = arrow.dataset.key;
+  row.querySelector(':scope > .lk-line').after(holder);
+  row.dataset.via = uuid; arrow.setAttribute('aria-expanded', 'true');
+  const at = holder.getBoundingClientRect(), box = arrow.getBoundingClientRect(), x = Math.round(box.left + box.width / 2 - at.left);
+  holder.style.setProperty('--lk-via-x', x + 'px'); holder.style.setProperty('--lk-via-pad', (x + 18) + 'px'); holder.style.setProperty('--lk-via-top', Math.round(box.top - at.top - 5) + 'px');
+  mount(holder, uuid, row.dataset.uuid);   // the row points at the node named, so that node's own list leaves the row out, as a value dug into does
+  hush(row);
+  const shown = new (doc.defaultView.MutationObserver)(() => { if (holder.dataset.whole) { shown.disconnect(); if (!holder.dataset.closing) { holder.dataset.shown = '1'; roll(holder, 0); } } });
+  shown.observe(holder, { attributes: true, attributeFilter: ['data-whole'] });
+  holder.lkClose = () => closeLink(row, true);
+  within = holder;
+}
+function closeLink(row, byHand = false) {
+  const holder = linkOf(row);
+  if (!holder) return;
+  const arrow = foldAt(row, holder.dataset.key), had = holder.contains(row.ownerDocument.activeElement);
+  holder.dataset.closing = '1'; delete row.dataset.via; arrow?.setAttribute('aria-expanded', 'false');
+  if (byHand && had) arrow?.focus({ preventScroll: true });
+  const end = () => {
+    for (const inner of holder.querySelectorAll('.lk-open')) inner.lkOff?.();
+    holder.lkOff?.(); holder.remove();
+    row.dispatchEvent(new (row.ownerDocument.defaultView.CustomEvent)('lk-closed', { bubbles: true }));
+  };
+  if (!byHand || !holder.dataset.shown || still(holder)) return end();
+  rollUp(holder).then(end);
+}
+// A line drawn anew has its arrows new: the one that is open says so again. A link that is gone takes its open node with it.
+function keepLink(row) {
+  const holder = linkOf(row); if (!holder) return;
+  const arrow = foldAt(row, holder.dataset.key);
+  if (arrow) arrow.setAttribute('aria-expanded', 'true'); else if (!holder.contains(row.ownerDocument.activeElement)) closeLink(row, true);
 }
 /* A node looked at without opening it in a list: the same opened node without its Relations (the owner, 27 November 2026), in a
    holder of the caller's. shut closes the look, which
@@ -331,18 +379,18 @@ function peek(holder, uuid, shut) {
    to the list (lkLeft, set where the list is drawn: it stayed only because it was open) leaves in this same move, the whole row
    rolling up, and its list with it where the list held nothing else. */
 function close(row, focus = false) {
-  const holder = row.querySelector(':scope > .lk-open');
+  const holder = nodeOf(row);
   if (!holder || holder.lkClosing) return;
   const end = () => {
     for (const inner of holder.querySelectorAll('.lk-open')) inner.lkOff?.();
-    holder.lkOff?.(); holder.remove(); delete row.dataset.open; delete row.dataset.via; delete row.dataset.keep; row.style.removeProperty('--lk-linkcol'); row.querySelector('.lk-vfold')?.setAttribute('aria-expanded', 'false');
+    holder.lkOff?.(); holder.remove(); delete row.dataset.open; delete row.dataset.keep; row.style.removeProperty('--lk-linkcol');
     row.dispatchEvent(new (row.ownerDocument.defaultView.CustomEvent)('lk-closed', { bubbles: true }));   // its line is read again at once: what was written in it shows without a wait
     row.querySelector(':scope > .lk-fold')?.setAttribute('aria-label', 'Open');
     if (focus) row.querySelector(':scope > .lk-line')?.focus({ preventScroll: true });
   };
   if (!focus || row.dataset.open !== '1' || still(holder)) return end();
   holder.lkClosing = true;
-  const box = row.closest('.lk-list'), leaving = row.lkLeft ? (box?.lkLeft ? box : row) : null;
+  const box = row.closest('.lk-list'), leaving = row.lkLeft && !row.dataset.via ? (box?.lkLeft ? box : row) : null;
   rollUp(leaving || holder, leaving ? 0 : holder.lkFrom || 28).then(() => {
     const next = leaving && (row.nextElementSibling || row.previousElementSibling);
     end();
@@ -456,7 +504,7 @@ function listing(el, read, opts = {}) {
       mounted.delete(el);
       for (const type of EVENTS) el.removeEventListener(type, onEvent);
       el.removeEventListener('lk-closed', onClosed); el.removeEventListener('lk-hold', onHold); el.removeEventListener('pointerdown', letGo, true); offPlace();
-      for (const row of el.querySelectorAll('.lk-row[data-open]')) close(row);
+      for (const row of el.querySelectorAll(`.lk-row${OPENED}`)) { closeLink(row); close(row); }
       G.adding.drop(state, false);
       el.replaceChildren();
       if (!mounted.size) { offChanged?.(); offChanged = null; offDigs?.(); offDigs = null; offKeys?.(); }
@@ -544,7 +592,7 @@ async function loadOnce(state) {
     /* A row the person has open whose node no longer belongs to its list (they changed that in it) stays where it is; the list
        around it takes the row that comes in its place with its own roll, not in one frame (F189: the row after the tenth came in
        at the foot and everything under it jumped 28 down, a second after the change, with nothing pressed). */
-    if (state.last && !state.rolls) for (const open of state.el.querySelectorAll(':scope > .lk-list > .lk-rows > .lk-row[data-open]')) {
+    if (state.last && !state.rolls) for (const open of state.el.querySelectorAll(`:scope > .lk-list > .lk-rows > .lk-row${OPENED}`)) {
       const list = made.find(one => one.key === open.closest('.lk-list').dataset.key);
       if (!list || !list.rows.some(one => one.uuid === open.dataset.uuid)) { state.rolls = true; break; }
     }
@@ -560,7 +608,7 @@ async function loadOnce(state) {
 async function finished(state, made, statuses, turn) {
   const view = state.el.ownerDocument.defaultView, next = new Set(made.flatMap(list => list.rows.map(row => row.uuid)));
   if ([...next].some(uuid => state.left.delete(uuid))) state.rolls = true;
-  const lines = uuid => [...state.el.querySelectorAll(`.lk-row[data-uuid="${uuid}"]:not([data-open]):not(.lk-gone)`)];
+  const lines = uuid => [...state.el.querySelectorAll(`.lk-row[data-uuid="${uuid}"]:not([data-open], [data-via]):not(.lk-gone)`)];
   // Only a task the place no longer holds at all is asked after: one narrowed or filtered away costs nothing while typing.
   const gone = state.last[0].flatMap(list => list.rows).filter(row => !next.has(row.uuid) && state.leaves(row.uuid) && lines(row.uuid).length);
   if (!gone.length) return true;
@@ -586,7 +634,7 @@ async function finished(state, made, statuses, turn) {
    A row the person has open stays until they close it, even when the node no longer points here (they may have just changed
    that in it): it is not among the wanted any more, and it keeps its place, the others taking theirs around it. It is never
    moved: moving it would take it from under the pointer and the keys out of the node being written in. */
-function sync(parent, wanted, keyOf, make, update, stays = child => !!child.dataset.open) {
+function sync(parent, wanted, keyOf, make, update, stays = child => !!(child.dataset.open || child.dataset.via)) {
   const have = new Map([...parent.children].map(child => [child.dataset.key, child]));
   const keys = new Set(wanted.map(keyOf)), kept = new Set([...parent.children].filter(child => !keys.has(child.dataset.key) && stays(child)));
   let prev = null;
@@ -606,8 +654,8 @@ function sync(parent, wanted, keyOf, make, update, stays = child => !!child.data
 /* A list that is no longer wanted while one of its rows is open: the list stays with that row (and with it the node being
    written in), and everything else of it goes. It is taken away when the row is closed, at the reading that follows. */
 function staysOpen(box) {
-  if (!box.querySelector(':scope > .lk-rows > .lk-row[data-open]')) return false;
-  for (const el of [...box.querySelectorAll(':scope > .lk-rows > *, :scope > .lk-more, :scope > .lk-pickbar, :scope > .lk-time')]) if (!el.dataset.open) el.remove();
+  if (!box.querySelector(`:scope > .lk-rows > .lk-row${OPENED}`)) return false;
+  for (const el of [...box.querySelectorAll(':scope > .lk-rows > *, :scope > .lk-more, :scope > .lk-pickbar, :scope > .lk-time')]) if (!el.dataset.open && !el.dataset.via) el.remove();
   return true;
 }
 function draw(state, made, names, statuses) {
@@ -696,7 +744,7 @@ function draw(state, made, names, statuses) {
       hush(el);
       const html = G.line.html(row, { names, statuses, tagShown, said: made?.shared, home: list.home, day: front && made && dated.length ? day : undefined }) + (want.length ? `<!--${G.esc(want.join(' '))}-->` : ''), line = el.querySelector(':scope > .lk-line');
       if (made) line.draggable = true;   // onto another list's head: the node gets that list's property
-      if (line.lkHtml !== html) { line.innerHTML = html; line.lkHtml = html; if (want.length) hit(line.querySelector('.lk-words'), want); }
+      if (line.lkHtml !== html) { line.innerHTML = html; line.lkHtml = html; keepLink(el); if (want.length) hit(line.querySelector('.lk-words'), want); }
       G.undo.dress(el);   // the node changed last keeps its arrow through a redraw
       /* Found by what it holds under a property: that property and its values under the line, the words marked, and "Show
          the rest", which opens the node. Twenty a drawing at most; the others are found by their line alone. */
@@ -750,7 +798,7 @@ function handle(state, event) {
   if (target.closest('.lk-rel') !== state.el) return;
   const found = target.closest('.lk-row'), row = found && state.el.contains(found) ? found : null;   // a list inside an opened node: the row that node is open under is not this list's
   // The keys rest on the opened node itself (not in it): Left closes it, as Right opened it, and its line has the keys again.
-  if (row && event.type === 'keydown' && event.key === 'ArrowLeft' && target === row.querySelector(':scope > .lk-open') && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) { event.preventDefault(); event.stopPropagation(); close(row, true); return; }
+  if (row && event.type === 'keydown' && event.key === 'ArrowLeft' && target === nodeOf(row) && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) { event.preventDefault(); event.stopPropagation(); close(row, true); return; }
   if (row && target.closest('.lk-open')?.closest('.lk-row') === row) return;   // inside the opened node everything is Logseq's
   if (target.closest('.lk-draft')) return;   // the line a new node is typed in has its own ears
   if (row && target.closest('.lk-found')) { if (event.type === 'click' && target.closest('.lk-found-rest')) { event.preventDefault(); event.stopPropagation(); open(row); } return; }
@@ -762,7 +810,7 @@ function handle(state, event) {
   if (state.ticks && row && event.type === 'click' && target.matches('.lk-row > .lk-tick')) { event.stopPropagation(); row.classList.toggle('lk-picked', target.checked); state.ticks.flip(row.dataset.uuid, row, target.checked, event); return; }
   if (state.view && G.timeline.act(state, event)) { event.stopPropagation(); return; }
   const vfold = row && target.closest('.lk-vfold');
-  if (vfold) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); if (row.dataset.open) close(row, true); else open(row, true, false, vfold); } return; }   // the arrow before the node a row came through
+  if (vfold) { if (event.type === 'click') { event.preventDefault(); event.stopPropagation(); toggleLink(row, vfold); } return; }   // the arrow before the node a row's link names
   if (row && event.type === 'click' && state.press && target.closest('.lk-line') && !target.closest('.lk-status, a[data-to], .lk-url') && state.press(row, event)) { event.stopPropagation(); return; }
   if (row && event.type === 'keydown' && state.key && target.matches('.lk-line') && state.key(row, event)) { event.preventDefault(); event.stopPropagation(); return; }
   if (row && G.line.act(event, row, state.more)) { event.stopPropagation(); return; }
@@ -873,7 +921,7 @@ function once(base) {
   base.onStop(G.touch.endPresses());   // a press beside an opened node's words opens them at their end (F264)
   base.onStop(() => G.undo.clear());   // the Undo arrow goes with the plugin: this is the node's one piece main.js starts with a base
 }
-G.node = { peek, toggle, open, close, roll, rollUp, moved, comes, goes, resize, arrive, scroller, back, listing, lists, related, adder, follow, folded, hit, once, ARROW, CHEV };
+G.node = { peek, toggle, open, close, closeLink, roll, rollUp, moved, comes, goes, resize, arrive, scroller, back, listing, lists, related, adder, follow, folded, hit, once, ARROW, CHEV };
 G.node.CSS = `
 /* The letters typed, where they are found: semibold in the words' own ink, no colour behind them, no line under them and no
    room of their own, so a word never comes apart. The one look of a match, in every list, menu and sheet (the grammar:
@@ -1018,11 +1066,14 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 /* ... under the row's dot, as Logseq draws a bullet's line down to its children: the dot's box is the mark's box at the band's start. */
 .lk-row[data-via], .lk-row[data-keep] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner-band); }   /* opened by the arrow of a name, or a row that carries its link opened: the band holds the line too, and the line stays */
 .lk-row:is([data-via], [data-keep]) { margin-right: -10px; padding-right: 10px; }   /* the band reaches a little past the date, as the other boxes do */
-.lk-row:is([data-via], [data-keep])[data-open] > .lk-line { display: flex; }
-.lk-row[data-via] > .lk-open { background: none; padding-left: var(--lk-via-pad, 0px) !important; margin-left: 0; }
-.lk-row[data-via] > .lk-open::before { left: var(--lk-via-x, 0px); top: var(--lk-via-top, 0px); }   /* the line runs down from the middle of the name's arrow, beside the node's rows */
+.lk-row[data-keep][data-open] > .lk-line { display: flex; }
+.lk-row > .lk-open.lk-linkopen { background: none; padding-left: var(--lk-via-pad, 0px) !important; margin-left: 0; }
+.lk-linkopen:not([data-shown]) { height: 0; padding-top: 0 !important; padding-bottom: 0 !important; overflow: hidden; visibility: hidden; }   /* Logseq is still filling it in: it takes no room until it rolls out */
+.lk-row[data-keep][data-via] > .lk-linkopen { isolation: isolate; }
+.lk-row[data-keep][data-via] > .lk-linkopen::after { content: ""; position: absolute; z-index: -1; left: calc(var(--lk-via-x, 0px) - 10px); top: var(--lk-via-top, 0px); right: 0; bottom: 0; background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner-band); pointer-events: none; }   /* the row's own node open too: the link's node has a band of its own from its arrow down, as a value dug open has */
+.lk-row > .lk-open.lk-linkopen::before { left: var(--lk-via-x, 0px); top: 0; }   /* the line runs down from the middle of the name's arrow, beside the node's rows */
 .lk-row[data-keep] > .lk-open { background: none; }
-.lk-row[data-keep] > .lk-open::before { top: 0; }   /* the title is on the line above: the line starts at once */
+.lk-row[data-keep] > .lk-open:not(.lk-linkopen)::before { top: 0; }   /* the title is on the line above: the line starts at once */
 .lk-row > .lk-open::before { content: ""; position: absolute; left: calc(var(--lk-mark-box) / 2 - .5px - var(--lk-open-shift)); top: 28px; bottom: 8px; width: 1px; background: var(--lk-line); pointer-events: none; }
 .lk-dugopen { position: absolute; right: 0; margin: 0; padding: 0 0 6px 14px; opacity: 0; pointer-events: none; container: lk-list / inline-size; }   /* a dug node is measured by its own width, so where it is narrow its rows take the narrow layout (name over value) */
 .lk-dugopen { isolation: isolate; padding-right: 10px; }   /* its box reaches a little past the dates at the right (the owner, 22 December 2026: "extend a little more past dates") */

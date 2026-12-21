@@ -281,7 +281,7 @@ function drags(state) {
   const start = event => {
     const box = mine(event.target), line = event.target.closest?.('.lk-row > .lk-line'), via = event.target.closest?.('.lk-list-via');
     if (!box || !VIEWED.has(box.lkList?.kind)) return;
-    if (line && line.closest('.lk-list') === box && !line.parentElement.dataset.open) moving = { kind: 'node', uuid: line.parentElement.dataset.uuid, from: box.dataset.key, via: line.parentElement.dataset.prop || '', words: line.querySelector('.lk-words')?.innerText || '' };
+    if (line && line.closest('.lk-list') === box && !line.parentElement.dataset.open && !line.parentElement.dataset.via) moving = { kind: 'node', uuid: line.parentElement.dataset.uuid, from: box.dataset.key, via: line.parentElement.dataset.prop || '', words: line.querySelector('.lk-words')?.innerText || '' };
     else if (via) moving = { kind: 'list', key: box.dataset.key };
     else return;
     event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', moving.uuid || moving.key);
