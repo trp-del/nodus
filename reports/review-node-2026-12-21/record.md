@@ -369,3 +369,42 @@ tools/cleanup.js (data/cleanup-go.json, data/cleanup-after.json), then the same 
 - Todo's own settings back to "All open" and "By day"; light theme; right sidebar closed and empty; no style of mine left
   on the page (the look's tidy()).
 - The plugin was switched off and on once for the join test, and was on at the end, at 0.128.2.
+
+## Afternoon: all twenty checked again on 0.130.0
+
+- Main moved to 0.130.0 (Relations, in two parts Direct and Derived; Direct by type first). The cloud container had
+  restarted (uptime 0); Logseq started again (tools/virtual/start.sh), same Demo graph, the plugin at 0.130.0 from the
+  folder. The listener writes to data/console2.jsonl; tools/action.txt is now a link to the scratchpad's, which the scripts write.
+- The twelve "Review: …" pages brought back from Logseq's Recycle with its own restore_page (all twelve, bullets with
+  their fixed IDs). The long tag "Correspondence with the regional planning office" had gone for good: made again and put
+  on its two bullets. Restoring Dana's page did not bring back the links to it inside other bullets' words (deleting the page
+  had turned them to plain text): written back as links on the four bullets ("Lunch with …", "Met …", "Ask …", "Linked, met …").
+- tools/recheck.js (data: console output above, recheck-0.130.0-b.json), tools/recheck-move.js (recheck-move-0.130.0.*),
+  fold.js again with RV_OUT=fold-130 / fold-130-band.
+
+| # | 0.128.2 (morning) | 0.130.0 (afternoon) |
+|---|---|---|
+| 2 | 19–22 lines 24 down in one frame | 34 tracks moved, 24 in one frame, 4 of 4 (press and Escape) |
+| 3 | wait 679/779 (side), jump 542 | wait 664 and 602 ms, jump 542 |
+| 4 | band 42 ms one frame; value 905–1337 | band one frame in 3 of 4 (one 122 ms); value 822 and 1033; type 150 |
+| 5 | 7 "$$$views" for "Linked" | 7 |
+| 6 | inner Derived links 227.5 vs Direct Page Links 207.5 | inner Derived 227.5 vs Relations 207.5; types 245.5; page: all 178.5, types 189.5 |
+| 7 | 59 heading to first row | 59 (base to base); 33 with "All 3 ⋯" beside the heading |
+| 8 | 16 vs 14 | Direct and Derived both 13, 600: **settled** |
+| 9 | 13 / 16 bold | 13 / 16 bold |
+| 10 | 17.5 vs 10.2 | 17.5 vs 10.2 |
+| 11 | 12.18 / 13 / 13.92 | 12.18 / 13 / 13.92 |
+| 12 | text −1, others +1 in an opened row | all +1 in an opened row: **settled** (on a page the plugin's laid line is 0, Logseq's +1) |
+| 13 | 8 / 6 (other measure) | words box bottom to first property: page 6, opened 2 |
+| 14 | 34 / 36 | 34 / 36 |
+| 15 | 28 / 30 | 28 / 30, via 25 tall |
+| 16 | Search dot 144 (2.9) | **withdrawn**: bullet dots in Search 210 (1.5); 144–149 (2.9–3.0) are the # and P of tag and property rows (data/dot16.json) |
+| 17 | done 2.3, doing 1.7, open 3.6 | done 2.3, open 3.6 (doing not measured again) |
+| 18 | Direct Page Links folds on a press, Derived links nothing | neither Direct nor Derived folds (cursor grab, they drag); Relations folds: **settled** |
+| 19 | 17 right on a press on the tag (sidebar) | it is the pointer arriving: 17 right at 120–150 ms after the pointer, 2 of 2; pointing at the words: nothing (data/hover19.json). Logseq draws the tag as a pill with ×. |
+| B | 1.9 | 1.9 |
+
+Proposals measured with their style laid on (data/shots/*.json, tools/pics2.js): 6 Derived to 207.5, types 225.5; 7 33;
+11 12.18; 13 6; 14 34; 15 28 (via 20); 17 done green × 0.72 = rgb(66,133,101), contrast 4.2 by hand (the page's own
+reading ignores a filter). New pictures: 06, 07 (taken again), 11, 13, 14, 15, 17, 19. 16 removed.
+Fault 1 written up for Logseq: note-for-logseq.md.

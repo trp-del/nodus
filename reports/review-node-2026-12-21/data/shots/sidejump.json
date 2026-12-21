@@ -1,0 +1,25 @@
+{
+ "moved": [
+  {
+   "k": "ls-block|0a000001|Bill payment",
+   "dx": 0,
+   "dy": 0,
+   "first": 401,
+   "kind": "small"
+  },
+  {
+   "k": "ls-page-title||Bill payment",
+   "dx": 0,
+   "dy": 0,
+   "first": 401,
+   "kind": "small"
+  },
+  {
+   "k": "block-tags||#Tag",
+   "dx": 0,
+   "dy": 35,
+   "first": 401,
+   "kind": "jump"
+  }
+ ]
+}

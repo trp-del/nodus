@@ -1,0 +1,22 @@
+{
+ "now": {
+  "open": {
+   "ink": "rgb(133,133,133)",
+   "contrast": 3.6
+  },
+  "done": {
+   "ink": "rgb(91,185,140)",
+   "contrast": 2.3
+  }
+ },
+ "prop": {
+  "open": {
+   "ink": "rgb(133,133,133)",
+   "contrast": 3.6
+  },
+  "done": {
+   "ink": "rgb(91,185,140)",
+   "contrast": 2.3
+  }
+ }
+}

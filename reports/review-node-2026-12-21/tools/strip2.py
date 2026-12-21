@@ -8,7 +8,7 @@ out, title, D = sys.argv[1], sys.argv[2], sys.argv[3].rstrip('/') + '/'
 groups = [sys.argv[i:i + 3] for i in range(4, len(sys.argv), 3)]
 B = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 F, f, ft = ImageFont.truetype(B, 34), ImageFont.truetype(B, 24), ImageFont.truetype(B, 24)
-K = 1.25; RED = (200, 40, 40)
+K = float(os.environ.get('KSCALE', 1.25)); RED = (200, 40, 40)
 marks = {}
 for spec in filter(None, os.environ.get('MARK', '').split(';')):
     n, frm, box, words = spec.split(':', 3); marks.setdefault(n, []).append((frm, [float(v) for v in box.split(',')], words))
@@ -31,7 +31,7 @@ for name, box, label in groups:
                 if words:
                     tx = (mx + mw) * K + 16; d.rounded_rectangle([tx - 6, my * K, tx + d.textlength(words, font=ft) + 6, my * K + 32], radius=8, fill='white'); d.text((tx, my * K + 3), words, fill=RED, font=ft)
         ms = meta['times'][i]
-        tiles.append(('before the press' if ms < 0 else f'{ms} ms after the press', t))
+        EV = os.environ.get('EVENT', 'the press'); tiles.append((f'before {EV}' if ms < 0 else f'{ms} ms after {EV}', t))
     rows.append((label, tiles))
 tw = max(t[0][1].width for _, t in rows); th = max(t[0][1].height for _, t in rows)
 cols = max(1, min(max(len(t) for _, t in rows), 1900 // (tw + 14)))

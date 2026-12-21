@@ -187,16 +187,57 @@ I recommend B2: at 1.9 it is hard to read at all, and 4.3 still sits behind the 
 
 ![B](pictures/B-empty-count.png)
 
-## Small differences, noted and not proposed
+## The smaller differences, and everything checked again on 0.130.0
 
-- A task's words start 34 after the dot on a page and 36 in the plugin's lists (2 points).
-- Property names are 12.18 on a bullet, 13 in an opened bullet, 13.92 at the top of a page.
-- The dot before a bullet is grey 210 (contrast 1.5) everywhere but Search, where it is 144 (2.9).
-- The plugin's status circles: Done green at contrast 2.3, Doing yellow at 1.7, the open circle at 3.6.
-- Words are 14 in Todo and Search, 16 everywhere else (Todo's rows are 56 apart, as decided).
-- Rows are 28 apart in Direct Page Links and 30 in Derived links (its "via" is a little taller).
-- A press on the words "Direct Page Links" folds that whole section; a press on "Derived links" does nothing. The two
-  headings look alike but act differently. Derived links has no fold arrow on purpose, so I do not call it a fault.
+Asked "After 3 hours that is all you found?", I put the differences I had held back on the page too, numbered 11 to 20,
+and measured all twenty again in the afternoon on 0.130.0, which had come out meanwhile (the links section is now
+Relations, in two parts, Direct and Derived; Direct goes by type first).
+
+Settled by 0.130.0 itself:
+- 8: Direct and Derived are now the same small word (13, semibold); no size difference left.
+- 12 (two heights of values inside an opened bullet): every value now sits 1 below its name.
+- 18 (one heading folds when pressed, the other does nothing): both now behave alike; the word Relations folds the section.
+
+Withdrawn, my mistake:
+- 16, and the line here this morning "the dot before a bullet is grey 144 in Search": a bullet's dot in Search is 210
+  (1.5), as everywhere. The 144 (2.9) belongs to the # and P marks of tags and properties, which are meant to differ.
+
+Still there on 0.130.0, each with its picture:
+
+### 11. Property names: 13 in an opened bullet, 12.18 under the same bullet on its page
+(13.92 at a page's top is Logseq's own.) Fix: 12.18 in an opened bullet.
+![11](pictures/11-property-name-size.png)
+
+### 13. From the words to the first property: 2 in an opened bullet, 6 on its page
+Fix: 6 in both.
+![13](pictures/13-words-to-properties.png)
+
+### 14. A task's words: 36 after the dot in the plugin's lists, 34 on a page
+Fix: 34 in both.
+![14](pictures/14-task-words.png)
+
+### 15. Rows 30 apart in Derived, 28 in Direct
+The "via" after each Derived row is 25 tall, taller than its 24 line. Fix: "via" fits its line; 28 in both.
+![15](pictures/15-row-pitch.png)
+
+### 17. A finished task's tick, light green at 2.3, lighter than the open circle (3.6)
+A question of taste: one step darker (4.2), the open circle as it is. Doing's yellow is 1.7 (this morning's number).
+![17](pictures/17-status-circles.png)
+
+### 19. In the sidebar, the number of empty properties jumps 17 right when the pointer comes onto its tag
+It is the pointer arriving, not the press (2 of 2; pointing at the words moves nothing): Logseq draws the tag as a grey
+pill with an ×, and the number after it is pushed along in one refresh. Fix: the number keeps its place.
+![19](pictures/19-sidebar-count-jump.png)
+
+### 20. In the sidebar, a bullet stays 24 taller after Return then Backspace
+The same fault as 1: its ID took the joined words and wrapped onto a second line. Nothing of its own to fix.
+
+Measured again and unchanged: 2 (24 down in one refresh, 4 of 4), 3 (602 and 664 ms of nothing, then 542 in one
+refresh), 4 (the band in one refresh in 3 of 4; a value 822–1033 ms; a type 150), 5 (7 "$$$views" rows), 6 (inside an
+opened bullet Derived at 227.5 against Relations at 207.5; on the page all three at 178.5), 7 (59 from the heading to the
+first row), 9 (13 and 16 bold), 10 (17.5 against 10.2), B (1.9). The pictures of 6 and 7 were taken again on 0.130.0.
+
+Also still noted and not proposed: words are 14 in Todo and Search, 16 everywhere else (Todo's rows are 56 apart, as decided).
 
 ## Earlier findings, checked again
 

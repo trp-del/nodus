@@ -1,0 +1,1247 @@
+[
+ {
+  "name": "open a derived band-1",
+  "note": "",
+  "actAt": 124,
+  "pressAt": 388,
+  "downs": [
+   {
+    "t": 388,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 501,
+  "sampleMs": 16.7,
+  "moved": [
+   {
+    "k": "ls-block|1303234a|Review: Hub",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "ls-block|1425dfc2|The hub page",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|3e5d371b|Linked council bill paidvi",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|544a5309|Linked gas bill paidvia Re",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|618227df|Linked phone bill paid lat",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|d6bd1a49|Linked call with the roofe",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|cac09959|Linked planning call Proje",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|7013d6d6|Linked task: renew the per",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|31ba012e|A linked bullet whose word",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|740fc8af|Linked bullet with levelsv",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|98b3a56e|Linked folded bulletvia Re",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|6b6ecce5|Linked letter about the he",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|b3e84e4f|Linked plain wordsvia Revi",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|138e3c46|Linked task: fix the gatev",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|93861141|Linked task: sent the plan",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|4f8655af|Linked, met Review: Dana O",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call2",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Task|Task1",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:|No tag8",
+    "steps": 2,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 55,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-vlinks||Related to:Review: MiddleP",
+    "came": 402,
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 2.5,
+    "maxStep": 0,
+    "first": 524,
+    "lastT": 524,
+    "kind": "small"
+   },
+   {
+    "k": "ls-page-title||Review: Hub",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-relwrap|1303234a|Direct",
+    "steps": 2,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 402,
+    "lastT": 524,
+    "op": [],
+    "kind": "small"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 1,
+   "removed": 1,
+   "firstAdds": [
+    "501 + span.lk-vprops \"Part ofReview: Hub\""
+   ],
+   "firstRems": [
+    "501 - span.lk-vprop \"Part of:\""
+   ]
+  },
+  "anims": [
+   {
+    "t": 149,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 149,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 415,
+    "type": "transitionrun",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   },
+   {
+    "t": 416,
+    "type": "transitionstart",
+    "prop": "opacity",
+    "dur": "0.12s",
+    "delay": "0s",
+    "ease": "ease",
+    "el": "button.lk-fold"
+   }
+  ],
+  "focus": [
+   "div.lk-line@1303234a",
+   "button.lk-viaw@1303234a"
+  ],
+  "wait": 14,
+  "dur": 122
+ },
+ {
+  "name": "open a derived band-2",
+  "note": "",
+  "actAt": 122,
+  "pressAt": 387,
+  "downs": [
+   {
+    "t": 387,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 0,
+  "sampleMs": 16.7,
+  "moved": [
+   {
+    "k": "ls-block|1303234a|Review: Hub",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "ls-block|1425dfc2|The hub page",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|3e5d371b|Linked council bill paidvi",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|544a5309|Linked gas bill paidvia Re",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|618227df|Linked phone bill paid lat",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|d6bd1a49|Linked call with the roofe",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|cac09959|Linked planning call Proje",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|7013d6d6|Linked task: renew the per",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|31ba012e|A linked bullet whose word",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|740fc8af|Linked bullet with levelsv",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|98b3a56e|Linked folded bulletvia Re",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|6b6ecce5|Linked letter about the he",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|b3e84e4f|Linked plain wordsvia Revi",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|138e3c46|Linked task: fix the gatev",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|93861141|Linked task: sent the plan",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|4f8655af|Linked, met Review: Dana O",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call2",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Task|Task1",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:|No tag8",
+    "steps": 1,
+    "dx": 0,
+    "dy": 57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-vlinks||Related to:Review: MiddleP",
+    "came": 400,
+    "kind": "appeared"
+   },
+   {
+    "k": "ls-page-title||Review: Hub",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-relwrap|1303234a|Direct",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": 57.5,
+    "maxStep": 0,
+    "first": 400,
+    "lastT": 400,
+    "op": [],
+    "kind": "small"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 0,
+   "removed": 0,
+   "firstAdds": [],
+   "firstRems": []
+  },
+  "anims": [],
+  "focus": [
+   "button.lk-viaw@1303234a"
+  ],
+  "wait": 13,
+  "dur": 0
+ },
+ {
+  "name": "close a derived band-1",
+  "note": "",
+  "actAt": 122,
+  "pressAt": 384,
+  "downs": [
+   {
+    "t": 384,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 0,
+  "sampleMs": 16.6,
+  "moved": [
+   {
+    "k": "ls-block|1303234a|Review: Hub",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "ls-block|1425dfc2|The hub page",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|3e5d371b|Linked council bill paidvi",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|544a5309|Linked gas bill paidvia Re",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|618227df|Linked phone bill paid lat",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|d6bd1a49|Linked call with the roofe",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|cac09959|Linked planning call Proje",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|7013d6d6|Linked task: renew the per",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|31ba012e|A linked bullet whose word",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|740fc8af|Linked bullet with levelsv",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|98b3a56e|Linked folded bulletvia Re",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|6b6ecce5|Linked letter about the he",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|b3e84e4f|Linked plain wordsvia Revi",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|138e3c46|Linked task: fix the gatev",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|93861141|Linked task: sent the plan",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|4f8655af|Linked, met Review: Dana O",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call2",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Task|Task1",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:|No tag8",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "ls-page-title||Review: Hub",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-relwrap|1303234a|Direct",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 398,
+    "lastT": 398,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-vlinks||Related to:Review: MiddleP",
+    "went": 398,
+    "kind": "went"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 0,
+   "removed": 0,
+   "firstAdds": [],
+   "firstRems": []
+  },
+  "anims": [],
+  "focus": [
+   "button.lk-viaw@1303234a"
+  ],
+  "wait": 14,
+  "dur": 0
+ },
+ {
+  "name": "close a derived band-2",
+  "note": "",
+  "actAt": 122,
+  "pressAt": 382,
+  "downs": [
+   {
+    "t": 382,
+    "type": "pointerdown"
+   }
+  ],
+  "frames": 0,
+  "still": 0,
+  "sampleMs": 16.6,
+  "moved": [
+   {
+    "k": "ls-block|1303234a|Review: Hub",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "ls-block|1425dfc2|The hub page",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|3e5d371b|Linked council bill paidvi",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-row|544a5309|Linked gas bill paidvia Re",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|618227df|Linked phone bill paid lat",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|d6bd1a49|Linked call with the roofe",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|cac09959|Linked planning call Proje",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|7013d6d6|Linked task: renew the per",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|31ba012e|A linked bullet whose word",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|740fc8af|Linked bullet with levelsv",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|98b3a56e|Linked folded bulletvia Re",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|6b6ecce5|Linked letter about the he",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|b3e84e4f|Linked plain wordsvia Revi",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|138e3c46|Linked task: fix the gatev",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|93861141|Linked task: sent the plan",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-row|4f8655af|Linked, met Review: Dana O",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Call|Call2",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:Task|Task1",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "lk-group-head|g:|No tag8",
+    "steps": 1,
+    "dx": 0,
+    "dy": -57.5,
+    "dh": 0,
+    "maxStep": 57.5,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "jump"
+   },
+   {
+    "k": "ls-page-title||Review: Hub",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-list|assoc:al|Derived",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-relwrap|1303234a|Direct",
+    "steps": 1,
+    "dx": 0,
+    "dy": 0,
+    "dh": -57.5,
+    "maxStep": 0,
+    "first": 396,
+    "lastT": 396,
+    "op": [],
+    "kind": "small"
+   },
+   {
+    "k": "lk-vlinks||Related to:Review: MiddleP",
+    "went": 396,
+    "kind": "went"
+   }
+  ],
+  "flashes": [],
+  "mut": {
+   "added": 0,
+   "removed": 0,
+   "firstAdds": [],
+   "firstRems": []
+  },
+  "anims": [],
+  "focus": [
+   "button.lk-viaw@1303234a"
+  ],
+  "wait": 14,
+  "dur": 0
+ }
+]

@@ -1,0 +1,33 @@
+{
+ "version": "0.130.0",
+ "at": "2026-12-21T16:08:46.723Z",
+ "7-mentioned-in": {
+  "kinds": [
+   "direct",
+   "mentions",
+   "assoc"
+  ],
+  "head": "Mentioned in",
+  "headTop": 626,
+  "firstRowTop": 682,
+  "lines": 8
+ },
+ "16-5-search": {
+  "bill": {
+   "rows": 10,
+   "views": 0,
+   "dotInk": "rgb(144,142,138)",
+   "dotContrast": 2.9
+  },
+  "Linked": {
+   "rows": 10,
+   "views": 7,
+   "dotInk": "rgb(144,142,138)",
+   "dotContrast": 2.9
+  },
+  "pageDot": {
+   "ink": "rgb(0,0,0)",
+   "contrast": 20.5
+  }
+ }
+}

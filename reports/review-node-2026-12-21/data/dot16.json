@@ -1,0 +1,59 @@
+{
+ "pageDot": {
+  "bg": "rgb(199, 199, 199)",
+  "box": {
+   "ink": "rgb(210,210,210)",
+   "contrast": 1.5
+  }
+ },
+ "rows": [
+  {
+   "words": "Bills Tag",
+   "kind": "tag",
+   "before": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+   "w": "16px",
+   "ink": "rgb(144,142,138)",
+   "contrast": 2.9
+  },
+  {
+   "words": "Bill payment Tag",
+   "kind": "tag",
+   "before": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+   "w": "16px",
+   "ink": "rgb(149,147,143)",
+   "contrast": 3
+  },
+  {
+   "words": "Bill Occurence of Property",
+   "kind": "property",
+   "before": "color(srgb 0.262745 0.247059 0.219608 / 0.56)",
+   "w": "16px",
+   "ink": "rgb(149,147,143)",
+   "contrast": 3
+  },
+  {
+   "words": "Paid the ga Bill payment Z-1s ",
+   "kind": "bullet",
+   "before": "rgb(199, 199, 199)",
+   "w": "6.39062px",
+   "ink": "rgb(210,210,210)",
+   "contrast": 1.5
+  },
+  {
+   "words": "Tagged bill test Bills Bill pa",
+   "kind": "bullet",
+   "before": "rgb(199, 199, 199)",
+   "w": "6.39062px",
+   "ink": "rgb(210,210,210)",
+   "contrast": 1.5
+  },
+  {
+   "words": "Linked gas bill paid Bill paym",
+   "kind": "bullet",
+   "before": "rgb(199, 199, 199)",
+   "w": "6.39062px",
+   "ink": "rgb(210,210,210)",
+   "contrast": 1.5
+  }
+ ]
+}
