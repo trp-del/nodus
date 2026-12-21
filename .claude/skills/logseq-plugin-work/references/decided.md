@@ -675,3 +675,6 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 
 
 - **Associations, the drawn layout (not built yet)** (the owner, 21 December 2026, after "the heading is misleading" and many drawings): no property heading, only "Associations" and the ⋯; a flat list, each item with its type in grey right after its name and its date at the right; line 2 is the item's own link, quiet and not bold, `Bill Occurence of: › Internet`; line 3 is the middle page's property, bold with the page's diamond (`Payment Source: ◇`, turned round `◇ Prop` where this page holds it), indented to hang under its own middle name (further in under a longer one, less under a shorter one). **No tilde** and **no stair line** between the lines (asked and turned down: "no"); a thin line appears only when the middle page is fully unfolded.
+
+
+- **The two sections are called "Direct links" and "Derived links"** (the owner, 21 December 2026, after "connections and associations is too vague"): Direct links are written on a page and point at this one; Derived links follow from two written links in a row, so nobody wrote them (the plugin works them out). Replaces "Connections" and "Associations" in the section headings and the words about them; not renamed in the code yet.
