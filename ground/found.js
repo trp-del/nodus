@@ -2,7 +2,7 @@
    Logseq's)"). Logseq's own search reads an index of Logseq's, which can lack notes: on a fresh test graph it answered nothing
    for words written on every bill. This index is the plugin's, in memory only and written nowhere. It is built from the graph
    a few seconds after start, or at the first search, in one read of every live node's words (not Logseq's own built-in nodes,
-   nor what lies in the Recycle), links read as the names they point at. Then it follows the graph: the nodes a change names are
+   nor what lies in the Recycle or on its hidden pages), links read as the names they point at. Then it follows the graph: the nodes a change names are
    read again (a page with its bullets, for it may have gone to the Recycle or come back), and where a node's name changed, the
    words that link to it are read again; a change that names nothing has it built anew at the next search.
      found.find(words, limit)   the ids of the live nodes whose words hold every typed word, the best first (core/search.js
@@ -13,7 +13,9 @@
 (function () {
 const G = window.PluginDoor;
 const { UUID } = G.read;
-const LIVE = '(not [?b :logseq.property/built-in? true]) (not [?b :logseq.property/deleted-at]) (not-join [?b] [?b :block/page ?pg] [?pg :logseq.property/deleted-at])';
+// Nor what Logseq keeps on its hidden pages: the settings of each page's Linked references, as bullets of "$$$views", were found
+// for "Linked", seven of them (the review of 21 December 2026, at the owner's yes).
+const LIVE = '(not [?b :logseq.property/built-in? true]) (not [?b :logseq.property/deleted-at]) (not [?b :logseq.property/hide? true]) (not-join [?b] [?b :block/page ?pg] [?pg :logseq.property/deleted-at]) (not-join [?b] [?b :block/page ?hp] [?hp :logseq.property/hide? true])';
 const ROW = `[?b :block/title ?t] [?b :block/uuid ?u] [(get-else $ ?b :block/page 0) ?pg] [(get-else $ ?b :block/name "") ?n] ${LIVE}`;
 const amongUuids = (v, uuids) => `[(ground [${[...new Set(uuids)].filter(u => UUID.test(u)).map(u => `#uuid "${u}"`).join(' ')}]) [${v} ...]]`;
 const among = (v, ids) => `[(ground [${[...new Set(ids)].filter(id => Number.isSafeInteger(id) && id > 0).join(' ')}]) [${v} ...]]`;

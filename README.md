@@ -2883,6 +2883,22 @@ The owner, 21 December 2026: "put a small circle around the number count next to
 - **A type's count stands in a small circle**: a hairline ring after the type's name, the number small in its middle, on the line's middle, in Relations and wherever a list goes by type. Two digits or more draw it into a capsule of the same height. A month's or a value's heading keeps its plain number.
 - Checks: the check of Derived's lines also looks for the ring, 18 by 18 with a hairline.
 
+### Fixed in 0.133.3
+
+The review of 21 December 2026, all its faults fixed at the owner's word ("yes, all"; then "ok you can change tgings but check newest updates first").
+
+- **Now in Todo shows at once.** The word Now is marked as it is pressed and the task rolls into the Now group, the others moving down with it; it is saved meanwhile. Before, nothing happened for about half a second, then the whole list jumped. A group that comes or goes anywhere in the plugin now takes the space around it with it, where everything under it jumped 18.
+- **Writing in a bullet opened in Relations keeps it one height.** Its tag stays out of sight while you write, as it is at rest; before, a blank line opened and the lines under it dropped 24, then jumped back when you left.
+- **Search leaves out Logseq's own hidden pages.** "Linked" showed seven "$$$views" lines.
+- **A bullet opened in a row lays out its own Relations as a page does**: Direct and Derived on one edge, the types one step in (Derived stood 20 further right).
+- **Mentioned in with one kind says "All 3 ⋯" on its heading's line**, not on a line of its own: its first bullet as close under it as a type's.
+- **The properties of a bullet opened in a row look as they do when you zoom into the bullet**: the names one size (they were larger), the first property as far under the words, and a number in the same grey as the other values (it was nearly black). A bullet whose properties are all empty keeps no room for them.
+- **A task's words in the plugin's lists start where they do on its page**, 2 closer to the circle.
+- **In the sidebar, the number of empty properties after a tag stays put** when the pointer comes to the tag (it jumped 17 right); Logseq's × to remove the tag shows just before the tag.
+- **The number of empty properties is darker**, easy to read (contrast 4.3; it was 1.9), still beside the tag.
+- Not changed: the first fault found, Return in the middle of a bullet's words then Backspace putting the words into the bullet's ID, is Logseq's own (it happens with the plugin off too). A Derived bullet's "via" band, which the review also measured, was taken out in 0.133.0.
+- Checks: new checks for each of these, each seen to fail before the change.
+
 ### Changed in 0.134.0
 
 The owner, 21 December 2026, shown the ⋯ of Derived: "I don't understand ... too confusing for me"; "get rid of the menu overall. also, i want to be able to change date position".

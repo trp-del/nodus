@@ -55,6 +55,7 @@ const OPENED = `
 .lk-row[data-via] > .lk-open > .lk-editor .title.ls-page-title { display: none; }   /* a row opened by the arrow of the node it came through: that name is already on the line */
 .lk-editor .positioned-properties.block-below { overflow: visible !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; gap: 0 !important; }
 .lk-editor .bottom-properties-row { display: block !important; height: auto !important; max-height: none !important; overflow: visible !important; padding: 0 !important; transition: none !important; }
+.lk-editor .bottom-properties-row:has(.bottom-property-pill .property-value-inner:not(.empty-value)) { padding-top: 4px !important; }   /* 4 above the first property shown, as Logseq leaves on a page: it stood 2 under the words, 6 on a page (the review of 21 December 2026, at the owner's yes); none where every one is empty, and so hidden */
 .lk-editor .bottom-properties-row > button { display: none !important; }
 .lk-editor .bottom-properties-pills-strip { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 0 !important; overflow: visible !important; width: 100% !important; }
 .lk-editor :is(.bottom-property-pill, .property-pair.property-panel-row) { display: grid !important; grid-template-columns: calc(var(--lk-keycol) + var(--lk-gutter)) minmax(0, 1fr) !important; gap: 0 !important; align-items: start !important; min-height: var(--lk-line-h); height: auto !important; width: 100% !important; max-width: none !important; margin: 0; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; outline: 0 !important; overflow: visible !important; font-size: var(--lk-line-size) !important; line-height: 20px !important; transition: margin-bottom .14s ease; }
@@ -80,7 +81,7 @@ const OPENED = `
 .lk-editor .property-key-panel { width: auto !important; min-width: 0 !important; min-height: var(--lk-line-h) !important; }
 .lk-editor :is(.bottom-property-pill, .property-pair) .property-key-inner { min-width: 0; max-width: var(--lk-keycol); min-height: 0 !important; }
 .lk-editor .property-pair .property-icon, .lk-editor .property-pair .property-panel-bullet { display: none !important; }
-.lk-editor :is(.bottom-property-pill, .property-pair) .property-k { display: block !important; min-width: 0 !important; max-width: 100% !important;   /* a name longer than its column is cut with …, in a bullet's rows as in a page's: it ran on over its value (the owner's picture, 4 December 2026: "Symptomatic Occurence of" over "Vomiting") */ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--lk-prop-face) !important; font-weight: var(--lk-prop-weight) !important; font-size: var(--lk-small) !important; line-height: 20px !important; letter-spacing: -.01em; color: var(--lk-quiet) !important; }
+.lk-editor :is(.bottom-property-pill, .property-pair) .property-k { display: block !important; min-width: 0 !important; max-width: 100% !important;   /* a name longer than its column is cut with …, in a bullet's rows as in a page's: it ran on over its value (the owner's picture, 4 December 2026: "Symptomatic Occurence of" over "Vomiting") */ overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--lk-prop-face) !important; font-weight: var(--lk-prop-weight) !important; font-size: calc(var(--lk-line-size) * .87) !important; line-height: 20px !important; letter-spacing: -.01em; color: var(--lk-quiet) !important; }   /* 12.18, a touch under the values beside it, as the names under a bullet on a page (--lk-prop-size of their 14): they were 13 here (the review of 21 December 2026, at the owner's yes) */
 .lk-editor :is(.bottom-property-pill, .property-pair) .property-value-container { min-height: var(--lk-line-h) !important; display: flex !important; align-items: center !important; flex-wrap: wrap; overflow: visible !important; white-space: normal !important; min-width: 0; font-size: var(--lk-line-size) !important; line-height: 20px !important; padding: 0 !important; }
 .lk-editor :is(.bottom-property-pill, .property-pair) .property-value-inner { background: none !important; }
 .lk-editor .bottom-property-pill .property-value-inner [class*="multi-value"] { row-gap: 4px; padding-block: 2px; }   /* the first of two lines level with the property's name */
@@ -99,9 +100,9 @@ const OPENED = `
 /* A task opened from its line keeps the line's start (the owner, 26 November 2026, fault 31-33): its bullet, status circle and words
    stay where they stood ("there should be bullets before tasks circles", 26 November 2026), no priority mark added (the priority is set from the right-click, as on the line),
    the tag Task left out as the line leaves it out, and in a narrow place no line for "Show hidden properties". */
-.lk-editor .block-left.positioned-properties { margin-left: 1px !important; margin-right: 1px !important; }
+.lk-editor .block-left.positioned-properties { margin-left: 1px !important; margin-right: -1px !important; }   /* the words 34 from the bullet, as on a page (they stood 36; the review of 21 December 2026, at the owner's yes) */
 .lk-editor .block-left.positioned-properties :is(.ui__icon, .ui__icon svg) { width: 18px !important; height: 18px !important; }   /* the circle the line draws, 18 across, so the words stay where the line's stood */
-.lk-list:not([data-viewed]) > .lk-rows > .lk-row > .lk-open > .lk-editor .block-left.positioned-properties { margin-left: 3px !important; margin-right: 1px !important; }   /* where Logseq's own bullet stands before it (Todo), measured to the line's */
+.lk-list:not([data-viewed]) > .lk-rows > .lk-row > .lk-open > .lk-editor .block-left.positioned-properties { margin-left: 3px !important; margin-right: -1px !important; }   /* where Logseq's own bullet stands before it (Todo), measured to the line's */
 .lk-list:not([data-viewed]) > .lk-rows > .lk-row > .lk-open > .lk-editor .block-main-container:has(.block-left.positioned-properties) > .block-control-wrap > .bullet-link-wrap { position: relative; left: 1px; }
 .lk-editor .block-left.positioned-properties .ls-icon-color-wrap[style*="inherit"] { color: var(--lk-quiet) !important; }   /* a picked icon with no colour of its own keeps the line's grey, not the words' ink */
 .lk-list:not([data-viewed]) > .lk-rows > .lk-row > .lk-open > .lk-editor .blocks-list-wrap[data-level="0"] > .ls-block > .block-main-container > .block-control-wrap .bullet { width: 6.4px !important; height: 6.4px !important; }   /* the line's dot keeps its size on opening (27 November 2026: "bullet that gets unfolded jumps") */
@@ -109,8 +110,8 @@ const OPENED = `
 .lk-editor .block-left.positioned-properties > .property-value-inner:has([class*="ls-icon-priority"]) { display: none !important; }
 .lk-editor .block-tag:has(> div > a.tag[data-ref="task"]), .lk-editor .block-tag:has(a.tag[data-ref="task"]):not(:has(a.tag:not([data-ref="task"]))) { display: none !important; }
 .lk-editor .ls-block-right:has(.block-tags):not(:has(a.tag:not([data-ref="task"]))) { display: none !important; }
-.lk-editor .block-main-container:has(> div > div > .block-main-content .block-left.positioned-properties) .positioned-properties.block-below { margin-left: 25px !important; width: auto !important; }   /* a task's properties start under its words */
-.lk-editor .ls-block:has(> .block-main-container > div > div > .block-main-content .block-left.positioned-properties) > .ls-block-content-indent > .ls-properties-area { margin-left: 25px !important; }   /* and the hidden ones, when shown, on the same edge (the owner's pictures of a consultation in Relations, 26 November 2026) */
+.lk-editor .block-main-container:has(> div > div > .block-main-content .block-left.positioned-properties) .positioned-properties.block-below { margin-left: 23px !important; width: auto !important; }   /* a task's properties start under its words */
+.lk-editor .ls-block:has(> .block-main-container > div > div > .block-main-content .block-left.positioned-properties) > .ls-block-content-indent > .ls-properties-area { margin-left: 23px !important; }   /* and the hidden ones, when shown, on the same edge (the owner's pictures of a consultation in Relations, 26 November 2026) */
 /* (the toggle is kept in narrow lists too, as the P mark: it was hidden there before) */
 /* A value that is words is a bullet of Logseq's: its words stand in the values' column, without the bullet. */
 .lk-editor .property-pair .property-block-container { margin: 2px 0 0 !important; font-size: var(--lk-line-size) !important; }
@@ -202,6 +203,10 @@ const OPENED = `
    as a column in a narrow place (the tag under the title, and for a page an empty line) and as a row at the wide window (the tag at
    the band's right end, 780 away), and shows a page title's tags only under the pointer (F224, F239). */
 .lk-row > .lk-open > .lk-editor .ls-page-title-container .ls-block-right > .block-tags { opacity: 1; }
+/* While its words are written in, Logseq's box takes the whole line and the tag had a line of its own under it: the bullet grew
+   24 and everything under it dropped, and rose again on leaving. The tag waits out of sight until the words are left; the type's
+   line above says it meanwhile (the review of 21 December 2026, at the owner's yes). */
+.lk-row > .lk-open > .lk-editor :is(.ls-page-title-container, .ls-page-blocks .blocks-list-wrap[data-level="0"] > .ls-block > .block-main-container) .block-row:has(> .editor-wrapper) > .ls-block-right { display: none !important; }
 /* The title's words and its tag are laid as one run of words, as on the closed line: the tag follows the last word, on its baseline,
    and goes to the next line whole where it does not fit (F268: laid as two boxes, the tag stood on a line of its own under words that
    wrapped, the node grew by a line and its empty properties' + fell out of the window). */
@@ -252,12 +257,14 @@ ${TICKED}
 ${IN} .block-tag { padding-left: 0 !important; margin-left: 0 !important; }
 ${IN} .block-tag > div { position: relative; }
 ${IN} .block-tag .hash-symbol { position: absolute !important; right: 100%; }
+${IN} .block-tag a:has(> .ls-icon-x) { position: absolute !important; right: 100%; }   /* the × Logseq shows under the pointer takes the #'s place, left of the tag, and takes no room: in the sidebar it pushed the tag and the count of empty properties after it 17 right (the review of 21 December 2026, at the owner's yes) */
 ${IN} .block-row > .ls-block-right { margin-left: 0 !important; }
 /* A task says it is one by its status circle: the word Task after it is left out (the owner, 26 November 2026). */
 ${IN} .ls-block:has(> .block-main-container .block-left.positioned-properties [class*="ls-icon-"]) > .block-main-container .block-tag:has(a.tag[data-ref="task"]) { display: none !important; }
 ${IN} .ls-block:has(> .block-main-container .block-left.positioned-properties [class*="ls-icon-"]) > .block-main-container .ls-block-right:has(a.tag[data-ref="task"]):not(:has(a.tag:not([data-ref="task"]))) { display: none !important; }   /* no empty line where it stood */
 ${OWN} a.property-k:not(.lk-editor a) { font-family: var(--lk-prop-face) !important; font-weight: var(--lk-prop-weight) !important; font-size: var(--lk-prop-size) !important; letter-spacing: -.01em; color: var(--lk-quiet) !important; }
 ${OWN} .property-key-inner > .property-icon { display: none !important; }
+${IN} .property-value-inner[data-type="number"] { color: var(--lk-text); }   /* a number in the words' ink, as a value in words beside it: Logseq drew it near black (17.5:1 against 10.2; the review of 21 December 2026, at the owner's yes) */
 ${IN} :is(.property-panel-row-empty, .property-pair${WORDLESS}:not(:focus-within), .bottom-property-pill:has(.empty-value)) a.property-k { color: var(--lk-off) !important; }
 /* An empty property that shows holds a very faint dash where its value would be (the owner, 27 November 2026: "there should
    be some mark when property is empty to click on. it can be very very faint"; "the emptyines could also just be a line or

@@ -6,7 +6,7 @@
      G.empty.start(base)   stands it, whichever parts run; G.empty.CSS its rules */
 (function () {
 const G = window.PluginDoor;
-const CSS = `.lk-empty-count { position: absolute; right: 0; top: 2px; display: inline-flex; align-items: center; justify-content: center; min-width: 12px; height: 20px; margin: 0; padding: 0 2px; border: 0; border-radius: var(--lk-corner); background: none; color: var(--lk-quiet); font: inherit; font-size: var(--lk-small); line-height: 20px; font-variant-numeric: tabular-nums; cursor: pointer; opacity: .5; transition: opacity var(--lk-fade-hover), background-color var(--lk-fade); }
+const CSS = `.lk-empty-count { position: absolute; right: 0; top: 2px; display: inline-flex; align-items: center; justify-content: center; min-width: 12px; height: 20px; margin: 0; padding: 0 2px; border: 0; border-radius: var(--lk-corner); background: none; color: var(--lk-quiet); font: inherit; font-size: var(--lk-small); line-height: 20px; font-variant-numeric: tabular-nums; cursor: pointer; transition: opacity var(--lk-fade-hover), background-color var(--lk-fade); }   /* the grey of the tags beside it, not half of it: at half it was the faintest mark on the screen, 1.9:1 (the owner, 21 December 2026, B2 of the review) */
 .lk-empty-count[data-quiet] { opacity: 0; }   /* not said at rest: there as the pointer comes onto its place */
 .lk-empty-count:hover { opacity: 1; background: var(--lk-wash); }
 .lk-empty-count:focus { outline: none; }   /* the list closed gives it the keys back: it goes faint again, as before the press */`;
