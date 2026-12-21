@@ -153,8 +153,6 @@
      touch.HIDES              the stylesheet that takes away Logseq's own lists where the plugin's stand, and Logseq's Unlinked
                               references under every page; touch.HIDES_TAGS the same for a page's own tags where its place
                               stands at its title
-     touch.pageUnder(el, name) the last thing inside a page's title block, under its properties, above its own bullets: where
-                              something of the plugin's may stand there (null where the page has no title of its own)
      touch.titleEnd(el, name)  where a page's path of tags stands: the right end of its title's line on the main page, else
                               under the title
      touch.tagCells(open)     a press on a node's Tags cell in one of Logseq's tables calls open(cell, uuid) in place of
@@ -413,9 +411,9 @@ function pageFoot(el, name) {
   return foot;
 }
 
-/* A page held still as it opens (the owner, 28 November 2026: Relations stays above a page's own bullets, "A. Above the bullets,
-   as now"). What the plugin puts above the bullets on the main page (the page's place, its Relations) is read from the graph
-   after Logseq has drawn the page, and it would push the bullets down under the eyes; and what stands above them came in one
+/* A page held still as it opens (the owner, 28 November 2026: no part of a page comes in after the rest). What the plugin puts on the
+   main page (the page's place above the bullets, its Relations under them since 21 December 2026) is read from the graph
+   after Logseq has drawn the page, and it would come in late under the eyes; and what stands above the bullets came in one
    piece after another (the place line, Logseq's property rows, Relations), each a jump. So the whole page stays unseen until
    each part has said its piece is in and the title's block has come to rest (settle), at most HOLD_MS, and then shows at once. hold(el, uuid, what) -> done(): el is the page from
    pages(), what names the piece being waited for; done() says it is in (more than once is the same). A page is held only once,
@@ -472,7 +470,7 @@ function free(el) {
 /* And room for the scrollbar always kept (calm review in action, 5 December 2026): where a scrollbar takes room (Linux, or a Mac
    set to show scroll bars always), a page that grows past the window as a node opens in a list brought one, and the whole page
    slid 7 to the left, and back as it closed. Where scrollbars float over the page this keeps no room and changes nothing. */
-const HELD = `${PAGE}[data-lk-hold] > .page-inner { visibility: hidden !important; }
+const HELD = `${PAGE}[data-lk-hold] > :is(.page-inner, .lk-relwrap) { visibility: hidden !important; }
 #main-content-container { scrollbar-gutter: stable; }`;
 /* The plugin's start, drawn once (F140, 27 November 2026: as the plugin was loaded again the page was redrawn seven times in its
    first second, 24 jumps with nothing pressed, because each part's sheet and each piece came in a frame of its own). While the
@@ -543,16 +541,6 @@ function leave() {
   doc.defaultView.setTimeout(() => { for (const el of doc.querySelectorAll(`[data-lk-left="${stamp}"]`)) el.remove(); for (const el of doc.querySelectorAll(`[data-lk-leaving="${stamp}"]`)) el.removeAttribute('data-lk-leaving'); }, LEFT_MS);
 }
 
-// Under the title and the page's properties, above the page's own bullets: the last thing inside the title's block. null where
-// the page has no title of its own (a bullet shown as a page).
-function pageUnder(el, name) {
-  // A page in the sidebar has no title block: there it is the box that holds the page's properties, above its bullets.
-  const block = own(el, ':scope > .page-inner .ls-page-title .ls-block') || (el.closest(SIDE_PAGE) ? own(el, ':scope > .page-inner .ls-sidebar-page-properties')?.parentElement : null);
-  if (!block) return null;
-  let under = [...block.children].find(child => child.classList.contains(name));
-  if (!under) { under = host().createElement('div'); under.className = name; block.appendChild(under); }
-  return under;
-}
 // Under the title's own row and above the page's properties, inside the title's block.
 function pageHead(el, name, above = false) {
   const row = own(el, ':scope > .page-inner .ls-page-title .ls-block > .is-page-title-row');
@@ -3033,5 +3021,5 @@ async function mainPage() {
 // Logseq's right sidebar: whether it is open, and opening or shutting it (Search puts it back as it was).
 const sidebar = { isOpen: sideOpen, setOpen };
 const ownVersion = () => logseq.baseInfo?.version || '';
-G.touch = { note, paused, ownVersion, writingLine, progress, ready, finished, menuDress, emptyValue, gone, scrolled, hyperLink, linkShortcut, ednOut, ednIn, workerLog, copyFile, graphBackup, graphRepair, hiddenToggles, quotePages, TAGGING, openPage: mainPage, file, pdfText, fileInto, kept, keptParts, search, makeProperty, makeTag, addresses, sideKinds, sideNav, notices, destroying, goes, menuLines, topMenu, menuItem, menuLineWords, valueButtons, ownLineCss, ownLines, actingBlocks, actingNode, tagFirstProperties, keep, settingsChanged, copy, front, save, print, settled, pictures, queryShown, dragBand, graphChanged, graphs, sidebar, glide, sidePages, here, emptySlots, fillEmpty, busy, floating, titleEnd, tagCells, hushTags, hushProps, watch, changed, writing, writingIn, edit, digs, once, seat, names, plugins, tableBar, pages, hold, HELD, starting, pageFoot, pageUnder, pageHead, editor, open, openUrl, left, tagList, key, command, commands, logseqCommands, keysRead, keepPlace, setDown, section, page, toolbar, icon, statusIcon, HIDES, HIDES_TAGS, PAGE, foldedSpots, bulletBox, singleDollar, nativeSideSearch, nativeSearchGroups, unbare, FOLDED, handOver, leave, mayShow, joined, endPresses, unshown, at: { WORDLESS, NO_VALUE, BULLET, ROWS_OF, PRESSED, AREA, OUT, TOASTS, TOAST, PILLS, SIDE_PAGE, NOTE_ROW } };
+G.touch = { note, paused, ownVersion, writingLine, progress, ready, finished, menuDress, emptyValue, gone, scrolled, hyperLink, linkShortcut, ednOut, ednIn, workerLog, copyFile, graphBackup, graphRepair, hiddenToggles, quotePages, TAGGING, openPage: mainPage, file, pdfText, fileInto, kept, keptParts, search, makeProperty, makeTag, addresses, sideKinds, sideNav, notices, destroying, goes, menuLines, topMenu, menuItem, menuLineWords, valueButtons, ownLineCss, ownLines, actingBlocks, actingNode, tagFirstProperties, keep, settingsChanged, copy, front, save, print, settled, pictures, queryShown, dragBand, graphChanged, graphs, sidebar, glide, sidePages, here, emptySlots, fillEmpty, busy, floating, titleEnd, tagCells, hushTags, hushProps, watch, changed, writing, writingIn, edit, digs, once, seat, names, plugins, tableBar, pages, hold, HELD, starting, pageFoot, pageHead, editor, open, openUrl, left, tagList, key, command, commands, logseqCommands, keysRead, keepPlace, setDown, section, page, toolbar, icon, statusIcon, HIDES, HIDES_TAGS, PAGE, foldedSpots, bulletBox, singleDollar, nativeSideSearch, nativeSearchGroups, unbare, FOLDED, handOver, leave, mayShow, joined, endPresses, unshown, at: { WORDLESS, NO_VALUE, BULLET, ROWS_OF, PRESSED, AREA, OUT, TOASTS, TOAST, PILLS, SIDE_PAGE, NOTE_ROW } };
 })();
