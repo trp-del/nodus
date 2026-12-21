@@ -1742,14 +1742,14 @@ const CHECKS = [
     const back = await look();
     return back.groups.join() === 'Bills|Payment Source:,Project|Part of:' && back.dots ? true : 'back ' + JSON.stringify(back);
   }],
-  ['a Derived row is one line, "name via Node"; pressing "via" shows its two links under it (its own link quiet, the node\'s property bold under the node\'s name) in a grey band, and the arrow before the node opens it in place (the owner, 21 December 2026)', async (page, frame) => {
+  ['a Derived row is one line, "name via Node", as tall as a Direct one; pressing "via" shows its two links under it (its own link quiet, the node\'s property bold under the node\'s name, both values one size) in a grey band, and the arrow before the node opens it in place (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' }));
     await sleep(2500);
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(4200);
     const row = page.locator('.lk-list[data-kind="assoc"] .lk-row:has(.lk-viaw)').first();
-    const look = () => row.evaluate(r => { const q = s => r.querySelector(s), shown = e => !!e && getComputedStyle(e).display !== 'none', bold = q('.lk-vjoin > .lk-prop, .lk-vprop .lk-prop'); return { via: !!q('.lk-viaw'), tilde: !!q('.lk-tilde'), links: shown(q('.lk-vlinks')), data: r.hasAttribute('data-links'), key: !!q('.lk-vkey'), bold: bold ? Number(getComputedStyle(bold).fontWeight) >= 600 : false, pill: !!q('.lk-vjoin > .lk-vval, .lk-vprop .lk-pill-page'), among: r.querySelectorAll('.lk-vrow').length > 1, open: r.dataset.open || '', via2: r.dataset.via || '', grey: getComputedStyle(r).backgroundColor }; });
+    const look = () => row.evaluate(r => { const q = s => r.querySelector(s), shown = e => !!e && getComputedStyle(e).display !== 'none', bold = q('.lk-vjoin > .lk-prop, .lk-vprop .lk-prop'); return { via: !!q('.lk-viaw'), tilde: !!q('.lk-tilde'), links: shown(q('.lk-vlinks')), data: r.hasAttribute('data-links'), key: !!q('.lk-vkey'), bold: bold ? Number(getComputedStyle(bold).fontWeight) >= 600 : false, pill: !!q('.lk-vjoin > .lk-vval, .lk-vprop .lk-pill-page'), among: r.querySelectorAll('.lk-vrow').length > 1, sizes: [...new Set([...r.querySelectorAll('.lk-vcol > a.lk-step, .lk-vval')].map(e => getComputedStyle(e).fontSize))].join(' '), tall: Math.round(r.getBoundingClientRect().height), direct: Math.min(...[...document.querySelectorAll('.lk-list[data-kind="direct"] .lk-row')].map(d => Math.round(d.getBoundingClientRect().height)).filter(Boolean)), open: r.dataset.open || '', via2: r.dataset.via || '', grey: getComputedStyle(r).backgroundColor }; });
     const rest = await look();
     await row.locator('.lk-viaw').click(); await sleep(1500);
     const links = await look();
@@ -1759,7 +1759,7 @@ const CHECKS = [
     const shut = await look();
     await row.locator('.lk-viaw').click(); await sleep(500);
     const end = await look();
-    return rest.via && !rest.tilde && !rest.links && !rest.data && links.links && links.data && links.key && links.bold && links.pill && links.among && links.grey !== 'rgba(0, 0, 0, 0)' && opened.open === '1' && opened.via2 && !shut.open && !end.links || JSON.stringify({ rest, links, opened, shut, end });
+    return rest.via && !rest.tilde && !rest.links && !rest.data && rest.tall <= rest.direct && links.links && !links.sizes.includes(' ') && links.data && links.key && links.bold && links.pill && links.among && links.grey !== 'rgba(0, 0, 0, 0)' && opened.open === '1' && opened.via2 && !shut.open && !end.links || JSON.stringify({ rest, links, opened, shut, end });
   }],
   ['one step further has no "Via" or ƒ line: its ⋯ holds Through (the routes, one ticked) and Look at (Flat list, Grouped by node, Compare, Timeline ...), and a view other than the flat list brings its bar back (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
