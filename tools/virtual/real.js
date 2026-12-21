@@ -1907,6 +1907,13 @@ const CHECKS = [
     const title = await page.evaluate(() => document.querySelector('.page-title, h1.title')?.innerText);
     return title === 'Electricity' || 'pressed the name, went to ' + title;
   }],
+  ['Derived holds only a thread that comes back: a page that points at a node pointing here; what the page points at, and what a node points at, is not offered (the owner, 21 December 2026: "the relations should just be things a couple degrees away, not connections like a graph spreading out"; "the different items that can chain back can be shown")', async (page, frame) => {
+    await frame().evaluate(() => PluginDoor.followed.clear());
+    const derived = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(4200); return page.evaluate(() => [...document.querySelectorAll('.lk-list[data-kind="assoc"] .lk-group-head')].map(h => h.innerText.replace(/\s+/g, ' ').trim())); };
+    const checking = await derived('Everyday Checking'), electricity = await derived('Electricity');
+    if (checking.join('|') !== 'Bill payment 3 via Electricity|Bill payment 1 via Internet') return 'Everyday Checking: ' + checking.join('|');
+    return electricity.length === 0 || 'Electricity: ' + electricity.join('|');
+  }],
   ['one step further has no "Via" or ƒ line, and its ⋯ holds only where the day stands (Beginning or End of the line), no Through and no Look at (the owner, 21 December 2026: "get rid of the menu overall. also, i want to be able to change date position")', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);

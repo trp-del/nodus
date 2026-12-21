@@ -33,23 +33,16 @@ async function add(made, node, selection, schemaRead) {
     for (const [ident, prop] of schema.props) { titles.set(ident, prop.title); ranges.set(ident, prop.range || []); }
     const lists = made.filter(l => l.kind === 'property' && l.rows.length);
     const skip = new Set([node.id, ...lists.flatMap(l => l.rows.map(r => r.id)), ...own.map(e => e[2])]);
-    const groups = new Map();
-    for (const [,ident,id] of own) {
-      if (!groups.has(ident)) groups.set(ident, []);
-      groups.get(ident).push(id);
-    }
-    for (const [ident,ids] of groups) lists.push({
-      kind: 'through', key: 'through:' + ident, name: 'Via ' + (titles.get(ident) || ident),
-      prop: { ident, title: titles.get(ident) || ident }, rows: [], ids
-    });
+    // Only a thread that comes back: a page that points at one of the nodes pointing here. What this page points at, and what a node points at
+    // that is not this page, spread out like a graph and are not offered (the owner, 21 December 2026: "the relations should just be things a couple degrees away,
+    // not connections like a graph spreading out"; "if there is an item that has the node in their property, then the different items that can chain back can be shown").
     const ids = list => (list.ids || list.rows.map(r => r.id)).slice(0,CAP);
     const mids = [...new Set(lists.flatMap(ids))];
     if (!mids.length) return made;
-    const [incoming,outgoing] = await Promise.all([true,false].map(async reverse =>
-      (await G.read.derivedEdges(mids,reverse))));
+    const incoming = await G.read.derivedEdges(mids, true), outgoing = [];
     const results = new Set(), needed = new Set(), pending = [];
     for (const list of lists) {
-      const outward = list.kind === 'through', members = ids(list);
+      const outward = false, members = ids(list);
       const cands = T.routes({ first:list.prop.ident, outward, members, incoming, outgoing, tagsOf, happen, ranges, titles, skip });
       if (!cands.length) continue;
       const active = pick(cands, selection, list.key, T.kept(kept.get(), list.key));
