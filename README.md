@@ -2800,10 +2800,10 @@ The owner, 20 December 2026, on a call, looking at the list heads and their menu
 
 ### Changed in 0.128.0
 
-The owner, 20 and 21 December 2026, over many drawings of the Associations: "put the property with diamond, next to item on right in ( )", "get rid of dots and do ~", "an unfolded node should look exactly like if it was unfolded in the connections section with a vertical line directly from where it starts".
+The owner, 20 and 21 December 2026, over many drawings: "none of these do a good job of highlighting what exactly connects things", "start with the items", "use this" (the sketch), "connections and associations is too vague".
 
-- **Associations shows its rows at once**, grouped by type with the date at the right, with the first route chosen for you (no row of kinds to press, no "N results" line).
-- **Each row says what joined it**, as `Scan report ~ › Liver scan (Ordered by: ◇)`: the ~ stands close to the names, the arrow opens the middle node, and the brackets hold the property that ties it to this page with the page's diamond. Where this page holds the property, the pill is turned round: `(◇ Prop)`. A direct connection is not shown here: it is already in Connections.
-- **The arrow before the middle node opens it in place**, exactly as a node opens in Connections: a soft grey ground, a thin line starting under the arrow, its content indented under the name; opening something inside steps in again.
-- **The "Via … ƒ" line under Associations is gone.** The heading is the property and the ⋯ (turned round, `◇ Prop`, where this page holds the property). The ⋯ holds **Through** (the routes, the one in use ticked) and **Look at** (Flat list, Grouped by node, Compare, Timeline, Distribution and the rest, so no view was lost).
-- Checks: one check for the row, the arrow and the grey ground; the check of the derived tabs follows the route chosen for you. The check of the derived tabs is now one for the ⋯ menu below.
+- **The two sections have new names**: **Pages directly linked** (was Connections) and **Derived links** (was Associations). Pages directly linked hold what wrote a link pointing at the page; Derived links hold what follows from two written links in a row, so nobody wrote them.
+- **Derived links is one list, grouped by type**, the first route of every property together, each node once. There is no heading for a property, no "Via … ƒ" line and no tabs: the word, a thin line and the ⋯.
+- **A row is one line**: the name, a quiet `via Node` and the date at the right. Pressing `via Node` opens a soft grey band under it with the two links: the node's own link, quiet (`Bill Occurence of: › Electricity`), and, bold and hanging under the node's name, the property of that node that joins it to this page (`Payment Source: ◇`, turned round, `◇ Charged by`, where this page holds it). The arrow before the node opens it in place as a node opens in Pages directly linked, with its line.
+- **The ⋯ of Derived links** holds **Through** (the routes of each property, the one in use ticked) and **Look at** (Flat list, Grouped by node, Compare, Timeline, Distribution and the rest).
+- Checks: one for the row and its two links, one for the ⋯, and the check of the section follows the new names.

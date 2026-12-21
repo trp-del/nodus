@@ -1691,13 +1691,13 @@ const CHECKS = [
     const look = () => page.evaluate(() => {
       const wrap = document.querySelector('.lk-relwrap'), lists = [...wrap.querySelectorAll('.lk-relpage > .lk-list')], first = lists.find(one => one.dataset.kind === 'property');
       return { word: wrap.querySelector('.lk-relhead')?.innerText.trim(), kinds: lists.map(one => one.dataset.kind), groups: [...first.querySelectorAll('.lk-group-head .lk-tag')].map(one => one.textContent), tabs: first.querySelectorAll('.lk-list-name .lk-tab').length,
-        dotsFirst: !!first.querySelector('.lk-list-via .lk-dots'), fx: first.querySelectorAll('.lk-fx').length, assoc: !!wrap.querySelector('.lk-list[data-kind="assoc"] .lk-list-via .lk-dots') && !wrap.querySelector('.lk-fx, .lk-dtab'), section: wrap.querySelector('.lk-list[data-kind="section"]')?.innerText.trim() };
+        dotsFirst: !!first.querySelector('.lk-list-via .lk-dots'), fx: first.querySelectorAll('.lk-fx').length, assoc: !!wrap.querySelector('.lk-list[data-kind="assoc"] .lk-list-name .lk-dots') && !wrap.querySelector('.lk-fx, .lk-dtab, .lk-via-word'), section: wrap.querySelector('.lk-list[data-kind="assoc"] .lk-list-via')?.innerText.trim() };
     });
     const at = await look();
-    if (at.word !== 'Connections') return 'the section is ' + at.word;
+    if (at.word !== 'Pages directly linked') return 'the section is ' + at.word;
     if (at.groups.join() !== 'Bills') return 'groups ' + at.groups.join();
     if (at.tabs || at.fx || !at.dotsFirst) return 'head ' + JSON.stringify(at);
-    if (at.section !== 'Associations' || !at.assoc || at.kinds.indexOf('section') < at.kinds.lastIndexOf('property')) return 'associations ' + JSON.stringify(at);
+    if (at.section !== 'Derived links' || !at.assoc || at.kinds.indexOf('assoc') < at.kinds.lastIndexOf('property')) return 'associations ' + JSON.stringify(at);
     const organize = async word => { await page.locator('.lk-list[data-kind="property"] .lk-list-via .lk-dots').first().click(); await sleep(400);
       await page.locator('.lk-menu .lk-item', { hasText: 'Organize by' }).first().hover(); await sleep(500);
       await page.locator('.lk-menu .lk-item', { hasText: word }).last().click(); await sleep(1500); };
@@ -1722,20 +1722,24 @@ const CHECKS = [
     const back = await look();
     return back.groups.join() === 'Bills' && back.dotsFirst ? true : 'back ' + JSON.stringify(back);
   }],
-  ['an Associations row says what joined it, "~ ▸ Node (Property: ◇)", and the arrow before that node opens it in place under a grey band with its own line (the owner, 21 December 2026)', async (page, frame) => {
+  ['a Derived links row is one line, "name via Node"; pressing "via" shows its two links under it (its own link quiet, the node\'s property bold under the node\'s name) in a grey band, and the arrow before the node opens it in place (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' }));
     await sleep(2500);
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(4200);
-    const row = page.locator('.lk-row:has(.lk-via)').first();
-    const look = () => row.evaluate(r => { const v = r.querySelector('.lk-via'), o = r.querySelector(':scope > .lk-open'); return { tilde: !!v.querySelector('.lk-tilde'), arrow: !!v.querySelector('.lk-vfold'), pill: !!v.querySelector('.lk-vpill .lk-prop') && !!v.querySelector('.lk-vpill .lk-pill-page'), open: r.dataset.open || '', via: r.dataset.via || '', grey: getComputedStyle(r).backgroundColor, line: o ? getComputedStyle(o, '::before').width : '' }; });
-    const closed = await look();
+    const row = page.locator('.lk-list[data-kind="assoc"] .lk-row:has(.lk-viaw)').first();
+    const look = () => row.evaluate(r => { const q = s => r.querySelector(s), shown = e => !!e && getComputedStyle(e).display !== 'none', bold = q('.lk-vprop .lk-prop'); return { via: !!q('.lk-viaw'), tilde: !!q('.lk-tilde'), links: shown(q('.lk-vlinks')), data: r.hasAttribute('data-links'), key: !!q('.lk-vkey'), bold: bold ? Number(getComputedStyle(bold).fontWeight) >= 600 : false, pill: !!q('.lk-vprop .lk-pill-page'), open: r.dataset.open || '', via2: r.dataset.via || '', grey: getComputedStyle(r).backgroundColor }; });
+    const rest = await look();
+    await row.locator('.lk-viaw').click(); await sleep(600);
+    const links = await look();
     await row.locator('.lk-vfold').first().click(); await sleep(2500);
     const opened = await look();
     await row.locator('.lk-vfold').first().click(); await sleep(1500);
     const shut = await look();
-    return closed.tilde && closed.arrow && closed.pill && !closed.open && opened.open === '1' && opened.via && opened.grey !== 'rgba(0, 0, 0, 0)' && !shut.open && !shut.via || JSON.stringify({ closed, opened, shut });
+    await row.locator('.lk-viaw').click(); await sleep(500);
+    const end = await look();
+    return rest.via && !rest.tilde && !rest.links && !rest.data && links.links && links.data && links.key && links.bold && links.pill && links.grey !== 'rgba(0, 0, 0, 0)' && opened.open === '1' && opened.via2 && !shut.open && !end.links || JSON.stringify({ rest, links, opened, shut, end });
   }],
   ['one step further has no "Via" or ƒ line: its ⋯ holds Through (the routes, one ticked) and Look at (Flat list, Grouped by node, Compare, Timeline ...), and a view other than the flat list brings its bar back (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
@@ -1743,7 +1747,7 @@ const CHECKS = [
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4200);
     const box = page.locator('.lk-list[data-kind="assoc"]').first();
     const words = () => page.evaluate(() => [...document.querySelectorAll('.lk-menu .lk-item')].map(one => one.innerText.replace(/\s+/g, ' ').trim()));
-    const head = await box.evaluate(b => ({ via: !!b.querySelector('.lk-via-word'), fx: !!b.querySelector('.lk-fx, .lk-dtab'), dots: !!b.querySelector('.lk-list-via .lk-dots') }));
+    const head = await box.evaluate(b => ({ via: !!b.querySelector('.lk-via-word'), fx: !!b.querySelector('.lk-fx, .lk-dtab'), dots: !!b.querySelector('.lk-list-name .lk-dots') }));
     if (head.via || head.fx || !head.dots) return 'head ' + JSON.stringify(head);
     await box.locator('.lk-dots').first().click(); await sleep(400);
     const main = await words();
@@ -2021,7 +2025,7 @@ const fold = page => press(page, 'true'), unfold = page => press(page, 'false');
   // --only words: just the checks whose name holds them (several, split by |); --area lists: the checks of a list's head, its
   // menus and the lists one step further, a few minutes in place of the whole run (the owner, 20 December 2026: "why is it 25
   // minutes for not substantial change"). The whole run is for a release.
-  const AREAS = { lists: ['a property\'s list is headed', 'the section is Connections', 'an Associations row says', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
+  const AREAS = { lists: ['a property\'s list is headed', 'the section is Connections', 'a Derived links row', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
   const only = arg('--area', '') ? AREAS[arg('--area', '')] || [] : arg('--only', '').split('|').filter(Boolean);
   for (const [name, check] of CHECKS.filter(([name]) => !only.length || only.some(words => name.includes(words)))) {
     // Every check starts with Logseq's left sidebar closed: one check opens it, and left open it took 246 from the page for every

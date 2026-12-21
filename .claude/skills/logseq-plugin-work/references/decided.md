@@ -678,3 +678,5 @@ the README and the end of `HANDOFF.md`, and bring this file up to date if they s
 
 
 - **The two sections are called "Pages directly linked" and "Derived links"** (the owner, 21 December 2026, after "connections and associations is too vague"; "Direct links" was said first, then changed to this): the first holds pages that wrote a link pointing at this page; the second holds what follows from two written links in a row, so nobody wrote it (the plugin works it out). Replaces "Connections" and "Associations" in the section headings and the words about them; not renamed in the code yet.
+
+- **Built in 0.128.0 (not released)**: the Derived links layout of the owner's sketch ("use this", 21 December 2026): grouped by type, one line per node with a quiet `via Node`, the two links under it on a press, in a grey band. Where no direction word was drawn, a link held by the middle node reads `← Prop:`.

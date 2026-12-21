@@ -88,6 +88,7 @@ const tabLabel = one => one.propertySuffix
 /* What the tab row shows for a list now. The kind tab in force narrows the nodes the relations are asked of; the kept ones lead;
    the one being looked at (state.view.derived) is a kept tab or, if not kept, the new one. */
 function view(state, list) {
+  if (list.parts) return merge(state, list);
   const d = list.derived;
   if (!d || !on()) return null;
   const key = list.derivedKey || list.key, now = state.view.kinds.get(key) || '', held = T.kept(kept.get(), key);
@@ -155,15 +156,33 @@ function act(state, event, box) {
   state.redraw();
   return true;
 }
+/* Derived links is one list: what every route found, each node once (found by two routes it says both), with what the
+   views (Compare, Timeline ...) read about them put together (the owner, 21 December 2026: results first, grouped by type). */
+function merge(state, list) {
+  const rows = new Map(), held = new Map(), fields = new Map(), edges = [], sources = new Map();
+  let any = false, unavailable = false;
+  for (const part of list.parts) {
+    const dv = view(state, part);
+    if (!dv?.rows) continue;
+    any = true;
+    for (const row of dv.rows) { const old = rows.get(row.uuid); if (!old) rows.set(row.uuid, { ...row }); else old.under = [...(old.under || []), ...(row.under || [])]; }
+    const f = part.derived?.facts;
+    if (f?.unavailable) unavailable = true;
+    else if (f) { for (const [k, v] of f.held) held.set(k, v); for (const [k, v] of f.fields) fields.set(k, v); edges.push(...f.edges); for (const [k, v] of f.sources) sources.set(k, v); }
+  }
+  list.derived = { facts: unavailable ? { unavailable: true } : { held, fields, edges, sources } };
+  return any ? { loose: [], kept: [], fresh: null, open: 'all', rows: [...rows.values()] } : null;
+}
 // The routes a list can be looked at through, for the ⋯ menu (these were the ƒ and the tabs under the heading).
 function routes(state, list) {
+  if (list.parts) return list.parts.flatMap(part => { const one = routes(state, part); return one.length ? [{ group: part.prop.title }, ...one] : []; });
   const dv = view(state, list), key = list.derivedKey || list.key;
   if (!dv) return [];
   const seen = new Set(), all = [...dv.kept, ...(dv.fresh ? [dv.fresh] : []), ...dv.loose].filter(one => !seen.has(one.ident) && seen.add(one.ident));
   return all.map(one => ({ word: back(one), propertySuffix: one.propertySuffix, face: one.descriptive ? '' : 'prop', value: String(one.n), on: dv.open === one.ident, take: () => { state.view.derived.set(key, one.ident); state.again(); } }));
 }
 G.followed = { add, view, tabs, routes, act, clear: () => kept.set([]) };
-G.part({ key: 'through', title: 'Associations', about: 'What is one step further: follow two property links in either direction, under Associations below Connections. Use ƒ to preview a relation and + to keep its tab.',
+G.part({ key: 'through', title: 'Derived links', about: 'What is one step further: follow two property links in either direction, under Derived links below Pages directly linked. Use ƒ to preview a relation and + to keep its tab.',
   settings: [{ key: 'throughRoot', type: 'string', default: '', title: 'Happenings root tag (optional)', description: 'Rank results tagged with this tag or its descendants first. Leave blank to discover relations without a preferred tag.' }],
   start() {} });
 })();

@@ -79,7 +79,7 @@ const dots = () => `<button type="button" class="lk-dots" title="View and more" 
 // The second line of a list's head: its kinds, what is new, the + and the ⋯, what is set, the days.
 function head(state, list, made, plus, today) {
   const dotted = dots();
-  if (list.kind === 'through' || list.kind === 'assoc') return '';   // the heading is the property and the ⋯ (node/node.js)
+  if (list.kind === 'through' || list.kind === 'assoc') return dotted;   // the section's word and line stand on the first line (node/node.js); the ⋯ at its end
   const tab = (kind, word, n, on, extra = '') => `<button type="button" class="lk-tab${on ? ' on' : ''}${extra}" data-kind="${G.esc(kind)}" aria-pressed="${on}">${G.esc(word)}${n == null ? '' : ` <span class="lk-n">${n}</span>`}</button>`;
   const kinds = [], typed = list.kind === 'property';   // the head's words, one piece each, in order; a property's list has no kinds: by type the types head the nodes, flat each node says its type
   if (typed) { /* the ⋯ stands on the first line, after the property (node/node.js) */ }
