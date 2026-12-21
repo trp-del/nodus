@@ -53,7 +53,7 @@ function viaHtml(under, names) {
     : `<span class="lk-vpill"><span class="lk-prop">${G.esc(one.first)}</span>:<span class="lk-pill-page"></span></span>`;
   const more = under.length > 1 ? ` and ${under.length - 1} more` : '';
   // One line at rest: "via Node". Its two links stand under it when it is pressed: the node's own link (quiet) and the property of the node that joins it to this page (bold, hanging under the node's name).
-  return `<button type="button" class="lk-viaw" aria-expanded="false" title="Show the links">via ${name}${more}</button><span class="lk-vlinks"><span class="lk-vkey">${one.onSource ? '← ' : ''}${key}:</span><button type="button" class="lk-vfold" data-via="${uuid}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><span class="lk-vcol"><a class="lk-step" data-to="${uuid}">${name}</a>${one.first ? `<span class="lk-vprop">${pill}</span>` : ''}</span></span>`;
+  return `<button type="button" class="lk-viaw" aria-expanded="false" title="Show the links"><span class="lk-vword">via</span> ${name}${more}</button><span class="lk-vlinks"><span class="lk-vkey">${one.onSource ? '← ' : ''}${key}:</span><button type="button" class="lk-vfold" data-via="${uuid}" aria-label="Open" aria-expanded="false">${G.node.CHEV}</button><span class="lk-vcol"><a class="lk-step" data-to="${uuid}">${name}</a>${one.first ? `<span class="lk-vprop">${pill}</span>` : ''}</span></span>`;
 }
 function html(node, { names, statuses, tagShown, day, said }) {
   const circle = statusHtml(node, statuses);
@@ -253,11 +253,12 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-lacks { appearance: none; border: 0; background: none; padding: 0; font: inherit; font-size: var(--lk-small); white-space: nowrap; text-align: start; color: var(--lk-off); cursor: pointer; }
 .lk-lacks:hover, .lk-lacks:focus-visible { color: var(--lk-text); outline: none; }
 /* A node found one step further: "via Node" after its words, its two links under it once pressed (the owner, 21 December 2026). */
-.lk-viaw { appearance: none; border: 0; background: none; padding: 0; margin-left: 16px; font: inherit; font-size: var(--lk-small); color: var(--lk-off); cursor: pointer; white-space: nowrap; }
+.lk-viaw { appearance: none; border: 0; background: none; padding: 0; margin-left: 8px; font: inherit; font-size: var(--lk-small); color: var(--lk-quiet); cursor: pointer; white-space: nowrap; }
+.lk-vword { font-size: 11px; color: var(--lk-off); }   /* "via" smaller and lighter than the node's name, the whole close after the words (the owner, 21 December 2026: "that via looks weird") */
 .lk-viaw:hover, .lk-viaw:focus-visible { color: var(--lk-text); outline: none; }
-.lk-vlinks { display: none; align-items: flex-start; margin: 4px 0 2px 6px; font-size: var(--lk-words-size); color: var(--lk-quiet); }
+.lk-vlinks { display: none; align-items: flex-start; margin: 4px 0 2px 6px; font-size: var(--lk-small); color: var(--lk-quiet); }   /* the two links, the node and its property in one size, the same as "via" (the owner, 21 December 2026: "font sizes between things don't seem to make sense") */
 .lk-row[data-links] .lk-vlinks { display: flex; }
-.lk-vkey { font-family: var(--lk-prop-face); font-size: var(--lk-small); color: var(--lk-quiet); line-height: 22px; margin-right: 2px; }
+.lk-vkey { font-family: var(--lk-prop-face); font-size: inherit; color: var(--lk-quiet); line-height: 22px; margin-right: 2px; }
 .lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; }
 .lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
 .lk-vfold[aria-expanded="true"] svg { transform: rotate(90deg); }
@@ -266,8 +267,8 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vcol > a.lk-step { color: var(--lk-quiet); text-decoration: none; cursor: pointer; line-height: 22px; }
 .lk-vcol > a.lk-step:hover { color: var(--lk-text); }
 .lk-vprop { margin-top: 2px; }
-.lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: var(--lk-small); font-weight: 700; color: var(--lk-text); }
-.lk-vpill > .lk-prop { font-weight: 700; color: var(--lk-text); }
+.lk-vpill { display: inline-flex; align-items: center; font-family: var(--lk-prop-face); font-size: inherit; font-weight: 700; color: var(--lk-text); }
+.lk-vpill > .lk-prop { font-weight: 700; font-size: 1em; color: var(--lk-text); }
 .lk-vpill > .lk-pill-page { flex: none; width: 15px; height: 15px; margin-left: .35em; background: currentColor; -webkit-mask: var(--lk-kind-page) center / 100% 100% no-repeat; mask: var(--lk-kind-page) center / 100% 100% no-repeat; }
 .lk-vpill.lk-vout > .lk-pill-page { margin: 0 .35em 0 0; }
 .lk-sits { display: block; font-size: var(--lk-small); line-height: 18px; color: var(--lk-quiet); margin: -2px 0 2px; }
