@@ -280,10 +280,11 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-dl > a.lk-step, .lk-vlinks a.lk-step { overflow-wrap: normal; word-break: normal; }
 .lk-dl > a.lk-step, .lk-vlinks a.lk-step { color: var(--lk-text); font-size: var(--lk-line-size); text-decoration: underline; text-decoration-color: var(--lk-hair); text-underline-offset: 3px; cursor: pointer; }
 .lk-dl > a.lk-step:hover, .lk-vlinks a.lk-step:hover { text-decoration-color: var(--lk-line); }
-.lk-vlinks { display: grid; grid-template-columns: max-content minmax(0, 1fr); align-items: baseline; gap: 2px 14px; margin: 2px 0 2px 0; color: var(--lk-quiet); }
+.lk-vlinks { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin: 2px 0 2px 0; color: var(--lk-quiet); }   /* the two links on one line, the second after a ∋ (the owner, 21 December 2026: "do b but with ∋"; the second link is the middle page's property, so it never stands in the bullet's own column); in a narrow window it drops under the names */
 .lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
 .lk-vname { display: inline-flex; align-items: baseline; gap: 2px; }
-.lk-vjoin { grid-column: 2; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; padding-left: 25px; }   /* its words start one step in from the first arrow's middle, where the line of an opened name would run beside them */
+.lk-vjoin { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
+.lk-vjoin::before { content: "\\220b"; color: var(--lk-off); }
 .lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; opacity: 0; transition: opacity var(--lk-fade); }   /* its room is kept, so the names do not move when it shows (the owner: nothing shifts on unfolding) */
 .lk-row:hover .lk-vfold, .lk-row[data-open] .lk-vfold, .lk-vfold:focus-visible, .lk-vfold[aria-expanded="true"] { opacity: 1; }
 .lk-vfold svg { width: 11px; height: 11px; transition: transform var(--lk-fade); }
