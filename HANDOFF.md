@@ -824,3 +824,10 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   **Not seen in a real Logseq** (the cloud container's test Logseq could not be reached from where this was built): the line's place and look,
   the key against Logseq's own keys, and what `logseq.Net` hands back for a 500. Account and counts: `reports/AFM 3 Core with Logseq.md`.
   **Next:** the owner tries it; a real-Logseq check for the line and the key; "running" mark in Preferences; the licence question.
+- **0.132.0** (21 December 2026, "ok lets try properties now", "this. lets develop it"): **values** for a tagged bullet, in the same part as Suggest a tag
+  (`write/suggest.js`, key `afmTag`, inner switch `afmValuesOn`). `core/propchoice.js` asks (the tag's empty properties with what each takes, the
+  person's own tagged bullets of the same tag as examples, shown with their values as their words say them) and settles the answer (the model copies,
+  the plugin reads the day and the number and drops what the note does not hold); `ground/read.js` `filed()` now carries each bullet's id. Writes through
+  `G.write.setText/setDay/setNode`, one step of Undo each, only into a still-empty property. Tests: `test/propchoice.test.js`, `test/suggest.test.js`.
+  Counts and what goes wrong: `reports/AFM 3 Core with Logseq.md`. **Not seen in a real Logseq**; Advanced not measured for values.
+  **Next:** the owner tries it; the year of a day said without one (this year now); URL, time and tick properties are not filled.
