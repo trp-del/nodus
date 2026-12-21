@@ -2905,3 +2905,10 @@ The owner, 21 December 2026, shown the ⋯ of Derived: "I don't understand ... t
 
 - **The ⋯ of Derived holds only where the day stands**: Beginning of the line or End of the line, the one in use ticked. Through (the routes) and Look at (Flat list, Grouped by node, Compare, Timeline) are gone from it; Derived always shows what every route found, as a flat list.
 - Checks: the check of the ⋯ now looks for exactly those two lines, and that pressing them moves the day.
+
+### Changed in 0.135.0
+
+The owner, 21 December 2026, of a scan listed under a doctor "via City of Hope" that could not link back to the doctor: "the relations should just be things a couple degrees away, not connections like a graph spreading out"; "if there is an item that has the node in their property, then the different items that can chain back can be shown".
+
+- **Derived shows only a thread that comes back**: a page is listed when it points at a node that points at this page. Pages that only share a middle page with this one, what this page itself points at, and what a node points at beyond this page are no longer listed.
+- Checks: a new check on the test graph (Everyday Checking keeps its two bill payments, Electricity has no Derived); the check of the ⋯ is unchanged.
