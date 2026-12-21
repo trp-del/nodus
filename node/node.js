@@ -969,16 +969,18 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 /* The levels show: one soft band for the node opened from a row; a node dug into stands under the value it was reached
    through, its rows starting where the value's words start, with a guide line down from the value's arrow. It takes its room
    in one move, once Logseq has drawn it. */
-.lk-row > .lk-open { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); padding: 0 8px 6px 0; }   /* a soft band and the hairline down its side (the owner, 26 November 2026, of a picture with both: "have it look like this") */
+.lk-row > .lk-open { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner-band); padding: 0 8px 6px 0; }   /* a soft band and the hairline down its side (the owner, 26 November 2026, of a picture with both: "have it look like this") */
 /* A line down the left side of the node opened from a row, from under its own line to its foot, as before the rebuild. */
 /* ... under the row's dot, as Logseq draws a bullet's line down to its children: the dot's box is the mark's box at the band's start. */
-.lk-row[data-links] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); }   /* a derived node whose two links are shown stands in a soft band, as an opened node does */
-.lk-row[data-via] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner); }   /* opened by the arrow of the node it came through: the band holds the line too, and the line stays */
+.lk-row[data-links] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner-band); }   /* a derived node whose two links are shown stands in a soft band, as an opened node does */
+.lk-row[data-via] { background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner-band); }   /* opened by the arrow of the node it came through: the band holds the line too, and the line stays */
 .lk-row[data-via][data-open] > .lk-line { display: flex; }
 .lk-row[data-via] > .lk-open { background: none; padding-left: var(--lk-via-pad, 0px) !important; margin-left: 0; }
 .lk-row[data-via] > .lk-open::before { left: var(--lk-via-x, 0px); top: var(--lk-via-top, 0px); }   /* the line starts right under the arrow, beside the node's properties */
 .lk-row > .lk-open::before { content: ""; position: absolute; left: calc(var(--lk-mark-box) / 2 - .5px - var(--lk-open-shift)); top: 28px; bottom: 8px; width: 1px; background: var(--lk-line); pointer-events: none; }
 .lk-dugopen { position: absolute; right: 0; margin: 0; padding: 0 0 6px 14px; opacity: 0; pointer-events: none; container: lk-list / inline-size; }   /* a dug node is measured by its own width, so where it is narrow its rows take the narrow layout (name over value) */
+.lk-dugopen { isolation: isolate; }
+.lk-dugopen::after { content: ""; position: absolute; z-index: -1; left: -20px; top: -28px; right: 0; bottom: 0; background: color-mix(in srgb, var(--lk-text) 3.5%, transparent); border-radius: var(--lk-corner-band); pointer-events: none; }   /* a value dug open stands in a soft band from its arrow down, as an opened bullet does (the owner, 22 December 2026: "why is the second unfold ... not given a grey box?") */
 .lk-dugopen[data-whole] { opacity: 1; pointer-events: auto; transition: opacity .16s ease .04s; }
 .lk-dugopen.lk-flow { position: relative; margin: 2px 0 6px 28px; }
 /* The guide line runs down from the middle of the arrow before the value: the arrow's box is 12 wide and ends 4 before the value's words. */
