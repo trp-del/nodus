@@ -1677,7 +1677,7 @@ const CHECKS = [
     }
     return true;
   }],
-  ['in Direct a type\'s line says its property, "Bills 2  with Payment Source: ◇": the property as a property is drawn everywhere (the mono face, grey, regular) as large as the name after "via" with the page\'s diamond, on the type\'s middle line; a tag is written in Cutive Mono, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 21 December 2026)', async (page) => {
+  ['in Direct a type\'s line says its property, "Bills 2  with Payment Source: ◇": the property as a property is drawn everywhere (the mono face, grey, regular) as large as the name after "via" with the page\'s diamond, on the type\'s middle line; a tag is written in iA Writer Quattro, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 21 December 2026)', async (page) => {
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(3500);
     const got = await page.evaluate(() => {
@@ -1695,7 +1695,7 @@ const CHECKS = [
       if (!/LK Fragment/.test(look.fontFamily) || Number(look.fontWeight) > 400 || look.fontSize !== getComputedStyle(document.querySelector('.lk-gvia, .lk-viaw') || head.querySelector('.lk-n')).fontSize || look.color !== getComputedStyle(head.querySelector('.lk-n')).color && look.color === getComputedStyle(document.body).color) return 'property look ' + [look.fontFamily, look.fontWeight, look.fontSize, look.color].join(' ');
       const marks = [tag, head.querySelector('.lk-n'), prop, diamond].map(mid);
       if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
-      if (!/^"?LK Cutive Mono/.test(getComputedStyle(tag).fontFamily) || !document.fonts.check('14px "LK Cutive Mono"')) return 'tag face: ' + getComputedStyle(tag).fontFamily;
+      if (!/^"?LK Quattro/.test(getComputedStyle(tag).fontFamily) || !document.fonts.check('14px "LK Quattro"')) return 'tag face: ' + getComputedStyle(tag).fontFamily;
       if (parseFloat(getComputedStyle(tag).fontSize) < 14.5) return 'heading tag ' + getComputedStyle(tag).fontSize;
       return tag.textContent;
     });
