@@ -813,3 +813,21 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   property where the words left no doubt are gone (core/sure.js `sure`, ground/read.js `writing`). The part keeps its key `sure`,
   now titled "Link web addresses", off by default; its inner switch is gone, so a copy with the part on has the links on.
   Auto-link names (write/link.js) stays: the owner was asked and chose to remove only Certain values.
+- **0.131.0** (21 December 2026, "build plugin feature to nodus to use AFM 3 Core via fm serve", "it is pretty good", "Yes, build it", "read best
+  practices from apple before building"): **Suggest a tag**, off by default, Option-Return in a bullet with no tag. `core/tagchoice.js` decides
+  (the tags as an outline, `instructions`, up to four of the person's own tagged bullets as `examples`, `question` held under about 9,000
+  letters, `choose` following the model's path down the real tree and cutting it where a name is not a real tag); `ground/afm.js` reaches
+  `fm serve` through Logseq's own request (a request with a page's origin is refused with 403), `ground/read.js` `filed()` reads the tagged
+  bullets; `write/suggest.js` draws the line under the words (`touch.writingLine`) and puts the tag on at the second press. Tests:
+  `test/tagchoice.test.js`, `test/suggest.test.js` (the part run with a made-up Logseq and model). `tools/afm-at-login.sh` keeps `fm serve`
+  running from login (a launch agent; runs on the owner's Mac only). Plain text, never a structured reply (health notes were refused 6 in 7).
+  **Not seen in a real Logseq** (the cloud container's test Logseq could not be reached from where this was built): the line's place and look,
+  the key against Logseq's own keys, and what `logseq.Net` hands back for a 500. Account and counts: `reports/AFM 3 Core with Logseq.md`.
+  **Next:** the owner tries it; a real-Logseq check for the line and the key; "running" mark in Preferences; the licence question.
+- **0.132.0** (21 December 2026, "ok lets try properties now", "this. lets develop it"): **values** for a tagged bullet, in the same part as Suggest a tag
+  (`write/suggest.js`, key `afmTag`, inner switch `afmValuesOn`). `core/propchoice.js` asks (the tag's empty properties with what each takes, the
+  person's own tagged bullets of the same tag as examples, shown with their values as their words say them) and settles the answer (the model copies,
+  the plugin reads the day and the number and drops what the note does not hold); `ground/read.js` `filed()` now carries each bullet's id. Writes through
+  `G.write.setText/setDay/setNode`, one step of Undo each, only into a still-empty property. Tests: `test/propchoice.test.js`, `test/suggest.test.js`.
+  Counts and what goes wrong: `reports/AFM 3 Core with Logseq.md`. **Not seen in a real Logseq**; Advanced not measured for values.
+  **Next:** the owner tries it; the year of a day said without one (this year now); URL, time and tick properties are not filled.

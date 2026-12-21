@@ -13,7 +13,7 @@ const G = window.PluginDoor, H = G.hidden;
 const GROUPS = [
   ['Search and moving around', ['search', 'graphs', 'glide', 'keys', 'calm-ready', 'readyAt', 'calm-search', 'calm-chrome'], 'search'],
   ['Writing', ['headings', 'notes', 'dollar', 'hyper', 'names', 'sure'], 'pencil'],
-  ['Tags', ['ontology', 'where', 'placing', 'kind', 'place'], 'tag'],
+  ['Tags', ['ontology', 'where', 'placing', 'kind', 'place', 'afmTag'], 'tag'],
   ['Properties', ['propmenu', 'moving', 'calm-pills', 'calm-empties', 'ownLineText', 'ownLineNames', 'calm-add'], 'list-details'],
   ['Tasks', ['todo', 'finishedNames', 'calm-overdue', 'calm-times', 'calm-today'], 'checkbox'],
   ['Pages', ['relations', 'through', 'folded', 'calm-title', 'calm-actions', 'calm-pictures', 'calm-files', 'calm-quotes', 'calm-table', 'calm-side'], 'file-text'],
@@ -43,6 +43,7 @@ const SKETCH = {
   // a tag, and since 0.99.0 what a tagged bullet's empty properties may hold
   sure: () => r(dot, t('See <u>example.com</u> for the form')),
   where: () => r(dot, t('Paid the plumber #')) + pop(lit(t('Continuant')), r(in1, t('Entity')), r(in1, in1, t('Person')), r(t('Occurent')), r(in1, t('Bill payment'))),
+  afmTag: () => r(dot, t('Paid the plumber 85 dollars on 3 March')) + r(in1, `<span class="lk-pv-t" style="text-decoration:underline dashed;text-underline-offset:4px">Bill payment</span>`, gap, k('⌥↩'), q('tag it')) + r(in1, q('Amount'), `<span class="lk-pv-t" style="text-decoration:underline dashed;text-underline-offset:4px">85</span>`, gap, q('Date'), `<span class="lk-pv-t" style="text-decoration:underline dashed;text-underline-offset:4px">Mar 3</span>`, gap, k('⌥↩'), q('fill in')),
   placing: () => r(dot, t('Met the new #Electrician')) + pop(r(q('Put “Electrician” under')), lit(in1, t('Person')), r(in1, t('Organization'))),
   kind: () => r(dot, t('Called [[Bright Utilities]]')) + pop(r(q('“Bright Utilities” is a')), lit(t('Company')), r(t('Person')), r(t('Just a page'))),
   propmenu: () => pop(r(q('<b>From its tags</b>')), lit(t('Amount')), r(t('Due')), '<hr>', r(t('Account')), r(t('Notes'))),

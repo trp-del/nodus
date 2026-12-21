@@ -23,6 +23,7 @@
      read.finished(names)     the finished tasks: Map uuid -> 'done' | 'canceled' (Done, Canceled and the statuses named)
      read.tags()              id -> { id, title, uuid, parents: [id] }   the person's own tags and what each sits under
      read.tagsOf(id)          the ids of a node's own tags
+     read.filed()             the bullets that hold one of the person's tags: [{ id, uuid, words, page, tags: [id] }], 3000 at most
      read.tagIds()            the ids of the person's tags as they are this moment (never kept)
      read.tagPairs()          [[tag id, node id]]   which node holds which of the person's tags
      read.holding()           property ident -> [node id]   the nodes that hold something under each of the person's properties
@@ -851,6 +852,17 @@ const recentKinds = async () => kindsOf(await Promise.resolve(logseq.App.getCurr
 const favoriteKinds = async () => kindsOf(await Promise.resolve(logseq.App.getCurrentGraphFavorites?.()).catch(() => null));
 /* The bullets that hold one of the person's tags, by their words: a thing given a kind where it was written, not on a page of
    its own ("Names become links" links those too). [{ uuid, title }] */
+/* The bullets that hold one of the person's tags, with the page each stands on and the tags it holds: what the on-device model is
+   shown as examples of how this person tags (core/tagchoice.js; the owner, 21 December 2026). Words only as the graph keeps
+   them; never the values of a property. At most 3000, kept until the graph's tags change. */
+const filed = () => once('filed', async () => {
+  const mine = [...(await tags()).keys()];
+  if (!mine.length) return [];
+  const rows = await q(`[:find ?u ?title ?pt ?t ?b :where ${among('?t', mine)} [?b :block/tags ?t] [?b :block/uuid ?u] [?b :block/title ?title] [?b :block/page ?pg] [?pg :block/title ?pt] (not [?b :block/name _]) (not [?b :logseq.property/created-from-property _]) ${LIVE}]`);
+  const out = new Map();
+  for (const [uuid, title, page, tag, id] of rows) { const one = out.get(uuid) || { id, uuid: String(uuid).toLowerCase(), words: String(title ?? ''), page: String(page ?? ''), tags: [] }; one.tags.push(tag); out.set(uuid, one); }
+  return [...out.values()].filter(one => one.words.trim()).slice(0, 3000);
+});
 const bulletNames = () => once('bulletNames', async () => { const mine = [...(await tags()).keys()]; return mine.length ? (await q(`[:find ?u ?title :where ${among('?t', mine)} [?b :block/tags ?t] [?b :block/uuid ?u] [?b :block/title ?title] (not [?b :block/name _]) ${LIVE}]`)).map(([uuid, title]) => ({ uuid: String(uuid), title: String(title) })) : []; });
 const pageNames = () => once('pageNames', async () => (await q(`[:find ?b ?u ?title :where [?b :block/name _] [?b :block/uuid ?u] [?b :block/title ?title] (not [?b :block/journal-day _]) (not [?b :logseq.property/built-in? true]) ${LIVE}]`))
   .map(([id, uuid, title]) => ({ id, uuid: String(uuid).toLowerCase(), title: String(title) })).filter(page => page.title));
@@ -1104,5 +1116,5 @@ async function folded(uuids) {
   return out;
 }
 
-G.read = { heldMany, derivedEdges, structureRows, structureTitles, structurePreview, note, notes, plans, nowFinished, shutTasks, allFiles, finished, among, amongUuids, bulletNames, mentions, holdersOfMany, emptiesOf, priorities, tagProps, gives, rangeOf, recentKinds, favoriteKinds, files, fileTwin, chosen, sheet, recent, pageNames, pageNamed, outline, choices, recycled, held, where, withLines, byUuids, schema, typed, search, tagged, values, tasks, journal, q, node, opened, describe, pointingAt, dues, names, properties, statuses, tags, tagIds, tagPairs, relations, holders, under, asKept, graph, newPages, tagsOf, isId, UUID, reach, folded, holding, forget };
+G.read = { filed, heldMany, derivedEdges, structureRows, structureTitles, structurePreview, note, notes, plans, nowFinished, shutTasks, allFiles, finished, among, amongUuids, bulletNames, mentions, holdersOfMany, emptiesOf, priorities, tagProps, gives, rangeOf, recentKinds, favoriteKinds, files, fileTwin, chosen, sheet, recent, pageNames, pageNamed, outline, choices, recycled, held, where, withLines, byUuids, schema, typed, search, tagged, values, tasks, journal, q, node, opened, describe, pointingAt, dues, names, properties, statuses, tags, tagIds, tagPairs, relations, holders, under, asKept, graph, newPages, tagsOf, isId, UUID, reach, folded, holding, forget };
 })();

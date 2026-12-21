@@ -2843,7 +2843,24 @@ The owner, 21 December 2026: "the linked section will be called Relations and ma
 - **The + is on each type's line**: it adds a node of that type with that property. The ⋯ (Organize by, Sort by, Select several) and the days stand on the Direct line. **Flat list** gives a line for each property with its nodes, each saying its type. **Take out this page** takes it out of every property it is held under; a node dragged onto another type's line gets that line's property.
 - Checks: the check of the section looks for Relations, Direct and Derived, the two properties of the test page in one list, Organize by turning it flat and back; the check of a type's line looks for the property after the count in a property's look and size, on the line's middle.
 
-### Changed in 0.131.0
+### Added in 0.131.0
+
+The owner, 21 December 2026: "build plugin feature to nodus to use AFM 3 Core via fm serve or other means with logseq"; after trying it on made-up notes, "it is pretty good"; "Yes, build it"; "read best practices from apple before building".
+
+- **Suggest a tag, with Apple's on-device model** (Preferences, Tags; off until you switch it on). In a bullet with no tag, press **Option-Return**: a line under the words offers one of your tags, **Bill payment** with the key beside it. Press **Option-Return** again, or the name, and the tag goes on (one step of Undo). Write on, press Escape or leave the bullet and it goes; nothing is written without that second press. Return stays Logseq's.
+- **How it reads your tags.** It is shown your tags as an outline and told the difference between a thing that lasts and a happening, and it is shown up to four of your own bullets that are already tagged and read most like this one. What it names that is not one of your tags is never used, and an answer of only a top group is no tag. Where it cannot answer it says so on the line (not running, would not read the note, no tag fits) and offers nothing.
+- **It needs `fm serve` running on the Mac** (macOS 27's own command; the model is on the Mac and nothing leaves it; Apple's cloud model is never used). `sh tools/afm-at-login.sh on` keeps it running from login; it runs only on your Mac. Preferences has the port, 1976 as `fm serve` starts.
+- **Not yet:** no "running" mark in Preferences; it does not run on a selected bullet, only in one you are writing in; and whether a plugin others install may use `fm serve` is Apple's to say (their terms bar programmatic use "except as expressly permitted"). Tried on made-up notes only: with four of your own notes as examples it got 22 of 24 right on the smaller model; with none (a first day) 11 of 24. How the line looks in Logseq was not seen when this was built.
+
+### Added in 0.132.0
+
+The owner, 21 December 2026: "ok lets try properties now", shown a line of values under a bullet, "this. lets develop it".
+
+- **Suggest values, under Suggest a tag** (now "Suggest a tag and its values"; off until the part is on, and its own switch, **Also suggest values**, is on with it). In a bullet that has a tag, press **Option-Return**: a line under the words offers what the bullet's empty properties hold, as its words state them: **Amount 85  Date Mar 3  Payee Plumber**, with **⌥↩ fill in** beside them. Option-Return again writes them all; a press on one writes that one. Each is a step of Undo, written only into a property still empty and only while the words are the ones it read.
+- **Only what the words say.** The model copies a value as the note writes it ("3 March", "142.60") and the plugin turns it into a day or a number; a value the note does not hold is dropped, a name is offered only where a page of that name exists (none is made), a choice must be one of the property's own, and a tick, a time or a web address is not filled. A day with no year is this year. It reads four of your own bullets of the same tag as examples, as it does for tags.
+- **Tried on made-up notes only** (31 notes, 112 properties): 103 right, 1 wrong, 2 left empty that were stated, 6 offered that the note did not state (each shows on the line and can be left). Where nothing fits, the line says so and offers nothing. Needs `fm serve` running, as for tags. How the line looks in Logseq was not seen when this was built.
+
+### Changed in 0.133.0
 
 The owner, 21 December 2026: "make type large so via.... and with... can be larger"; "it should be bill payment via internet, the those bullets, then bill payment via electricity"; of the tags' face, "We need a different font for tags. It just throws off everything", then, of twenty mono-like faces, "cutive mono".
 
