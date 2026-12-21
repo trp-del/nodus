@@ -127,7 +127,7 @@ On every page Logseq shows (the main page, a page in the right sidebar):
   right end, as before the rebuild;
 - Logseq's own Linked references and two-way tabs are taken away where these lists stand, and its Unlinked references under
   every page;
-- as a page opens in the main view, the page waits, unseen, until its place, Logseq's property rows and its Relations above
+- as a page opens in the main view, the page waits, unseen, until its place, Logseq's property rows and its Relations under
   the bullets are in (at most half a second), and then shows whole in one frame, so nothing pushes anything down (a journal day, whose lists stand at its
   foot, does not wait).
 
@@ -2956,3 +2956,12 @@ The owner, 21 December 2026, shown a long recommendation in Direct whose words s
 The owner, 21 December 2026, of the ∋ made smaller in 0.137.1: "too small".
 
 - **The ∋ between Derived's two links is the size of the property names beside it** (13), smaller than the words (16), but large enough to read. It stays a ∋: it says the middle page holds that property.
+
+### Changed in 0.138.0
+
+The owner, 21 December 2026, of Relations with its larger types and names: "the items have become too big to start at the top of the page. it should now be below regular text"; and of the property that stays under a folded bullet: "the value of the property that doesn't hide when folded should be able to be unfolded anytime".
+
+- **Relations stands under the page's own words**, no longer between its properties and its bullets, on every page and in the sidebar, as a journal day's already did. From the middle of the page's last line to the word Relations it is 54, the room between any two sections.
+- **The name in a bullet's link has an arrow of its own in Direct too** ("Payment Source › Everyday Checking"), and it works whether the bullet is folded or open. In Derived the arrow opened a name only while the bullet was folded, and closed the bullet when it was open. The two now open and close each by itself; with both open, the name's node stands in a grey band of its own. Left on the line, and Escape, close the one opened last.
+- The arrow before a linked name is the size of the arrows before an opened node's values. A name opened there no longer lists the bullet it was opened from.
+- Checks: Relations under the page's bullets; a Direct name opened with the bullet folded, open and folded again, the link never moving.
