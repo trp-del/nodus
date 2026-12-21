@@ -1200,7 +1200,7 @@ const CHECKS = [
     const steps = e => e && e.rel != null && e.names.length && e.names.every(n => Math.abs(n - e.rel) <= 1) && e.type != null ? e.type - e.names[0] : null;
     return steps(own) != null && steps(opened) != null && Math.abs(steps(own) - steps(opened)) <= 1 || JSON.stringify({ own, opened });
   }],
-  ['in a list of Relations, a bullet opened in a row shows its properties as Logseq does when the bullet is zoomed into: the names one size, the first as far under the words, as a capsule (a number) or as a row (words); with every property empty, no room for them (the review of 21 December 2026)', async (page) => {
+  ['in a list of Relations, a bullet opened in a row shows its properties as Logseq does when the bullet is zoomed into: the names one size, the first as far under the words, as a capsule (a number) or as a row (words), a number as dark as the words; with every property empty, no room for them (the review of 21 December 2026)', async (page) => {
     const stamp = Date.now().toString(36), name = `Zgap ${stamp}`;
     const ids = await page.evaluate(async name => { const api = window.logseq.api, one = async q => (await api.datascript_query(q))[0]?.[0], prop = async t => String(await one(`[:find ?i :where [?p :block/title "${t}"] [?p :db/ident ?i]]`)).replace(/^:/, '');
       const target = await api.create_page(name, {}, { redirect: false }); await api.create_page(name + ' notes', {}, { redirect: false });
@@ -1210,7 +1210,7 @@ const CHECKS = [
         if (t) { await api.upsert_block_property(b.uuid, await prop('Charged by'), await id(target.uuid)); await api.upsert_block_property(b.uuid, await prop(t), v); } out.push(b.uuid); }
       return out; }, name);
     const look = root => page.evaluate(root => { const el = document.querySelector(root); const w = el?.querySelector('.block-title-wrap')?.getBoundingClientRect(); if (!w) return null; const first = [...el.querySelectorAll('.bottom-property-pill, .property-pair')].find(e => e.getClientRects().length), row = el.querySelector('.bottom-properties-row'), below = el.querySelector('.positioned-properties.block-below');
-      return { gap: first ? Math.round(first.getBoundingClientRect().top - w.bottom) : null, size: first ? getComputedStyle(first.querySelector('.property-k')).fontSize : null, room: [row, below].reduce((n, e) => n + (e && e.getClientRects().length ? Math.round(e.getBoundingClientRect().height) : 0), 0) }; }, root);
+      return { gap: first ? Math.round(first.getBoundingClientRect().top - w.bottom) : null, size: first ? getComputedStyle(first.querySelector('.property-k')).fontSize : null, room: [row, below].reduce((n, e) => n + (e && e.getClientRects().length ? Math.round(e.getBoundingClientRect().height) : 0), 0), number: (n => { if (!n) return null; const ink = document.createElement('i'); ink.style.color = 'var(--lk-text)'; el.append(ink); const same = getComputedStyle(n).color === getComputedStyle(ink).color; ink.remove(); return same; })([...el.querySelectorAll('.property-value-inner[data-type="number"] .ls-number')].find(e => e.getClientRects().length)) }; }, root);
     const opened = [], own = [];
     for (const u of ids) {
       await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3500);
@@ -1223,7 +1223,7 @@ const CHECKS = [
     }
     for (const u of ids) await page.evaluate(u => window.logseq.api.remove_block(u), u);
     for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(1000);
-    const same = i => opened[i] && own[i] && opened[i].gap != null && opened[i].gap === own[i].gap && opened[i].size === own[i].size;
+    const same = i => opened[i] && own[i] && opened[i].gap != null && opened[i].gap === own[i].gap && opened[i].size === own[i].size && opened[i].number !== false && own[i].number !== false;
     return same(0) && same(1) && opened[2] && opened[2].room === 0 || JSON.stringify({ opened, own });
   }],
   ['a task opened in a row of Relations shows Logseq’s Show hidden properties as the P mark and its dot only, no words', async (page, frame) => {

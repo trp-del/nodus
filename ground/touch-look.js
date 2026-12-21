@@ -259,6 +259,7 @@ ${IN} .ls-block:has(> .block-main-container .block-left.positioned-properties [c
 ${IN} .ls-block:has(> .block-main-container .block-left.positioned-properties [class*="ls-icon-"]) > .block-main-container .ls-block-right:has(a.tag[data-ref="task"]):not(:has(a.tag:not([data-ref="task"]))) { display: none !important; }   /* no empty line where it stood */
 ${OWN} a.property-k:not(.lk-editor a) { font-family: var(--lk-prop-face) !important; font-weight: var(--lk-prop-weight) !important; font-size: var(--lk-prop-size) !important; letter-spacing: -.01em; color: var(--lk-quiet) !important; }
 ${OWN} .property-key-inner > .property-icon { display: none !important; }
+${IN} .property-value-inner[data-type="number"] { color: var(--lk-text); }   /* a number in the words' ink, as a value in words beside it: Logseq drew it near black (17.5:1 against 10.2; the review of 21 December 2026, at the owner's yes) */
 ${IN} :is(.property-panel-row-empty, .property-pair${WORDLESS}:not(:focus-within), .bottom-property-pill:has(.empty-value)) a.property-k { color: var(--lk-off) !important; }
 /* An empty property that shows holds a very faint dash where its value would be (the owner, 27 November 2026: "there should
    be some mark when property is empty to click on. it can be very very faint"; "the emptyines could also just be a line or
