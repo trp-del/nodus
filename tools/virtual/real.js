@@ -1677,7 +1677,7 @@ const CHECKS = [
     }
     return true;
   }],
-  ['in Direct a type\'s line says its property, "Bills 2  with Payment Source: ◇": the property as a property is drawn everywhere (the mono face, grey, regular) as large as the name after "via" with the page\'s diamond, on the type\'s middle line; a tag is written in PT Serif, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 21 December 2026)', async (page) => {
+  ['in Direct a type\'s line says its property, "Bills 2  with Payment Source: ◇": the property as a property is drawn everywhere (the mono face, grey, regular) as large as the name after "via" with the page\'s diamond, on the type\'s middle line; a tag is written in Cutive Mono, a type\'s heading as large as a tag after a line, and it opens its tag (the owner, 21 December 2026)', async (page) => {
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
     await sleep(3500);
     const got = await page.evaluate(() => {
@@ -1689,13 +1689,13 @@ const CHECKS = [
       if (prop.textContent !== 'Payment Source:') return 'property says ' + prop.textContent;
       if (tag.compareDocumentPosition(prop) !== 4) return 'the property before the type';
       const word = prop.previousElementSibling;   // "with" before it, as "via" in a Derived row (the owner, 21 December 2026)
-      if (!word || word.textContent !== 'with' || getComputedStyle(word).fontSize !== '11px') return 'no "with" before the property: ' + head.textContent;
+      if (!word || word.textContent !== 'with' || getComputedStyle(word).fontSize !== '13px') return 'no "with" before the property: ' + head.textContent;
       const diamond = prop.querySelector('.lk-pill-page'), look = getComputedStyle(prop);
       if (!diamond || getComputedStyle(diamond).maskImage === 'none' && getComputedStyle(diamond).webkitMaskImage === 'none') return 'no diamond';
-      if (!/LK Fragment/.test(look.fontFamily) || Number(look.fontWeight) > 400 || look.fontSize !== getComputedStyle(document.querySelector('.lk-viaw') || head.querySelector('.lk-n')).fontSize || look.color !== getComputedStyle(head.querySelector('.lk-n')).color && look.color === getComputedStyle(document.body).color) return 'property look ' + [look.fontFamily, look.fontWeight, look.fontSize, look.color].join(' ');
+      if (!/LK Fragment/.test(look.fontFamily) || Number(look.fontWeight) > 400 || look.fontSize !== getComputedStyle(document.querySelector('.lk-gvia, .lk-viaw') || head.querySelector('.lk-n')).fontSize || look.color !== getComputedStyle(head.querySelector('.lk-n')).color && look.color === getComputedStyle(document.body).color) return 'property look ' + [look.fontFamily, look.fontWeight, look.fontSize, look.color].join(' ');
       const marks = [tag, head.querySelector('.lk-n'), prop, diamond].map(mid);
       if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
-      if (!/^"?LK PT Serif/.test(getComputedStyle(tag).fontFamily) || !document.fonts.check('14px "LK PT Serif"')) return 'tag face: ' + getComputedStyle(tag).fontFamily;
+      if (!/^"?LK Cutive Mono/.test(getComputedStyle(tag).fontFamily) || !document.fonts.check('14px "LK Cutive Mono"')) return 'tag face: ' + getComputedStyle(tag).fontFamily;
       if (parseFloat(getComputedStyle(tag).fontSize) < 14.5) return 'heading tag ' + getComputedStyle(tag).fontSize;
       return tag.textContent;
     });
@@ -1742,24 +1742,28 @@ const CHECKS = [
     const back = await look();
     return back.groups.join() === 'Bills|Payment Source:,Project|Part of:' && back.dots ? true : 'back ' + JSON.stringify(back);
   }],
-  ['a Derived row is one line, "name via Node"; pressing "via" shows its two links under it (its own link quiet, the node\'s property bold under the node\'s name) in a grey band, and the arrow before the node opens it in place (the owner, 21 December 2026)', async (page, frame) => {
+  ['in Derived a type has a line for each node its nodes came through, "Bill payment 3  via Electricity", the lines of one type together, its nodes under it no longer saying it; the name opens that node (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' }));
-    await sleep(2500);
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
-    await sleep(4200);
-    const row = page.locator('.lk-list[data-kind="assoc"] .lk-row:has(.lk-viaw)').first();
-    const look = () => row.evaluate(r => { const q = s => r.querySelector(s), shown = e => !!e && getComputedStyle(e).display !== 'none', bold = q('.lk-vjoin > .lk-prop, .lk-vprop .lk-prop'); return { via: !!q('.lk-viaw'), tilde: !!q('.lk-tilde'), links: shown(q('.lk-vlinks')), data: r.hasAttribute('data-links'), key: !!q('.lk-vkey'), bold: bold ? Number(getComputedStyle(bold).fontWeight) >= 600 : false, pill: !!q('.lk-vjoin > .lk-vval, .lk-vprop .lk-pill-page'), among: r.querySelectorAll('.lk-vrow').length > 1, open: r.dataset.open || '', via2: r.dataset.via || '', grey: getComputedStyle(r).backgroundColor }; });
-    const rest = await look();
-    await row.locator('.lk-viaw').click(); await sleep(1500);
-    const links = await look();
-    await row.locator('.lk-vfold').first().click(); await sleep(2500);
-    const opened = await look();
-    await row.locator('.lk-vfold').first().click(); await sleep(1500);
-    const shut = await look();
-    await row.locator('.lk-viaw').click(); await sleep(500);
-    const end = await look();
-    return rest.via && !rest.tilde && !rest.links && !rest.data && links.links && links.data && links.key && links.bold && links.pill && links.among && links.grey !== 'rgba(0, 0, 0, 0)' && opened.open === '1' && opened.via2 && !shut.open && !end.links || JSON.stringify({ rest, links, opened, shut, end });
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4200);
+    const seen = await page.evaluate(() => {
+      const box = document.querySelector('.lk-list[data-kind="assoc"]'), mid = e => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; };
+      if (!box) return 'no Derived';
+      const heads = [...box.querySelectorAll('.lk-group-head')], said = heads.map(h => `${h.querySelector('a.lk-tag')?.textContent}|${h.querySelector('.lk-gvia')?.textContent}`);
+      const head = heads[0], word = head?.querySelector('.lk-gwith'), via = head?.querySelector('.lk-gvia');
+      if (!via || word?.textContent !== 'via') return 'no "via" on a type line: ' + said.join();
+      if (getComputedStyle(word).fontSize !== '13px' || getComputedStyle(via).fontSize !== '14px' || parseFloat(getComputedStyle(head.querySelector('a.lk-tag')).fontSize) < 17.5) return 'sizes ' + [word, via, head.querySelector('a.lk-tag')].map(e => getComputedStyle(e).fontSize);
+      const marks = [head.querySelector('a.lk-tag'), head.querySelector('.lk-n'), word, via].map(mid);
+      if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
+      if (box.querySelector('.lk-viaw')) return 'a row still says via';
+      const types = said.map(one => one.split('|')[0]);
+      if (types.some((type, i) => types.indexOf(type) !== i && types[i - 1] !== type)) return 'one type apart: ' + said.join();
+      return said.join();
+    });
+    if (typeof seen !== 'string' || !seen.startsWith('Bill payment|Electricity,Bill payment|Internet,')) return seen;
+    await page.locator('.lk-list[data-kind="assoc"] .lk-group-head a.lk-gvia').first().click(); await sleep(2000);
+    const title = await page.evaluate(() => document.querySelector('.page-title, h1.title')?.innerText);
+    return title === 'Electricity' || 'pressed the name, went to ' + title;
   }],
   ['one step further has no "Via" or ƒ line: its ⋯ holds Through (the routes, one ticked) and Look at (Flat list, Grouped by node, Compare, Timeline ...), and a view other than the flat list brings its bar back (the owner, 21 December 2026)', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
