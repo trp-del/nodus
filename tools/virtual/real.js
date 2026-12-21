@@ -1441,6 +1441,18 @@ const CHECKS = [
     await page.click('#head a.button[title="Search"]'); await sleep(1500); const second = await look();
     return (first.side && first.typing && !first.quick && !second.side && !second.quick && !second.open) || JSON.stringify({ first, second });
   }],
+  ['Search leaves out what Logseq keeps on its hidden pages (the settings of Linked references on "$$$views"), and still finds the same words on a page of the person\'s own (the review of 21 December 2026)', async (page, frame) => {
+    const stamp = Date.now().toString(36), word = `Zhid${stamp}`;
+    const ids = await page.evaluate(async word => { const api = window.logseq.api;
+      const hid = await api.create_page(`${word} hidden`, {}, { redirect: false }), own = await api.create_page(`${word} own`, {}, { redirect: false });
+      const a = await api.append_block_in_page(hid.uuid, `${word} kept out of sight`), b = await api.append_block_in_page(own.uuid, `${word} written here`);
+      await api.upsert_block_property(hid.uuid, 'logseq.property/hide?', true);
+      return { hidden: (await api.get_block(a.uuid)).id, own: (await api.get_block(b.uuid)).id, pages: [hid.uuid, own.uuid] }; }, word);
+    await sleep(1500);
+    const found = await frame().evaluate(async word => { await PluginDoor.found.renew(); return PluginDoor.found.find(word, 20); }, word);
+    for (const u of ids.pages) await page.evaluate(u => window.logseq.api.delete_page(u), u); await sleep(800);
+    return found.includes(ids.own) && !found.includes(ids.hidden) || JSON.stringify({ ids, found });
+  }],
   ['the quick Search shows once drawn and keeps its height while words are typed, so its bottom does not jump', async page => {
     await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), 'Plugin test: folded'); await sleep(2000); await page.keyboard.press('Escape');
     // Opened once and left until its first list is in, so its height is kept; then, opened again, it is that high from the first frame it shows, also where the list comes late (a large graph).
