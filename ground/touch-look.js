@@ -253,6 +253,7 @@ ${TICKED}
 ${IN} .block-tag { padding-left: 0 !important; margin-left: 0 !important; }
 ${IN} .block-tag > div { position: relative; }
 ${IN} .block-tag .hash-symbol { position: absolute !important; right: 100%; }
+${IN} .block-tag a:has(> .ls-icon-x) { position: absolute !important; right: 100%; }   /* the × Logseq shows under the pointer takes the #'s place, left of the tag, and takes no room: in the sidebar it pushed the tag and the count of empty properties after it 17 right (the review of 21 December 2026, at the owner's yes) */
 ${IN} .block-row > .ls-block-right { margin-left: 0 !important; }
 /* A task says it is one by its status circle: the word Task after it is left out (the owner, 26 November 2026). */
 ${IN} .ls-block:has(> .block-main-container .block-left.positioned-properties [class*="ls-icon-"]) > .block-main-container .block-tag:has(a.tag[data-ref="task"]) { display: none !important; }

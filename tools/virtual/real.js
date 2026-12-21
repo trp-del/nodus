@@ -1237,6 +1237,27 @@ const CHECKS = [
     for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(1000);
     return got && /^All\s*2/.test(got.text) && got.word != null && Math.abs(got.all - got.word) <= 2 && got.row - got.word <= 32 || JSON.stringify(got);
   }],
+  ['in the sidebar, the pointer on a bullet\'s tag moves neither the tag nor the count of empty properties after it: Logseq\'s × stands left of the tag, where the # stood, and still takes the tag off (the review of 21 December 2026)', async (page) => {
+    const stamp = Date.now().toString(36), name = `Ztagx ${stamp}`;
+    const u = await page.evaluate(async name => { const api = window.logseq.api, one = async q => (await api.datascript_query(q))[0]?.[0]; await api.create_page(name, {}, { redirect: false });
+      const b = await api.append_block_in_page(name, 'Ztagx paid the bill'); await api.add_block_tag(b.uuid, await one('[:find ?u :where [?t :block/title "Bill payment"] [?t :block/tags ?c] [?c :db/ident :logseq.class/Tag] [?t :block/uuid ?u]]')); return b.uuid; }, name);
+    await page.mouse.move(5, 650);
+    await page.evaluate(u => { window.logseq.api.set_right_sidebar_visible(true); window.logseq.api.open_in_right_sidebar(u); }, u);
+    const css = `#right-sidebar .ls-block[blockid="${u}"]`;
+    await page.waitForSelector(`${css} a.tag`, { timeout: 15000 }); await sleep(2500);
+    const at = () => page.evaluate(css => { const b = document.querySelector(css), x = s => { const e = b?.querySelector(s); return e && e.getClientRects().length ? Math.round(e.getBoundingClientRect().x) : null; }; return { tag: x('a.tag'), count: x('.lk-empty-count'), cross: x('.block-tag a:has(> .ls-icon-x)') }; }, css);
+    const rest = await at();
+    const t = await page.locator(`${css} a.tag`).first().boundingBox();
+    await page.mouse.move(t.x + t.width / 2, t.y + t.height / 2, { steps: 4 }); await sleep(700);
+    const over = await at();
+    let gone = null;
+    if (over.cross != null) { const c = await page.locator(`${css} .block-tag a:has(> .ls-icon-x)`).first().boundingBox(); await page.mouse.move(c.x + c.width / 2, c.y + c.height / 2, { steps: 3 }); await sleep(300); await page.mouse.click(c.x + c.width / 2, c.y + c.height / 2); await sleep(1500);
+      gone = await page.evaluate(css => !document.querySelector(`${css} a.tag`), css); }
+    await page.mouse.move(5, 650);
+    await page.evaluate(() => { window.logseq.api.clear_right_sidebar_blocks?.(); window.logseq.api.set_right_sidebar_visible(false); });
+    await page.evaluate(u => window.logseq.api.remove_block(u), u); await page.evaluate(n => window.logseq.api.delete_page(n), name); await sleep(800);
+    return rest.count != null && over.tag === rest.tag && over.count === rest.count && over.cross != null && over.cross < rest.tag && gone === true || JSON.stringify({ rest, over, gone });
+  }],
   ['a task opened in a row of Relations shows Logseq’s Show hidden properties as the P mark and its dot only, no words', async (page, frame) => {
     const stamp = Date.now().toString(36), a = `Ztog ${stamp}`;
     const u = await page.evaluate(async a => { const api = window.logseq.api; await api.create_page(a, {}, { redirect: false });
