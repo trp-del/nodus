@@ -278,7 +278,8 @@ function fitLinks(box, list, tries = 0) {
   if (!box.lkFonts) { box.lkFonts = true; doc.fonts?.ready.then(() => { if (box.isConnected) fitLinks(box, list); }); }   // the names' face may come after the first drawing
   probe.className = 'lk-vkey'; probe.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;letter-spacing:-.01em';
   box.appendChild(probe);
-  const names = new Set([...box.querySelectorAll('.lk-line .lk-vkey')].map(key => key.textContent.replace(/^\u2190\s*/, '')));
+  // This list's own lines only: the lines of the lists in a node opened in it widened the column a second after it opened, and every link moved 8 to the right.
+  const names = new Set([...box.querySelectorAll(':scope > .lk-rows > .lk-row > .lk-line .lk-vkey')].map(key => key.textContent.replace(/^\u2190\s*/, '')));
   for (const row of list.rows || []) for (const name of Object.keys(row.held || {})) names.add(name);
   let wide = 0;
   for (const name of names) { probe.textContent = name; wide = Math.max(wide, probe.getBoundingClientRect().width); }
