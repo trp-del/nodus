@@ -581,6 +581,17 @@ ${TOAST}[data-lk-long] .ui__toast-content.untitled .ui__toast-header { top: 8px 
 ${AREA} .ls-page-title-container${OUT} { font-size: 30px !important; line-height: 1.3 !important; }
 ${AREA} .ls-page-title-container${OUT} .block-content-or-editor-inner { font-size: inherit !important; line-height: inherit !important; }
 ${AREA} .ls-page-title-container${OUT} :is(.block-title-wrap, .editor-inner textarea) { font-weight: 600 !important; letter-spacing: -.015em; }
+/* A page's title has the page's diamond before it, where Logseq draws a tag's # and a property's P, in their place, size and
+   grey (the owner, 21 December 2026: "add the diamond as the icon of pages next to them on the left", "I am referring to the
+   actual page"). Only where Logseq draws no picture of its own: one picked for the page, or its tag's, stays. Not on a day's
+   page, whose date is its mark (the Journals list would carry one per day). Logseq moves a title with a picture 6 further
+   left than one without (-36 for -30): the -6 puts the diamond and the words exactly where a tag's # and words stand. The
+   diamond at 110% of the box reads as large as the # beside it. Each mark's middle is on the middle of the title's capitals
+   and of its line, 19.5 down on the 30px title (the owner, the same day: "make it vertically centered with text"): Logseq set
+   its # 8 down, 4 under the words, and its picture grew the row by 7, which put a marked title 3.5 lower than an unmarked one.
+   The mark now takes no more height than the words, so every title stands at one height. */
+#main-content-container ${PAGE}:not(.is-journals) .ls-page-title .is-page-title-row .block-main-content${OUT}:not(:has(> .ls-page-icon))::before { content: ""; flex: none; align-self: flex-start; width: 38px; height: 38px; margin: .5px 0 -.5px -6px; background: hsl(var(--muted-foreground, 0 0% 52%)); -webkit-mask: var(--lk-kind-page) center / 110% 110% no-repeat; mask: var(--lk-kind-page) center / 110% 110% no-repeat; }
+#main-content-container ${PAGE} .ls-page-title .is-page-title-row .block-main-content${OUT} > .ls-page-icon > button { margin-top: .5px !important; margin-bottom: 0 !important; }
 /* The plugin's own pages (Ontology, Todo, the Recycle list) title the same way as Logseq's. */
 .lk-page > .lk-page-title { font-size: 30px; line-height: 1.3; letter-spacing: -.015em; color: inherit; }   /* in the ink of Logseq's own titles, which is the page's ink (the owner, 4 December 2026) */
 #journals .journal-item { border-bottom-color: transparent !important; }`,
