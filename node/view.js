@@ -189,12 +189,9 @@ function viewItems(state, box, at, only) {
       }
     })), { gap: true }
   ] : [];
-  if (list.kind === 'through' || list.kind === 'assoc') {   // one step further: the ⋯ holds the route it goes through and the way it is looked at (the owner, 21 December 2026: no "Via ... ƒ" line)
-    const entry = view.exploring.get(layout), now = entry?.mode || 'Flat list', ways = ['Flat list', ...(entry?.views || ['Groups']).filter(name => name !== 'Flat list').map(name => name === 'Groups' ? 'Grouped by node' : name)];
-    const look = name => ({ word: name, on: now === (name === 'Grouped by node' ? 'Groups' : name), take: () => { const one = view.exploring.get(layout); if (one) one.mode = name === 'Grouped by node' ? 'Groups' : name; state.redraw(); } });
-    return [{ word: 'Through', sub: G.followed.routes(state, list) }, { word: 'Look at', sub: ways.map(look) }];
-  }
   const set = change => { setView(key, change); state.redraw(); };
+  // One step further: the ⋯ holds only where the day stands. The routes (Through) and the views (Look at) are gone from it: the owner landed there by accident and could not read it (21 December 2026: "get rid of the menu overall. also, i want to be able to change date position").
+  if (list.kind === 'through' || list.kind === 'assoc') return dayPlaces(now.at === 'start', start => set({ at: start ? 'start' : '' }));
   const choose = (title, name, choices) => choices.map(([value, word, face]) => ({ word, face, on: (now[name] || '') === value, take: () => set({ [name]: value }) }));
   const sortWord = { '': 'Date', changed: 'Last changed', name: 'Name', tag: 'Type' };   // one word for a tag as a kind in both menus (the owner: "reconcile two menus")
   const boxes = [...state.el.querySelectorAll(':scope > .lk-list:not([data-kind="section"])')], zone = box.dataset.zone || '';   // moved among the lists of its own section
@@ -347,6 +344,10 @@ G.listview.CSS = `
 .lk-tab.on::after { content: ""; position: absolute; left: 0; right: 0; bottom: calc(-1 * var(--lk-mark-gap)); height: 1px; background: currentColor; }   /* the chosen kind underlined across its word and count, a line under them, as before the rebuild (the owner's choice, 26 November 2026) */
 .lk-tab .lk-n { margin-left: .25em; color: var(--lk-quiet); font-variant-numeric: tabular-nums; }
 .lk-group-head .lk-n, .lk-since .lk-n { margin-left: .25em; font-size: var(--lk-small); font-weight: 400; color: var(--lk-off); font-variant-numeric: tabular-nums; }
+/* A type's count in a small circle: a ring of a hairline, the number in its middle; two digits or more draw it out into a
+   capsule of the same height (the owner, 21 December 2026: "put a small circle around the number count next to types").
+   A type's alone: a month's or a value's heading keeps its plain count. */
+.lk-group-head > a.lk-tag + .lk-n { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-width: 18px; height: 18px; padding: 0 4px; margin-left: 6px; border: 1px solid var(--lk-line); border-radius: var(--lk-corner-round); font-size: 11px; line-height: 1; }
 .lk-tabmore { text-decoration: underline; text-decoration-color: var(--lk-link); text-decoration-thickness: var(--lk-link-width); text-underline-offset: 3px; }
 .lk-newtab { font-size: var(--lk-small); }
 .lk-today { font-size: var(--lk-small); color: var(--lk-quiet); white-space: nowrap; }

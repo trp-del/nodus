@@ -242,6 +242,7 @@ G.line.CSS = `
 /* A task carries one mark before its words, its status circle, standing where the bullet stands; its words keep the edge of every other line. */
 .lk-status { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 24px; padding: 0; border: 0; background: none; color: var(--lk-quiet); cursor: pointer; }
 .lk-status:hover { color: var(--lk-text); }   /* a circle that can be pressed says so under the pointer, as a fold arrow does */
+.lk-line > .lk-status ~ .lk-words { margin-left: -2px; }   /* a task's words as far from its bullet as on a page, 34: they stood 36 (the review of 21 December 2026, at the owner's yes) */
 .lk-words { min-width: 0; overflow-wrap: anywhere; }
 .lk-words a.lk-node, .lk-words a.lk-url { color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: var(--lk-link); text-decoration-thickness: var(--lk-link-width); text-underline-offset: 3px; }
 .lk-words a:is(.lk-node, .lk-url):hover { text-decoration-color: currentColor; }

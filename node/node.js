@@ -185,12 +185,16 @@ function moved(root, change) {
     for (const el of holder.children) {
       const kind = gone.has(el) ? 'goes' : old.has(el) ? '' : 'comes';
       if (!kind) { run = null; continue; }
-      if (!run || run.kind !== kind) runs.push(run = { kind, els: [] });
+      if (!run || run.kind !== kind) runs.push(run = { kind, els: [], holder });
       run.els.push(el);
     }
   }
   if (!runs.length) return Promise.resolve();
   let over; const done = new Promise(resolve => { over = resolve; });
+  /* The room between pieces a holder keeps (Todo's groups stand 18 apart) comes and goes with the piece: a margin under it takes
+     that room back while it is not whole. Every other line jumped 18 down as a group came and 18 up as one went (Now, the review
+     of 21 December 2026). */
+  for (const run of runs) run.gap = run.holder.children.length > 1 ? parseFloat(view.getComputedStyle(run.holder).rowGap) || 0 : 0;
   for (const run of runs) run.full = run.els.map(el => { const look = view.getComputedStyle(el); return { height: el.offsetHeight, edges: ['margin-top', 'margin-bottom', 'padding-top', 'padding-bottom'].map(name => [name, parseFloat(look.getPropertyValue(name)) || 0]) }; });
   const ms = G.look.MOTION.roll, from = view.performance.now();
   const at = part => {
@@ -200,7 +204,7 @@ function moved(root, change) {
         const { height, edges } = run.full[i]; if (!height) return;
         const now = Math.max(0, Math.min(height, left)), share = now / height; left -= height;
         el.style.setProperty('height', `${now}px`); el.style.setProperty('min-height', '0'); el.style.setProperty('overflow', 'hidden');
-        for (const [name, full] of edges) el.style.setProperty(name, `${full * share}px`);
+        for (const [name, full] of edges) el.style.setProperty(name, `${full * share - (name === 'margin-bottom' ? run.gap * (1 - share) : 0)}px`);
       });
     }
   };
@@ -612,6 +616,7 @@ function draw(state, made, names, statuses) {
     if (made && !head.dataset.thin) { head.dataset.thin = '1'; head.firstElementChild.innerHTML = CHEV; }
     if (made) head.children[1].draggable = true;   // a list's name dragged among the page's lists sets their order
     head.toggleAttribute('data-one', (!!lined && !list.count && !made?.derived) || ((via || list.kind === 'through' || list.kind === 'assoc') && !!made && !name)); head.toggleAttribute('data-plain', !!lined && !via);
+    head.toggleAttribute('data-inline', list.kind === 'mentions' && !!made && !made.tabs.length && !made.shared?.length && !made.fresh && !made.said.length && !made.picking && !made.derived);   // Mentioned in with one kind: "All 3 ⋯" on its word's line, not on a line of its own (the review of 21 December 2026, at the owner's yes)
     box.lkList = list;
     if (head.lastElementChild.innerHTML !== name) head.lastElementChild.innerHTML = name;
     head.hidden = !list.name; box.dataset.kind = list.kind; box.dataset.zone = list.zone || ''; box.dataset.by = made?.by || ''; box.dataset.face = list.face || '';
@@ -879,6 +884,9 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list-head:has(> .lk-list-via:not(:empty)) > .lk-list-name { flex: 0 0 100%; padding-left: calc(var(--lk-mark-box) + var(--lk-mark-gap)); }
 .lk-list-head[aria-expanded="false"]:not([data-rolling]):has(> .lk-list-via:not(:empty)) > .lk-list-name { display: none; }   /* closed: one line, its name (while it rolls shut the second line is still there, rolling up with the rows) */
 .lk-list-head[aria-expanded="false"]:has(> .lk-list-via:not(:empty)) { padding-bottom: 0; }
+.lk-list[data-kind="mentions"] > .lk-list-head[data-inline] { flex-wrap: nowrap; }
+.lk-list[data-kind="mentions"] > .lk-list-head[data-inline] > .lk-list-via { flex: none; }
+.lk-list[data-kind="mentions"] > .lk-list-head[data-inline] > .lk-list-name { flex: 1 1 0; padding-left: 12px; }
 .lk-list-via > .lk-prop { color: var(--lk-text); font-size: var(--lk-line-size); line-height: 24px; }   /* what the list is: the property, in the ink, at the size of the lines it heads */
 .lk-list-via > .lk-pill { display: inline-flex; align-items: center; height: 24px; padding: 0; color: var(--lk-text); font-family: var(--lk-prop-face); font-weight: 700; font-size: var(--lk-line-size); letter-spacing: -.01em; white-space: nowrap; min-width: 0; }   /* the property and the page's mark: set apart by weight and space, no longer by grey (the owner, 20 December 2026: "make ordered by the property plus the diamond bigger, remove the gray") */
 .lk-pill > .lk-prop { color: inherit; font-size: inherit; font-weight: inherit; line-height: 24px; overflow: hidden; text-overflow: ellipsis; }
@@ -1018,7 +1026,9 @@ mark.lk-hit { background: none; color: var(--lk-text); font-weight: 600; padding
 .lk-list[data-kind="section"] > .lk-list-head > .lk-list-name::after { content: ""; flex: 1; height: 1px; margin-left: 8px; background: var(--lk-hair); }
 .lk-open > .lk-relhead:not(:has(+ .lk-rel > .lk-list)) { display: none; }
 .lk-dugopen > .lk-relhead { margin-left: 0; }
-.lk-row > .lk-open > .lk-rel { margin: 2px 0 6px 40px; }   /* one step in under the word Relations, so a head's mark stands where the word starts */
+.lk-row > .lk-open > .lk-rel { margin: 2px 0 6px 20px; }   /* a list's name on the edge of the word Relations, its types and rows one step in, as on a page: the names stood 20 in, from when a head had an arrow on that edge (the review of 21 December 2026, at the owner's yes) */
+.lk-row > .lk-open > .lk-rel > .lk-list > .lk-rows { margin-left: -7px; }
+.lk-row > .lk-open > .lk-rel > .lk-list > .lk-more { position: relative; left: -7px; }
 .lk-dugopen > .lk-rel { margin: 2px 0 0 18px; }
 /* Narrower still (both sidebars open in a small window) the words take the room first (F222, F227): the bullet, which stands 8 out
    into the arrow's column, gives up the room it left empty before the words, and what stands on the words' edge (what a found node
