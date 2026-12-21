@@ -290,7 +290,7 @@ a.lk-tag:hover { color: var(--lk-text); }
 .lk-vnames { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 22px; }
 .lk-vname { display: inline-flex; align-items: baseline; gap: 2px; }
 .lk-vjoin { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 14px; }
-.lk-vjoin::before { content: "\\220b"; color: var(--lk-off); font-size: calc(var(--lk-small) - 3px); }   /* smaller than the words (the owner, 21 December 2026: "make it smaller than the text") */
+.lk-vjoin::before { content: "\\220b"; color: var(--lk-off); font-size: var(--lk-small); }   /* smaller than the words, the size of the property names beside it: 3 under that was "too small" (the owner, 21 December 2026: "make it smaller than the text", then "too small") */
 .lk-vfold { display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative; top: 2px; width: 14px; height: 18px; padding: 0; border: 0; background: none; color: var(--lk-off); cursor: pointer; opacity: 0; transition: opacity var(--lk-fade); }   /* its room is kept, so the names do not move when it shows (the owner: nothing shifts on unfolding) */
 .lk-row:hover .lk-vfold, .lk-row[data-open] .lk-vfold, .lk-vfold:focus-visible, .lk-vfold[aria-expanded="true"] { opacity: 1; }
 .lk-vfold[aria-expanded="true"] + a.lk-step { font-weight: 600; }

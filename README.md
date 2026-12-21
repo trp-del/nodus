@@ -2950,3 +2950,9 @@ The owner, 21 December 2026, shown a long recommendation in Direct whose words s
 - **A long bullet in Direct keeps its words beside its dot**, wrapping inside their own width, with its link under them. The words had dropped, whole, to a line under the dot and out of line with the rest.
 - **The ∋ in Derived is smaller than the words.** Other marks to put in its place were asked for and are shown beside each other.
 - Checks: a new check of a long and a short bullet in Direct (the words beside the dot, the link under them); it fails with the change taken out.
+
+### Fixed in 0.137.2
+
+The owner, 21 December 2026, of the ∋ made smaller in 0.137.1: "too small".
+
+- **The ∋ between Derived's two links is the size of the property names beside it** (13), smaller than the words (16), but large enough to read. It stays a ∋: it says the middle page holds that property.
