@@ -2645,7 +2645,7 @@ The owner, 20 December 2026, pasted the test's counts: Nemotron answered all 887
 
 ### Changed in 0.116.0
 
-The owner, 19 December 2026, of the review's questions: "is this considered best practice for tasks like this", and on 20 December, told what the research found (fewer choices, show the tree, check each answer again): "yes build those changes into the test". The report is `reports/Prompting local LLMs for ontology review.md`.
+The owner, 19 December 2026, of the review's questions: "is this considered best practice for tasks like this", and on 20 December, told what the research found (fewer choices, show the tree, check each answer again): "yes build those changes into the test".
 
 - **The test of the two models now asks a new way first: in small steps.** Never more than nine choices at once, where the review as it is shows 25 to 70. A tag is first asked whether its notes are about things that last or things that happen, in everyday words, then placed by going down the tree one level at a time, each group shown with the tags under it. Doubles are looked for only among tags of the same part of the tree, and among properties that hold the same kind of thing, eight at a time. The choices come in a different order from question to question.
 - **Nothing counts on one answer.** A move is weighed against where the tag is now; a double must hold both ways round ("would every A also be a B", and back); a property that may not belong is asked whether it tells of the tag's own thing; what a property points to is weighed against what it holds now, with "either is fine" among the answers.
