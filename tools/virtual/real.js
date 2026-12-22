@@ -1325,6 +1325,26 @@ const CHECKS = [
     for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(800);
     return got.length === 2 && got.every(g => Math.abs(g.wordsTop - g.dotTop) <= 6 && g.wordsLeft >= 0 && g.wordsLeft <= 20 && g.under >= -2 && g.under <= 8) && got.some(g => g.lines > 1) || JSON.stringify(got);
   }],
+  ['in a list of Relations, a row opened rolls out in several steps and so does the line of a new node: what stands under them is never moved in a jump (a row snapped open in two steps and the line came in one: 22 December 2026)', async (page, frame) => {
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Bright Utilities' })); await sleep(1500);
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(3500); await page.mouse.move(640, 20);
+    const D = '.lk-relwrap .lk-list >> nth=0 >> ';
+    // where the list after Direct stands, every frame of an action: how many places it passes through, and its largest single move
+    const watch = async (act, ms) => {
+      await page.evaluate(() => { const W = window; W.__roll = { tops: [], on: true }; const el = document.querySelectorAll('.lk-relwrap .lk-list')[1];   // found before the action: an opened row holds lists of its own
+        const tick = () => { if (!W.__roll.on) return; if (el) W.__roll.tops.push(Math.round(el.getBoundingClientRect().top)); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
+      await act(); await sleep(ms);
+      const tops = await page.evaluate(() => { window.__roll.on = false; return window.__roll.tops; });
+      return { places: new Set(tops).size, leap: Math.max(0, ...tops.slice(1).map((t, i) => Math.abs(t - tops[i]))), moved: Math.abs(tops[tops.length - 1] - tops[0]) };
+    };
+    const fold = D + '.lk-rows > .lk-row >> nth=0 >> button.lk-fold >> nth=0';
+    const opened = await watch(() => page.click(fold), 2500);
+    await page.click(fold); await sleep(1500);
+    const line = await watch(async () => { await page.hover(D + '.lk-group-head >> nth=0'); await page.click(D + '.lk-group-head >> nth=0 >> .lk-plus', { force: true }); }, 1200);
+    await page.keyboard.press('Escape'); await sleep(900);
+    const ok = opened.moved > 100 && opened.places >= 7 && opened.leap < opened.moved / 2 && line.moved >= 20 && line.places >= 5 && line.leap <= 12;
+    return ok || JSON.stringify({ opened, line });
+  }],
   ['Mentioned in is the third part of Relations, after Direct and Derived, its word set as theirs are: the same size, weight and colour, the ⋯ at the right end (the owner, 21 December 2026: "Mentioned in should probably be a third group with same look as Direct and Derived")', async (page) => {
     const name = `Zmenthird ${Date.now().toString(36)}`;
     await page.evaluate(async name => { await window.logseq.api.create_page(name, {}, { redirect: false }); await window.logseq.api.append_block_in_page(name, 'Zmenthird sees [[Everyday Checking]]'); }, name);
@@ -2295,7 +2315,7 @@ const fold = page => press(page, 'true'), unfold = page => press(page, 'false');
   // --only words: just the checks whose name holds them (several, split by |); --area lists: the checks of a list's head, its
   // menus and the lists one step further, a few minutes in place of the whole run (the owner, 20 December 2026: "why is it 25
   // minutes for not substantial change"). The whole run is for a release.
-  const AREAS = { lists: ['in Direct a type\'s line says only', 'in Derived a type\'s line says only', 'in Direct a bullet opened in its row says its title once', 'in Direct a long bullet keeps its words beside its dot', 'Mentioned in is the third part of Relations', 'the section is Relations', 'a Derived row', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
+  const AREAS = { lists: ['in Direct a type\'s line says only', 'in Derived a type\'s line says only', 'in Direct a bullet opened in its row says its title once', 'in Direct a long bullet keeps its words beside its dot', 'Mentioned in is the third part of Relations', 'a row opened rolls out in several steps', 'the section is Relations', 'a Derived row', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
   const only = arg('--area', '') ? AREAS[arg('--area', '')] || [] : arg('--only', '').split('|').filter(Boolean);
   for (const [name, check] of CHECKS.filter(([name]) => !only.length || only.some(words => name.includes(words)))) {
     // Every check starts with Logseq's left sidebar closed: one check opens it, and left open it took 246 from the page for every

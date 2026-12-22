@@ -2972,3 +2972,8 @@ The owner, 21 December 2026, of Relations with its larger types and names: "the 
 - The arrow before a linked name is the size of the arrows before an opened node's values. A name opened there no longer lists the bullet it was opened from.
 - Links no longer step 8 to the right a second after a bullet is opened: the lists inside the opened bullet widened the column of the list around it.
 - Checks: Relations under the page's bullets; a Direct name opened with the bullet folded, open and folded again, the link never moving.
+
+### Fixed in 0.141.1
+
+- In Relations, a row or a link's name that you open now rolls open as smoothly as it rolls shut. It used to wait, then snap open in two steps, pushing everything under it down at once.
+- The line for a new entry (the + on a type's line) rolls in and out, and the entry it makes rolls into its list. Before, the rows under it jumped as the line came and went, and jumped again when the new entry arrived (the owner, 22 December 2026: "go through the opening of things and input entrys and make sure things dont break or shift").
