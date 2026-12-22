@@ -1,6 +1,8 @@
 # Nodus
 
 A plugin for Logseq DB graphs (Logseq 2.0 and later, a DB graph open).
+**Files from Alfred.** Use Logseq for Alfred 2.11.0 or later with the HTTP API enabled. Select files in Finder and use Save to Today. Nodus embeds each file in the graph and reuses an existing asset for identical content. Wait for confirmation before moving originals.
+
 
 **Install.** In Logseq, Settings, Plugins: turn on developer mode, then **Load unpacked plugin** and pick this folder (or
 **Install plugin from GitHub release** with this repository, ticking the box named **effect** in that window before you
