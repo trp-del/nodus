@@ -1,7 +1,7 @@
 /* Choosing a tag for a bullet with none, decided. No Logseq here: the questions put to Apple's on-device model (AFM 3 Core, reached by
    `fm serve`, ground/afm.js) and what is made of its answer. The owner, 21 December 2026: "build plugin feature to nodus to use
    AFM 3 Core via fm serve", then of a trial on a tree the size of theirs, "it is pretty good", and "Yes, build it".
-   How it is asked is what the trials found and what Apple's own guidance says (reports/AFM 3 Core with Logseq.md; WWDC25 session
+   How it is asked is what the trials found and what Apple's own guidance says (WWDC25 session
    248; the framework's pages on prompts, safety and the context window):
    - Two kinds of words. Instructions (trusted, ours): a role, the rule, the tags drawn as an outline. The prompt (the person's own
      words): up to four notes of theirs already tagged that read most like this one, then this one. Apple: instructions are
