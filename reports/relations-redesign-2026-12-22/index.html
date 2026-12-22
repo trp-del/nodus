@@ -1,0 +1,105 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Relations, three redesigns</title>
+<meta name="claude:search" content="A design study comparing three redesigns, A, B and C, of a Relations section in a notes app, each shown beside the present design in large screenshots of made-up pages. Opens with a recommendation, then what each kind of page needs, how shared pieces are drawn today, the pictures and a table of measurements. Plain white page, black text, one yellow mark.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#161615,#ecebe6);--soft:light-dark(#5c5b56,#aaa89f);--plane:light-dark(#e7e7e3,#2b2b29);--line:light-dark(#d2d2cc,#42423e);--mark:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+section,header{padding:clamp(32px,5vw,72px) max(4vw,16px)}section>*,header>*{max-width:1560px;margin-inline:auto}
+.plane{background:var(--plane)}
+h1{font-size:clamp(32px,4vw,48px);font-weight:500;line-height:1.05;margin-block:0 18px}h2{font-size:clamp(24px,2.4vw,32px);font-weight:500;line-height:1.15;margin-block:0 10px}
+h3{font-size:20px;font-weight:600;margin:0 0 6px}p{max-width:68ch;margin-block:0 16px}header p,section>p{margin-inline:auto;max-width:1560px}section>p>span,header p>span{display:block;max-width:68ch}
+.s{color:var(--soft)}
+nav{display:flex;gap:22px;overflow-x:auto;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);white-space:nowrap}nav a{flex:none;color:inherit;padding:8px 0;text-underline-offset:4px;text-decoration-color:var(--line)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,500px),1fr));gap:32px;align-items:start}.two+.two{margin-top:32px}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px}
+figure{margin:0}figcaption{display:flex;gap:10px;align-items:center;margin-bottom:10px;font-weight:600}figcaption span{font-weight:400;color:var(--soft)}
+figure button{display:block;width:100%;padding:0;cursor:zoom-in;background:#fcfcfc;border:1px solid var(--line)}img{display:block;width:100%;height:auto}.side img{max-width:510px}
+b.l{display:inline-grid;place-items:center;width:30px;height:30px;border:1.5px solid var(--ink);font-weight:600;flex:none}b.pick{background:var(--mark);color:#161615;border-color:var(--mark)}
+table{border-collapse:collapse;width:100%;margin-top:22px;font-size:16px}th,td{text-align:left;vertical-align:top;padding:11px 18px 11px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;padding-right:0;padding-left:14px}td.c,th.c{background:color-mix(in srgb,var(--mark) 32%,transparent);padding-right:10px}
+ul{padding-left:20px;max-width:68ch;margin:0}li{margin-bottom:8px}.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:2px 0}.stack td:first-child{font-weight:600}.nums th,.nums td{padding-left:6px;font-size:14px}}
+dialog{max-width:96vw;max-height:94vh;overflow:auto;padding:0;border:0;background:#fcfcfc}dialog::backdrop{background:rgb(0 0 0/.6)}dialog img{max-width:none;cursor:zoom-out}:focus-visible{outline:2px solid var(--ink);outline-offset:3px}</style></head><body>
+<nav><a href="#pages">What each page needs</a><a href="#shared">Shared pieces today</a><a href="#ideas">Three ideas</a><a href="#pictures">Pictures</a><a href="#numbers">Numbers</a><a href="#cost">What C costs</a></nav>
+<header><h1>Relations, three redesigns</h1>
+<p><span>I recommend <b>C, the timetable</b>. It answers every question I tested on the account and the doctor without a press, in 11 lines where there are 40 today, and it says how things are linked once instead of on every row.</span></p>
+<div class="two"><figure><figcaption>Today <span>an account’s page</span></figcaption><button type="button" style="max-height:720px;overflow:hidden" aria-label="See full size"><img src="img/rest-now.png" alt="Relations today: five bills and twenty-one payments listed, each with the page's own name under it"></button></figure>
+<figure><figcaption><b class="l pick">C</b> The timetable <span>the same page</span></figcaption><button type="button" aria-label="See full size"><img src="img/rest-C.png" alt="Design C: five bills, one line each, with December's amount, the latest and the next payment, and a total"></button></figure></div>
+<p class="s" style="margin-top:20px"><span>All names and amounts are made up. A, B and C are drawings inside the real test Logseq, worked out by rule from its notes, not typed in. The full pictures are further down.</span></p></header>
+
+<section class="plane" id="pages"><h2>What each kind of page needs</h2><p><span>Start from what you would come to the page to find out.</span></p>
+<table class="stack"><thead><tr><th>Page</th><th>You would ask</th><th>Worked out from</th></tr></thead><tbody id="t1"></tbody></table>
+<div class="three" style="margin-top:44px">
+<div><h3>What decides the answer</h3><p>The kind of property, never the name of the type, so it works for types you invent later. A number can be added up. A date can be ordered: latest, next, how many this year. A task past its deadline is late. A property most of its kind have filled, and this one has not, is missing.</p></div>
+<div><h3>Order and grouping</h3><p>By what the thing is, with the link said once in the heading. Inside a group: late first, then newest first, or by name where there are no dates.</p></div>
+<div><h3>Direct, Derived, Mentioned in</h3><p>Direct and Derived should not be two lists. A payment belongs to its bill, so it is shown there. Still never more than two links. Mentioned in stays apart: it is words, not a link.</p></div>
+<div><h3>2 connections, or 200</h3><p>With 2, two lines and no total worth reading. With 200 dated things, this month is open and each earlier month is one line with its count and its total.</p></div>
+<div><h3>What stays out</h3><p>Facts the page states itself stay on the page. Comparing every bill in the graph belongs in the Bills table. Averages, forecasts and reasons belong nowhere: they are not written.</p></div>
+<div><h3>One thing it cannot know</h3><p>Whether adding a number makes sense. Costs, yes; blood pressure, no. So a number would be added up only after you say so once, on that property. The pictures assume you have.</p></div></div></section>
+
+<section id="shared"><h2>How the shared pieces are drawn today</h2><p><span>Measured in the test Logseq. Where they differ, the last column is the one look I propose for everywhere, whichever design you pick.</span></p>
+<table class="stack"><thead><tr><th>Piece</th><th>Today</th><th>One look, everywhere</th></tr></thead><tbody id="t2"></tbody></table></section>
+
+<section class="plane" id="ideas"><h2>Three ideas</h2><div class="three" style="margin-top:28px">
+<div><h3><b class="l">A</b> The statement</h3><p>Answers first, the lists behind them.</p><p class="s">Like the top of a bank statement. A summary before its detail, one line per question (Neurath, Horn); labels hang at the left, the content on its own edge (Tschichold).</p></div>
+<div><h3><b class="l">B</b> The calendar</h3><p>Everything connected, in order of time.</p><p class="s">Late, coming up, then back month by month. The date’s place on the page does the sorting (Bertin); each month carries its own total, set in the line where it is needed (Tufte).</p></div>
+<div><h3><b class="l pick">C</b> The timetable</h3><p>One line for each thing, and what hangs from it in columns beside it.</p><p class="s">A payment is no longer a row; it is the date beside its bill. Few columns the eye reads down (Müller-Brockmann, Sutnar). A dash shows what is missing, by its place (Bertin). The total stands under what it adds up (Tufte).</p></div></div>
+<p class="s" style="margin-top:8px"><span>All three use two main sizes, clearly apart (Bringhurst), and only looks Nodus already has.</span></p></section>
+
+<section id="pictures"><h2>Pictures</h2><p><span>Press a picture to see it full size.</span></p><div id="pics"></div></section>
+
+<section class="plane" id="numbers"><h2>Numbers</h2><p><span>The account’s page at rest, unless it says otherwise. Counted from the screen, the same way for all four.</span></p>
+<table class="nums"><thead><tr><th></th><th class="n">Today</th><th class="n">A</th><th class="n">B</th><th class="n c">C</th></tr></thead><tbody id="t3"></tbody></table>
+<p class="s" style="margin-top:20px"><span>The nine questions. Account: which bills, what went out this month, what is next, what is late, which bill has no payment. Doctor: which scans, the latest visit, how many this year, which scan has no report. The gap in C is its weak number: half of today’s, but still wide on a row with only one date.</span></p></section>
+
+<section id="cost"><h2>What C costs you</h2><ul>
+<li><b>Earlier payments are one press away.</b> At rest a bill shows its latest and its next. The older ones open under it. In B they are all in view.</li>
+<li><b>It has columns.</b> On 20 December you turned down a grid of kinds as confusing and not right for most things. This has at most four columns, and only where something fills them. If it still feels like a grid to you, A is the safer choice.</li>
+<li><b>Two kinds behind one thing fit; more do not.</b> A clinic’s doctors can show visits and scans side by side. A third kind would be seen only on opening the row.</li>
+<li><b>Opening still pushes down what is below.</b> The row you press and everything above stay still, and it starts at once instead of after a wait.</li></ul></section>
+<dialog id="big" aria-label="Picture at full size"><button type="button" style="padding:0;border:0;display:block" aria-label="Close"><img alt=""></button></dialog>
+<script>{
+const row=(a,f)=>a.map(f).join('');
+t1.innerHTML=row([
+['An account','Which bills are paid from it? What went out this month? What is next, what is late? Which bill has no payment yet?','Amounts added up by month; due dates; an empty Completed; a bill nothing points at'],
+['A bill','Is this month’s paid? Is it creeping up?','The payments’ dates and amounts, month beside month'],
+['A company','What do I pay them for, and how much in all?','Bills and payments that name it; their amounts'],
+['A person (a doctor)','What did they do, and when last? How many this year? Which scan has no report?','Dates of visits and scans; reports that point at each scan'],
+['A project','What is late, what is next, how much is still open? What will it cost?','Tasks, their status and deadline; costs added up, and the quote with no cost'],
+['A day','What was due, what happened?','Everything with a date property on that day']],r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`);
+t2.innerHTML=row([
+['Property’s name','Four sizes or weights: 13.9 on a page, 12.2 under a bullet, 13 in Relations, 13 and heavier in a table. A colon after it under bullets, none elsewhere.','13, grey, no colon'],
+['Property’s value','16 on a page, 14 everywhere else.','16 where you read it, 14 in a table'],
+['Tag','Four sizes: 16 by a title, 14.7 by a bullet, 12.9 in Search, 18 as a heading in Relations, where it is larger than the notes under it.','13 beside words and as a heading; 16 by a page’s title'],
+['Date','“Dec 15th, 2026”, underlined, as a property; “Dec 15” in Todo, Search and Relations.','Dec 15, with the year only when it is another year'],
+['Late','Red in Todo and under a bullet. Relations does not show a task’s deadline at all.','The date in red, everywhere'],
+['Missing','A dash on a page and in tables; “no Completed?” in Relations.','A dash where there is a place for it; “no Completed” where there is not'],
+['Page’s name','Underlined as a value; plain as a row in Relations, Search and tables, though a press opens it.','Underlined wherever a press opens it'],
+['Count','In a ring in Relations, in brackets under Children, plain in Ontology.','Plain, small, after the word it counts'],
+['Heading of a group','13 and bold in Todo; in Relations 13 and bold, then 18 under it.','13'],
+['Fold arrow','Beside a row, hidden until the pointer is near.','Faint, always there, in lists you open'],
+['Opened row','A grey box with a second whole Relations section inside it.','The same grey box, its properties, and one line for each kind that points at it'],
+['Total','None.','New piece: a number on the edge of its column, its label at the left. Tables could use it too.']],r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`);
+const names={now:'Today',A:'The statement',B:'The calendar',C:'The timetable'};
+pics.innerHTML=row([['rest','At rest','An account with 5 bills and 21 payments.'],['open','One row opened','A doctor. “Shoulder scan” is open. In A its list was opened first; A keeps lists of dated things folded.'],['side','In the side panel','The same account, in a panel 560 wide.'],['many','Many connections','A card with 200 purchases. Today shows 12 and “Show 188 more”.'],['proj','A project','Tasks and quotes. The sink is a week late; today nothing says so.']],
+([k,t,d])=>`<h2 style="margin-top:56px">${t}</h2><p>${d}</p><div class="two ${k==='side'?'side':''}">${['now','A','B','C'].map(w=>`<figure><figcaption>${w==='now'?'':`<b class="l ${w==='C'?'pick':''}">${w}</b>`} ${names[w]}</figcaption><button type="button" aria-label="See full size"><img loading="lazy" src="img/${k}-${w}.png" alt="${t}: ${names[w]}"></button></figure>`).join('')}</div>`);
+t3.innerHTML=row([
+['Questions answered without a press, of 9',3,8,4,9],
+['Lines',40,15,25,11],
+['Separate pieces of text',96,47,70,33],
+['Times the page’s own name is repeated',17,0,0,0],
+['Share of letters that are your notes and figures','22%','49%','58%','53%'],
+['Sizes of type',5,3,3,3],
+['Left edges',4,2,2,1],
+['Widest gap along a row, full width',724,263,491,362],
+['Height, full width',1238,586,954,411],
+['Height, side panel',1814,682,981,435],
+['Height with 200 connections',852,261,887,878],
+['Opening a row: seconds until it starts','0.4 to 0.7','0.03','0.02','0.03'],
+['Opening a row: seconds until it is still','0.5 to 0.8','0.18','0.17','0.18'],
+['Opening a row: biggest jump between two frames','79 to 108',10,10,10]],r=>`<tr>${r.map((c,i)=>`<td class="${i?'n':''}${i===4?' c':''}">${c}</td>`).join('')}</tr>`);
+document.addEventListener('click',e=>{if(e.target.closest('dialog')){big.close();return}const i=e.target.closest('figure button')?.querySelector('img');if(!i)return;const t=big.querySelector('img');t.src=i.src;t.alt=i.alt;t.style.width=i.naturalWidth/2+'px';big.showModal();big.scrollTop=0});
+}</script></body></html>

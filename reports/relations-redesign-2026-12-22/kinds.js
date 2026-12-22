@@ -1,0 +1,5 @@
+const {open}=require('/home/user/nodus/.claude/skills/logseq-plugin-work/scripts/look.js');const fs=require('fs');
+(async()=>{const L=await open({width:800,height:1100,scale:1}),P=L.page;await P.evaluate(fs.readFileSync(__dirname+'/proto.js','utf8'));
+for(const n of ['Harbour Energy','Gas and power','Dec 12th, 2026','Oakfield Clinic']){await L.go(n);for(const w of['A','C']){const r=await P.evaluate(async([n,w])=>{const W=document.querySelector('#main-content-container .lk-relwrap');if(!W)return 'no wrap';try{const i=await window.PROTO.draw(W,n,w);return JSON.stringify(i)+'\n'+[...W.querySelectorAll('.PR .ln,.PR .kh')].filter(x=>x.offsetHeight&&!x.closest('.kd:not(.op)>.kb')).slice(0,14).map(x=>x.innerText.replace(/\s+/g,' ')).join('\n')}catch(e){return String(e)}},[n,w]);console.log('##',n,w,r)}
+ await P.evaluate(()=>{const W=document.querySelector('#main-content-container .lk-relwrap');W&&window.PROTO.clear(W)})}
+await L.tidy();process.exit(0)})().catch(e=>{console.error(e);process.exit(1)})
