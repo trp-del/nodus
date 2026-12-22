@@ -847,3 +847,9 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   `state.rolls` in `node/add.js`). Check: "a row opened rolls out in several steps" in `real.js` (area lists), seen to fail without the
   change. Nothing broke or threw in any action. Still as it was: a row waits until Logseq has filled it in before it opens (about half a
   second in the test). The owner's brief for redesigning Relations from its purpose is in decided.md; no design is chosen yet.
+- **0.141.2** (22 December 2026, "how about cursor in inputs?"): the cursor was followed through every input of a page's Relations (the
+  line of a new node, the Search line, a value written in an opened row). Two faults, both in the line of a new node and both there before
+  0.141.1: once the node it made was drawn into the list the line lost the keys (`sync` in `node/node.js` moved the line with
+  insertBefore; it now gives the keys and the cursor back to whatever it moves), and letters typed while the node was being made were
+  thrown away (`make` in `node/add.js` keeps them as the next name). Check: "the line a new node is typed in keeps the keys" in `real.js`
+  (area lists), seen to fail without the change. Sound as they were: the Search line and writing in an opened row.
