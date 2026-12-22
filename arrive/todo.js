@@ -7,7 +7,7 @@ const ENDED = /^(done|canceled|cancelled)$/;
 const doneNames = () => String(G.setting('finishedNames') || '').split(',').map(name => name.trim()).filter(Boolean);   // statuses that count as done (Calm look's setting)
 const CHECK = 'M5 12l5 5l10 -10';   // a checkmark, as Logseq's own line icons are drawn
 G.part({
-  key: 'todo', title: 'Todo', about: 'Your open tasks, in the right sidebar and on a page of their own. Todo in Logseq’s ··· menu opens the sidebar’s; g then d opens the page.',
+  key: 'todo', title: 'Todo', about: 'Your open tasks, in the right sidebar and on a page of their own. Todo in Logseq’s ··· menu opens the sidebar’s; g then d opens the page. Press n on a task to add it to Now. Choose Focus in the Show menu to work through Now one task at a time.',
   start(base) {
     /* As before the rebuild (the owner, 25 November 2026): the words a size smaller than a page's, each group under a small bold word, a
        task's day at the right end and red once it has passed, the line on top with a + that adds a task and narrows the list
@@ -25,6 +25,10 @@ G.part({
    the list's 4 of room at its right ("Vanguard", 58.9, broke inside the word on a line of 58). */
 @container lk-list (max-width: 200px) { .lk-todo .lk-rows > .lk-row { margin-right: -4px; } }
 .lk-todo-hint { flex: none; margin-left: 8px; color: var(--lk-off); font-size: var(--lk-small); white-space: nowrap; }
+.lk-todo-help { margin: 12px 0; max-width: 56ch; font-size: var(--lk-small); line-height: 1.55; color: var(--lk-text); }
+.lk-todo-help p { margin: 6px 0; }
+.lk-todo-help button { color: inherit; text-decoration: underline; }
+.lk-todo-view [hidden], .lk-todo-help[hidden] { display: none; }
 .lk-todo-hint:empty { display: none; }
 /* On its own page the list keeps a reading width and stands in the middle. */
 .lk-page[data-page="lk-todo-page"] { max-width: var(--lk-list-page); --lk-ground: var(--lk-page); }   /* the line on top, which stays in view, on the page's own ground: the rows scrolled under it showed through it */
@@ -119,6 +123,14 @@ G.part({
       let by = BY[kept.by.get()] ? kept.by.get() : 'day', sort = kept.sort.get() === 'name' ? 'name' : 'day', out = new Set([].concat(kept.out.get() || [])), ended = new Set([].concat(kept.ended.get() || []));   // ended: the finished statuses listed all the same
       let dayAt = kept.dayAt.get() === 'start' ? 'start' : 'end';   // where a task's day stands: 'start' or 'end' of its line
       let held = new Set();   // every open task, listed or not
+      // Focus is temporary. Preserve the saved Now only choice for when the session ends.
+      let focus = false;
+      const help = doc.createElement('aside');
+      help.className = 'lk-todo-help'; help.hidden = true;
+      help.innerHTML = '<strong>How Now works</strong><p>Point to a task and press N to add it to Now. Press N again to take it out and leave it open.</p><p>Now only shows your picks together. Focus shows one open task at a time, earliest date first. Ties and undated tasks sort by name, with undated tasks last.</p><p>Mark the task done to update the original and see the next one. Search and status filters still apply. Choose Focus again to return.</p><button type="button">Close</button>';
+      holder.lastElementChild.before(help);
+      const closeHelp = () => { help.hidden = true; viewEl.querySelector('[data-of="show"]').focus(); };
+      help.querySelector('button').onclick = closeHelp;
       let nowOnly = kept.nowOnly.get() === true;   // Show: Now only
       let plan = { projects: new Map(), of: new Map(), now: new Set() }, idOf = new Map();   // the last reading's projects and Now; uuid -> id
       /* The two choices say their words from the first moment, as last drawn: they came only with the first reading, and the
@@ -153,16 +165,17 @@ G.part({
            listed unless left out, the finished ones (Done, Canceled, those named in Calm look) only once ticked. */
         const doneSet = new Set(doneNames().map(name => name.toLowerCase())), isEnded = status => ENDED.test(status.name) || doneSet.has(status.title.toLowerCase());
         const open = statuses.map(status => ({ ...status, ended: isEnded(status) }));
-        const typedIn = G.todo.holding(nowOnly ? listed.filter(task => plans.now.has(task.id)) : listed, typed, names);
+        const typedIn = G.todo.holding(focus || nowOnly ? listed.filter(task => plans.now.has(task.id)) : listed, typed, names);
         const endedIds = new Set(open.filter(status => status.ended).map(status => status.id));   // the finished statuses: a task in one is never late   // the tasks the typed words leave in the list
         // The strip of time: every task the list shows that has a day, a late one in red; a press on a dot goes to its line (F254).
-        const dots = typedIn.filter(task => task.day).map(task => ({ day: task.day, title: G.words.plain(task.words, names), uuid: task.uuid, late: task.day < today && !endedIds.has(task.status) }));
+        const dots = focus ? [] : typedIn.filter(task => task.day).map(task => ({ day: task.day, title: G.words.plain(task.words, names), uuid: task.uuid, late: task.day < today && !endedIds.has(task.status) }));
         timeEl.hidden = dots.length < 5;   // a strip of two or three dots says less than the lines under it
         if (dots.length >= 5) G.timeline.strip(timeEl, dots, today, dot => { const line = holder.querySelector(`.lk-row[data-uuid="${dot.uuid}"] > .lk-line`); if (line) { line.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); line.focus({ preventScroll: true }); } });
         const on = status => status.ended ? ended.has(status.title) : !out.has(status.title);
         const left = open.filter(status => !status.ended && !on(status)), shown = open.filter(on), more = shown.filter(status => status.ended);
         const [showEl, byEl] = viewEl.firstElementChild.children;
-        showEl.textContent = nowOnly ? 'Now' : left.length ? (shown.length <= 2 ? shown.map(status => status.title).join(', ') : `${shown.length} statuses`) : more.length ? (more.length <= 2 ? `All open, ${more.map(status => status.title).join(', ')}` : `${shown.length} statuses`) : 'All open'; showEl.classList.toggle('on', nowOnly || !!(left.length || more.length)); if (!nowOnly && kept.shows.get() !== showEl.textContent) kept.shows.set(showEl.textContent);
+        byEl.hidden = focus;
+        showEl.textContent = focus ? 'Focus' : nowOnly ? 'Now' : left.length ? (shown.length <= 2 ? shown.map(status => status.title).join(', ') : `${shown.length} statuses`) : more.length ? (more.length <= 2 ? `All open, ${more.map(status => status.title).join(', ')}` : `${shown.length} statuses`) : 'All open'; showEl.classList.toggle('on', focus || nowOnly || !!(left.length || more.length)); if (!focus && !nowOnly && kept.shows.get() !== showEl.textContent) kept.shows.set(showEl.textContent);
         byEl.textContent = BY[by]; byEl.classList.toggle('on', by !== 'day' || sort !== 'day');
         showEl.lkOpen = open;
         /* A task's project (the owner, 16 December 2026): said under its words in place of the page it sits on, so what a task
@@ -180,7 +193,8 @@ G.part({
         /* Now first, in every grouping: the tasks picked, whatever their status, each saying its project (or its page); the rest
            grouped as chosen under it, the picked ones not again (the owner, 16 December 2026). */
         const picked = tasks.filter(task => plans.now.has(task.id)), rest = tasks.filter(task => !plans.now.has(task.id));
-        const nowList = G.todo.now(picked.map(task => { const project = projectOf(task); return { ...task, where: project ? said(project, task) : task.at.slice(0, 1).filter(step => !step.day) }; }), today);
+        const nowList = G.todo.now(picked.map(task => { const project = projectOf(task); return { ...task, where: project ? said(project, task) : task.at.slice(0, 1).filter(step => !step.day) }; }), today, focus);
+        if (focus) return nowList ? [nowList] : [];
         const projectName = task => projectOf(task) ? G.words.plain(projectOf(task).words, names) : '';
         const grouped = () => {
           if (nowOnly) return [];
@@ -226,7 +240,7 @@ G.part({
       const isNow = uuid => plan.now.has(idOf.get(uuid));
       const end = { word: row => held.has(row.uuid) ? { word: 'Now', on: isNow(row.uuid), title: isNow(row.uuid) ? 'Take out of Now (n)' : 'Add to Now (n)' } : null, press: row => flipNow(row.dataset.uuid) };
       const key = (row, event) => { if (event.key !== 'n' || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !held.has(row.dataset.uuid)) return false; flipNow(row.dataset.uuid); return true; };
-      const list = G.node.listing(holder.lastElementChild, read, { few: 30, none: () => nowOnly ? 'Nothing in Now' : 'No open tasks', dayStart: () => dayAt === 'start', more, end, key, leaves: uuid => !held.has(uuid) });
+      const list = G.node.listing(holder.lastElementChild, read, { few: 30, none: () => focus ? (typed ? 'No matching tasks in Now. Clear the search to see more.' : 'No open tasks in this view. Choose Focus again to return and press N on a task to add it.') : nowOnly ? 'Nothing in Now' : 'No open tasks', dayStart: () => dayAt === 'start', more, end, key, leaves: uuid => !held.has(uuid) });
       // Now shown before it is saved (flipNow): the last reading with the task put in or taken out, drawn again without asking the graph.
       const soon = (uuid, on) => {
         for (const word of holder.querySelectorAll(`.lk-row[data-uuid="${CSS.escape(uuid)}"] > .lk-end`)) { word.classList.toggle('lk-on', on); word.title = on ? 'Take out of Now (n)' : 'Add to Now (n)'; }
@@ -261,7 +275,10 @@ G.part({
         const fin = open.filter(status => status.ended);
         G.menu(button, [{ group: 'Show' }, ...open.filter(status => !status.ended).map(line), ...(fin.length ? [{ gap: true }, ...fin.map(line)] : []),
           ...(out.size || ended.size ? [{ gap: true }, { word: 'All open', take: () => { out = new Set(); ended = new Set(); kept.out.set([]); kept.ended.set([]); list.again(); } }] : []),
-          { gap: true }, { word: 'Now only', on: nowOnly, take: () => { nowOnly = !nowOnly; kept.nowOnly.set(nowOnly); list.again(); } }]);
+          { gap: true },
+          { word: 'Now only', value: 'All picks', on: nowOnly && !focus, take: () => { nowOnly = focus || !nowOnly; focus = false; kept.nowOnly.set(nowOnly); list.again(); } },
+          { word: 'Focus', value: 'One at a time', on: focus, take: () => { focus = !focus; help.hidden = true; list.again(); } },
+          { word: 'How Now works', on: !help.hidden, take: () => { help.hidden = !help.hidden; } }]);
       };
       viewEl.addEventListener('click', onView);
       // The day turns over while the window stays open: read again when it does.
