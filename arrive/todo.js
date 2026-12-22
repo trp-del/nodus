@@ -93,7 +93,7 @@ G.part({
       for (const uuid of await G.read.nowFinished(shut).catch(() => [])) await G.write.setNow(uuid, false).catch(error => console.warn('Logseq Plugin: a finished task stayed in Now', error));
     }));
     // The one list, drawn the same in the sidebar's section and on the page of its own.
-    const draw = holder => {
+    const draw = (holder, startFocused = false) => {
       const doc = holder.ownerDocument;
       holder.classList.add('lk-todo');
       holder.innerHTML = '<div class="lk-time" hidden></div><div class="lk-todo-view"><div><button type="button" class="lk-change" data-of="show"></button><button type="button" class="lk-change" data-of="by"></button></div></div><div class="lk-rel"></div>';
@@ -124,7 +124,7 @@ G.part({
       let dayAt = kept.dayAt.get() === 'start' ? 'start' : 'end';   // where a task's day stands: 'start' or 'end' of its line
       let held = new Set();   // every open task, listed or not
       // Focus is temporary. Preserve the saved Now only choice for when the session ends.
-      let focus = false;
+      let focus = startFocused;
       const help = doc.createElement('aside');
       help.className = 'lk-todo-help'; help.hidden = true;
       help.innerHTML = '<strong>How Now works</strong><p>Point to a task and press N to add it to Now. Press N again to take it out and leave it open.</p><p>Now only shows your picks together. Focus shows one open task at a time, earliest date first. Ties and undated tasks sort by name, with undated tasks last.</p><p>Mark the task done to update the original and see the next one. Search and status filters still apply. Choose Focus again to return.</p><button type="button">Close</button>';
@@ -136,7 +136,7 @@ G.part({
       /* The two choices say their words from the first moment, as last drawn: they came only with the first reading, and the
          field beside them gave them 90 points of its width a third of a second after the page opened. */
       { const [showEl, byEl] = viewEl.firstElementChild.children, shows = out.size || ended.size ? String(kept.shows.get() || 'All open') : 'All open';
-        showEl.textContent = nowOnly ? 'Now' : shows; showEl.classList.toggle('on', nowOnly || shows !== 'All open'); byEl.textContent = BY[by]; byEl.classList.toggle('on', by !== 'day' || sort !== 'day'); }
+        showEl.textContent = focus ? 'Focus' : nowOnly ? 'Now' : shows; showEl.classList.toggle('on', nowOnly || shows !== 'All open'); byEl.textContent = BY[by]; byEl.classList.toggle('on', by !== 'day' || sort !== 'day'); }
       /* What the graph holds is asked for when it may have changed (the list reads again by itself at a change), when what is
          listed or how it is grouped is chosen, and when the day turns over. Narrowing the list to the words typed asks nothing:
          it shapes the last reading again (narrow says so in fresh, which the list's next reading takes; the list reads at once). */
@@ -287,7 +287,42 @@ G.part({
       return () => { lists.delete(list); holder.removeEventListener('mouseover', onPoint); holder.removeEventListener('mouseleave', onLeave); if (pointed && holder.contains(pointed)) pointed = null; sized?.disconnect(); doc.defaultView.clearInterval(tick); viewEl.removeEventListener('click', onView); field.removeEventListener('input', onTyped); field.removeEventListener('keyup', onTyped); offAdd(); list.off(); };
     };
     // In the sidebar from Logseq's ··· menu; in the middle of the window, a page of its own, from the command or g then d.
-    const section = G.touch.section('lk-todo', 'Todo', draw, CHECK), page = G.touch.page('lk-todo-page', 'Todo', draw);
+    let focusNext = false, stopped = false;
+    const section = G.touch.section('lk-todo', 'Todo', holder => draw(holder), CHECK);
+    const page = G.touch.page('lk-todo-page', 'Todo', holder => {
+      const startFocused = focusNext;
+      focusNext = false;
+      return draw(holder, startFocused);
+    });
+    const off = { ok: false, said: 'Enable Todo in Nodus' };
+    base.onStop(() => { stopped = true; });
+    G.todoModel(async () => {
+      if (stopped) return off;
+      focusNext = true;
+      page.open();
+      return { ok: true };
+    }, async () => {
+      if (stopped) return off;
+      try {
+        const ids = [...new Set(G.touch.actingBlocks())];
+        if (!ids.length && pointed?.isConnected && pointed.dataset.uuid) ids.push(pointed.dataset.uuid);
+        const choose = { ok: false, said: 'Select an open Logseq task' };
+        if (!ids.length) return choose;
+        const [nodes, statuses] = await Promise.all([G.read.byUuids(ids), G.read.statuses()]);
+        const done = new Set(doneNames().map(name => name.toLowerCase()));
+        const open = new Set(statuses.filter(s => !ENDED.test(s.name) && !done.has(s.title.toLowerCase())).map(s => s.id));
+        const tasks = nodes.filter(n => n.status && open.has(n.status));
+        if (!tasks.length) return choose;
+        const plan = await G.read.plans(tasks.map(t => t.id));
+        const pending = tasks.filter(t => !plan.now.has(t.id));
+        for (const task of pending) {
+          if (stopped) return off;
+          await G.undo.after(task.uuid, G.write.setNow(task.uuid, true));
+        }
+        for (const list of lists.keys()) list.again(true);
+        return { ok: true, said: pending.length ? 'Added to Now' : 'Already in Now' };
+      } catch (error) { return { ok: false, said: 'Could not confirm · check Now' }; }
+    });
     base.onStop(section.off); base.onStop(page.off);
     G.touch.command('lk-todo', 'Todo', page.open, 'g d');
     G.touch.command('lk-todo-side', 'Todo in the sidebar', section.open);

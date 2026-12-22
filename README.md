@@ -554,6 +554,8 @@ task's right-click too. A task in Now holds the checkbox property **Now**, ticke
 bullet, so the pick is in your notes on every device. Finishing a task (Done, Canceled, or a status named in Calm look) unticks it.
 **Now only**, at the foot of the first word's menu, lists Now alone; the word then reads **Now**.
 
+Leader Key → Logseq → Todo (L D by default). F opens Focus. With Logseq active, select an open task or place the cursor in it and press Leader, L D A to add it to Now. Repeating keeps it in Now. Requires Leader Key 1.12, Logseq for Alfred 2.12, Nodus 0.141 with Todo enabled and the Logseq HTTP API running.
+
 Choose **Focus** in the same menu for one open Now task at a time. The earliest date comes first, with ties and undated tasks sorted by name and undated tasks last. Search and status filters still apply. Finish the original task to see the next one, or press **n** to take it out of Now and leave it open. Choose **Focus** again to return to your previous view. **How Now works** opens a short guide in Todo.
 
 The same list stands on a page of its own, at a reading width, beginning where every page begins: **Todo** in the command palette,
