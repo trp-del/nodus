@@ -2978,6 +2978,11 @@ The owner, 21 December 2026, of Relations with its larger types and names: "the 
 - In Relations, a row or a link's name that you open now rolls open as smoothly as it rolls shut. It used to wait, then snap open in two steps, pushing everything under it down at once.
 - The line for a new entry (the + on a type's line) rolls in and out, and the entry it makes rolls into its list. Before, the rows under it jumped as the line came and went, and jumped again when the new entry arrived (the owner, 22 December 2026: "go through the opening of things and input entrys and make sure things dont break or shift").
 
+### Fixed in 0.141.2
+
+- In Relations, the line you type a new entry in keeps the cursor after the entry is made. Before, once the new entry appeared in the list the line still stood there but no longer heard the keys, so you had to press into it again.
+- What you type straight after Enter, while the entry is still being made, is kept as the next entry's name. It used to be thrown away (the owner, 22 December 2026: "how about cursor in inputs?").
+
 ### Changed in 0.142.0
 
 The owner, 22 December 2026: "can you take this design and apply it", "seprate derived below", "Build it".

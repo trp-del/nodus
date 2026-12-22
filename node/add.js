@@ -79,6 +79,7 @@ async function make(state, d, place, beside) {
   const name = d.name.trim(), list = d.list;
   if (!name || d.making) return;
   d.making = true; d.close?.(); d.close = null;
+  const sent = d.step === 'name' ? field(d)?.value ?? null : null;   // what the line held as Enter was pressed
   let made = null;
   try {
     const [all, here, schema] = await Promise.all([G.read.tags(), G.read.node(state.view.uuid), d.set ? G.read.schema() : null]);
@@ -115,7 +116,10 @@ async function make(state, d, place, beside) {
   state.rolls = true;   // the list is read again once the graph says so: the new node rolls in
   if (beside) { G.touch.open(made.uuid, true); drop(state); return; }
   // The line stays open for the next one: empty, with the same tag, the place chosen last lit when it asks where.
-  d.making = false; d.name = ''; d.where = ''; d.step = 'name'; d.last = place.act === 'page' ? null : { act: place.act, word: place.word };
+  /* What was typed while it was being made is the next one's name: it stays in the line, the cursor after it. It was thrown away
+     with the name just made (the owner, 22 December 2026: "how about cursor in inputs?"). */
+  const now = field(d)?.value ?? '', more = sent != null && now.startsWith(sent) ? now.slice(sent.length) : '';
+  d.making = false; d.name = more; d.where = ''; d.step = 'name'; d.last = place.act === 'page' ? null : { act: place.act, word: place.word };
   paint(d); focus(d);
 }
 function onKey(state, d, event) {

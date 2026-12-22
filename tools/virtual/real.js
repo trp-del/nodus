@@ -1339,6 +1339,21 @@ const CHECKS = [
     const ok = opened.moved > 100 && opened.places >= 7 && opened.leap < opened.moved / 2 && line.moved >= 20 && line.places >= 5 && line.leap <= 12;
     return ok || JSON.stringify({ opened, line });
   }],
+  ['in a list of Relations, the line a new node is typed in keeps the keys and the cursor once its node is drawn into the list, and what is typed while the node is being made is the next one\'s name (the line stood unheard, and those letters were thrown away: 22 December 2026)', async (page, frame) => {
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Bright Utilities' })); await sleep(1500);
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(3500); await page.mouse.move(640, 20);
+    const D = '.lk-relwrap .lk-list[data-kind="property"] >> nth=0 >> ', name = 'Zcaret ' + Date.now().toString(36);
+    await page.hover(D + '.lk-list-head'); await page.click(D + '.lk-plus >> nth=0', { force: true }); await sleep(800);
+    await page.keyboard.type(name); await page.keyboard.press('Enter'); await page.keyboard.type('next', { delay: 30 });
+    await sleep(4000);
+    const made = await page.evaluate(n => [...document.querySelectorAll('.lk-relwrap .lk-row .lk-words')].some(w => w.textContent.startsWith(n)), name);
+    await page.keyboard.press('ArrowLeft'); await page.keyboard.type('Q'); await sleep(300);
+    const at = await page.evaluate(() => { const a = document.activeElement; return { field: !!a?.matches?.('.lk-draft-field'), value: a?.value, caret: a?.selectionStart }; });
+    for (let i = 0; i < 8; i++) await page.keyboard.press('Backspace'); await page.keyboard.press('Escape'); await sleep(600);
+    await page.evaluate(async n => { const a = window.logseq.api, pg = await a.get_page(n); if (pg) await a.delete_page(pg.uuid); }, name); await sleep(1500);
+    const ok = made && at.field && at.value === 'nexQt' && at.caret === 4;
+    return ok || JSON.stringify({ made, at });
+  }],
   ['Mentioned in is the third part of Relations, after Direct and Derived, its word set as theirs are: the same size, weight and colour, the ⋯ at the right end (the owner, 21 December 2026: "Mentioned in should probably be a third group with same look as Direct and Derived")', async (page) => {
     const name = `Zmenthird ${Date.now().toString(36)}`;
     await page.evaluate(async name => { await window.logseq.api.create_page(name, {}, { redirect: false }); await window.logseq.api.append_block_in_page(name, 'Zmenthird sees [[Everyday Checking]]'); }, name);
@@ -2154,7 +2169,7 @@ const fold = page => press(page, 'true'), unfold = page => press(page, 'false');
   // --only words: just the checks whose name holds them (several, split by |); --area lists: the checks of a list's head, its
   // menus and the lists one step further, a few minutes in place of the whole run (the owner, 20 December 2026: "why is it 25
   // minutes for not substantial change"). The whole run is for a release.
-  const AREAS = { lists: ['Relations is Direct, then Derived', 'a dated bullet opened in its row', 'Mentioned in', 'a row opened rolls out', 'Derived holds only a thread', 'a bullet opened in a row shows its properties', 'writing in a tagged bullet opened in a row'] };
+  const AREAS = { lists: ['Relations is Direct, then Derived', 'a dated bullet opened in its row', 'Mentioned in', 'a row opened rolls out', 'the line a new node is typed in keeps the keys', 'Derived holds only a thread', 'a bullet opened in a row shows its properties', 'writing in a tagged bullet opened in a row'] };
   const only = arg('--area', '') ? AREAS[arg('--area', '')] || [] : arg('--only', '').split('|').filter(Boolean);
   for (const [name, check] of CHECKS.filter(([name]) => !only.length || only.some(words => name.includes(words)))) {
     // Every check starts with Logseq's left sidebar closed: one check opens it, and left open it took 246 from the page for every

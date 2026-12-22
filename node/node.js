@@ -573,7 +573,13 @@ function sync(parent, wanted, keyOf, make, update, stays = child => !!child.data
     update(child, item);
     let next = prev ? prev.nextElementSibling : parent.firstElementChild;
     while (next && next !== child && kept.has(next)) next = next.nextElementSibling;   // past what stays open in its place
-    if (next !== child) parent.insertBefore(child, next);
+    if (next !== child) {
+      /* A line put in another place loses the keys, so they are given back to it, the cursor where it was: the line a new node is
+         typed in stood empty and unheard once the node it had made was drawn into the list (22 December 2026). */
+      const at = parent.ownerDocument.activeElement, held = at && child.contains(at) ? [at.selectionStart, at.selectionEnd] : null;
+      parent.insertBefore(child, next);
+      if (held) { at.focus({ preventScroll: true }); try { if (held[0] != null) at.setSelectionRange(held[0], held[1]); } catch (e) { /* not a field that has a cursor */ } }
+    }
     prev = child;
   }
   for (const child of have.values()) { if (kept.has(child)) child.lkLeft = true; else child.remove(); }   // lkLeft: it stays only while it is open, and goes when it is closed
