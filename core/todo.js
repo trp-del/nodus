@@ -99,7 +99,12 @@ function dayIn(text, today) {
 /* Now: the tasks the person picked to work on (the owner, 16 December 2026: "things i want to start as i look through project
    i would like consolidated in a section"), whatever their status. now(tasks, today) answers that one group, first in every
    grouping, each row saying its day (late in red), the soonest due first, then by words; null when nothing is picked. */
-function now(tasks, today) {
+function now(tasks, today, focus = false) {
+  // Keep the usual order. A finished task can still be ticked until the graph listener clears Now.
+  if (focus) {
+    const group = now(tasks.filter(task => !task.ended), today);
+    return group && { ...group, key: 'todo:focus', name: '', rows: group.rows.slice(0, 1) };
+  }
   if (!tasks.length) return null;
   const words = (a, b) => String(a.words).localeCompare(String(b.words)) || String(a.uuid).localeCompare(String(b.uuid));
   return { key: 'todo:now', kind: 'group', name: 'Now', tag: '', rows: [...tasks].sort((a, b) => (a.day || 99999999) - (b.day || 99999999) || words(a, b))

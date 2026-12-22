@@ -1073,3 +1073,23 @@ test('Direct by type: one group per type, a bullet tied by two properties stands
   assert.equal(shown.groups[1].prop, 'Part of');                // all of this type share one
   assert.ok(shown.groups.every(g => !('through' in g)));
 });
+
+test('Focus advances through open Now tasks without changing the full list', () => {
+  const tasks = [
+    { uuid: 'c', words: 'Call', day: 0 },
+    { uuid: 'b', words: 'Buy', day: 20261222 },
+    { uuid: 'a', words: 'Ask', day: 20261222 },
+    { uuid: 'd', words: 'Done', day: 20261219, ended: true },
+  ];
+  const first = () => todo.now(tasks, 20261221, true);
+  assert.deepEqual(first().rows.map(t => t.uuid), ['a']);
+  assert.equal(first().name, '');
+  assert.notEqual(first().key, todo.now(tasks, 20261221).key);
+  tasks[2].ended = true;
+  assert.equal(first().rows[0].uuid, 'b');
+  tasks.splice(1, 1);
+  assert.equal(first().rows[0].uuid, 'c');
+  tasks[0].ended = true;
+  assert.equal(first(), null);
+  assert.equal(todo.now(tasks, 20261221).rows.length, 3);
+});
