@@ -13,7 +13,7 @@ const keep = G.touch.kept(SHUT, []);   // through the one keeper (ground/touch.j
 const shut = { read() { const was = keep.get(); return new Set(Array.isArray(was) ? was : []); },
   flip(uuid) { const set = shut.read(); if (!set.delete(uuid)) set.add(uuid); keep.set([...set]); return set.has(uuid); } };
 G.part({
-  key: 'relations', title: 'Relations', about: 'Under a page: what points at it, under Direct by type, each type with the property it points through, and where it is mentioned. Any row opens in place.',
+  key: 'relations', title: 'Relations', about: 'Under a page: what points at it, under Direct and Derived, a list for each property with a tab for each tag, and where it is mentioned. Any row opens in place.',
   start(base) {
     base.style('hides', G.touch.HIDES + G.touch.HELD + `
 /* Measured, one rule (the owner, 25 November 2026: "can you measure things to make sure they are aligned and proper spacing"):

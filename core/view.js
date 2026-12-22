@@ -9,7 +9,7 @@
    A list's hidden: [name], the properties set to "Hide by default": none is said after a line unasked, nor asked for where it
    lacks; words still find by them, and View can still be set to them.
    A view: { group, date, sort } kept for the list, and { kind } for this visit.
-     group  '' | 'Tag' | 'Month' | 'Via' (by the property a row of Direct came through, row.via) | a property's name        date  '' | 'Journal' | 'none' | a date property's name
+     group  '' | 'Tag' | 'Month' | a property's name        date  '' | 'Journal' | 'none' | a date property's name
      sort   '' (by day, newest first) | 'changed' | 'name' | 'tag'
      kind   '' (all) | a tag's name | '@none' (no tag) | '@new' (made since the page was last open)
    kinds(rows)              [{ name, n }]   the tags its rows hold, most first ('' is no tag)
@@ -118,33 +118,21 @@ function shape(list, view = {}, find = {}, today = 0) {
   let groups = null;
   if (view.group) {
     const by = new Map();
-    const put = (key, name, row, tag = false, prop = '', through = null) => { if (!by.has(key)) by.set(key, { key, name, rows: [], tag, ...(prop ? { prop } : {}), ...(through ? { through } : {}) }); by.get(key).rows.push(row); };
+    const put = (key, name, row, tag = false) => { if (!by.has(key)) by.set(key, { key, name, rows: [], tag }); by.get(key).rows.push(row); };
     for (const row of rows) {
-      // By type, one heading for each type (the owner, 21 December 2026: the link is no longer said on the type's line but on each
-      // row). A row of Direct says the property it points here through (row.via): a node held by two properties stands once, with
-      // both in row.vias. A row of Derived keeps the nodes it came through (row.under) and says them itself, each type standing once.
-      if (view.group === 'Tag' && row.via) {
-        const sole = by.get(row.tag || '');
-        const one = sole && sole.rows.find(other => other.uuid === row.uuid);
-        if (one) { if (!one.vias.includes(row.via)) one.vias.push(row.via); continue; }
-        put(row.tag || '', row.tag || 'No tag', { ...row, vias: [row.via] }, !!row.tag, row.via);
-      }
-      else if (view.group === 'Tag') put(row.tag || '', row.tag || 'No tag', row, !!row.tag);
-      else if (view.group === 'Via') put(row.via || '', '', row, false, row.via);
+      if (view.group === 'Tag') put(row.tag || '', row.tag || 'No tag', row, !!row.tag);
       else if (view.group === 'Month') { const month = Math.floor((row.goesBy || 0) / 100); put(String(month), month ? monthWord(month, today) : 'No day', row); }
       else { const values = (row.held || {})[view.group] || []; if (values.length) for (const value of values) put(value, value, row); else put('', `No ${view.group}`, row); }
     }
     groups = [...by.values()];
     // By type, the types most held first.
-    // A type of Direct says its property only where all its nodes point here through the one (the + on its line writes it).
-    if (view.group === 'Tag') for (const group of groups) { const props = new Set(group.rows.flatMap(row => row.vias || [])); if (props.size === 1) group.prop = [...props][0]; else delete group.prop; }
     if (view.group === 'Month') groups.sort((a, b) => Number(b.key) - Number(a.key));
     else if (view.group === 'Tag') groups.sort((a, b) => (!a.tag) - (!b.tag) || b.rows.length - a.rows.length || a.name.localeCompare(b.name));
-    else groups.sort((a, b) => (!a.key) - (!b.key) || b.rows.length - a.rows.length || a.name.localeCompare(b.name) || String(a.prop || '').localeCompare(String(b.prop || '')));
+    else groups.sort((a, b) => (!a.key) - (!b.key) || b.rows.length - a.rows.length || a.name.localeCompare(b.name));
   }
   const days = rows.map(row => row.dayShown).filter(Boolean), from = days.length ? Math.min(...days) : 0, to = days.length ? Math.max(...days) : 0;
   const said = [];
-  if (view.group && view.group !== 'Via') said.push(view.group === 'Month' ? 'By month' : `By ${view.group === 'Tag' ? 'type' : view.group}`);
+  if (view.group) said.push(view.group === 'Month' ? 'By month' : `By ${view.group === 'Tag' ? 'type' : view.group}`);
   if (view.date) said.push(view.date === 'none' ? 'No date' : view.date);
   if (view.sort) said.push(view.sort === 'changed' ? 'Last changed first' : view.sort === 'name' ? 'By name' : 'By type');
   return { tabs, more: every.length === 4 ? 0 : Math.max(0, every.length - 3), one: oneTag, rows, groups, since: later, count: rows.length, of: oneTag ? (rows.length === 1 ? oneTag : plural(oneTag)) : (rows.length === 1 ? 'node' : 'nodes'),

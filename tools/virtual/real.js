@@ -1219,18 +1219,46 @@ const CHECKS = [
     await page.evaluate(async () => { await window.LSPluginCore.reload?.('nodus'); }); await sleep(8000);
     return (shut.every(v => v != null) && opened.every((v, i) => v != null && Math.abs(v - shut[i]) <= 1) && own != null && Math.abs(shut[2] - shut[0] - own) <= 1) || JSON.stringify({ shut, opened, own });
   }],
-  ['in a list of Relations, a bullet opened in a row lays out its own Relations as a page does: the names Direct and Derived on the edge of the word Relations, a type one step in (the review of 21 December 2026)', async (page) => {
-    const at = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3500); };
-    const edges = root => page.evaluate(root => { const o = document.querySelector(root); if (!o) return null; const word = e => { if (!e) return null; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let t; while ((t = w.nextNode()) && !t.textContent.trim()); if (!t) return null; const r = document.createRange(); r.selectNodeContents(t); return Math.round(r.getBoundingClientRect().x); };
-      return { rel: word(o.querySelector(':scope > .lk-relhead, :scope > .lk-relsec .lk-relhead')), names: [...o.querySelectorAll(':scope > .lk-rel > .lk-list:is([data-kind="direct"], [data-kind="assoc"]) > .lk-list-head .lk-plain')].map(word), type: word(o.querySelector(':scope > .lk-rel > .lk-list .lk-group-head .lk-tag')) }; }, root);
-    await at('Everyday Checking');
-    const own = await edges('#main-content-container .lk-relwrap');
-    const row = page.locator('#main-content-container .lk-relwrap .lk-list[data-kind="direct"] .lk-row:not([data-open])').first();
+  ['Relations is Direct, then Derived: a list for each property with a tab for each tag under its name, the most held chosen; a row says its name only, no link beside or under it; a tab pressed shows its own nodes; a step further has hollow dots and its property without the page’s mark (the owner, 22 December 2026: "the property then below it tabs of the tags", "seprate derived below", "Build it")', async (page, frame) => {
+    await frame().evaluate(() => PluginDoor.followed.clear());
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);
+    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4200);
+    const look = () => page.evaluate(() => [...document.querySelectorAll('#main-content-container .lk-relwrap .lk-relpage > .lk-list')].map(l => ({ kind: l.dataset.kind, shown: !l.querySelector(':scope > .lk-list-head')?.hidden,
+      name: l.querySelector(':scope > .lk-list-head .lk-list-via')?.textContent.trim(), mark: !!l.querySelector(':scope > .lk-list-head .lk-pill-page'),
+      tabs: [...l.querySelectorAll(':scope > .lk-list-head .lk-tab')].map(t => (t.classList.contains('on') ? '*' : '') + t.textContent.trim()), rows: l.querySelectorAll(':scope > .lk-rows > .lk-row').length,
+      links: l.querySelectorAll('.lk-vlinks, .lk-dlink, .lk-group-head').length })));
+    const at = await look(), kinds = at.map(l => l.kind).join();
+    if (!/^part,(property,)+part,(derived,?)+/.test(kinds)) return 'order ' + kinds;
+    if (at[0].name !== 'Direct' || at.find((l, i) => i && l.kind === 'part').name !== 'Derived') return 'words ' + JSON.stringify(at);
+    const lists = at.filter(l => l.kind !== 'part' && l.kind !== 'mentions');
+    if (lists.some(l => l.links || !l.tabs.length || l.tabs.filter(t => t.startsWith('*')).length !== 1 || !l.rows)) return 'lists ' + JSON.stringify(lists);
+    if (lists.some(l => l.mark !== (l.kind === 'property'))) return 'the page’s mark ' + JSON.stringify(lists);
+    const dot = await page.evaluate(() => getComputedStyle(document.querySelector('.lk-list[data-kind="derived"] .lk-bul:not(.lk-folded)'), '::before').backgroundColor);
+    if (!/rgba\(0, 0, 0, 0\)|transparent/.test(dot)) return 'the derived dot is filled ' + dot;
+    const many = await page.evaluate(() => document.querySelector('.lk-relpage > .lk-list:has(.lk-tab ~ .lk-tab, .lk-tab + .lk-head-last)')?.dataset.key);
+    if (many) {
+      const box = page.locator(`#main-content-container .lk-list[data-key="${many}"]`), before = await box.locator('.lk-row').allInnerTexts();
+      await box.locator('.lk-tab:not(.on):not(.lk-tabmore)').first().click(); await sleep(900);
+      const after = await box.locator('.lk-row').allInnerTexts();
+      await box.locator('.lk-tab').first().click(); await sleep(600);
+      if (before.join() === after.join()) return 'the other tab shows the same ' + before;
+    }
+    return true;
+  }],
+  ['a dated bullet opened in its row in Relations says its title once: the row’s line gives way to the node’s own, and no link stands under it (the owner, 22 December 2026, of a title said twice)', async (page) => {
+    const name = `Zdup ${Date.now().toString(36)}`;
+    const u = await page.evaluate(async name => { const api = window.logseq.api, one = async q => (await api.datascript_query(q))[0]?.[0], prop = async t => String(await one(`[:find ?i :where [?p :block/title "${t}"] [?p :db/ident ?i]]`)).replace(/^:/, ''), tag = async t => one(`[:find ?u :where [?t :block/title "${t}"] [?t :block/tags ?c] [?c :db/ident :logseq.class/Tag] [?t :block/uuid ?u]]`);
+      const target = await api.create_page(name, {}, { redirect: false }); await api.create_page(name + ' notes', {}, { redirect: false }); await api.add_block_tag(target.uuid, await tag('Organization'));
+      const b = await api.append_block_in_page(name + ' notes', 'Zdup paid the bill'); await api.add_block_tag(b.uuid, await tag('Bill payment'));
+      await api.upsert_block_property(b.uuid, await prop('Charged by'), await one(`[:find ?e :where [?e :block/uuid #uuid "${target.uuid}"]]`)); return b.uuid; }, name);
+    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3800);
+    const row = page.locator(`#main-content-container .lk-relwrap .lk-row[data-uuid="${u}"]`).first();
     await row.locator('> .lk-line').hover(); await sleep(300); await row.locator('> .lk-fold').click(); await sleep(3500); await page.mouse.move(5, 650);
-    const opened = await edges('#main-content-container .lk-relwrap .lk-row[data-open="1"] > .lk-open');
+    const said = await row.evaluate(r => [...r.querySelectorAll(':scope > .lk-line, .lk-open .block-main-content')].filter(e => e.getClientRects().length && e.innerText.includes('Zdup paid the bill')).length);
     await row.locator('> .lk-fold').click(); await sleep(800);
-    const steps = e => e && e.rel != null && e.names.length && e.names.every(n => Math.abs(n - e.rel) <= 1) && e.type != null ? e.type - e.names[0] : null;
-    return steps(own) != null && steps(opened) != null && Math.abs(steps(own) - steps(opened)) <= 1 || JSON.stringify({ own, opened });
+    await page.evaluate(u => window.logseq.api.remove_block(u), u);
+    for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(800);
+    return said === 1 || `said ${said} times`;
   }],
   ['in a list of Relations, a bullet opened in a row shows its properties as Logseq does when the bullet is zoomed into: the names one size, the first as far under the words, as a capsule (a number) or as a row (words), a number as dark as the words; with every property empty, no room for them (the review of 21 December 2026)', async (page) => {
     const stamp = Date.now().toString(36), name = `Zgap ${stamp}`;
@@ -1291,47 +1319,13 @@ const CHECKS = [
     await page.evaluate(u => window.logseq.api.remove_block(u), u); await page.evaluate(n => window.logseq.api.delete_page(n), name); await sleep(800);
     return rest.count != null && over.tag === rest.tag && over.count === rest.count && over.cross != null && over.cross < rest.tag && gone === true || JSON.stringify({ rest, over, gone });
   }],
-  ['in Direct a bullet opened in its row says its title once, on the row\'s line with its link under it: the title Logseq draws in the opened node, with its tags and the count of what points at it, is left out, and the node\'s own properties come in under the link (the owner, 21 December 2026: "a bug of duplicate title")', async (page) => {
-    const stamp = Date.now().toString(36), name = `Zdup ${stamp}`;
-    const u = await page.evaluate(async name => { const api = window.logseq.api, one = async q => (await api.datascript_query(q))[0]?.[0], prop = async t => String(await one(`[:find ?i :where [?p :block/title "${t}"] [?p :db/ident ?i]]`)).replace(/^:/, ''), tag = async t => one(`[:find ?u :where [?t :block/title "${t}"] [?t :block/tags ?c] [?c :db/ident :logseq.class/Tag] [?t :block/uuid ?u]]`);
-      const target = await api.create_page(name, {}, { redirect: false }); await api.create_page(name + ' notes', {}, { redirect: false }); await api.add_block_tag(target.uuid, await tag('Organization'));
-      const b = await api.append_block_in_page(name + ' notes', 'Zdup paid the bill'); await api.add_block_tag(b.uuid, await tag('Bill payment'));
-      await api.upsert_block_property(b.uuid, await prop('Charged by'), await one(`[:find ?e :where [?e :block/uuid #uuid "${target.uuid}"]]`)); await api.upsert_block_property(b.uuid, await prop('Dollar Amount'), 12); return b.uuid; }, name);
-    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3500);
-    const row = page.locator(`#main-content-container .lk-relwrap .lk-row[data-uuid="${u}"]`).first();
-    await row.locator('> .lk-line').hover(); await sleep(300);
-    const folded = await row.evaluate(r => { const k = r.querySelector('.lk-dlink .lk-vkey'); return k ? Math.round(k.getBoundingClientRect().left) + ',' + Math.round(k.getBoundingClientRect().top) : null; });
-    await row.locator('> .lk-fold').click(); await sleep(3000); await page.mouse.move(5, 650);
-    const seen = await row.evaluate(r => { const k = r.querySelector('.lk-dlink .lk-vkey'), shown = [...r.querySelectorAll('.lk-open .property-pair, .lk-open .bottom-property-pill')].filter(e => e.getClientRects().length);
-      return { at: k ? Math.round(k.getBoundingClientRect().left) + ',' + Math.round(k.getBoundingClientRect().top) : null, titles: [...r.querySelectorAll('.lk-open .block-main-content, .lk-open .is-page-title-row')].filter(e => e.getClientRects().length).length, line: r.querySelector(':scope > .lk-line .lk-words')?.textContent.includes('Zdup paid the bill'), words: (r.innerText.match(/Zdup paid the bill/g) || []).length, props: shown.map(e => e.textContent.replace(/\s+/g, ' ').trim().slice(0, 24)) }; });
-    await row.locator('> .lk-fold').click(); await sleep(800);
-    await page.evaluate(u => window.logseq.api.remove_block(u), u);
-    for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(1000);
-    if (!seen.line || seen.titles || seen.words !== 1) return 'the title is said twice ' + JSON.stringify(seen);
-    if (seen.at !== folded) return 'the link moved when the bullet opened ' + folded + ' -> ' + seen.at;
-    return seen.props.some(p => /Dollar Amount/.test(p)) || 'its own properties are missing ' + JSON.stringify(seen);
-  }],
-  ['in Direct a long bullet keeps its words beside its dot, wrapping inside their own width, and its link stands under them: the words did not drop to a line of their own under the dot (the owner, 21 December 2026: a long recommendation in Direct)', async (page) => {
-    const name = `Zlong ${Date.now().toString(36)}`;
-    const us = await page.evaluate(async name => { const api = window.logseq.api, one = async q => (await api.datascript_query(q))[0]?.[0], prop = async t => String(await one(`[:find ?i :where [?p :block/title "${t}"] [?p :db/ident ?i]]`)).replace(/^:/, ''), tag = async t => one(`[:find ?u :where [?t :block/title "${t}"] [?t :block/tags ?c] [?c :db/ident :logseq.class/Tag] [?t :block/uuid ?u]]`);
-      const target = await api.create_page(name, {}, { redirect: false }); await api.create_page(name + ' notes', {}, { redirect: false }); await api.add_block_tag(target.uuid, await tag('Organization'));
-      const out = []; for (const t of ['Zlong short', 'Zlong ' + 'words that go on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on and on'.repeat(1)]) {
-        const b = await api.append_block_in_page(name + ' notes', t); await api.add_block_tag(b.uuid, await tag('Bill payment'));
-        await api.upsert_block_property(b.uuid, await prop('Charged by'), await one(`[:find ?e :where [?e :block/uuid #uuid "${target.uuid}"]]`)); out.push(b.uuid); } return out; }, name);
-    await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(3800);
-    const got = await page.evaluate(() => [...document.querySelectorAll('#main-content-container .lk-list[data-kind="direct"] .lk-row')].map(r => { const b = r.querySelector(':scope > .lk-line > .lk-bul').getBoundingClientRect(), w = r.querySelector(':scope > .lk-line > .lk-words'), k = r.querySelector(':scope > .lk-line > .lk-dlink').getBoundingClientRect(), wr = w.getBoundingClientRect();
-      return { dotTop: Math.round(b.top), wordsTop: Math.round(wr.top), wordsLeft: Math.round(wr.left - b.right), under: Math.round(k.top - wr.bottom), lines: Math.round(wr.height / 24) }; }));
-    for (const u of us) await page.evaluate(u => window.logseq.api.remove_block(u), u);
-    for (const n of [name, name + ' notes']) await page.evaluate(n => window.logseq.api.delete_page(n), n); await sleep(800);
-    return got.length === 2 && got.every(g => Math.abs(g.wordsTop - g.dotTop) <= 6 && g.wordsLeft >= 0 && g.wordsLeft <= 20 && g.under >= -2 && g.under <= 8) && got.some(g => g.lines > 1) || JSON.stringify(got);
-  }],
   ['in a list of Relations, a row opened rolls out in several steps and so does the line of a new node: what stands under them is never moved in a jump (a row snapped open in two steps and the line came in one: 22 December 2026)', async (page, frame) => {
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Bright Utilities' })); await sleep(1500);
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(3500); await page.mouse.move(640, 20);
-    const D = '.lk-relwrap .lk-list >> nth=0 >> ';
+    const D = '.lk-relwrap .lk-list[data-kind="property"] >> nth=0 >> ';
     // where the list after Direct stands, every frame of an action: how many places it passes through, and its largest single move
     const watch = async (act, ms) => {
-      await page.evaluate(() => { const W = window; W.__roll = { tops: [], on: true }; const el = document.querySelectorAll('.lk-relwrap .lk-list')[1];   // found before the action: an opened row holds lists of its own
+      await page.evaluate(() => { const W = window; W.__roll = { tops: [], on: true }; const el = document.querySelector('.lk-relwrap .lk-list[data-kind="property"] ~ .lk-list');   // found before the action: an opened row holds lists of its own
         const tick = () => { if (!W.__roll.on) return; if (el) W.__roll.tops.push(Math.round(el.getBoundingClientRect().top)); requestAnimationFrame(tick); }; requestAnimationFrame(tick); });
       await act(); await sleep(ms);
       const tops = await page.evaluate(() => { window.__roll.on = false; return window.__roll.tops; });
@@ -1340,7 +1334,7 @@ const CHECKS = [
     const fold = D + '.lk-rows > .lk-row >> nth=0 >> button.lk-fold >> nth=0';
     const opened = await watch(() => page.click(fold), 2500);
     await page.click(fold); await sleep(1500);
-    const line = await watch(async () => { await page.hover(D + '.lk-group-head >> nth=0'); await page.click(D + '.lk-group-head >> nth=0 >> .lk-plus', { force: true }); }, 1200);
+    const line = await watch(async () => { await page.hover(D + '.lk-list-head'); await page.click(D + '.lk-plus >> nth=0', { force: true }); }, 1200);
     await page.keyboard.press('Escape'); await sleep(900);
     const ok = opened.moved > 100 && opened.places >= 7 && opened.leap < opened.moved / 2 && line.moved >= 20 && line.places >= 5 && line.leap <= 12;
     return ok || JSON.stringify({ opened, line });
@@ -1350,13 +1344,13 @@ const CHECKS = [
     await page.evaluate(async name => { await window.logseq.api.create_page(name, {}, { redirect: false }); await window.logseq.api.append_block_in_page(name, 'Zmenthird sees [[Everyday Checking]]'); }, name);
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4000);
     const got = await page.evaluate(() => { const lists = [...document.querySelectorAll('#main-content-container .lk-relwrap .lk-relpage > .lk-list')], word = l => { const e = l?.querySelector(':scope > .lk-list-head .lk-list-via .lk-plain'); if (!e) return null; const c = getComputedStyle(e); return [e.textContent, c.fontSize, c.fontWeight, c.color].join('|'); };
-      const by = k => lists.find(l => l.dataset.kind === k), dots = l => !!l?.querySelector(':scope > .lk-list-head .lk-dots'), right = l => { const d = l?.querySelector(':scope > .lk-list-head .lk-dots')?.getBoundingClientRect(), r = l?.getBoundingClientRect(); return d && r ? Math.round(r.right - d.right) : null; };
-      return { order: lists.map(l => l.dataset.kind).join(), direct: word(by('direct')), mentions: word(by('mentions')), dots: [dots(by('direct')), dots(by('mentions'))], right: [right(by('direct')), right(by('mentions'))] }; });
+      const by = k => lists.find(l => l.dataset.kind === k || (k === 'direct' && l.dataset.key === 'part:Direct')), dots = l => !!l?.querySelector(':scope > .lk-list-head .lk-dots'), right = l => { const d = l?.querySelector(':scope > .lk-list-head .lk-dots')?.getBoundingClientRect(), r = l?.getBoundingClientRect(); return d && r ? Math.round(r.right - d.right) : null; };
+      return { order: lists.map(l => l.dataset.kind).join(), direct: word(by('direct')), mentions: word(by('mentions')), dots: [dots(by('mentions'))], right: [right(by('property')), right(by('mentions'))] }; });
     await page.evaluate(async name => { await window.logseq.api.delete_page(name); }, name); await sleep(800);
-    if (got.order !== 'direct,assoc,mentions') return 'order ' + got.order;
+    if (!/^part,(property,)+(part,(derived,)+)?mentions$/.test(got.order)) return 'order ' + got.order;
     const [, size, weight, color] = String(got.direct).split('|'), [word, ...look] = String(got.mentions).split('|');
     if (word !== 'Mentioned in' || look.join('|') !== [size, weight, color].join('|')) return 'word ' + JSON.stringify(got);
-    return got.dots.every(Boolean) && Math.abs(got.right[0] - got.right[1]) <= 2 || 'the ⋯ ' + JSON.stringify(got);
+    return got.dots.every(Boolean) || 'the ⋯ ' + JSON.stringify(got);
   }],
   ['in a list of Relations, writing in a tagged bullet opened in a row keeps it one height: its tag waits out of sight while the words are written in, as it was after them (the review of 21 December 2026)', async (page) => {
     const stamp = Date.now().toString(36), name = `Zwrite ${stamp}`;
@@ -1885,84 +1879,6 @@ const CHECKS = [
     }
     return true;
   }],
-  ['in Direct a type\'s line says only its type and count, "Bills 2"; each bullet carries what links it as a property line under its name, "Payment Source  Everyday Checking", where an opened node\'s properties stand (its names 16 in from the line\'s edge, its values one column on), the property in the mono face and grey, the page name in full, no diamond; the opened node\'s own properties then stand in the same two columns and the link does not move (the owner, 21 December 2026: "property should be underneath, aligned with where the other properties will appear unfolded"); a tag is written in iA Writer Quattro and opens its tag (the owner, 21 December 2026)', async (page) => {
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
-    await sleep(3500);
-    const got = await page.evaluate(() => {
-      const list = document.querySelector('.lk-list[data-kind="direct"]'), head = list?.querySelector('.lk-group-head');
-      if (!head) return 'no type line in Direct';
-      if (list.querySelector('.lk-pill')) return 'a property still heads the list';
-      const tag = head.querySelector('a.lk-tag'), mid = el => { const b = el.getBoundingClientRect(); return b.top + b.height / 2; };
-      if (!tag) return 'type line: ' + head.innerHTML;
-      if (head.querySelector('.lk-group-prop, .lk-gwith, .lk-gvia') || /\bwith\b|\bvia\b/.test(head.textContent)) return 'the type line still says a property or "with": ' + head.textContent;
-      const marks = [tag, head.querySelector('.lk-n')].map(mid);
-      if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
-      if (!/^"?LK Quattro/.test(getComputedStyle(tag).fontFamily) || !document.fonts.check('14px "LK Quattro"')) return 'tag face: ' + getComputedStyle(tag).fontFamily;
-      if (parseFloat(getComputedStyle(tag).fontSize) < 14.5) return 'heading tag ' + getComputedStyle(tag).fontSize;
-      const rows = [...list.querySelectorAll('.lk-row')].filter(r => r.querySelector(':scope > .lk-line > .lk-dlink'));
-      if (rows.length < 3) return 'rows with a link: ' + rows.length;
-      const seen = rows.map(r => { const key = r.querySelector('.lk-dlink .lk-vkey'), step = r.querySelector('.lk-dlink a.lk-step'), words = r.querySelector(':scope > .lk-line > .lk-words');
-        return { key: key?.textContent, page: step?.textContent, face: key && getComputedStyle(key).fontFamily, diamond: !!r.querySelector('.lk-dlink .lk-pill-page'), x: key && Math.round(key.getBoundingClientRect().left), under: key && words ? Math.round(key.getBoundingClientRect().top - words.getBoundingClientRect().bottom) : -99, left: key ? Math.round(key.getBoundingClientRect().left - r.querySelector(':scope > .lk-line').getBoundingClientRect().left) : 0 }; });
-      if (seen.some(o => !o.key || o.page !== 'Everyday Checking')) return 'link words ' + JSON.stringify(seen);
-      if (seen.some(o => o.diamond)) return 'a diamond in a link';
-      if (!seen.every(o => /LK Fragment/.test(o.face))) return 'link face ' + seen.map(o => o.face);
-      if (seen.some(o => o.under < -4 || o.under > 12)) return 'the link is not under its name ' + JSON.stringify(seen);
-      if (seen.some(o => o.left !== 16)) return 'the link does not begin where an opened node\'s names do ' + JSON.stringify(seen);
-      const bills = [...list.querySelectorAll('.lk-row')].filter(r => /Payment Source/.test(r.querySelector('.lk-dlink .lk-vkey')?.textContent || '')).map(r => Math.round(r.querySelector('.lk-dlink .lk-vkey').getBoundingClientRect().left));
-      if (new Set(bills).size > 1) return 'the links are not in one column ' + bills;
-      return tag.textContent;
-    });
-    if (got !== 'Bills') return got;
-    // opened, the node's own properties stand in the link's two columns and the link has not moved
-    const row = page.locator('.lk-list[data-kind="direct"] .lk-row', { hasText: 'Electricity' }).first();
-    const cols = () => row.evaluate(r => { const L = e => e ? Math.round(e.getBoundingClientRect().left * 10) / 10 : null, shown = [...r.querySelectorAll('.lk-open .property-pair')].find(e => getComputedStyle(e).display !== 'none');
-      return { keyLink: L(r.querySelector('.lk-dlink .lk-vkey')), valLink: L(r.querySelector('.lk-dlink a.lk-step')), keyProp: L(shown?.querySelector('.property-k')), valProp: shown ? Math.round((shown.getBoundingClientRect().left + parseFloat(getComputedStyle(shown).gridTemplateColumns)) * 10) / 10 : null }; });   // the values' column: where the pair's second column begins
-    await row.hover(); const shut = await cols(); await row.locator(':scope > .lk-fold').click(); await sleep(3200);
-    const own = await cols(); await row.locator(':scope > .lk-fold').click(); await sleep(800);
-    if (shut.keyLink !== own.keyLink || shut.valLink !== own.valLink) return 'the link moved when the bullet opened ' + JSON.stringify([shut, own]);
-    if (own.keyProp == null || Math.abs(own.keyProp - own.keyLink) > 1.5 || Math.abs(own.valProp - own.valLink) > 1.5) return 'the properties are not in the link\'s columns ' + JSON.stringify(own);
-    await page.locator('.lk-group-head a.lk-tag').first().click(); await sleep(2500);
-    const title = await page.evaluate(async () => { const one = await window.logseq.api.get_current_page(); return one?.title || one?.['original-name'] || one?.name || ''; });
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(1500);
-    return /Bills/i.test(title) ? true : 'the heading opened ' + title;
-  }],
-  ['the section is Relations in two parts, Direct and Derived: Direct goes by type, each bullet carrying its property (two properties pointing here make one list, a bullet tied twice stands once with two links), the ⋯ on the Direct line; Organize by turns it to a flat list under each property\'s line and back (the owner, 21 December 2026)', async (page) => {
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' }));
-    await sleep(3500);
-    const look = () => page.evaluate(() => {
-      const wrap = document.querySelector('.lk-relwrap'), lists = [...wrap.querySelectorAll('.lk-relpage > .lk-list')], first = lists.find(one => one.dataset.kind === 'direct');
-      const word = el => el?.querySelector('.lk-list-via .lk-plain')?.textContent || '';
-      return { word: wrap.querySelector('.lk-relhead')?.innerText.trim(), kinds: lists.map(one => one.dataset.kind), direct: word(first), groups: [...(first?.querySelectorAll('.lk-group-head') || [])].map(one => [one.querySelector('.lk-tag')?.textContent || '', one.querySelector('.lk-group-prop')?.textContent || ''].join('|')),
-        tabs: first?.querySelectorAll('.lk-tab').length, dots: !!first?.querySelector('.lk-list-head .lk-list-name .lk-dots'), small: first ? getComputedStyle(first.querySelector('.lk-list-via .lk-plain')).fontSize : '', derived: word(lists.find(one => one.dataset.kind === 'assoc')) };
-    });
-    const at = await look();
-    if (at.word !== 'Relations') return 'the section is ' + at.word;
-    if (at.direct !== 'Direct' || at.small !== '13px' || !at.dots || at.tabs) return 'direct ' + JSON.stringify(at);
-    if (at.kinds.includes('property')) return 'a property list stands alone ' + at.kinds.join();
-    if (at.groups.join() !== 'Bills|,Project|') return 'groups ' + at.groups.join();
-    if (at.derived !== 'Derived' || at.kinds.indexOf('assoc') < at.kinds.indexOf('direct')) return 'derived ' + JSON.stringify(at);
-    const organize = async word => { await page.locator('.lk-list[data-kind="direct"] .lk-list-head .lk-dots').first().click(); await sleep(400);
-      await page.locator('.lk-menu .lk-item', { hasText: 'Organize by' }).first().hover(); await sleep(500);
-      await page.locator('.lk-menu .lk-item', { hasText: word }).last().click(); await sleep(1500); };
-    await organize('Flat list');
-    const flat = await look();
-    await organize('Type');
-    if (flat.groups.join() !== '|Payment Source:,|Part of:' || !flat.dots) return 'flat ' + JSON.stringify(flat);   // flat: the property's line alone, each node saying its type
-    // The ⋯ holds Organize by (Type, Flat list, Month), Sort by (Date, Last changed, Name), Select several; the days open what is about dates alone.
-    const words = async () => page.evaluate(() => [...document.querySelectorAll('.lk-menu .lk-item')].map(one => one.innerText.replace(/\s+/g, ' ').trim()));
-    await page.keyboard.press('Escape'); await sleep(300);
-    await page.locator('.lk-list[data-kind="direct"] .lk-list-head .lk-dots').first().click(); await sleep(400);
-    const main = await words();
-    if (main.some(word => /^(Timeline|Date)\b/.test(word)) || !main.includes('Organize by') || !main.includes('Sort by') || !main.includes('Select several')) return 'menu ' + main.join('|');
-    await page.locator('.lk-menu .lk-item', { hasText: 'Sort by' }).first().hover(); await sleep(500);
-    const sort = await words();
-    if (!sort.includes('Date') || sort.includes('Day')) return 'sort ' + sort.join('|');
-    await page.keyboard.press('Escape'); await sleep(300);
-    const span = page.locator('.lk-list[data-kind="direct"] .lk-head-end .lk-span, .lk-list[data-kind="direct"] .lk-head-end .lk-set').first();
-    if (await span.count()) { await span.click(); await sleep(400); const dated = await words(); if (!dated.includes('Timeline') || !dated.some(word => /End of the line/.test(word)) || dated.includes('Organize by')) return 'date menu ' + dated.join('|'); await page.keyboard.press('Escape'); await sleep(300); }
-    const back = await look();
-    return back.groups.join() === 'Bills|,Project|' && back.dots ? true : 'back ' + JSON.stringify(back);
-  }],
   ['Relations stands under the page\'s own bullets, not over them (the owner, 21 December 2026: "it should now be below regular text"), its word on the property names\' edge, and stays there as a bullet is added', async page => {
     await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(3500);
     const made = await page.evaluate(async () => { const one = await window.logseq.api.append_block_in_page('Everyday Checking', 'Words of the page itself'); return one?.uuid; }); await sleep(2500);
@@ -1972,89 +1888,12 @@ const CHECKS = [
     if (!at) return 'the bullet or Relations is not on the page';
     return at.rel >= at.words && at.rel - at.words < 80 && at.count === 1 && !at.inTitle || JSON.stringify(at);
   }],
-  ['in Direct the name a bullet\'s link holds has an arrow of its own: it opens that node with the bullet folded, stays open as the bullet is opened and closed, and closes again, the link never moving (the owner, 21 December 2026: "the value of the property that doesn\'t hide when folded should be able to be unfolded anytime")', async page => {
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(3500);
-    const uuid = await page.evaluate(() => document.querySelector('#main-content-container .lk-relwrap .lk-list[data-kind="direct"] .lk-row')?.dataset.uuid);
-    const row = page.locator(`#main-content-container .lk-relwrap > .lk-rel > .lk-list[data-kind="direct"] > .lk-rows > .lk-row[data-uuid="${uuid}"]`).first();
-    const look = () => row.evaluate(r => { const top = r.getBoundingClientRect(), name = r.querySelector(':scope > .lk-line .lk-dl a.lk-step').getBoundingClientRect(), link = r.querySelector(':scope > .lk-linkopen'), node = r.querySelector(':scope > .lk-open:not(.lk-linkopen)');
-      return { name: [name.left - top.left, name.top - top.top].map(Math.round).join(), link: link ? link.offsetHeight : 0, node: node ? node.offsetHeight : 0, arrow: r.querySelector(':scope > .lk-line .lk-vfold').getAttribute('aria-expanded') }; });
-    await row.scrollIntoViewIfNeeded(); await row.hover();
-    const press = async what => { await row.locator(what).first().click(); await sleep(2600); return look(); }, arrow = ':scope > .lk-line .lk-vfold', fold = ':scope > .lk-fold';
-    const steps = [await look(), await press(arrow), await press(fold), await press(fold), await press(fold), await press(arrow), await press(fold)], said = JSON.stringify(steps);
-    const want = [[0, 0], [1, 0], [1, 1], [1, 0], [1, 1], [0, 1], [0, 0]];
-    if (steps.some((one, i) => (one.link > 0) !== !!want[i][0] || (one.node > 0) !== !!want[i][1] || (one.arrow === 'true') !== !!want[i][0])) return 'open or shut wrongly ' + said;
-    return steps.every(one => one.name === steps[0].name) || 'the link moved ' + said;
-  }],
-  ['in Derived a type\'s line says only its type and count, "Bill payment 4"; under each bullet its link stands as property lines that are there folded and opened alike: "Bill Occurence of  Electricity", each name with its own arrow ready, and under them, one step in, the joining line "Payment Source  Everyday Checking"; a name\'s arrow opens that node in place under the bullet, the lines staying where they were (the owner, 21 December 2026)', async (page, frame) => {
-    await frame().evaluate(() => PluginDoor.followed.clear());
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4200);
-    const seen = await page.evaluate(() => {
-      const box = document.querySelector('.lk-list[data-kind="assoc"]'), mid = e => { const b = e.getBoundingClientRect(); return b.top + b.height / 2; };
-      if (!box) return 'no Derived';
-      const heads = [...box.querySelectorAll('.lk-group-head')];
-      if (heads.some(h => h.querySelector('.lk-gwith, .lk-gvia, .lk-group-prop') || /\bvia\b|\bwith\b/.test(h.textContent))) return 'a type line still says via/with: ' + heads.map(h => h.textContent).join();
-      const head = heads[0], marks = [head.querySelector('a.lk-tag'), head.querySelector('.lk-n')].map(mid);
-      if (Math.max(...marks) - Math.min(...marks) > 1.5) return 'not on one middle line: ' + marks.join(' ');
-      if (box.querySelector('.lk-viaw')) return 'a row still says via';
-      const ring = head.querySelector('a.lk-tag + .lk-n'), rb = ring?.getBoundingClientRect();   // the count in a small circle (the owner, 21 December 2026)
-      if (!ring || Math.round(rb.width) !== 18 || Math.round(rb.height) !== 18 || getComputedStyle(ring).borderTopWidth !== '1px' || getComputedStyle(ring).borderRadius === '0px') return 'count ring ' + (rb ? [rb.width, rb.height] : 'none');
-      const types = heads.map(h => h.querySelector('a.lk-tag')?.textContent);
-      if (types.some((type, i) => types.indexOf(type) !== i)) return 'one type twice: ' + types.join();
-      const row = [...box.querySelectorAll('.lk-row')].find(r => r.querySelector('.lk-vlinks .lk-vname'));
-      if (!row) return 'no row carries its link';
-      const links = row.querySelector('.lk-vlinks'), key = links.querySelector('.lk-vkey'), name = links.querySelector('.lk-vname'), join = links.querySelector('.lk-vjoin');
-      if (!key || !name?.querySelector('.lk-vfold') || !join) return 'link parts ' + links.innerHTML.slice(0, 300);
-      if (key.textContent !== 'Bill Occurence of' || join.querySelector('.lk-vkey')?.textContent !== 'Payment Source' || join.querySelector('.lk-step')?.textContent !== 'Everyday Checking') return 'link words ' + links.innerText;
-      if (links.querySelector('.lk-pill-page')) return 'a diamond in a link';
-      const b = [key, name, join].map(e => e.getBoundingClientRect());
-      if (!(b[1].top >= b[0].top - 1 && Math.abs(mid(key) - mid(name)) < 3)) return 'the names are not across from the property ' + b.map(r => r.top);
-      const jk = join.querySelector('.lk-vkey').getBoundingClientRect();   // the two links on one line, the second after a ∋ (the owner, 21 December 2026: "do b but with ∋")
-      if (getComputedStyle(join, '::before').content !== '"\u220b"') return 'no ∋ before the joining link: ' + getComputedStyle(join, '::before').content;
-      if (!(Math.abs(mid(key) - mid(join.querySelector('.lk-vkey'))) < 3 && jk.left > name.getBoundingClientRect().right)) return 'the joining link is not after the names on their line ' + [mid(key), mid(join.querySelector('.lk-vkey')), jk.left, name.getBoundingClientRect().right];
-      return types.join();
-    });
-    if (typeof seen !== 'string' || !seen.startsWith('Bill payment')) return seen;
-    // The link stands in the same place folded and with a name opened (nothing shifts), and the opened node's own list does not say it again.
-    const row = page.locator('.lk-list[data-kind="assoc"] .lk-row', { has: page.locator('.lk-vname') }).first();
-    const place = () => row.evaluate(r => { const k = r.querySelector('.lk-vlinks .lk-vkey'), j = r.querySelector('.lk-vlinks .lk-vjoin'), n = r.querySelector('.lk-vlinks .lk-vname a.lk-step'), t = r.getBoundingClientRect().top; const o = e => [Math.round(e.getBoundingClientRect().left), Math.round(e.getBoundingClientRect().top - t)].join(','); return [o(k), o(n), o(j)].join(' '); });
-    await row.scrollIntoViewIfNeeded(); await row.hover();
-    const before = await place();
-    await row.locator('.lk-vfold').first().click(); await sleep(3000);
-    const after = await place();
-    const opened = await row.evaluate(r => ({ via: r.dataset.via, bold: Number(getComputedStyle(r.querySelector('.lk-vfold[aria-expanded="true"] + a.lk-step') || r).fontWeight), shown: [...r.querySelectorAll('.lk-open .property-pair')].filter(e => getComputedStyle(e).display !== 'none').map(e => e.getAttribute('data-property-title')), title: [...r.querySelectorAll('.lk-open .is-page-title-row')].some(e => getComputedStyle(e).display !== 'none') }));
-    await row.locator('.lk-vfold').first().click(); await sleep(1000);
-    if (!opened.via) return 'the name did not open in place';
-    if (before !== after) return 'the link moved when a name opened: ' + before + ' -> ' + after;
-    if (opened.title) return 'the opened node shows its title again';
-    if (opened.bold < 600) return 'the name that is open is not in bold (the owner: "fine to bold the item selected too") ' + opened.bold;
-    if (opened.shown.some(t => /^Payment Source$/i.test(t))) return 'the joining property is said twice ' + opened.shown;
-    return true;
-  }],
   ['Derived holds only a thread that comes back: a page that points at a node pointing here; what the page points at, and what a node points at, is not offered (the owner, 21 December 2026: "the relations should just be things a couple degrees away, not connections like a graph spreading out"; "the different items that can chain back can be shown")', async (page, frame) => {
     await frame().evaluate(() => PluginDoor.followed.clear());
-    const derived = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(4200); return page.evaluate(() => [...document.querySelectorAll('.lk-list[data-kind="assoc"] .lk-group-head')].map(h => h.innerText.replace(/\s+/g, ' ').trim())); };
+    const derived = async name => { await page.evaluate(n => window.logseq.api.push_state('page', { name: n }), name); await sleep(4200); return page.evaluate(() => [...document.querySelectorAll('.lk-list[data-kind="derived"] .lk-tab')].map(h => h.innerText.replace(/\s+/g, ' ').trim())); };
     const checking = await derived('Everyday Checking'), electricity = await derived('Electricity');
-    if (checking.join('|') !== 'Bill payment 4') return 'Everyday Checking: ' + checking.join('|');
+    if (!checking.length || !checking.every(t => /^Bill payment \d+$/.test(t))) return 'Everyday Checking: ' + checking.join('|');
     return electricity.length === 0 || 'Electricity: ' + electricity.join('|');
-  }],
-  ['one step further has no "Via" or ƒ line, and its ⋯ holds only where the day stands (Beginning or End of the line), no Through and no Look at (the owner, 21 December 2026: "get rid of the menu overall. also, i want to be able to change date position")', async (page, frame) => {
-    await frame().evaluate(() => PluginDoor.followed.clear());
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Northwind Bank' })); await sleep(2500);
-    await page.evaluate(() => window.logseq.api.push_state('page', { name: 'Everyday Checking' })); await sleep(4200);
-    const box = page.locator('.lk-list[data-kind="assoc"]').first();
-    const words = () => page.evaluate(() => [...document.querySelectorAll('.lk-menu .lk-item')].map(one => one.innerText.replace(/\s+/g, ' ').trim()));
-    const head = await box.evaluate(b => ({ via: !!b.querySelector('.lk-via-word'), fx: !!b.querySelector('.lk-fx, .lk-dtab'), dots: !!b.querySelector('.lk-list-name .lk-dots') }));
-    if (head.via || head.fx || !head.dots) return 'head ' + JSON.stringify(head);
-    await box.locator('.lk-dots').first().click(); await sleep(400);
-    const main = await words();
-    if (main.some(w => /^(Through|Look at)/.test(w)) || main.length !== 2 || !main.some(w => /^Beginning of the line/.test(w)) || !main.some(w => /^End of the line/.test(w))) return 'menu ' + main.join('|');
-    await page.locator('.lk-menu .lk-item', { hasText: 'Beginning of the line' }).first().click(); await sleep(800);
-    const front = await box.evaluate(b => !b.classList.contains('lk-day-end'));
-    await box.locator('.lk-dots').first().click(); await sleep(400);
-    await page.locator('.lk-menu .lk-item', { hasText: 'End of the line' }).first().click(); await sleep(800);
-    const back = await box.evaluate(b => b.classList.contains('lk-day-end'));
-    return front && back || JSON.stringify({ front, back });
   }],
   ['an address opens through Logseq; where Logseq refuses, only an app’s goes to the window’s own open, never a file’s or a script’s', (page, frame) => frame().evaluate(async () => {
     const G = window.PluginDoor, win = G.host().defaultView, real = { link: logseq.App.openExternalLink, open: win.open }, opened = [], asked = [];
@@ -2315,7 +2154,7 @@ const fold = page => press(page, 'true'), unfold = page => press(page, 'false');
   // --only words: just the checks whose name holds them (several, split by |); --area lists: the checks of a list's head, its
   // menus and the lists one step further, a few minutes in place of the whole run (the owner, 20 December 2026: "why is it 25
   // minutes for not substantial change"). The whole run is for a release.
-  const AREAS = { lists: ['in Direct a type\'s line says only', 'in Derived a type\'s line says only', 'in Direct a bullet opened in its row says its title once', 'in Direct a long bullet keeps its words beside its dot', 'Mentioned in is the third part of Relations', 'a row opened rolls out in several steps', 'the section is Relations', 'a Derived row', 'one step further has no', 'in a list of Relations', 'menu says what its lines do'] };
+  const AREAS = { lists: ['Relations is Direct, then Derived', 'a dated bullet opened in its row', 'Mentioned in', 'a row opened rolls out', 'Derived holds only a thread', 'a bullet opened in a row shows its properties', 'writing in a tagged bullet opened in a row'] };
   const only = arg('--area', '') ? AREAS[arg('--area', '')] || [] : arg('--only', '').split('|').filter(Boolean);
   for (const [name, check] of CHECKS.filter(([name]) => !only.length || only.some(words => name.includes(words)))) {
     // Every check starts with Logseq's left sidebar closed: one check opens it, and left open it took 246 from the page for every

@@ -847,3 +847,7 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   `state.rolls` in `node/add.js`). Check: "a row opened rolls out in several steps" in `real.js` (area lists), seen to fail without the
   change. Nothing broke or threw in any action. Still as it was: a row waits until Logseq has filled it in before it opens (about half a
   second in the test). The owner's brief for redesigning Relations from its purpose is in decided.md; no design is chosen yet.
+- **0.142.0** (22 December 2026, "can you take this design and apply it", "seprate derived below", "Build it"): Relations is Direct
+  then Derived, a list for each property with a tab for each tag; a row says its name only (the link lines and the code for them
+  are gone). `node/node.js` `related()` builds the lists (kinds `part`, `property`, `derived`), `node/view.js` `shape` the tabs.
+  Alignment and sizes of headings were drawn to the owner too and not agreed to: not built.

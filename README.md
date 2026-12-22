@@ -96,8 +96,8 @@ section, the plugin says so in a notice when one is asked for.
 
 On every page Logseq shows (the main page, a page in the right sidebar):
 
-- **Direct**: everything that points at the page through one of your properties, in one list by type, each type's line saying
-  the property its nodes point through (**Bills 2  Payment Source: ◇**); on a journal day, Logseq's Scheduled
+- **Direct**: everything that points at the page through one of your properties, a list for each property, its name over a
+  tab for each tag its nodes have ("Bill payment 3 · Task 1"), the most held chosen; on a journal day, Logseq's Scheduled
   and Deadline; then **Mentioned in**, where a node that names the page inside the words of one of its values stands too;
 - a tag every row of a list shares is said once, on the list's head: its kind with the count, and any further tag they all
   hold after the kinds. A tag only some rows hold is said after those rows' words, and a list of one node, whose head names
@@ -109,13 +109,13 @@ On every page Logseq shows (the main page, a page in the right sidebar):
 - a row you have open stays open, where it is, until you close it, also when its node no longer belongs to the list (you
   changed in it the very value that pointed here): it leaves when it is closed;
 - the lists stand under the quiet word **Relations** (Connections from 0.125.0, Direct Page Links from 0.128.0) and a
-  hairline, in two parts, **Direct** and **Derived**, each a small word with its ⋯ at the line's right end; the find line
-  under it says **Search**;
-- Direct goes by type: a heading for each type (its tag and count), the property after it in a property's own look, small and
-  grey, with the page's diamond, a small "with" before it. A type its nodes point here through two properties has a line for each. The lines of one
-  property stand together, the property holding the most first, so the list reads one property through; the + on a type's line adds a node of that type with that property. **Organize by** in Direct's ⋯ sets it to
-  **Flat list** (a line for each property, each node saying its type), a month or a property;
-- what is one step further stands under **Derived**, after Direct, one list by type, each node with the node it came through;
+  hairline, in two parts, **Direct** and **Derived**, each a small word over its lists; inside a bullet opened in a row
+  the word Relations is left out; the find line under it says **Search**;
+- a row says its name only: what links it to the page is read among its properties when it is opened;
+- **Organize by** in a list's ⋯ sets it to **Flat list** (as it comes), a month or a property; the + beside the tabs adds a
+  node with that property;
+- what is one step further stands under **Derived**, after Direct, a list for each property its nodes hold it through, with
+  the same tabs and hollow dots;
 - a second hairline closes the section under its last row, running on under the word. A press on the word rolls the lists up
   and the line draws up and fades with them, leaving the one line; pressed again, they roll out (no motion where less motion
   is asked for);
@@ -2977,3 +2977,11 @@ The owner, 21 December 2026, of Relations with its larger types and names: "the 
 
 - In Relations, a row or a link's name that you open now rolls open as smoothly as it rolls shut. It used to wait, then snap open in two steps, pushing everything under it down at once.
 - The line for a new entry (the + on a type's line) rolls in and out, and the entry it makes rolls into its list. Before, the rows under it jumped as the line came and went, and jumped again when the new entry arrived (the owner, 22 December 2026: "go through the opening of things and input entrys and make sure things dont break or shift").
+
+### Changed in 0.142.0
+
+The owner, 22 December 2026: "can you take this design and apply it", "seprate derived below", "Build it".
+
+- **Relations goes by property again, with a tab for each tag.** Under **Direct**, each property that points at the page has its own list: the property's name, then a tab for each tag with its count. **Derived** stands separately below, the same way, with hollow dots.
+- **A row shows its name only.** The property lines beside and under it are gone, and so is Derived's second link. Open a bullet to read its properties.
+- **A bullet's title is no longer said twice** when opened in Relations, and the word Relations is left out inside it.
