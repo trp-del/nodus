@@ -26,13 +26,12 @@ const seen = G.touch.keptParts('lk.seen');
 G.touch.kept('lk.reads').drop(); G.touch.kept('lk.one-end').drop();
 const viewOf = key => views.get()[key] || {};
 const setView = (key, change) => { const next = { ...viewOf(key), ...change }; for (const name of Object.keys(next)) if (!next[name]) delete next[name]; const all = { ...views.get() }; if (Object.keys(next).length) all[key] = next; else delete all[key]; views.set(all); };
-const VIEWED = new Set(['property', 'direct', 'mentions', 'due', 'through', 'assoc']);
-/* How a list is organized: by type, as a flat list, by month or by a property. A property's list in Connections goes by type
-   unless set otherwise, each type a heading over its nodes in place of the row of kinds it had (the owner, 20 December 2026:
-   "Moving away from tabs may be better if items arise plus this show some logic"; "Organize by: Type, Flat list"). Kept: ''
-   (the list's own way), 'flat', 'Tag', 'Month' or a property's name; a list of nodes with no tag has nothing to go by. */
-const ownWay = list => list.kind === 'property' || list.kind === 'direct' ? 'Tag' : 'flat';
-const organized = (list, rows = list.rows) => { const kept = viewOf(list.key).group || '', by = kept || ownWay(list); return by === 'flat' || (by === 'Tag' && !rows.some(row => row.tag)) ? '' : by; };
+const VIEWED = new Set(['property', 'derived', 'mentions', 'due', 'through']);
+/* How a list is organized: flat, by month or by a property. A property's list, and one a step further, has a tab for each
+   tag its nodes have (the owner, 22 December 2026: "the property then below it tabs of the tags"), so by type is not one of its
+   ways. Kept: '' (flat), 'flat', 'Tag', 'Month' or a property's name; a list of nodes with no tag has nothing to go by. */
+const tabbed = list => list.kind === 'property' || list.kind === 'derived';
+const organized = (list, rows = list.rows) => { const by = viewOf(list.key).group || 'flat'; return by === 'flat' || (by === 'Tag' && (tabbed(list) || !rows.some(row => row.tag))) ? '' : by; };
 // What a place keeps for its lists while it stands: the kind in force in each, the words being found, what is being picked.
 function state(uuid) {
   const last = Number(seen.get(uuid, 0)) || 0;
@@ -44,36 +43,34 @@ const routeKey = (key, open) => JSON.stringify([key, open]);
 function shape(state, list, names, today) {
   const view = state.view;
   if (!view || !VIEWED.has(list.kind)) return null;
-  const dv = G.followed.view(state, list);   // a derived relation looked at: its nodes are what the list shows, the list's own kinds stay in its head
-  const by = organized(list), typed = by === 'Tag' && !viewOf(list.key).group;   // typed: by type as the list's own way, not said on its head
-  /* Direct, flat: its nodes under the line of the property each points here through. By a month or by a property, a node
-     pointing here through two properties stands once (it would have stood twice in one group). */
-  const direct = list.kind === 'direct', grouping = direct && !by ? 'Via' : by;
-  const run = (one, kind, group = grouping) => {
-    let rows = one.rows.map(row => ({ ...row, plain: W.plain(W.firstLine(row.words).line, names) }));
-    if (direct && group !== 'Tag' && group !== 'Via') rows = rows.filter((row, i, all) => all.findIndex(other => other.uuid === row.uuid) === i);
+  const by = organized(list);
+  const run = (one, kind) => {
+    const rows = one.rows.map(row => ({ ...row, plain: W.plain(W.firstLine(row.words).line, names) }));
     const time = G.timeline.narrowing(state, { ...one, rows });
-    return { time, made: V.shape({ ...one, rows, own: view.own }, { ...viewOf(list.key), group, kind, since: view.since, span: time.span, lane: time.lane }, view.find, today) };
+    return { time, made: V.shape({ ...one, rows, own: view.own }, { ...viewOf(list.key), group: by, kind, since: view.since, span: time.span, lane: time.lane }, view.find, today) };
   };
-  const chosen = view.kinds.get(list.key) || '', own = run(list, (by === 'Tag' || list.kind === 'property' || direct) && chosen !== '@new' ? '' : chosen);   // a property's list has no row of kinds (the owner, 20 December 2026: "get rid of the tabs"): no kind narrows it
-  let made = own.made, time = own.time;
-  let shown = null;
-  if (dv?.rows) { shown = run({ ...list, rows: dv.rows }, '', dv.rows.some(row => row.tag) ? 'Tag' : ''); time = shown.time; made = { ...made, rows: shown.made.rows, groups: shown.made.groups, since: shown.made.since, dots: shown.made.dots, from: shown.made.from, to: shown.made.to }; }
-  if (dv?.rows) {
-    const exp = made.explore = G.perspectives.build(state, routeKey(list.key, dv.open), made,
-      list.derived.facts, words => W.plain(W.firstLine(words).line, names) || 'Untitled', today);
-    made.rows = exp.selected;
-    if (exp.filtered) made.since = [];
-    const flat = exp.mode !== 'Groups';
-    made.groups = flat ? (exp.filtered ? null : shown.made.groups) : G.through.byIntermediate(made.rows, dv.open);   // flat: by type, a line for each type and node it came through
-    for (const group of made.groups || []) { group.name = W.plain(W.firstLine(group.name).line, names) || 'Untitled'; if (group.through) group.via = W.plain(W.firstLine(group.through.words || '').line, names) || 'Untitled'; }
+  const chosen = view.kinds.get(list.key) || '';
+  let own = run(list, tabbed(list) && chosen !== '@new' ? '' : chosen), tabs = null;
+  if (tabbed(list)) {
+    // A tab for each tag, the most held first and chosen until another is; while words or a day narrow, the counts are of what was found.
+    const every = V.kinds(list.rows), found = view.find.words || view.find.upTo ? V.kinds(own.made.rows) : every;
+    const all = every.map(one => ({ kind: one.name || '@none', word: one.name || 'No tag', n: found.find(other => other.name === one.name)?.n || 0 }));
+    const on = chosen === '@new' ? chosen : (all.find(one => one.kind === chosen) || all.find(one => one.n) || all[0])?.kind || '';
+    if (on !== '@new' && (all.length > 1 || on !== '@none')) own = run(list, on);
+    tabs = all.map(one => ({ ...one, on: one.kind === on }));
+    own.on = on;
   }
-  made.derived = dv; made.by = dv?.rows ? (made.groups && made.explore?.mode === 'Flat list' ? 'Tag' : '') : by;
-  if (by === 'Tag') made.said = made.said.filter(word => word !== 'By type' || !typed && viewOf(list.key).group === 'Tag');   // by type as its own way: not said
+  let made = own.made, time = own.time;
+  if (tabs) {
+    const shown = tabs.filter((one, i) => i < 3 || one.on);
+    made = { ...made, tabs: tabs.length > 1 ? shown : [], more: tabs.length - shown.length, one: tabs.length === 1 && tabs[0].kind !== '@none' ? tabs[0].kind : '',
+      rows: made.rows.map(row => ({ ...row, tell: '', lacks: '', tagShown: false })), since: made.since.map(row => ({ ...row, tell: '', lacks: '', tagShown: false })), count: tabs.length === 1 ? tabs[0].n : made.count };
+  }
+  made.by = by;
   if (time.span || time.lane) made.said.push(`showing ${[time.lane ? `${viewOf(list.key).timeline} ${time.lanes.names[time.lane.at]}` : '', time.span ? `${D.short(time.span[0], today)} to ${D.short(time.span[1], today)}` : ''].filter(Boolean).join(', ')}`);
   made.finding ||= !!(time.span || time.lane);
   made.finding = !!(view.find.words || view.find.upTo) || made.finding;
-  made.kind = view.kinds.get(list.key) || '';
+  made.kind = tabs ? own.on : view.kinds.get(list.key) || '';
   made.picking = view.picking.has(list.key);
   made.picked = view.picked.get(list.key) || new Set();
   return made;
@@ -83,16 +80,15 @@ const dots = () => `<button type="button" class="lk-dots" title="View and more" 
 // The second line of a list's head: its kinds, what is new, the + and the ⋯, what is set, the days.
 function head(state, list, made, plus, today) {
   const dotted = dots();
-  if (list.kind === 'through' || list.kind === 'assoc') return dotted;   // the part's word stands on the first line (node/node.js); the ⋯ at its end
-  if (list.kind === 'direct' || (list.kind === 'mentions' && !list.count)) return ends(state, made, today) + dotted;   // Mentioned in with one bullet: no kinds to choose among, as in Direct (the owner, 21 December 2026: "same look as Direct and Derived")   // Direct: what is set and the days, then the ⋯, at the right end of its word's line
+  if (list.kind === 'through') return dotted;   // the part's word stands on the first line (node/node.js); the ⋯ at its end
+  if (list.kind === 'mentions' && !list.count) return ends(state, made, today) + dotted;   // Mentioned in with one bullet: no kinds to choose among
   const tab = (kind, word, n, on, extra = '') => `<button type="button" class="lk-tab${on ? ' on' : ''}${extra}" data-kind="${G.esc(kind)}" aria-pressed="${on}">${G.esc(word)}${n == null ? '' : ` <span class="lk-n">${n}</span>`}</button>`;
-  const kinds = [], typed = list.kind === 'property';   // the head's words, one piece each, in order; a property's list has no kinds: by type the types head the nodes, flat each node says its type
-  if (typed) { /* the ⋯ stands on the first line, after the property (node/node.js) */ }
-  else if (made.tabs.length) {
+  const kinds = [];   // the head's words, one piece each, in order
+  if (made.tabs.length) {
     kinds.push(...made.tabs.map(one => tab(one.kind, one.word, one.n, one.on)));
     if (made.kind && made.kind !== '@new' && !made.tabs.some(one => one.kind === made.kind)) kinds.push(tab(made.kind, made.kind === '@none' ? 'No tag' : made.kind, made.count, true));
     if (made.more) kinds.push(`<button type="button" class="lk-tab lk-tabmore">and ${made.more} more</button>`);
-  } else kinds.push(tab(made.one || '', made.one || 'All', made.count, !!made.one && made.kind === made.one));   // one kind: the same tab every head has, its name and count (the owner's marked page, 26 Nov: "Recommended, then Recommendations")
+  } else kinds.push(tab(made.one || '', made.one || 'All', made.count, tabbed(list) || !!made.one && made.kind === made.one));   // one kind: the same tab every head has, its name and count (the owner's marked page, 26 Nov: "Recommended, then Recommendations")
   kinds.push(...(made.shared || []).map(title => `<span class="lk-tag">${G.esc(title)}</span>`));   // a tag every row holds, said once here (after the kinds, as a head says a tag after its name)
   if (made.fresh) kinds.push(tab('@new', `${made.fresh} new`, null, made.kind === '@new', ' lk-newtab'));
 
@@ -100,10 +96,6 @@ function head(state, list, made, plus, today) {
   if (state.view.find.upTo && made.total !== made.count) kinds.push(`<span class="lk-today">${made.total} today</span>`);   // what the list holds today, beside what it held on the day typed; words alone turn nothing back, so it is not said for them (F257)
   // The + and the ⋯ are held to the head's last word, so they never stand on a line of their own: where they do not fit after
   // it, that word goes to the next line with them, and the line starts on the edge every line of the head starts on.
-  if (made.derived && list.kind !== 'property') kinds.push(...G.followed.tabs(made.derived));   // a property's derived relations stand under Associations (node/followed.js)
-  const span = made.from && made.to ? `<span class="lk-span">${G.esc(D.short(made.from, today))} to ${G.esc(D.short(made.to, today))}</span>` : '';
-  if (typed && !kinds.length && !made.picking) return '';   // nothing under the first line: what is set and the days stand on it (ends)
-  if (typed) return `${made.picking ? `<input type="checkbox" class="lk-tick lk-tick-all" aria-label="Pick every node of the list">` : ''}<span class="lk-tabs">${kinds.join('')}</span>`;
   const last = kinds.pop() || '';
   return `${made.picking ? `<input type="checkbox" class="lk-tick lk-tick-all" aria-label="Pick every node of the list">` : ''}<span class="lk-tabs">${kinds.join('')}<span class="lk-head-last">${last}<span class="lk-head-do">${plus}${dotted}</span></span></span><span class="lk-head-end">${said}${made.from && made.to ? `<span class="lk-span">${G.esc(D.short(made.from, today))} to ${G.esc(D.short(made.to, today))}</span>` : ''}</span>`;   // the span of the list's days at the head's right end, as before the rebuild (the owner's choice, 26 November 2026: "before for list head")
 }
@@ -127,7 +119,7 @@ function items(state, list, made, few) {
       const shut = G.node.folded.has(`${list.key}/${group.key}`);
       const draft = group.derived ? null : G.adding.item(state, list, group), gkey = `${list.key}/${group.key}/all`, whole = made.picking || state.view.all.has(gkey) || group.rows.length <= GROUP_FEW;
       // + on a group: a node here, with the group's tag, or its value under the property the list is grouped by (not for a month, nor for those with none).
-      out.push({ type: 'group', key: `g:${group.key}`, group: { ...group, by, byTag: by === 'Tag' }, shut: shut && !draft, plus: !group.derived && ((list.kind === 'property' && by !== 'Month' && (by === 'Tag' || !!group.key)) || (list.kind === 'direct' && !!group.prop)) });   // in Direct, on a line that says its property: a node of that type, with that property
+      out.push({ type: 'group', key: `g:${group.key}`, group: { ...group, by, byTag: by === 'Tag' }, shut: shut && !draft, plus: !group.derived && list.kind === 'property' && by !== 'Month' && !!group.key });
       if (draft) out.push({ type: 'draft', key: 'draft' });
       if (!shut || draft) { for (const one of whole ? group.rows : group.rows.slice(0, GROUP_FEW)) out.push(row(one, `g:${group.key}`));
         if (group.rows.length > GROUP_FEW && !made.picking) out.push({ type: 'more', key: `m:${group.key}`, gkey, n: group.rows.length - GROUP_FEW, fewer: whole }); }
@@ -191,7 +183,7 @@ function viewItems(state, box, at, only) {
   ] : [];
   const set = change => { setView(key, change); state.redraw(); };
   // One step further: the ⋯ holds only where the day stands. The routes (Through) and the views (Look at) are gone from it: the owner landed there by accident and could not read it (21 December 2026: "get rid of the menu overall. also, i want to be able to change date position").
-  if (list.kind === 'through' || list.kind === 'assoc') return dayPlaces(now.at === 'start', start => set({ at: start ? 'start' : '' }));
+  if (list.kind === 'through') return dayPlaces(now.at === 'start', start => set({ at: start ? 'start' : '' }));
   const choose = (title, name, choices) => choices.map(([value, word, face]) => ({ word, face, on: (now[name] || '') === value, take: () => set({ [name]: value }) }));
   const sortWord = { '': 'Date', changed: 'Last changed', name: 'Name', tag: 'Type' };   // one word for a tag as a kind in both menus (the owner: "reconcile two menus")
   const boxes = [...state.el.querySelectorAll(':scope > .lk-list:not([data-kind="section"])')], zone = box.dataset.zone || '';   // moved among the lists of its own section
@@ -199,10 +191,10 @@ function viewItems(state, box, at, only) {
   const move = by => { orders.set({ ...orders.get(), [view.uuid]: [...boxes.filter(one => (one.dataset.zone || '') !== zone).map(one => one.dataset.key), ...V.moved(keys, key, by)] }); state.again(); };
   const picking = view.picking.has(key);
   // Organize by: Type and Flat list first, then a month or a property as Group by offered them before (the owner, 20 December 2026).
-  const by = organized(list) || 'flat', mine = ownWay(list);
-  const way = ([value, word, face]) => ({ word, face, on: by === value, take: () => set({ group: value === mine ? '' : value }) });
+  const by = organized(list) || 'flat';
+  const way = ([value, word, face]) => ({ word, face, on: by === value, take: () => set({ group: value === 'flat' ? '' : value }) });
   const props = offers.groups.filter(name => name !== 'Tag' && name !== 'Month');
-  const organize = [...(mine === 'Tag' || offers.groups.includes('Tag') ? [['Tag', 'Type']] : []), ['flat', 'Flat list'], ...(offers.groups.includes('Month') ? [['Month', 'Month']] : [])].map(way);
+  const organize = [...(!tabbed(list) && offers.groups.includes('Tag') ? [['Tag', 'Type']] : []), ['flat', 'Flat list'], ...(offers.groups.includes('Month') ? [['Month', 'Month']] : [])].map(way);
   if (props.length) organize.push({ gap: true }, ...props.map(name => way([name, name, 'prop'])));   // properties below the ways every list has (the owner, 20 December 2026)
   const timeline = { word: 'Timeline', sub: [
     { word: 'Hidden', on: !now.timeline, take: () => { view.spans.delete(key); view.lanes.delete(key); view.lit.delete(key); set({ timeline: '' }); } }, { word: 'One line', on: now.timeline === 'line', take: () => { view.lanes.delete(key); set({ timeline: 'line' }); } },
@@ -248,7 +240,7 @@ function act(state, event) {
   if (tab) {
     event.preventDefault();
     if (tab.classList.contains('lk-tabmore')) kindsMenu(state, box, tab);
-    else { const kind = tab.dataset.kind; if (!kind || view.kinds.get(key) === kind) view.kinds.delete(key); else view.kinds.set(key, kind); state.redraw(); }
+    else { const kind = tab.dataset.kind; if (!kind || (view.kinds.get(key) === kind && !tabbed(box.lkList))) view.kinds.delete(key); else view.kinds.set(key, kind); state.redraw(); }
     return true;
   }
   const dated = target.closest('.lk-head-end .lk-set, .lk-head-end .lk-span');   // what is set and the days: only what is about dates (the owner, 20 December 2026)
@@ -263,39 +255,36 @@ function act(state, event) {
   if (group) { event.preventDefault(); G.node.moved(state.el, () => { G.node.folded.flip(`${key}/${group.dataset.group}`); state.redraw(); }); return true; }
   return false;
 }
-/* Dragging. A node's line dragged onto the head of another property's list gets that list's property, pointing here; in Direct,
-   onto a type's line that says another property. A list's name dragged above or below another list sets the order of the page's
+/* Dragging. A node's line dragged onto the head of another property's list gets that list's property, pointing here. A list's name dragged above or below another list sets the order of the page's
    lists. Gives back what takes the ears away. */
 function drags(state) {
   const el = state.el, view = state.view, doc = el.ownerDocument;
   let moving = null, marked = null;
   const unmark = () => { marked?.removeAttribute('data-drop'); marked = null; };
-  const line = (event, box) => box?.lkList?.kind === 'direct' ? event.target.closest?.('.lk-group-head') : null;   // in Direct, the type's line it is over
   const mine = target => { const box = target.closest?.('.lk-list'); return box && box.parentElement === el ? box : null; };
   const where = (event, box) => {
     if (!moving || !box) return '';
     if (moving.kind === 'list') { if (box.dataset.key === moving.key) return ''; const at = box.getBoundingClientRect(); return event.clientY < at.top + Math.min(at.height, 60) / 2 ? 'above' : 'below'; }
-    if (box.lkList?.kind === 'direct') { const head = line(event, box), prop = head?.lkGroup?.prop; return prop && !(box.dataset.key === moving.from && prop === moving.via) ? 'into' : ''; }
     return box.lkList?.kind === 'property' && box.dataset.key !== moving.from && event.target.closest('.lk-list-head') ? 'into' : '';
   };
   const start = event => {
     const box = mine(event.target), line = event.target.closest?.('.lk-row > .lk-line'), via = event.target.closest?.('.lk-list-via');
     if (!box || !VIEWED.has(box.lkList?.kind)) return;
-    if (line && line.closest('.lk-list') === box && !line.parentElement.dataset.open && !line.parentElement.dataset.via) moving = { kind: 'node', uuid: line.parentElement.dataset.uuid, from: box.dataset.key, via: line.parentElement.dataset.prop || '', words: line.querySelector('.lk-words')?.innerText || '' };
+    if (line && line.closest('.lk-list') === box && !line.parentElement.dataset.open) moving = { kind: 'node', uuid: line.parentElement.dataset.uuid, from: box.dataset.key, words: line.querySelector('.lk-words')?.innerText || '' };
     else if (via) moving = { kind: 'list', key: box.dataset.key };
     else return;
     event.dataTransfer.effectAllowed = 'move'; event.dataTransfer.setData('text/plain', moving.uuid || moving.key);
   };
-  const over = event => { const box = mine(event.target), at = where(event, box); if (!at) { unmark(); return; } event.preventDefault(); event.dataTransfer.dropEffect = 'move'; const lit = line(event, box) || box; if (marked !== lit) unmark(); marked = lit; lit.dataset.drop = at; };
+  const over = event => { const box = mine(event.target), at = where(event, box); if (!at) { unmark(); return; } event.preventDefault(); event.dataTransfer.dropEffect = 'move'; const lit = box; if (marked !== lit) unmark(); marked = lit; lit.dataset.drop = at; };
   const drop = async event => {
-    const box = mine(event.target), at = where(event, box), was = moving, head = line(event, box); unmark(); moving = null;
+    const box = mine(event.target), at = where(event, box), was = moving; unmark(); moving = null;
     if (!at || !was) return;
     event.preventDefault();
     if (was.kind === 'list') {
       const keys = [...el.querySelectorAll(':scope > .lk-list')].map(one => one.dataset.key).filter(key => key !== was.key), i = keys.indexOf(box.dataset.key) + (at === 'below' ? 1 : 0);
       keys.splice(i, 0, was.key); orders.set({ ...orders.get(), [view.uuid]: keys }); state.again(); return;
     }
-    const into = box.lkList.kind === 'direct' ? box.lkList.parts.find(part => part.prop.title === head?.lkGroup?.prop) : box.lkList;
+    const into = box.lkList;
     if (!into || into.rows.some(row => row.uuid === was.uuid)) return;   // it points here through that property already: nothing to write
     // The way back is the Undo arrow after the line's words, as for every change made from a line.
     try { const here = await G.read.node(view.uuid); await G.undo.after(was.uuid, G.write.setNode(was.uuid, into.prop.ident, here.id), box); state.again(); }   // its arrow on its row in the list it was dropped on
@@ -306,7 +295,7 @@ function drags(state) {
   for (const [type, fn] of ears) el.addEventListener(type, fn);
   return () => { for (const [type, fn] of ears) el.removeEventListener(type, fn); };
 }
-G.listview = { dayPlaces, state, order, shape, head, items, paint, act, menu, viewOf, setView, VIEWED, drags, dots, organized, ends };
+G.listview = { dayPlaces, state, order, shape, head, items, paint, act, menu, viewOf, setView, VIEWED, drags, dots, organized, ends, tabbed };
 G.listview.CSS = `
 /* Derived relations in the tab row (node/followed.js): an arrow from the kinds, the ƒ with its count, kept tabs in the property's face,
    and the one being looked at with a dot (not kept) and a + (keep).  */

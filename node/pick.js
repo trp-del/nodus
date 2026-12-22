@@ -125,10 +125,10 @@ async function askTag(at, title, take) {
   G.menu(at, G.tags.tree(tags).map(({ tag, depth }) => ({ word: tag.title, depth, face: 'tag', take: () => take(tag) })), { find: title });   // what it does said in the line to type in, not in a heading under it
 }
 // This page taken out of what a node holds under the list's property; with another node given, that one put in its place.
-// In Direct, under each property it points here through. before: the steps of Undo already made while that node was asked for
+// before: the steps of Undo already made while that node was asked for
 // (a new option's page).
 async function swap(state, box, uuids, into, before = 0) {
-  const list = box.lkList, parts = (list.kind === 'direct' ? list.parts : [list]).filter(part => part.rows.some(row => uuids.includes(row.uuid)));
+  const list = box.lkList, parts = [list].filter(part => part.rows.some(row => uuids.includes(row.uuid)));
   const here = await G.read.node(state.view.uuid), { props } = await G.read.schema();
   const holders = new Map(await Promise.all(parts.map(async part => [part.prop.ident, new Map((await G.read.holders(part.prop.ident)).map(one => [one.uuid, one]))])));
   const names = parts.map(part => propName(part.prop.title)).join(', ');
@@ -148,9 +148,9 @@ function more(state, box, at, uuids) {
   G.menu(at, [
     { word: 'Select all', icon: icon('list-check'), take: () => { view.picked.set(key, new Set([...box.querySelectorAll(':scope > .lk-rows > .lk-row:not(.lk-faint)')].map(row => row.dataset.uuid))); state.redraw(); } },
     ...(held.size ? [{ word: 'Clear a property…', icon: icon('eraser'), take: () => askProperty(at, 'Clear a property', prop => { const has = new Set(list.rows.filter(row => (row.held || {})[prop.title]).map(row => row.uuid)); return run(state, box, uuids, n => `${propName(prop.title)} cleared on ${nodes(n)}`, async uuid => { if (!has.has(uuid)) return 0; await G.write.clear(uuid, prop.ident); return 1; }); }, held) }] : []),
-    ...(list.kind === 'property' || list.kind === 'direct' ? [{ gap: true },
+    ...(list.kind === 'property' ? [{ gap: true },
       { word: 'Take out this page', icon: icon('unlink'), take: () => swap(state, box, uuids, null).catch(refused('It could not be taken out')) },
-      { word: 'Change this page…', icon: icon('replace'), take: async () => { const { props } = await G.read.schema(), first = (list.kind === 'direct' ? list.parts.find(part => part.rows.some(row => uuids.includes(row.uuid))) : list)?.prop; if (first) askNode(at, props.get(first.ident) || first, (id, node, before) => swap(state, box, uuids, { id, words: node.words }, before).catch(refused('It could not be changed'))); } }] : []),
+      { word: 'Change this page…', icon: icon('replace'), take: async () => { const { props } = await G.read.schema(), first = list.prop; if (first) askNode(at, props.get(first.ident) || first, (id, node, before) => swap(state, box, uuids, { id, words: node.words }, before).catch(refused('It could not be changed'))); } }] : []),
     ...(list.kind === 'mentions' ? [{ gap: true }, { word: 'Make it…', icon: icon('wand'), take: () => makeIt(state, box, at, uuids).catch(refused('The choices could not be read')) }] : []),
   ]);
 }
