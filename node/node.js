@@ -138,11 +138,14 @@ function roll(holder, from) {
   const view = holder.ownerDocument.defaultView, full = holder.offsetHeight;
   if (!full || full <= from + 4 || still(holder)) return;
   const done = () => { holder.style.height = ''; holder.style.overflow = ''; holder.style.transition = ''; holder.removeEventListener('transitionend', done); view.clearTimeout(cap); };
-  const cap = view.setTimeout(done, 400);
+  const cap = view.setTimeout(done, 700);   // the two frames it waits for can be long ones
   holder.style.height = `${from}px`; holder.style.overflow = 'hidden';
   void holder.offsetHeight;
-  holder.style.transition = 'height .16s ease-out'; holder.style.height = `${full}px`;
-  holder.addEventListener('transitionend', done);
+  /* The move starts two frames on, held at the height it rolls from meanwhile: the frame a node is shown in is a long one (its
+     lists and columns are laid out in it: 63 to 136 ms measured), and a move begun in it was nearly over by the next picture, so
+     the node snapped open in two steps while it rolled shut in ten (22 December 2026). */
+  const go = () => { if (!holder.isConnected || holder.style.overflow !== 'hidden') return; holder.style.transition = 'height .16s ease-out'; holder.style.height = `${holder.scrollHeight || full}px`; holder.addEventListener('transitionend', done); };
+  view.requestAnimationFrame(() => view.requestAnimationFrame(go));
 }
 // A node dug into rolls out under its value from nothing, its own room under it with it (the place's room follows it, frame by frame).
 function rollIn(dug) {

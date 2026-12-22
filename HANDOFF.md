@@ -840,3 +840,10 @@ made-up bullets (GGUF, llama.cpp); the owner asked for a test on their own notes
   fault 1: branch `review/node-and-links`, `reports/review-node-2026-12-21/`. `viaHtml` in `node/line.js` is no longer called since
   0.133.0 (with the band's CSS and the `.lk-viaw` press in `node/node.js`): left for whoever takes up Derived next.
   The status circles' colours (17) stay as they are (the owner: "Leave them").
+- **0.141.1** (22 December 2026, "go through the opening of things and input entrys and make sure things dont break or shift"): every
+  opening, folding and adding action in a page's Relations was recorded in the real Logseq. Three moved in a jump and now roll: a row or a
+  link's name opened (`roll` in `node/node.js` begins its move two frames on: the frame a node is shown in is 63 to 136 ms long, and the
+  move was nearly over by the next picture), the line of a new node coming and going, and the node it makes arriving (`rolled` and
+  `state.rolls` in `node/add.js`). Check: "a row opened rolls out in several steps" in `real.js` (area lists), seen to fail without the
+  change. Nothing broke or threw in any action. Still as it was: a row waits until Logseq has filled it in before it opens (about half a
+  second in the test). The owner's brief for redesigning Relations from its purpose is in decided.md; no design is chosen yet.
