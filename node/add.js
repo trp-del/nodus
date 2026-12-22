@@ -21,11 +21,14 @@ const no = words => Object.assign(new Error(words), { plain: true });   // a ref
 const item = (state, list, group) => !!state.draft && state.draft.key === list.key && state.draft.group === (group ? group.key : null);
 const field = d => d.el?.querySelector('.lk-draft-field');
 const focus = d => { const at = field(d); if (at) { at.focus({ preventScroll: true }); at.setSelectionRange(at.value.length, at.value.length); } };
+/* The line comes and goes with the list's own roll, and so does the node it made: the rows under it jumped 28 as the line came
+   and went, and 53 in one frame as the new node arrived a second and a half after Enter (22 December 2026). */
+const rolled = state => { if (G.node?.moved && state.el) G.node.moved(state.el, state.redraw); else state.redraw(); };
 function drop(state, redraw = true) {
   const d = state.draft;
   if (!d) return;
   d.close?.(); d.off?.(); state.draft = null; d.el?.remove();
-  if (redraw) state.redraw();
+  if (redraw) rolled(state);
 }
 function propsHtml(d) {
   const one = (name, value) => `<span class="lk-draft-prop"><span class="lk-prop">${G.esc(name)}</span> <span class="lk-draft-value">${G.esc(value)}</span></span>`;
@@ -109,6 +112,7 @@ async function make(state, d, place, beside) {
     }
   } catch (error) { G.write.refused('It could not be added', error); d.making = false; focus(d); return; }
   G.undo.mark(made.uuid, made.steps);
+  state.rolls = true;   // the list is read again once the graph says so: the new node rolls in
   if (beside) { G.touch.open(made.uuid, true); drop(state); return; }
   // The line stays open for the next one: empty, with the same tag, the place chosen last lit when it asks where.
   d.making = false; d.name = ''; d.where = ''; d.step = 'name'; d.last = place.act === 'page' ? null : { act: place.act, word: place.word };
@@ -164,7 +168,7 @@ function start(state, box, group = null) {
     on(doc, 'click', event => { if (state.draft === d && !d.name.trim() && !d.making && !event.target.closest?.('.lk-draft, .lk-menu, .lk-plus')) drop(state); }, true),
   ];
   d.off = () => { for (const off of offs) off(); };
-  state.redraw(); focus(d);
+  rolled(state); focus(d);
   d.el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });   // the line is made at the list's end, which may be far under the window: it is brought into view, so the name is seen while it is typed
 }
 // The line begun from a list's own + stands at the list's end, after "Show more".
